@@ -34,9 +34,9 @@ export function evaluateGate({ tokenData, criteria, factions = null, tunables = 
 
   // Style score band.
   if (criteria.minStyleScore && tokenData.styleScore < criteria.minStyleScore)
-    flagRed("score", `Style €$${tokenData.styleScore} below minimum €$${criteria.minStyleScore}`);
+    flagRed("score", `Style ${tokenData.styleScore}, below the door's minimum of ${criteria.minStyleScore}`);
   if (criteria.maxStyleScore && tokenData.styleScore > criteria.maxStyleScore)
-    flagYellow("score", `Style €$${tokenData.styleScore} exceeds max €$${criteria.maxStyleScore} — too flashy`);
+    flagYellow("score", `Style ${tokenData.styleScore}, over the door's maximum of ${criteria.maxStyleScore}: too flashy`);
 
   // Tier.
   if (criteria.minTier && tokenData.tier.number < criteria.minTier)

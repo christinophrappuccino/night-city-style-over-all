@@ -133,6 +133,49 @@
 }
 .ncsoa :where(select option) { background: var(--ncsoa-panel); color: var(--ncsoa-text); }
 
+/*
+ * Design pass 1 (2026-11-11): controls Foundry otherwise skins its own way (light or dark, by version/theme).
+ * Checkboxes and radios: Foundry's own `input[type=checkbox]` rule (0,1,1) beats a :where() baseline, so these use
+ * a real (0,2,1) selector. Colour pickers had no skin at all. Chat-card buttons sit outside any .ncsoa window.
+ */
+.ncsoa input[type="checkbox"], .ncsoa input[type="radio"] {
+  accent-color: var(--ncsoa-cyan);
+  width: 14px; height: 14px; margin: 0 4px 0 0; vertical-align: middle;
+  flex: 0 0 auto;
+}
+.ncsoa .window-content input[type="color"] {
+  inline-size: 36px; block-size: 24px; padding: 2px; cursor: pointer;
+  background: var(--ncsoa-panel); border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-btn);
+}
+
+/*
+ * Design pass 1: the Cyberpunk RED system paints every window's buttons, inputs and selects through its own
+ * variables (.window-app .window-content button { background-color: var(--cpr-background-foundry-input) } and
+ * friends, light grey with black text and a red hover). Inside the module's windows and chat cards those variables
+ * now point at the module's palette, so CPR's rules paint our colours. Rules that set their own accent (a selected
+ * zone, an active tab) are prefixed `.ncsoa .window-content` so they outrank CPR's (0,2,1).
+ */
+.ncsoa, .ncsoa-chat-card {
+  /* Native controls (unchecked checkboxes, number spinners, colour pickers, scrollbars) draw dark. */
+  color-scheme: dark;
+  --cpr-text-foundry-input: var(--ncsoa-text);
+  --cpr-background-foundry-input: var(--ncsoa-panel);
+  --cpr-background-foundry-button: var(--ncsoa-panel);
+  --cpr-background-foundry-hover: color-mix(in srgb, var(--ncsoa-cyan) 14%, var(--ncsoa-panel));
+  --cpr-text-foundry-hover: var(--ncsoa-cyan);
+  --cpr-text-foundry-hint: var(--ncsoa-muted);
+  --cpr-text-normal: var(--ncsoa-text);
+  --cpr-background-window: var(--ncsoa-panel);
+}
+.ncsoa input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.ncsoa input[type="color"]::-webkit-color-swatch { border: none; border-radius: 2px; }
+.ncsoa-chat-card :where(button) {
+  background: var(--ncsoa-panel); color: var(--ncsoa-text);
+  border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-btn);
+  padding: 4px 10px; font: inherit; font-size: 0.86em; line-height: 1.2; cursor: pointer;
+}
+.ncsoa-chat-card :where(button:hover) { color: var(--ncsoa-cyan); border-color: var(--ncsoa-cyan); }
+
 /* Window/dialog canvas — keeps spawned Dialogs (classes ["dialog","ncsoa"])
    readable: dark content behind the light text instead of core parchment. */
 .ncsoa .window-content { background: var(--ncsoa-bg); color: var(--ncsoa-text); }

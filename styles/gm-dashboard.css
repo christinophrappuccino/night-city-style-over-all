@@ -54,20 +54,20 @@
 .ncsoa-gm-trow .tc-arch { color: var(--ncsoa-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Controls */
-.ncsoa-gm-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 4px 0; }
-.ncsoa-gm-controls label { font-size: 0.78em; color: var(--ncsoa-muted); letter-spacing: 1px; text-transform: uppercase; }
-.ncsoa-gm-controls select, .ncsoa-gm-controls input {
+.ncsoa .window-content .ncsoa-gm-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 4px 0; }
+.ncsoa .window-content .ncsoa-gm-controls label { font-size: 0.78em; color: var(--ncsoa-muted); letter-spacing: 1px; text-transform: uppercase; }
+.ncsoa .window-content .ncsoa-gm-controls select, .ncsoa .window-content .ncsoa-gm-controls input {
   background: var(--ncsoa-panel); color: var(--ncsoa-text);
   border: 1px solid var(--gm-edge); border-radius: var(--ncsoa-r-btn); padding: 4px 8px; font-size: 0.86em;
 }
-.ncsoa-gm-controls input { width: 64px; }
-.ncsoa-gm-rungate {
+.ncsoa .window-content .ncsoa-gm-controls input { width: 64px; }
+.ncsoa .window-content .ncsoa-gm-rungate {
   margin-left: auto;
   background: color-mix(in srgb, var(--ncsoa-cyan) 14%, transparent); color: var(--ncsoa-cyan);
   border: 1px solid var(--ncsoa-cyan); border-radius: var(--ncsoa-r-btn);
   padding: 4px 12px; cursor: pointer; font-size: 0.86em; white-space: nowrap;
 }
-.ncsoa-gm-rungate:hover { box-shadow: 0 0 6px var(--ncsoa-cyan); }
+.ncsoa .window-content .ncsoa-gm-rungate:hover { box-shadow: 0 0 6px var(--ncsoa-cyan); }
 .ncsoa-gm-gatehead { font-size: 0.9em; color: var(--ncsoa-text); }
 .ncsoa-gm-notes { font-size: 0.82em; color: var(--ncsoa-muted); font-style: italic; }
 

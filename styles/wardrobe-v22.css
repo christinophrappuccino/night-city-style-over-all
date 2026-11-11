@@ -40,18 +40,18 @@
 /* ── body: rail + pane ───────────────────────────────────────────────── */
 .ncsoa-wd-main { display: grid; grid-template-columns: 200px 1fr; gap: 8px; align-items: start; }
 .ncsoa-wd-rail { display: flex; flex-direction: column; gap: 3px; }
-.ncsoa-wd-zone {
+.ncsoa .window-content .ncsoa-wd-zone {
   display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 6px; text-align: left;
   padding: 5px 7px; background: var(--ncsoa-panel); border: 1px solid transparent; border-radius: var(--ncsoa-r-btn);
   color: var(--ncsoa-text); line-height: 1.2;
 }
-.ncsoa-wd-zone:hover { border-color: var(--ncsoa-edge); }
-.ncsoa-wd-zone.on { border-color: var(--ncsoa-cyan); background: color-mix(in srgb, var(--ncsoa-cyan) 12%, var(--ncsoa-panel)); }
-.ncsoa-wd-zone i { color: var(--ncsoa-dim); text-align: center; }
-.ncsoa-wd-zone span { display: flex; flex-direction: column; min-width: 0; }
-.ncsoa-wd-zone b { font-size: 0.86em; }
-.ncsoa-wd-zone small { font-size: 0.72em; color: var(--ncsoa-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ncsoa-wd-zone em { font-style: normal; font-family: var(--ncsoa-font-display); color: var(--ncsoa-muted); font-size: 0.8em; }
+.ncsoa .window-content .ncsoa-wd-zone:hover { border-color: var(--ncsoa-edge); }
+.ncsoa .window-content .ncsoa-wd-zone.on { border-color: var(--ncsoa-cyan); background: color-mix(in srgb, var(--ncsoa-cyan) 12%, var(--ncsoa-panel)); }
+.ncsoa .window-content .ncsoa-wd-zone i { color: var(--ncsoa-dim); text-align: center; }
+.ncsoa .window-content .ncsoa-wd-zone span { display: flex; flex-direction: column; min-width: 0; }
+.ncsoa .window-content .ncsoa-wd-zone b { font-size: 0.86em; }
+.ncsoa .window-content .ncsoa-wd-zone small { font-size: 0.72em; color: var(--ncsoa-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ncsoa .window-content .ncsoa-wd-zone em { font-style: normal; font-family: var(--ncsoa-font-display); color: var(--ncsoa-muted); font-size: 0.8em; }
 
 .ncsoa-wd-pane { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .ncsoa-wd-pane-h { display: flex; align-items: baseline; gap: 8px; }
@@ -99,16 +99,16 @@
 .ncsoa-wd-closet { display: flex; flex-direction: column; gap: 3px; }
 .ncsoa-wd-closet-h { display: flex; align-items: center; gap: 8px; }
 .ncsoa-wd-closet-h .ncsoa-wb-search { flex: 1; max-width: 220px; margin-left: auto; }
-.ncsoa-wd-ci {
+.ncsoa .window-content .ncsoa-wd-ci {
   display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; text-align: left;
   padding: 4px 6px; background: transparent; border: 1px dashed var(--ncsoa-edge); border-radius: var(--ncsoa-r-card); color: var(--ncsoa-text);
 }
-.ncsoa-wd-ci:hover { border-style: solid; border-color: var(--ncsoa-cyan); }
-.ncsoa-wd-ci img, .ncsoa-wd-ci > i { width: 28px; height: 28px; object-fit: contain; border: none; color: var(--ncsoa-dim); text-align: center; line-height: 28px; }
-.ncsoa-wd-ci span { display: flex; flex-direction: column; min-width: 0; }
-.ncsoa-wd-ci b { font-size: 0.86em; }
-.ncsoa-wd-ci small { font-size: 0.72em; color: var(--ncsoa-muted); }
-.ncsoa-wd-ci em { font-style: normal; font-family: var(--ncsoa-font-display); font-size: 0.7em; letter-spacing: 1.5px; color: var(--ncsoa-cyan); }
+.ncsoa .window-content .ncsoa-wd-ci:hover { border-style: solid; border-color: var(--ncsoa-cyan); }
+.ncsoa .window-content .ncsoa-wd-ci img, .ncsoa .window-content .ncsoa-wd-ci > i { width: 28px; height: 28px; object-fit: contain; border: none; color: var(--ncsoa-dim); text-align: center; line-height: 28px; }
+.ncsoa .window-content .ncsoa-wd-ci span { display: flex; flex-direction: column; min-width: 0; }
+.ncsoa .window-content .ncsoa-wd-ci b { font-size: 0.86em; }
+.ncsoa .window-content .ncsoa-wd-ci small { font-size: 0.72em; color: var(--ncsoa-muted); }
+.ncsoa .window-content .ncsoa-wd-ci em { font-style: normal; font-family: var(--ncsoa-font-display); font-size: 0.7em; letter-spacing: 1.5px; color: var(--ncsoa-cyan); }
 
 /* folds */
 .ncsoa-wd-fold { border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-card); padding: 4px 8px; background: var(--ncsoa-panel); }
@@ -131,3 +131,10 @@
 /* R4 — where you are (content-pack district and venue detail) */
 .ncsoa-wd-rules { margin: 2px 0 0 18px; padding: 0; font-size: 0.92em; color: var(--ncsoa-muted); }
 .ncsoa-gm-rules { margin: 4px 0 0 18px; padding: 0; font-size: 0.82em; color: var(--ncsoa-muted); }
+
+/* Design pass 1: Foundry core sets `button { width: 100% }`. Wardrobe buttons keep their natural width
+   (rail and closet rows still fill their column: those are column flex items, stretched by the layout). */
+.ncsoa .window-content .ncsoa-wd :where(button) { width: auto; }
+.ncsoa .window-content .ncsoa-wd .ncsoa-wd-zone, .ncsoa .window-content .ncsoa-wd .ncsoa-wd-ci { width: 100%; }
+.ncsoa .window-content .ncsoa-wd .ncsoa-wb-outfits-title { display: flex; align-items: center; gap: 8px; }
+.ncsoa .window-content .ncsoa-wd .ncsoa-wb-outfits-title button { margin-left: auto; }

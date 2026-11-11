@@ -2,8 +2,8 @@
 
 ## R0 (2026-11-11)
 - Scene gates: `scavengers` → `scavvers`; `wraiths` dropped.
-- Factions: `the_andersons` → `andersons` (Piranhas' rival); `arasaka_covert` dropped (Corporate Black Ops
-  allies); the duplicate `culper_ring` entry removed.
+- Factions: `the_andersons` → `andersons` (Piranhas' rival); `arasaka_covert` → `arasaka` (Corporate Black Ops
+  allies; the arasaka entry is labelled "Arasaka (Covert Operations)"); the duplicate `culper_ring` entry removed.
 
 ## 2045 pass (2026-11-11), checked against Night City 2045
 - Removed 2077-only content: the Lizzie's Bar gate (the Mox); "Corpo Plaza Restaurant" renamed "Executive Restaurant"

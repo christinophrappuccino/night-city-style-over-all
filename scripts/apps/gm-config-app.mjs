@@ -354,7 +354,7 @@ export class GMConfigApp extends FormApplication {
         });
         html.find("form.ncsoa-fx").on("submit", (e) => e.preventDefault());
       },
-    }, { ...NCSOA_DIALOG, classes: [...NCSOA_DIALOG.classes, "ncsoa-fx-dialog"], width: 580, resizable: true }).render(true);
+    }, { ...NCSOA_DIALOG, classes: [...NCSOA_DIALOG.classes, "ncsoa-fx-dialog"], width: 600, height: 720, resizable: true }).render(true);
   }
 
   /** Read the editor form and save: the faction itself plus every faction whose rivalry changed. */

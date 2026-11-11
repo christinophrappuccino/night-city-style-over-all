@@ -130,10 +130,11 @@ export function buildRegistries(seeds, custom = EMPTY_CUSTOM_CONTENT) {
 export const FACTION_KEY_RENAMES = Object.freeze({
   scavengers: "scavvers",
   the_andersons: "andersons",
+  arasaka_covert: "arasaka", // the arasaka entry is labelled "Arasaka (Covert Operations)"
 });
 
 /** Keys retired from the seeds (no 2045 equivalent). Dropped from lists; their own entries aren't migrated. */
-export const RETIRED_FACTION_KEYS = Object.freeze(["wraiths", "arasaka_covert"]);
+export const RETIRED_FACTION_KEYS = Object.freeze(["wraiths"]);
 
 /** Rename + drop retired keys in a faction-key list (dedupes). */
 export function normalizeFactionList(list) {

@@ -38,7 +38,7 @@
 .ncsoa-wb-id h2 { margin: 0; font-family: var(--ncsoa-font-display); text-transform: uppercase; font-size: 1.25em; font-weight: 700; color: #fff; border: none; letter-spacing: 1.5px; text-shadow: var(--ncsoa-glow-soft); }
 .ncsoa-wb-sub { color: var(--ncsoa-dim); font-size: 0.85em; margin-top: 2px; }
 .ncsoa-wb-dirtytag { color: var(--ncsoa-yellow); }
-.ncsoa-wb-refresh {
+.ncsoa .window-content .ncsoa-wb-refresh {
   flex: 0 0 auto;
   width: 30px; height: 30px;
   background: var(--ncsoa-panel);
@@ -47,7 +47,7 @@
   color: var(--ncsoa-cyan);
   cursor: pointer;
 }
-.ncsoa-wb-refresh:hover { background: color-mix(in srgb, var(--ncsoa-cyan) 12%, transparent); box-shadow: 0 0 6px var(--ncsoa-edge); }
+.ncsoa .window-content .ncsoa-wb-refresh:hover { background: color-mix(in srgb, var(--ncsoa-cyan) 12%, transparent); box-shadow: 0 0 6px var(--ncsoa-edge); }
 
 /* ── Three columns ─────────────────────────────────────────────────────────── */
 .ncsoa-wb-columns {
@@ -110,7 +110,7 @@
 
 /* ── Outfit presets (left, §7.4) ───────────────────────────────────────────── */
 .ncsoa-wb-outfits-title { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
-.ncsoa-wb-outfit-save {
+.ncsoa .window-content .ncsoa-wb-outfit-save {
   background: var(--ncsoa-panel);
   color: var(--ncsoa-cyan);
   border: 1px solid var(--ncsoa-edge);
@@ -121,7 +121,7 @@
   letter-spacing: 0;
   text-transform: none;
 }
-.ncsoa-wb-outfit-save:hover { box-shadow: 0 0 6px var(--ncsoa-edge); }
+.ncsoa .window-content .ncsoa-wb-outfit-save:hover { box-shadow: 0 0 6px var(--ncsoa-edge); }
 .ncsoa-wb-outfits { display: flex; flex-direction: column; gap: 5px; }
 .ncsoa-wb-outfit {
   display: grid;
@@ -180,7 +180,7 @@
   letter-spacing: 0;
   text-transform: none;
 }
-.ncsoa-wb-search {
+.ncsoa .window-content .ncsoa-wb-search {
   width: 100%;
   background: var(--ncsoa-panel);
   color: var(--ncsoa-text);

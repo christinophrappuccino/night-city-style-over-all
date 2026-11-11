@@ -67,7 +67,7 @@ export class GMDashboardApp extends Application {
       height: 880,
       scrollY: [".ncsoa-sc-content", ".window-content"], // R3: live refresh keeps your place
       resizable: true,
-      title: "Style Checker — GM Dashboard",
+      title: "Style Over All — GM Dashboard",
     });
   }
 

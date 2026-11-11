@@ -6,6 +6,19 @@ Everything below marked *Unreleased* ships as 0.2.0. Verified on Foundry v12 by 
 before tagging:** an in-world run on v12 (the windows and setting registrations have never rendered), importing the
 GM's private pack, and screenshots for the README. Docs: README rewritten around the readouts; `docs/gm-guide.md`.
 
+### Design pass 1 — controls that slipped back to default skins (checked live in Foundry v12)
+- **Cyberpunk RED's own stylesheet** paints every window's buttons and inputs light grey with black text and a red
+  hover, through its own variables. Inside the module's windows and chat cards those variables now point at the
+  module's palette, and the module's accent rules (selected zone, active tab, toolbar buttons) are raised above
+  CPR's so they keep their look. Found by checking each control against the live cascade: 21 rules were losing.
+- `color-scheme: dark` in the module's windows, so unchecked checkboxes, number spinners, colour pickers and
+  scrollbars draw dark. Checkboxes use the module's cyan; colour pickers and chat-card buttons are skinned.
+- Foundry core's `button { width: 100% }` no longer stretches toolbar and Wardrobe buttons.
+- The faction editor opens taller; the GM Dashboard is titled "Style Over All — GM Dashboard"; the door check reads
+  "Style 175, below the door's minimum of 300" (it was printing style ratings as money).
+- Fix: `arasaka_covert` is renamed to `arasaka` (that entry *is* "Arasaka (Covert Operations)"), not dropped, so
+  Corporate Black Ops is allied with Arasaka again.
+
 ### R5 — v13 readiness
 - `scripts/compat.mjs` handles the v13 changes that would break the module (namespaced globals, the chat-card hook
   rename, scene controls as objects, the AppV2 Token HUD, AppV2 actor and item sheets, AppV2 windows in live refresh).
@@ -132,7 +145,8 @@ unchanged, so the default scoring preset is still the "Classic" one. Gate 334/33
 - **Duplicate windows.** Opening the Style Checker or Wardrobe again for the same character made a second window with
   the same DOM id; it now focuses the open one (and keeps the Wardrobe's staging).
 - **Broken faction keys in the seeds.** `scavengers` → `scavvers` and `wraiths` dropped (scene gates);
-  `the_andersons` → `andersons` (Piranhas' rival); `arasaka_covert` dropped; the duplicate `culper_ring` entry
+  `the_andersons` → `andersons` (Piranhas' rival); `arasaka_covert` → `arasaka` (it *is* "Arasaka (Covert
+  Operations)"); the duplicate `culper_ring` entry
   removed. These never matched, so the rules using them were dead. Still undefined, pending a decision:
   `scythe_security`, `sk_security`, `los_perros_guardianes`, `netwatch`. A gate check now fails on any other
   undefined key. Note: a world that saved its own copy of factions/gates keeps its saved copy.

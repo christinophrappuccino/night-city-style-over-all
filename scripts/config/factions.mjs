@@ -2646,7 +2646,7 @@ export const FACTIONS = {
         label: "Corporate Black Operations",
         archetype: "solo_corpo",
         rivals: ["afterlife_regulars", "edgerunners_local"],
-        allies: ["culper_ring", "lazarus"], // "arasaka_covert" dropped: undefined key, never matched (R0 2026-11-11)
+        allies: ["culper_ring", "arasaka", "lazarus"], // was "arasaka_covert": the arasaka entry IS "Arasaka (Covert Operations)" (fixed 2026-11-11)
         styleModifiers: { businesswear: +0.05, highFashion: +0.03, gangColors: -0.10, bagLadyChic: -0.10 },
         costOverride: { floor: 2500, sweet: 6000 },
         disguiseDifficulty: 4,

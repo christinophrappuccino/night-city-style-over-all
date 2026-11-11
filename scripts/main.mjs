@@ -72,7 +72,7 @@ Hooks.on("getSceneControlButtons", (controls) => {
   if (game.user?.isGM) {
     add({
       name: "ncsoa-gm-dashboard",
-      title: "Style Checker — GM Dashboard",
+      title: "Style Over All — GM Dashboard",
       icon: "fas fa-chess-king",
       button: true,
       onClick: () => GMDashboardApp.open(),
