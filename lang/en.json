@@ -5,5 +5,18 @@
   "NCSOA.Settings.LiveRefresh.Name": "Live style refresh",
   "NCSOA.Settings.LiveRefresh.Hint": "Re-read a character's style automatically when their equipped gear changes.",
   "NCSOA.Settings.ConditionDynamics.Name": "Combat dirties gear",
+  "NCSOA.Settings.StandsOut.Name": "When a look stands out",
+  "NCSOA.Settings.StandsOut.Hint": "What happens to Persuasion, Bribery, Trading and Conversation when a character's look stands out where they are. Cyberpunk RED has no flat style penalty, so the default leaves it to you.",
+  "NCSOA.Settings.StandsOut.GM": "The GM may raise the DV (default)",
+  "NCSOA.Settings.StandsOut.Penalty": "A flat penalty (−2 by default; set in Tuning)",
+  "NCSOA.Settings.StandsOut.DvStep": "The DV rises (+2 by default; set in Tuning)",
+  "NCSOA.Settings.ClassicStyleChecker.Name": "Classic Style Checker",
+  "NCSOA.Settings.ClassicStyleChecker.Hint": "Bring back the old six-tab Style Checker window (with The Garden and the Crew tab). Off: the Wardrobe shows everything, and the sheet's Style button opens it.",
+  "NCSOA.Settings.Shops.Name": "Shops",
+  "NCSOA.Settings.Shops.Hint": "Show the Night City Shops button on the token controls.",
+  "NCSOA.Settings.GarmentIcons.Name": "Coloured garment icons",
+  "NCSOA.Settings.GarmentIcons.Hint": "Show clothing with the generic CPR icon as a garment icon in its own colour (from the item's name, style or faction; set exact colours in the item's Style tab). Custom item art is never replaced.",
+  "NCSOA.Settings.Tension.Name": "Faction tension",
+  "NCSOA.Settings.Tension.Hint": "Show which characters on the scene read as rival factions, on the GM Dashboard's Scene tab.",
   "NCSOA.Settings.ConditionDynamics.Hint": "Taking heavy damage degrades equipped clothing's condition (worn at half HP, bloodied at a quarter). Cleaning is the tailor's job."
 }

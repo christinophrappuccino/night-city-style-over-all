@@ -2,23 +2,41 @@
 
 *Style Over Substance, mechanized — for Cyberpunk RED on Foundry VTT.*
 
-A FoundryVTT module for the **Cyberpunk RED** system that reads a character's equipped gear and tells you who Night City thinks they are: archetype, style genre, vibe, heat, disguise confidence, district fit, and danger — with a full GM dashboard, a living brand-and-faction economy, an in-world social network, and a pre-styled clothing catalog.
+A Foundry VTT module for the **Cyberpunk RED** system. Pick who's looking, and it tells you what they take you
+for, whether your look fits where you are, how easy you are to pick out of a crowd, and whether you look like trouble —
+in Cyberpunk RED's own numbers. Plus: dress for someone, and pass as someone.
 
-> **Status:** in active development. Converting a mature, play-tested ~19,700-line macro into a proper module. Not yet released — see the roadmap below.
+> **Status:** 0.2.0 in development (the rework). Verified on Foundry v12; prepared for v13.
 
 ## What it does
 
-- **Five player views** — Style Profile, Chrome, Gear & Optimization, Crew, Social.
-- **GM dashboard** — all-party readout, scene gates / dress codes, disguise detector, faction tension scanner.
-- **Reads, not just stats** — archetype detection, an expressive *vibe* axis (cool · cute · sexy · sleazy · menacing · flashy · elegant · rugged · scrappy) shown as a radar, heat index, disguise confidence, district fit, danger score.
-- **Self vs As-Seen-By** — flip between what a character *is* and how they *read* to a chosen observer; perception-gated and disguise-aware.
-- **Brands & factions that matter** — brands cascade into the read; factions carry visual signatures; uniforms are recognized; layering means a coat can hide what's underneath.
-- **The Garden** — Ziggurat's social network, where your style performance becomes your social footprint.
-- **A clothing catalog** — original Night City brands, pre-tagged, shipped as a compendium.
+**The Wardrobe** (one window per character) answers the table's three questions as you dress:
+
+| Readout | What it means at the table |
+|---|---|
+| **Read as** | What the chosen observer takes you for (a Tyger Claws ganger, a corpo, a nobody), and why — from what actually shows |
+| **Fit** | *Fits*: +1 to Persuasion, Bribery, Trading and Conversation here (RED's complementary bonus). *Stands out*: the GM may raise the DV (or a flat penalty, by setting) |
+| **Spotted** | The Perception DV to pick you out of a crowd (Cold 17 · Warm 15 · Hot 13 · Blazing 9) |
+| **Threat** | Low → extreme; high and up gives +1 to Facedown |
+| **Face** | Showing or hidden (masks, respirators, a raised hood) |
+
+- **Dressing is physical.** Clothes sit on body zones in layers; a closed coat covers what's under it, an open jacket
+  lets a holster *print*, gloves hide chrome hands. Plain Cyberpunk RED clothing gets sensible slots automatically.
+- **Pass as someone.** Impersonation is an Acting roll (COOL + Acting + 1d10) that sets the DV; a full set of the
+  group's pieces adds +1; the observer rolls Human Perception or Perception to see through it.
+- **Recognised.** Reputation (RED core p.193): strangers have heard of you on a roll under your Rep; at Rep 7 you're
+  known on sight, whatever you wear.
+- **Coloured garment icons** replace the generic clothing icons, coloured from the item's name, faction or style.
+- **GM Dashboard:** Scene (everyone's readouts for the scene's district and venue, pins, faction tension), Door
+  (dress codes and door rules), Disguise (who's passing as what).
+- **Factions, districts, venues and brands** you can edit, hide or add to (homebrew), and **content packs** to share
+  them or import a setting.
+- **An API** (`getStyleSummary`) other modules and HUDs use to show the readouts.
+- Parked behind settings: the classic Style Checker with The Garden social feed, and Shops.
 
 ## Requirements
 
-- Foundry VTT **v12**
+- Foundry VTT **v12** (v13-ready: the v13 changes are handled in `scripts/compat.mjs`, not yet verified on v13)
 - The **Cyberpunk RED** system (`cyberpunk-red-core`)
 
 ## Installation
@@ -81,11 +99,11 @@ Faction cascades are **never baked in** at conversion — the flag stores the ra
 - **AI-assist instructions:** [`CLAUDE.md`](./CLAUDE.md) — operating rules for development with Claude Code.
 - **Reference implementation:** `stylechecker2_0_Phase82.js` — the original macro this module ports.
 
-Built as ES modules for Foundry V12, forward-compatible to V13 → V14. Pure-engine core, CPR-adapter isolation, settings-backed storage with versioned migrations.
+Built as ES modules for Foundry V12, prepared for V13 (`scripts/compat.mjs`). Pure-engine core, CPR-adapter isolation, settings-backed storage with versioned migrations.
 
 ### Roadmap (high level)
 
-`M0` scaffold → `M1` data + migrations → `M2` engine extraction → `M3` apps + config UI → `M4` item style tab → `M5` sc.* migration → `M6` wardrobe / shops / uniforms → `M7` live layer + The Garden → `M8` compendium + release → `M9` color math + public API.
+`M0`–`M9`: the macro port (engine, apps, item style tab, migrations, live layer, catalog, API). **Rework 0.2.0:** `R0` fixes and performance → `R1` RED-rules readouts → `R2` the summary API → `R3` the windows → `R4` content packs → `R5` v13 readiness, docs, release.
 
 ### Public API
 
@@ -108,10 +126,58 @@ api.getTunables();          // effective formula dials (defaults + GM overlay)
 api.presets.list;           // scoring presets (named philosophies)
 api.getEngineConfig();      // factions / districts / brands / …
 
-// App openers
-api.openStyleChecker(actor); api.openWardrobe(actor);
+// App openers (they focus a window that's already open)
+api.openStyleChecker(actor, { tab: "profile", observer: "faction:tyger_claws" });
+api.openWardrobe(actor, { observer: "street", slot: "jacket" });
 api.openGMDashboard(); api.openShops(); api.openConfig();
 ```
+
+#### Content packs (share homebrew, import setting packs)
+
+GM Config → Config Data → **Content packs**. A pack is one JSON file holding factions, districts, venues (door
+rules), brands, shops, trends, uniforms and clothing items:
+
+```json
+{ "format": "ncsoa-content-pack", "version": 1, "id": "my-city", "name": "My city", "note": "…",
+  "custom": { "factions": {}, "districts": {}, "gates": {}, "brands": {} },
+  "shops": [], "trends": [], "uniforms": [], "items": [] }
+```
+
+Entries in `custom` use the same shapes as the built-in lists. A key the module already has is an *edit* (only
+the fields you give change); a new key with `"homebrew": true` is a new entry. Importing tags everything with the
+pack's id: re-importing a newer version replaces it, and **Remove** takes out exactly what it brought. With *Keep my
+own changes* ticked, anything you made or edited yourself is left alone. Clothing items go into a world Item folder
+named after the pack. **Export my homebrew** downloads your own work as a pack to share.
+
+Districts can carry `securityCode: { level, responder, intensity }` and `streetRules: [ … ]`, and factions can carry
+`identifiers` (their street look). The Wardrobe's *Where you are* fold and the GM Dashboard show them.
+
+#### The style summary (for HUDs and skins)
+
+`api.getStyleSummary(actor, opts)` returns about 1 KB of plain data, cached until something that matters changes:
+
+```js
+const s = api.getStyleSummary(actor, {
+  observer: "street",            // or "faction:<key>" | "token:<actor uuid>"
+  district: undefined,           // undefined = the active scene's tag; null = none; or a district key
+  gate: undefined,               // a venue (scene gate) key, same rules
+  disguiseAs: "tyger_claws",     // optional: passing as a faction
+});
+s.readAs    // { key, label, parent, confidence, pinned, runnersUp } — what they take you for
+s.fit       // { verdict: "fits"|"even"|"out", plus, minus, dvUp, skills, reason } — does it help your roll here
+s.spot      // { dv, band } — Perception DV to pick you out of a crowd
+s.threat    // { band: "low"…"extreme", plus, facedownBase } — +1 to Facedown when you look like trouble
+s.recognised // { rep, chance, onSight } — RED core p.193
+s.heat, s.drip, s.vibes, s.conceal, s.outfit, s.disguise, s.context
+```
+
+Everything is a band or a number, never a colour: paint it with your own palette (`api.metricBands(key)` gives a
+metric's live thresholds). `api.computeFit` and `api.computeDisguiseRoll` give the full explainable results behind
+`fit` and `disguise`; `api.sceneActors()` and `api.observerOptions(actor)` give the people on the scene and the
+observer picker's choices.
+
+**Theming:** `api.setTheme("demiurge")` sets `:root[data-ncsoa-theme="demiurge"]`. Style the module's windows with
+`:root[data-ncsoa-theme="demiurge"] .ncsoa { --ncsoa-bg: …; --ncsoa-cyan: …; }`.
 
 Custom hooks fire at the natural seams (names on `api.HOOKS`):
 
@@ -121,6 +187,8 @@ Custom hooks fire at the natural seams (names on `api.HOOKS`):
 | `styleCheckerGateVerdict` | a scene-gate verdict posts | `{ actor, gateName, verdict }` |
 | `styleCheckerOutfitApplied` | a staged Wardrobe look commits | `{ actor, changed }` |
 | `styleCheckerLookbookShared` | a lookbook card is shared | `{ actor }` |
+| `styleSummaryChanged` | an actor's summary changed (debounced; only computed while something listens) | `{ actorId, actorUuid, observer, summary, changed }` |
+| `styleCheckerThemeChanged` | `api.setTheme` was called | `{ theme }` |
 
 ```js
 Hooks.on("styleCheckerScanComplete", ({ scanner, target, tier }) => {

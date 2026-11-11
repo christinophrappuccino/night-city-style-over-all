@@ -21,22 +21,34 @@
  * Spec: SC-Module-Architecture-Guide.md §7.2–7.3, §6 M6, §19, §4.1 (Layer Rule)
  */
 
-import { MODULE_ID, WEAR_MODE_TOGGLE } from "../constants.mjs";
+import { MODULE_ID, SETTINGS, WEAR_MODE_TOGGLE } from "../constants.mjs";
 import * as cpr from "../data/cpr-adapter.mjs";
 import { dualReadStyleData } from "../data/sc-keys.mjs";
-import { updateStyleData } from "../data/flags.mjs";
+import { updateStyleData, getStyleData, activeSceneStyle } from "../data/flags.mjs";
 import { getTunables } from "../config/tunables.mjs";
 import { composeHeadline } from "../engine/headline.mjs";
 import { observerOptions, resolveObserver, applyObserverLens } from "../services/observers.mjs";
-import { postLookbook } from "../services/chat-cards.mjs";
+import { postLookbook, postDisguiseRoll } from "../services/chat-cards.mjs";
 import { ringView } from "./components/charts.mjs";
 import { CLOTHING_SLOTS } from "../engine/collect.mjs";
 import { formatStyleName } from "../engine/recommendations.mjs";
 import { computeActorReads } from "../services/style-reads.mjs";
+import { sceneActors as listSceneActors, actorKey, domKey } from "../services/scene-actors.mjs";
+import { computeFit, computeDisguiseRoll } from "../services/red-context.mjs";
+import { buildStyleSummary, sceneContext } from "../engine/summary.mjs";
+import { BODY_ZONES, zoneOf, withSlotDefaults } from "../engine/slot-defaults.mjs";
+import { bindFolds } from "./components/folds.mjs";
+
+/** A CPR clothing slot or scSlot → the body zone it opens (for api.openWardrobe(actor, { slot })). */
+function zoneForSlot(slot) {
+  const sd = withSlotDefaults({}, { name: "", cprType: slot }, getTunables().slots ?? {});
+  const regions = sd.regions ?? getTunables().slots?.slotDefaults?.[slot]?.regions ?? [];
+  return zoneOf(regions);
+}
 import { getEngineConfig } from "../services/engine-config.mjs";
 import { normalizeStaged, buildStagedItems, buildCommitUpdates } from "../services/wardrobe-staging.mjs";
 import { fireApiHook, API_HOOKS } from "../api-hooks.mjs";
-import { iconFor } from "../services/icon-color.mjs";
+import { iconFor, garmentIconFor } from "../services/icon-color.mjs";
 import { snapshotOutfit, makePreset, outfitToStaged, addOutfit, removeOutfit, renameOutfit } from "../services/outfits.mjs";
 import { getStyleTemplates, setStyleTemplates, snapshotTemplateEntries, applyQuickDress } from "../services/quick-dress.mjs";
 import { getUniforms, setUniforms, buildUniformFromReads, wearUniform } from "../services/uniforms.mjs";
@@ -100,22 +112,25 @@ export class WardrobeApp extends Application {
   /**
    * @param {object} actor CPR actor document
    * @param {object} [options] Application options
-   * @param {object[]} [options.sceneActors] room context for the heat outlier
+   * @param {object[]} [options.sceneActors] fixed room for the heat outlier (default: the live scene)
    */
   constructor(actor, options = {}) {
     super(options);
     this.actor = actor;
-    this.sceneActors = options.sceneActors ?? null;
+    /** A caller-fixed room, or null = read the live scene on every render (tokens come and go). */
+    this._roomOverride = options.sceneActors ?? null;
     /** Staged changes: { <slot>: itemId|null } — null stages the slot empty. */
     this.staged = {};
     /** Closet filter: the focused slot key, or null for all. */
     this.focusSlot = null;
     this.closetSearch = "";
     /** §24 lens: preview the staged look as a chosen observer sees it. */
-    this.lens = "self";
+    this.lens = "observed"; // R3: the Wardrobe always shows what an observer reads (the street by default)
     this.observerSel = "street";
+    this.zone = "torso";     // R3: the body zone open on the right
+    this.passAs = "";        // R3: the faction being impersonated ("" = none)
     // One window per actor (unique element id; re-open focuses the existing one).
-    this.options.id = `ncsoa-wardrobe-${actor?.id ?? "none"}`;
+    this.options.id = `ncsoa-wardrobe-${domKey(actor)}`;
   }
 
   static get defaultOptions() {
@@ -123,8 +138,9 @@ export class WardrobeApp extends Application {
       id: "ncsoa-wardrobe",
       classes: ["ncsoa", "ncsoa-wardrobe"],
       template: `modules/${MODULE_ID}/templates/wardrobe.hbs`,
-      width: 1000,
-      height: 800,
+      width: 900,
+      height: 820,
+      scrollY: [".window-content", ".ncsoa-wd-pane"], // R3: live refresh keeps your place
       resizable: true,
       title: "Wardrobe",
     });
@@ -138,15 +154,34 @@ export class WardrobeApp extends Application {
     return Object.keys(this.staged).length > 0;
   }
 
-  /**
-   * Open (or focus) the Wardrobe for an actor. Pulls scene context from the
-   * canvas (placed tokens with actors) so the heat outlier reflects the room.
-   */
-  static openForActor(actor) {
+  /** The room: the people on the scene, this actor first (services/scene-actors.mjs). Read live. */
+  get sceneActors() {
+    return this._roomOverride ?? listSceneActors({ self: this.actor });
+  }
+
+  /** One window per actor: re-opening focuses the open one (staging survives) instead of
+   *  rendering a second copy into the same DOM id. Keyed by UUID so unlinked tokens get their own. */
+  static _instances = new Map();
+
+  static openForActor(actor, { observer = null, slot = null, fold = null } = {}) {
     if (!actor) return null;
-    const sceneActors = canvas?.tokens?.placeables?.map((t) => t.actor).filter(Boolean);
-    const app = new WardrobeApp(actor, { sceneActors: sceneActors?.length ? sceneActors : null });
-    return app.render(true);
+    const key = actorKey(actor);
+    let app = this._instances.get(key);
+    if (!app) {
+      app = new WardrobeApp(actor);
+      this._instances.set(key, app);
+    }
+    if (observer) { app.observerSel = observer; app.lens = "observed"; }
+    if (slot) app.zone = zoneForSlot(slot);
+    if (fold) { app._folds ??= new Map(); app._folds.set(fold, true); }
+    app.render(true);
+    if (app.rendered) app.bringToTop();
+    return app;
+  }
+
+  async close(options) {
+    WardrobeApp._instances.delete(actorKey(this.actor));
+    return super.close(options);
   }
 
   getData() {
@@ -154,10 +189,11 @@ export class WardrobeApp extends Application {
     const realItems = cpr.getItems(this.actor);
     this.staged = normalizeStaged(realItems, this.staged);
 
+    const room = this.sceneActors; // once per render
     let reads, baseline;
     try {
       const stagedItems = buildStagedItems(realItems, this.staged);
-      const ctx = this.sceneActors ? { sceneActors: this.sceneActors } : {};
+      const ctx = { sceneActors: room };
       reads = computeActorReads(this.actor, { ...ctx, config, items: stagedItems });
       baseline = this.isDirty ? computeActorReads(this.actor, { ...ctx, config }) : null;
     } catch (e) {
@@ -275,63 +311,15 @@ export class WardrobeApp extends Application {
         }))
       : [];
 
-    // ── §24 as-target-sees-it: the disguise-planning payoff — watch ONE
-    // observer's read of the STAGED look update live as you swap pieces. ──────
-    const lensBar = {
-      observed: this.lens === "observed",
-      options: observerOptions(config, { actors: this.sceneActors ?? [], selfId: this.actor.id })
-        .map((o) => ({ ...o, selected: o.value === this.observerSel })),
-    };
-    let seenBy = null;
-    if (this.lens === "observed") {
-      try {
-        const stagedItems = buildStagedItems(realItems, this.staged);
-        const oReads = computeActorReads(this.actor, {
-          ...(this.sceneActors ? { sceneActors: this.sceneActors } : {}),
-          config, items: stagedItems, view: "observed",
-        });
-        const observer = resolveObserver(this.observerSel, config, { actors: this.sceneActors ?? [] });
-        const lens = applyObserverLens({ reads: oReads, observer, config });
-        const topArch = oReads.archetypes?.[0];
-        seenBy = {
-          observer: { label: observer.label, kind: observer.kind, perception: observer.perception },
-          tier: lens.tier,
-          tierWord: { failed: "no read", minimal: "a passing glance", partial: "a good look", full: "the studied look" }[lens.tier],
-          anything: lens.reveal.anything,
-          headline: composeHeadline({
-            vibes: lens.reveal.vibeDescriptor ? oReads.vibes : null,
-            archetypes: lens.reveal.archetype ? oReads.archetypes : [],
-            heat: lens.reveal.heat ? oReads.heat : null,
-          }),
-          readsAs: lens.reveal.archetype && topArch ? (topArch.label || topArch.key) : null,
-          heat: lens.reveal.heat ? { value: oReads.heat.value, level: oReads.heat.level } : null,
-          brands: lens.reveal.brands
-            ? lens.brands.recognized.map((r) => (r.counterfeit?.revealed ? `${r.label} (FAKE)` : r.label)).join(" · ") || null
-            : null,
-          disguise: lens.disguise
-            ? {
-                ...lens.disguise,
-                ring: ringView({
-                  value: lens.disguise.confidence,
-                  threshold: getTunables().disguise.labels.passable,
-                  label: lens.disguise.label, size: 84,
-                }),
-              }
-            : null,
-        };
-      } catch (e) {
-        console.error("Night City: Style Over All | Wardrobe observer preview failed:", e);
-      }
-    }
-
+    // ── R3 (v22): what the chosen observer reads from the STAGED look, live as you dress ──────────
+    const v22 = this._v22View({ config, realItems, room, baseline: this.isDirty });
     return {
       actorName: this.actor.name,
       actorImg: this.actor.img,
       isDirty: this.isDirty,
+      v22,
       // §25.2 headline strip + the §24 lens.
       headline: composeHeadline({ vibes: reads.vibes, archetypes, heat }),
-      lensBar,
-      seenBy,
       outfits,
       hasOutfits: outfits.length > 0,
       isGM,
@@ -382,6 +370,189 @@ export class WardrobeApp extends Application {
       closet,
       closetEmpty: closet.length === 0,
     };
+  }
+
+  // ── R3 (v22) view model ─────────────────────────────────────────────────────
+
+  /** Readouts, zone rail, the open zone's layer stack, its closet, and pass-as — all from the staged look. */
+  _v22View({ config, realItems, room, baseline }) {
+    const stagedItems = buildStagedItems(realItems, this.staged);
+    const obs = computeActorReads(this.actor, { sceneActors: room, config, items: stagedItems, view: "observed" });
+    const observer = resolveObserver(this.observerSel, config, { actors: room });
+    const lens = applyObserverLens({ reads: obs, observer, config });
+    let tags = {};
+    try { tags = activeSceneStyle(); } catch { tags = {}; }
+    const fit = computeFit(obs, { districtKey: tags.district ?? null, gateKey: tags.gate ?? null, observer, config });
+    const disguise = this.passAs ? computeDisguiseRoll(obs, { factionKey: this.passAs, config }) : null;
+    const sum = buildStyleSummary({
+      reads: obs, lens, observer, fit, disguise,
+      context: sceneContext({ districtKey: tags.district ?? null, gateKey: tags.gate ?? null }, config),
+      archetypeDefs: config.factions?.FACTION_ARCHETYPES ?? {},
+    });
+
+    // What the committed outfit read as, to show "was …" while previewing changes.
+    let was = null;
+    if (baseline) {
+      const b = computeActorReads(this.actor, { sceneActors: room, config, view: "observed" });
+      const bl = applyObserverLens({ reads: b, observer, config });
+      const bs = buildStyleSummary({ reads: b, lens: bl, observer, fit: computeFit(b, { districtKey: tags.district ?? null, gateKey: tags.gate ?? null, observer, config }) });
+      was = {
+        readAs: bs.readAs.label !== sum.readAs.label ? bs.readAs.label : null,
+        fit: bs.fit?.verdict !== sum.fit?.verdict ? bs.fit?.label : null,
+        spot: bs.spot?.dv !== sum.spot?.dv ? bs.spot?.dv : null,
+        threat: bs.threat?.band !== sum.threat?.band ? bs.threat?.band : null,
+      };
+    }
+
+    // Why they read you that way: the outermost pieces that actually show.
+    const vis = obs.visibility?.items ?? [];
+    const showing = vis.filter((w) => (w.visibility ?? 1) >= 0.5 && w.regions?.length)
+      .sort((a, b) => (b.layer ?? 0) - (a.layer ?? 0));
+    const why = !lens.reveal?.anything
+      ? "Your composure gives them nothing to go on."
+      : showing.length ? `From your ${showing.slice(0, 2).map((w) => w.name).join(" and ")}` : "From what little shows";
+
+    const FIT_TEXT = {
+      fits: { cls: "ok", word: "FITS", line: `+${sum.fit?.plus ?? 1} to Persuasion, Bribery, Trading, Conversation` },
+      even: { cls: "even", word: "EVEN", line: "No bonus, no trouble" },
+      out: { cls: "out", word: "STANDS OUT", line: sum.fit?.reason ?? "The GM may raise the DV" },
+    };
+    const fitV = FIT_TEXT[sum.fit?.verdict ?? "even"];
+    const concealed = obs.red?.conceal;
+
+    // Zones: the worn stack grouped by body zone, outer first.
+    const itemById = new Map(realItems.map((i) => [i.id, i]));
+    const visById = new Map(vis.map((w) => [w.id, w]));
+    const wornClothing = vis.filter((w) => itemById.get(w.id)?.type === cpr.ITEM_TYPE.CLOTHING);
+    const byZone = new Map(BODY_ZONES.map((z) => [z.key, []]));
+    for (const w of wornClothing) byZone.get(zoneOf(w.regions))?.push(w);
+    for (const list of byZone.values()) list.sort((a, b) => (b.layer ?? 0) - (a.layer ?? 0));
+    if (!byZone.has(this.zone)) this.zone = "torso";
+
+    const status = (w) => ((w.visibility ?? 1) >= 0.99 ? "shows" : (w.visibility ?? 1) <= 0 ? "covered" : "partly");
+    const STATUS_WORD = { shows: "SHOWS", partly: "PARTLY SHOWS", covered: "COVERED" };
+    const COV_N = { none: 0, partial: 1, major: 2, full: 3 };
+    const rail = BODY_ZONES.map((z) => {
+      const list = byZone.get(z.key) ?? [];
+      const top = list.find((w) => status(w) !== "covered") ?? list[0];
+      return { key: z.key, label: z.label, icon: z.icon, count: list.length, top: top?.name ?? "nothing", on: z.key === this.zone };
+    }).filter((z) => z.key !== "other" || z.count);
+
+    const zoneList = byZone.get(this.zone) ?? [];
+    const stack = zoneList.map((w, i) => {
+      const item = itemById.get(w.id);
+      const slot = cpr.getClothingSlot(item);
+      const st = status(w);
+      const toggleTo = WEAR_MODE_TOGGLE[w.wearMode] ?? null;
+      return {
+        id: w.id, name: w.name, img: w.img || "icons/svg/item-bag.svg", slot, slotLabel: w.scSlot ? humanize(w.scSlot) : (SLOT_LABELS[slot] || slot),
+        layerWord: zoneList.length < 2 ? "" : i === 0 ? "OUTER" : i === zoneList.length - 1 ? "BASE" : "LAYER",
+        pips: [0, 1, 2].map((k) => ({ on: k < (COV_N[w.coverage] ?? 0) })),
+        coverage: w.coverage,
+        status: st, statusWord: STATUS_WORD[st],
+        coveredBy: w.coveredBy?.join(", ") || null,
+        wear: toggleTo ? { mode: w.wearMode, next: toggleTo, label: humanize(w.wearMode).toUpperCase() } : null,
+        staged: slot in this.staged,
+        chip: item ? headlineChip(item, config.factions) : null,
+        defaulted: (w.defaulted ?? []).length > 0,
+      };
+    });
+
+    const occupied = new Set(wornClothing.map((w) => w.id));
+    const T = getTunables().slots ?? {};
+    const closet = realItems
+      .filter((i) => i.type === cpr.ITEM_TYPE.CLOTHING && !occupied.has(i.id))
+      .map((i) => {
+        const sd = withSlotDefaults(getStyleData(i) ?? {}, { name: i.name, cprType: cpr.getClothingSlot(i) }, T);
+        const regions = sd.regions?.length ? sd.regions : sd.region ? [sd.region] : [];
+        return { i, zone: zoneOf(regions) };
+      })
+      .filter((x) => x.zone === this.zone)
+      .map(({ i }) => ({
+        id: i.id, name: i.name, nameLower: i.name.toLowerCase(), img: i.img || "icons/svg/item-bag.svg",
+        slotLabel: SLOT_LABELS[cpr.getClothingSlot(i)] || cpr.getClothingSlot(i),
+        styleLabel: cpr.getClothingStyle(i) ? formatStyleName(cpr.getClothingStyle(i)) : null,
+        cost: cpr.getPrice(i),
+        chip: headlineChip(i, config.factions),
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    const ZONE_HOW = {
+      torso: "Outer layers are what people read. Close a jacket or coat to cover what's under it, and anything hidden on you.",
+      face: "Masks, respirators and a raised hood hide your face. Mirrorshades alone don't.",
+      head: "Hats and hoods frame the read. Helmets read as armour.",
+      arms: "Gloves hide cyberhands; bare arms show your chrome.",
+      waist: "A belt or holster here shows unless something covers it.",
+    };
+
+    // Pass as: factions grouped by family, for the select.
+    const archetypes = config.factions?.FACTION_ARCHETYPES ?? {};
+    const passOptions = Object.entries(config.factions?.FACTIONS ?? {})
+      .map(([k, fct]) => ({ value: k, label: fct.label || k, group: humanize(archetypes[fct.archetype]?.parent ?? "other"), selected: k === this.passAs }))
+      .sort((a, b) => a.group.localeCompare(b.group) || a.label.localeCompare(b.label));
+
+    return {
+      observer: {
+        label: observer.label, kind: observer.kind,
+        options: observerOptions(config, { actors: room, selfId: actorKey(this.actor) })
+          .map((o) => ({ ...o, selected: o.value === this.observerSel })),
+        readsWord: observer.kind === "street" ? "THE STREET READS" : `${String(observer.label).toUpperCase()} READS`,
+        tierWord: { failed: "no read", minimal: "a passing glance", partial: "a good look", full: "a studied look" }[lens.tier],
+      },
+      readAs: { label: sum.readAs.label, why, confidence: sum.readAs.confidence, vibe: sum.vibeLine },
+      fit: { ...fitV, where: [sum.context.district?.name, sum.context.venue?.name].filter(Boolean).join(" · ") || null },
+      // R4: the place you're in, from content packs (security code, street rules, the venue's door).
+      place: sum.context.district || sum.context.venue
+        ? {
+            district: sum.context.district?.name ?? null,
+            code: sum.context.district?.securityCode,
+            rules: sum.context.district?.streetRules ?? [],
+            venue: sum.context.venue?.name ?? null,
+            door: sum.context.venue?.notes ?? null,
+          }
+        : null,
+      spot: { dv: sum.spot?.dv, band: sum.spot?.band, prints: concealed?.status === "prints" || concealed?.status === "exposed" },
+      threat: { band: sum.threat?.band, plus: sum.threat?.plus, facedown: sum.threat?.facedownBase },
+      face: sum.face,
+      recognised: sum.recognised,
+      drip: sum.drip,
+      was,
+      rail,
+      zone: { key: this.zone, label: BODY_ZONES.find((z) => z.key === this.zone)?.label, count: stack.length, how: ZONE_HOW[this.zone] ?? "What you wear here, and what it says." },
+      stack,
+      conceal: ["torso", "waist"].includes(this.zone) && concealed?.items?.length
+        ? { status: concealed.status, label: concealed.label, blurb: concealed.blurb, items: concealed.items.map((x) => x.name).join(", ") }
+        : null,
+      closet,
+      pass: {
+        options: passOptions,
+        active: !!disguise,
+        roll: disguise ? { as: disguise.asLabel, total: disguise.total, complement: disguise.complement, fullSet: disguise.fullSet, observer: disguise.observer } : null,
+      },
+    };
+  }
+
+  /** Roll the Acting check for the current Pass as (what you're wearing now, staged or not) and post it. */
+  async _rollDisguise() {
+    if (!this.passAs) return;
+    const config = getEngineConfig();
+    const items = buildStagedItems(cpr.getItems(this.actor), this.staged);
+    const reads = computeActorReads(this.actor, { config, items, view: "observed" });
+    await postDisguiseRoll({ actor: this.actor, roll: computeDisguiseRoll(reads, { factionKey: this.passAs, config }) });
+  }
+
+  _setZone(zone) {
+    this.zone = zone;
+    this.render(false);
+  }
+
+  /** Take a worn piece off (stage its CPR slot empty). */
+  _takeOff(itemId) {
+    const item = this.actor.items?.get?.(itemId);
+    const slot = item ? cpr.getClothingSlot(item) : null;
+    if (!slot) return;
+    this.staged[slot] = null;
+    this.render(false);
   }
 
   // ── staging actions ──────────────────────────────────────────────────────────
@@ -639,10 +810,15 @@ export class WardrobeApp extends Application {
    * needs no opt-in; the recolorIcon flag gates BAKING only.
    */
   _applyRecoloredIcons(html) {
+    // R3 / plan §13: generic CPR icons become coloured garment icons (unless the GM turned them off).
+    let garments = true;
+    try { garments = game.settings.get(MODULE_ID, SETTINGS.GARMENT_ICONS); } catch { garments = true; }
+    const factions = getEngineConfig().factions?.FACTIONS ?? {};
     for (const el of html.find("img[data-recolor]")) {
       const item = this.actor.items?.get?.(el.dataset.recolor);
       if (!item) continue;
-      iconFor(item, { always: true }).then(({ src, filter }) => {
+      const resolve = garments && item.type === cpr.ITEM_TYPE.CLOTHING ? garmentIconFor(item, { factions }) : iconFor(item, { always: true });
+      resolve.then(({ src, filter }) => {
         if (src && src !== el.getAttribute("src")) el.src = src;
         if (filter) el.style.filter = filter;
       });
@@ -650,6 +826,7 @@ export class WardrobeApp extends Application {
   }
 
   activateListeners(html) {
+    bindFolds(this, html); // R3: folds keep their state across live refreshes
     super.activateListeners(html);
     this._applyRecoloredIcons(html);
     html.find("[data-action='refresh']").on("click", () => this.render(false));
@@ -663,6 +840,11 @@ export class WardrobeApp extends Application {
       this._clearSlot(e.currentTarget.dataset.slot);
     });
     html.find("[data-action='stage']").on("click", (e) => this._stage(e.currentTarget.dataset.item));
+    // R3 (v22)
+    html.find("[data-action='zone']").on("click", (e) => this._setZone(e.currentTarget.dataset.zone));
+    html.find("[data-action='take-off']").on("click", (e) => this._takeOff(e.currentTarget.dataset.item));
+    html.find("[data-control='pass-as']").on("change", (e) => { this.passAs = e.currentTarget.value; this.render(false); });
+    html.find("[data-action='roll-disguise']").on("click", () => this._rollDisguise());
     html.find("[data-action='toggle-wear']").on("click", (e) => {
       e.stopPropagation(); // inside a slot cell — don't also toggle focus
       this._toggleWear(e.currentTarget.dataset.item, e.currentTarget.dataset.next);

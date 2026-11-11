@@ -36,15 +36,22 @@ export const SETTINGS = {
   CONFIG_TRENDS:        "trends",       // rotating fashion meta (§14.4, M7)
   CONFIG_GARDEN:        "garden",       // Garden ads + event templates (§21.4, M7)
   CONFIG_BRANDS:        "brands",       // brand registry (§13.1, M9.1)
+  CUSTOM_CONTENT:       "customContent", // schema 3: the GM's homebrew + edits over the built-in factions,
+                                         // districts, venues and brands (services/registry-overlay.mjs)
   GARDEN_FEED:          "gardenFeed",   // hidden: rolling event-post store (§21.4)
   TUNABLES:             "tunables",   // GM overrides shadowing tunables defaults (§18)
   ICON_RECOLOR_ENABLED: "iconRecolorEnabled",
   LIVE_REFRESH:         "liveRefresh",
   CONDITION_DYNAMICS:   "conditionDynamics", // combat dirties gear (M7.8)
+  STANDS_OUT_MODE:      "standsOutMode",     // R1: how "stands out" applies (gm | penalty | dvStep)
+  CLASSIC_STYLE_CHECKER: "classicStyleChecker", // R3: the old 6-tab Style Checker (Garden, Crew) — parked, off
+  SHOPS_ENABLED:        "shopsEnabled",      // R3: the shop browser button — parked, off
+  TENSION_ENABLED:      "tensionEnabled",    // R3: faction tension on the GM Dashboard — on
+  GARMENT_ICONS:        "garmentIcons",      // R3 / plan §13: coloured garment icons for generic CPR clothing — on
 };
 
-// Bump on every migration (see §5.4). Schema 2 is the current target.
-export const CURRENT_SCHEMA = 2;
+// Bump on every migration (see §5.4). Schema 3 is the current target.
+export const CURRENT_SCHEMA = 3;
 
 // Canonical CPR `system.style` values (cyberpunk-red-core clothing styles).
 // Pulled from the reference engine; the adapter is the only place that should
@@ -108,6 +115,12 @@ export const SC_SLOTS = [
 
 /** How much a garment hides (modulated by wearMode); §27.6. */
 export const COVERAGE = ["none", "partial", "major", "full"];
+
+/** Player-facing names of CPR's clothing slots (system.type), for summaries and lists. */
+export const SLOT_LABELS = Object.freeze({
+  top: "Top", bottoms: "Bottoms", jacket: "Jacket", footwear: "Footwear", hats: "Hat",
+  glasses: "Glasses", mirrorshades: "Mirrorshades", contactLenses: "Contacts", jewelry: "Jewelry",
+});
 
 /** Garment wear state — partly a live toggle (§27.6). Open vocab. */
 export const WEAR_MODES = ["open", "closed", "raised", "lowered", "on", "off", "slung", "tucked"];

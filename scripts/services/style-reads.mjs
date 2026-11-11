@@ -32,6 +32,9 @@ import { dressRegister } from "../engine/formality.mjs";
 import { colorCoordination, factionColorwayReads, applyColorwayToScMods } from "../engine/colors.mjs";
 import { getTunables } from "../config/tunables.mjs";
 import { getEngineConfig } from "./engine-config.mjs";
+import { actorKey, sameActor } from "./scene-actors.mjs";
+import { spotDv, threat, recognised, dripClass, concealment } from "../engine/red-reads.mjs";
+import { collectWornBrands } from "../engine/recognition.mjs";
 
 /** Actor → aggregated sc-key / styleData read-modifiers (dual-read, cascade applied). */
 function actorScMods(actor, config, items, tunables = getTunables(), factors = undefined) {
@@ -115,16 +118,18 @@ export function computeActorReads(actor, { sceneActors, config = getEngineConfig
   const chromeProfile = detectChromeProfile(cyberwareData, archetypeDefs);
 
   // Scene (room) — only needed for heat's style-outlier term.
-  const room = (sceneActors?.length ? sceneActors : [actor]).filter(Boolean);
+  // The reader is always part of their own room: a character with no token here would otherwise score 0 (false outlier).
+  // Identity is the UUID, so each unlinked mook token is its own person (services/scene-actors.mjs).
+  const room = [actor, ...(sceneActors ?? []).filter((a) => a && !sameActor(a, actor))];
   const tokens = room.map((a) => {
-    const sameActor = a.id === actor.id;
+    const self = a === actor;
     return deriveSceneToken({
-      id: a.id, name: a.name, actorId: a.id,
-      collected: sameActor ? collected : collect(a),
-      cyberwareData: sameActor ? cyberwareData : analyzeCyberware(a, config.cyberware),
+      id: actorKey(a), name: a.name, actorId: actorKey(a),
+      collected: self ? collected : collect(a),
+      cyberwareData: self ? cyberwareData : analyzeCyberware(a, config.cyberware),
     });
   });
-  const scene = aggregateScene({ tokens, currentActorId: actor.id });
+  const scene = aggregateScene({ tokens, currentActorId: actorKey(actor) });
 
   // Stage 5 — consequences (self-view subset: heat + danger).
   const aHeat = ammoHeat(collected.threatAmmo);
@@ -139,7 +144,9 @@ export function computeActorReads(actor, { sceneActors, config = getEngineConfig
   });
   const heatScMods = wiHeat.value > 0 ? { ...scMods, heat: (scMods.heat || 0) + wiHeat.value } : scMods;
   const heat = heatIndex({
-    styleScore: styleRating.total, sceneAvg: scene.averageStyleScore,
+    // Like for like (macro §12336): your scene score vs the room average, both worn-clothing cost.
+    // Was styleRating.total (a rating) against an eb average, which read a lone character as a style outlier.
+    styleScore: scene.yourStyleScore, sceneAvg: scene.averageStyleScore,
     weaponsEquipped: collected.weapons.equipped.length, chromePercent: cyberwareData.chromePercent,
     armorEquipped: collected.armor.equipped.length, socialStats, roleData, roleProfiles,
     scMods: heatScMods.hasModifiers || heatScMods.heat ? heatScMods : null,
@@ -166,8 +173,29 @@ export function computeActorReads(actor, { sceneActors, config = getEngineConfig
   const overrides = getOverrides(actor);
   const pinned = applyReadOverrides({ archetypes, heat }, overrides, { archetypeDefs, tunables });
 
+  // R1 — the RED-rules readouts that need no outside context (fit and the disguise roll do: services/red-context).
+  const eff = collected.effectiveStats ?? {};
+  const brandedIds = new Set(collectWornBrands({ items: itemList }).filter((b) => !b.isChrome).map((b) => b.itemId));
+  for (const i of itemList) {
+    if (i.type === cpr.ITEM_TYPE.CLOTHING && cpr.getBrandName(i) && cpr.getEquipState(i) === cpr.EQUIP.EQUIPPED) brandedIds.add(i.id);
+  }
+  const red = {
+    spot: spotDv(pinned.heat, tunables),
+    threat: threat(danger, { cool: socialStats.cool, reputation: socialStats.reputation }, tunables),
+    recognised: recognised(socialStats.reputation, tunables),
+    drip: dripClass(collected.equippedClothing ?? [], brandedIds.size, tunables),
+    conceal: concealment({
+      concealed: [...(collected.weapons?.concealed ?? []), ...(collected.armor?.concealed ?? [])],
+      worn: visibility.items ?? [],
+      carrier: { int: eff.int, concealReveal: eff.concealReveal },
+    }, tunables),
+  };
+
   return {
     actor,
+    // The item set this read was built from (staged/hypothetical or committed). Downstream lenses
+    // (observer brands, quick reads) must use THIS, not the actor's committed items.
+    items: itemList,
     collected,
     cyberwareData,
     styleRating,
@@ -187,6 +215,7 @@ export function computeActorReads(actor, { sceneActors, config = getEngineConfig
     visibility,
     view,
     woundInjuryHeat: wiHeat,
+    red,
   };
 }
 
@@ -201,12 +230,16 @@ const DEFAULT_TOP_ARCH = { key: "unknown", label: "Unknown", confidence: 0 };
  */
 export function computeSceneTokens(actors, config = getEngineConfig()) {
   const list = (actors || []).filter(Boolean);
-  return list.map((actor) => {
-    const r = computeActorReads(actor, { sceneActors: list, config });
+  return list.map((actor) => tokenDataFromReads(actor, computeActorReads(actor, { sceneActors: list, config })));
+}
+
+/** One actor's reads → the GM-dashboard / scene-gate token record (also used by the R1 fit check). */
+export function tokenDataFromReads(actor, r) {
     const cw = r.cyberwareData;
     const topArch = r.archetypes[0] || { ...DEFAULT_TOP_ARCH };
     return {
       actorId: actor.id,
+      actorKey: actorKey(actor), // UUID — resolve with scene-actors resolveActorKey (unlinked tokens)
       name: actor.name,
       img: actor.img,
       isPC: !!actor.hasPlayerOwner,
@@ -229,8 +262,8 @@ export function computeSceneTokens(actors, config = getEngineConfig()) {
       vibes: r.vibes,
       formality: r.formality,
       overrides: r.overrides, // §14.3 — surfaces consume disguise/brandTier pins
+      red: r.red, // R1 — spot DV, threat, recognised, drip class, concealment
     };
-  });
 }
 
 /**

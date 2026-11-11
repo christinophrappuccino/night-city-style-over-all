@@ -7,13 +7,13 @@
 .ncsoa-cfg-body { display: flex; flex-direction: column; height: 100%; font-family: "Roboto", "Segoe UI", sans-serif; }
 
 .ncsoa-cfg-intro { font-size: 0.84em; color: var(--ncsoa-muted); line-height: 1.45; padding-bottom: 4px; }
-.ncsoa-cfg-badge { display: inline-block; margin-left: 6px; color: var(--ncsoa-yellow); border: 1px solid rgba(255, 193, 7, 0.4); border-radius: var(--ncsoa-r-pill); padding: 0 8px; font-size: 0.9em; }
+.ncsoa-cfg-badge { display: inline-block; margin-left: 6px; color: var(--ncsoa-yellow); border: 1px solid color-mix(in srgb, var(--ncsoa-yellow) 40%, transparent); border-radius: var(--ncsoa-r-pill); padding: 0 8px; font-size: 0.9em; }
 
 /* Tuning knobs */
 .ncsoa-cfg-knobs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
 .ncsoa-cfg-knob { display: grid; grid-template-columns: 1fr 84px; align-items: center; gap: 8px; padding: 3px 6px; border-radius: var(--ncsoa-r-btn); transition: background var(--ncsoa-fast); }
-.ncsoa-cfg-knob:hover { background: rgba(0, 217, 255, 0.05); }
-.ncsoa-cfg-knob.modified { background: rgba(255, 193, 7, 0.07); }
+.ncsoa-cfg-knob:hover { background: color-mix(in srgb, var(--ncsoa-cyan) 5%, transparent); }
+.ncsoa-cfg-knob.modified { background: color-mix(in srgb, var(--ncsoa-yellow) 7%, transparent); }
 .ncsoa-cfg-knob label { font-size: 0.84em; color: var(--ncsoa-text); }
 .ncsoa-cfg-knob.modified label { color: var(--ncsoa-yellow); }
 .ncsoa-cfg-knob input {
@@ -32,7 +32,7 @@
   clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
   padding: 4px 12px; font-family: var(--ncsoa-font-display); font-size: 0.78em; letter-spacing: 1.5px; text-transform: uppercase;
 }
-.ncsoa-cfg-view.active { background: rgba(0, 217, 255, 0.14); color: var(--ncsoa-cyan); border-color: var(--ncsoa-cyan); }
+.ncsoa-cfg-view.active { background: color-mix(in srgb, var(--ncsoa-cyan) 14%, transparent); color: var(--ncsoa-cyan); border-color: var(--ncsoa-cyan); }
 .ncsoa-cfg-viewbar input[type="search"] { flex: 1; max-width: 280px; margin-left: auto; }
 /* full view: dot-paths read better in the terminal face */
 .ncsoa-cfg-knobs.full .ncsoa-cfg-knob label { font-family: var(--ncsoa-font-display); font-size: 0.78em; letter-spacing: 0; }
@@ -43,12 +43,12 @@
   background: var(--ncsoa-panel); color: var(--ncsoa-text);
   border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-btn); padding: 6px 14px; cursor: pointer; font-size: 0.88em;
 }
-.ncsoa-cfg-footer button.primary { background: rgba(0, 217, 255, 0.14); color: var(--ncsoa-cyan); border-color: var(--ncsoa-cyan); }
+.ncsoa-cfg-footer button.primary { background: color-mix(in srgb, var(--ncsoa-cyan) 14%, transparent); color: var(--ncsoa-cyan); border-color: var(--ncsoa-cyan); }
 .ncsoa-cfg-footer button:hover { box-shadow: 0 0 6px var(--ncsoa-edge); }
 
 /* Config data list */
 .ncsoa-cfg-configs { display: flex; flex-direction: column; gap: 5px; }
-.ncsoa-cfg-config { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; background: var(--ncsoa-panel); border: 1px solid rgba(0, 217, 255, 0.12); border-radius: var(--ncsoa-r-card); padding: 6px 10px; }
+.ncsoa-cfg-config { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; background: var(--ncsoa-panel); border: 1px solid color-mix(in srgb, var(--ncsoa-cyan) 12%, transparent); border-radius: var(--ncsoa-r-card); padding: 6px 10px; }
 .ncsoa-cfg-config .cfg-name { color: var(--ncsoa-text); font-size: 0.9em; }
 .ncsoa-cfg-config .cfg-schema { color: var(--ncsoa-muted); font-size: 0.78em; }
 .ncsoa-cfg-config .cfg-actions { display: flex; gap: 4px; }
@@ -57,7 +57,7 @@
   background: transparent; color: var(--ncsoa-dim);
   border: 1px solid var(--ncsoa-edge); border-radius: 4px; cursor: pointer;
 }
-.ncsoa-cfg-config .cfg-actions button:hover { color: var(--ncsoa-cyan); background: rgba(0, 217, 255, 0.1); }
+.ncsoa-cfg-config .cfg-actions button:hover { color: var(--ncsoa-cyan); background: color-mix(in srgb, var(--ncsoa-cyan) 10%, transparent); }
 
 /* Migration tab (M5) */
 .ncsoa-cfg-scope { grid-template-columns: auto 1fr; }
@@ -77,7 +77,7 @@
 .ncsoa-cfg-pair {
   display: inline-flex; align-items: center; gap: 5px;
   font-size: 0.8em; padding: 2px 4px 2px 9px; border-radius: var(--ncsoa-r-pill);
-  background: var(--ncsoa-panel); border: 1px solid rgba(220, 53, 69, 0.35);
+  background: var(--ncsoa-panel); border: 1px solid color-mix(in srgb, var(--ncsoa-red) 35%, transparent);
 }
 .ncsoa-cfg-pair i.fa-bolt { color: var(--ncsoa-red); font-size: 0.85em; }
 .ncsoa-cfg-pair button { padding: 0 5px; border: none; background: none; color: var(--ncsoa-muted); }
@@ -94,6 +94,52 @@
   padding: 3px 6px; border-radius: var(--ncsoa-r-btn); cursor: pointer; color: var(--ncsoa-muted);
   transition: background var(--ncsoa-fast), color var(--ncsoa-fast);
 }
-.ncsoa-cfg-rival:hover { background: rgba(0, 217, 255, 0.06); }
-.ncsoa-cfg-rival.on { color: var(--ncsoa-text); background: rgba(220, 53, 69, 0.10); }
+.ncsoa-cfg-rival:hover { background: color-mix(in srgb, var(--ncsoa-cyan) 6%, transparent); }
+.ncsoa-cfg-rival.on { color: var(--ncsoa-text); background: color-mix(in srgb, var(--ncsoa-red) 10%, transparent); }
 .ncsoa-cfg-rival input { margin: 0; }
+
+/* Schema 3 — Your factions (homebrew + changed built-ins) */
+.ncsoa-cfg-fxbar { display: flex; gap: 8px; align-items: center; padding: 4px 0 6px; }
+.ncsoa-cfg-fxbar button { flex: 0 0 auto; }
+.ncsoa-cfg-fxbar select { flex: 1; max-width: 320px; }
+.ncsoa-cfg-fxlist { display: flex; flex-direction: column; gap: 4px; }
+.ncsoa-cfg-fxrow {
+  display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 8px;
+  padding: 4px 6px; border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-btn);
+}
+.ncsoa-cfg-fxrow.hidden { opacity: 0.6; }
+.ncsoa-cfg-fxtag { font-size: 0.74em; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ncsoa-muted); }
+.ncsoa-cfg-fxtag.homebrew { color: var(--ncsoa-cyan); }
+.ncsoa-cfg-fxtag.edited { color: var(--ncsoa-yellow); }
+.ncsoa-cfg-fxname { font-size: 0.9em; color: var(--ncsoa-text); display: flex; flex-direction: column; }
+.ncsoa-cfg-fxmeta { font-size: 0.78em; color: var(--ncsoa-muted); }
+.ncsoa-cfg-fxbtns { display: flex; gap: 4px; }
+.ncsoa-cfg-fxbtns button { width: 28px; padding: 2px 0; }
+.ncsoa-cfg-fold > summary { cursor: pointer; padding: 6px 2px; font-family: var(--ncsoa-font-display); letter-spacing: 1.5px; text-transform: uppercase; font-size: 0.8em; color: var(--ncsoa-cyan); }
+
+/* Faction editor dialog */
+.ncsoa-fx-dialog .ncsoa-fx { display: flex; flex-direction: column; gap: 6px; }
+.ncsoa-fx-note { font-size: 0.82em; color: var(--ncsoa-muted); margin: 0 0 4px; line-height: 1.4; }
+.ncsoa-fx-row { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 8px; }
+.ncsoa-fx-row.ncsoa-fx-top { align-items: start; }
+.ncsoa-fx-row label { font-size: 0.86em; }
+.ncsoa-fx-hint { display: block; font-size: 0.76em; color: var(--ncsoa-muted); }
+.ncsoa-fx-fold { border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-btn); padding: 4px 8px; }
+.ncsoa-fx-fold > summary { cursor: pointer; font-size: 0.88em; padding: 2px 0; }
+.ncsoa-fx-fold[open] > summary { margin-bottom: 6px; }
+.ncsoa-fx-count { font-size: 0.8em; color: var(--ncsoa-muted); margin-left: 6px; }
+.ncsoa-fx-search { width: 100%; margin-bottom: 4px; }
+.ncsoa-fx-rel { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; }
+.ncsoa-fx-relrow { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 2px 4px; font-size: 0.86em; }
+.ncsoa-fx-relrow:nth-child(odd) { background: rgba(255, 255, 255, 0.02); }
+.ncsoa-fx-relrow label { display: flex; align-items: center; gap: 3px; font-size: 0.92em; color: var(--ncsoa-muted); }
+.ncsoa-fx-relrow label.rival:has(input:checked) { color: var(--ncsoa-red); }
+.ncsoa-fx-relrow label.ally:has(input:checked) { color: var(--ncsoa-cyan); }
+.ncsoa-fx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin-bottom: 6px; }
+.ncsoa-fx-grid label { display: grid; grid-template-columns: 1fr 70px; align-items: center; gap: 6px; font-size: 0.84em; }
+.ncsoa-fx-colors { display: flex; align-items: center; gap: 4px; }
+.ncsoa-fx-colors input[type="color"] { width: 36px; height: 24px; padding: 0; border: none; background: none; }
+
+/* R4 — content packs */
+.ncsoa-cfg-keep { display: flex; align-items: center; gap: 4px; font-size: 0.84em; color: var(--ncsoa-muted); }
+.ncsoa-cfg-fxbar [data-action='pack-export'] { margin-left: auto; }

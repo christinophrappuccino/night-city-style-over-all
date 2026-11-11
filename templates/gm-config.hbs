@@ -69,6 +69,28 @@
     <div class="ncsoa-cfg-intro">
       The style configs live in world settings (journals are backups). Export a blob to share/edit it, or reset one to the bundled default. Full in-app form editors arrive in a later milestone.
     </div>
+    <section class="ncsoa-wb-section">
+      <div class="ncsoa-wb-section-title">CONTENT PACKS <span class="ncsoa-wb-section-meta">factions, districts, venues, brands, shops, trends, uniforms and clothing in one file</span></div>
+      <div class="ncsoa-cfg-fxbar">
+        <button type="button" data-action="pack-import"><i class="fas fa-file-import"></i> Import a pack…</button>
+        <input type="file" accept=".json,application/json" data-control="pack-file" hidden />
+        <label class="ncsoa-cfg-keep"><input type="checkbox" data-control="pack-keep" {{#if keepMine}}checked{{/if}} /> Keep my own changes</label>
+        <button type="button" data-action="pack-export" title="Download your own factions, districts, venues, brands, shops, trends and uniforms as a pack"><i class="fas fa-file-export"></i> Export my homebrew</button>
+      </div>
+      {{#if packs.length}}
+        <div class="ncsoa-cfg-fxlist">
+          {{#each packs}}
+            <div class="ncsoa-cfg-fxrow homebrew">
+              <span class="ncsoa-cfg-fxtag homebrew"><i class="fas fa-box-open"></i> Pack</span>
+              <span class="ncsoa-cfg-fxname">{{this.name}}<span class="ncsoa-cfg-fxmeta">{{this.summary}}</span></span>
+              <span class="ncsoa-cfg-fxbtns"><button type="button" data-action="pack-remove" data-pack="{{this.id}}" title="Remove what this pack brought"><i class="fas fa-trash"></i></button></span>
+            </div>
+          {{/each}}
+        </div>
+      {{else}}
+        <div class="ncsoa-wb-empty">No packs imported.</div>
+      {{/if}}
+    </section>
     <div class="ncsoa-cfg-configs">
       {{#each configs}}
         <div class="ncsoa-cfg-config">
@@ -85,9 +107,53 @@
 
   {{!-- ───── FACTIONS — the §14.7 who-hates-whom editor (M9.3e) ───── --}}
   {{#if isFactions}}
+    <section class="ncsoa-wb-section">
+      <div class="ncsoa-wb-section-title">YOUR FACTIONS <span class="ncsoa-wb-section-meta">{{yours.homebrewCount}} homebrew · {{yours.count}} total</span></div>
+      <div class="ncsoa-cfg-intro">
+        Make your own factions, or change a built-in one. Your changes are kept apart from the built-ins, so module updates never overwrite them.
+      </div>
+      <div class="ncsoa-cfg-fxbar">
+        <button type="button" data-action="faction-new"><i class="fas fa-plus"></i> New faction</button>
+        <select data-control="faction-builtin" title="Change a built-in faction">
+          <option value="">Change a built-in faction…</option>
+          {{#each yours.editable}}<option value="{{this.key}}">{{this.label}}</option>{{/each}}
+        </select>
+      </div>
+      {{#if yours.rows.length}}
+        <div class="ncsoa-cfg-fxlist">
+          {{#each yours.rows}}
+            <div class="ncsoa-cfg-fxrow {{this.status}}">
+              <span class="ncsoa-cfg-fxtag {{this.status}}">
+                {{#if this.isHomebrew}}<i class="fas fa-flask"></i> Homebrew{{/if}}
+                {{#if this.isEdited}}<i class="fas fa-pen"></i> Changed{{/if}}
+                {{#if this.isHidden}}<i class="fas fa-eye-slash"></i> Hidden{{/if}}
+              </span>
+              <span class="ncsoa-cfg-fxname">{{this.label}}
+                {{#if this.archetype}}<span class="ncsoa-cfg-fxmeta">reads as {{this.archetype}}</span>{{/if}}
+                {{#if this.changed}}<span class="ncsoa-cfg-fxmeta">changed: {{this.changed}}</span>{{/if}}
+                {{#if this.pack}}<span class="ncsoa-cfg-fxmeta">from {{this.pack}}</span>{{/if}}
+              </span>
+              <span class="ncsoa-cfg-fxbtns">
+                {{#unless this.isHidden}}<button type="button" data-action="faction-edit" data-key="{{this.key}}" title="Edit"><i class="fas fa-pen-to-square"></i></button>{{/unless}}
+                {{#if this.isEdited}}<button type="button" data-action="faction-hide" data-key="{{this.key}}" title="Hide in this world"><i class="fas fa-eye-slash"></i></button>{{/if}}
+                <button type="button" data-action="faction-revert" data-key="{{this.key}}"
+                  title="{{#if this.isHomebrew}}Delete{{else}}{{#if this.isHidden}}Bring back{{else}}Undo my changes{{/if}}{{/if}}">
+                  <i class="fas {{#if this.isHomebrew}}fa-trash{{else}}{{#if this.isHidden}}fa-eye{{else}}fa-rotate-left{{/if}}{{/if}}"></i>
+                </button>
+              </span>
+            </div>
+          {{/each}}
+        </div>
+      {{else}}
+        <div class="ncsoa-wb-empty">No homebrew or changed factions yet. Everything is as the module ships it.</div>
+      {{/if}}
+    </section>
+
+    <details class="ncsoa-cfg-fold">
+      <summary><i class="fas fa-bolt"></i> Rivalries <span class="ncsoa-wb-section-meta">{{matrix.pairCount}} pair(s)</span></summary>
     <div class="ncsoa-cfg-intro">
       Rivalries feed the <strong>Faction Tensions</strong> scanner: two characters reading as rival factions light it up.
-      Toggles write <em>both</em> sides of the pair; the engine treats either side naming the other as a live rivalry.
+      Toggles write <em>both</em> sides of the pair.
     </div>
 
     <section class="ncsoa-wb-section">
@@ -122,6 +188,7 @@
         {{/each}}
       </div>
     </section>
+    </details>
   {{/if}}
 
   {{!-- ───── HELP (§19.2 glossary, M9.3e) ───── --}}

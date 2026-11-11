@@ -37,6 +37,10 @@ export const ITEM_TYPE = Object.freeze({
   CRITICAL_INJURY: "criticalInjury",
 });
 
+/** Actor types that wear clothes and get read (CPR Actor.types: character, mook, blackIce, container, demon). */
+export const PERSON_ACTOR_TYPES = Object.freeze(["character", "mook"]);
+export const isPersonActor = (actor) => PERSON_ACTOR_TYPES.includes(actor?.type);
+
 // ---- generic item ----------------------------------------------------------
 
 export const getType = (item) => item?.type ?? null;
@@ -58,6 +62,12 @@ export const getSystemData = (item) =>
 
 // ---- clothing --------------------------------------------------------------
 
+/** CPR's own brand text on an item (system.brand), or null. */
+export const getBrandName = (item) => {
+  const b = item?.system?.brand;
+  return typeof b === "string" && b.trim() ? b.trim() : null;
+};
+
 /** CPR clothing style key (system.style; one of STYLE_KEYS). */
 export const getClothingStyle = (item) => item?.system?.style ?? null;
 /** CPR clothing slot ("jacket", "hat", "glasses", …) from system.type. */
@@ -72,12 +82,14 @@ export const isCyberwareInstalled = (item) => item?.system?.isInstalled !== fals
 export const isCyberwareFoundational = (item) => item?.system?.isFoundational === true;
 /** Core/excluded-slot flag (e.g. neural link backbone). */
 export const isCyberwareCore = (item) => item?.system?.core === true;
-/** Humanity loss for an item: prefer total, fall back to base, else 0. */
+/** Humanity loss for an item. CPR (v0.92) stores `humanityLoss: {static, roll}`; `static` is the
+ *  listed loss (0 is real: fashionware). Older data used total/base. Else 0. */
 export const getHumanityLoss = (item) =>
-  item?.system?.humanityLoss?.total ?? item?.system?.humanityLoss?.base ?? 0;
-/** Raw humanityLoss parts {total, base} (undefined preserved) — lets the caller
- *  apply the exact `total || base || fallback` chain the reference engine uses. */
+  item?.system?.humanityLoss?.static ?? item?.system?.humanityLoss?.total ?? item?.system?.humanityLoss?.base ?? 0;
+/** Raw humanityLoss parts (undefined preserved). `static` is CPR's real field; when present (even 0)
+ *  callers use it as-is. Otherwise they apply the reference engine's `total || base || fallback` chain. */
 export const getHumanityLossParts = (item) => ({
+  static: item?.system?.humanityLoss?.static,
   total: item?.system?.humanityLoss?.total,
   base: item?.system?.humanityLoss?.base,
 });

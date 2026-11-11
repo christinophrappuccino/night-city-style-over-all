@@ -46,6 +46,15 @@ import quickReadChecks from "./checks/quick-read.mjs";
 import factionMatrixChecks from "./checks/faction-matrix.mjs";
 import presetChecks from "./checks/presets.mjs";
 import iconColorChecks from "./checks/icon-color.mjs";
+import sceneActorChecks from "./checks/scene-actors.mjs";
+import configIntegrityChecks from "./checks/config-integrity.mjs";
+import refreshFilterChecks from "./checks/refresh-filter.mjs";
+import registryOverlayChecks from "./checks/registry-overlay.mjs";
+import redReadsChecks, { coveringChecks, redDieChecks } from "./checks/red-reads.mjs";
+import summaryChecks from "./checks/summary.mjs";
+import slotDefaultChecks from "./checks/slot-defaults.mjs";
+import garmentColorChecks from "./checks/garment-color.mjs";
+import contentPackChecks from "./checks/content-pack.mjs";
 
 // Per-actor modules: invoked once per fixture.
 const CHECK_MODULES = [
@@ -88,6 +97,17 @@ const AGGREGATE_MODULES = [
   factionMatrixChecks,
   presetChecks,
   iconColorChecks,
+  sceneActorChecks,
+  configIntegrityChecks,
+  refreshFilterChecks,
+  registryOverlayChecks,
+  redReadsChecks,
+  coveringChecks,
+  redDieChecks,
+  summaryChecks,
+  slotDefaultChecks,
+  garmentColorChecks,
+  contentPackChecks,
 ];
 
 // ── Syntax gate ──────────────────────────────────────────────────────────────

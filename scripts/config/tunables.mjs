@@ -215,7 +215,7 @@ export const TUNABLES_DEFAULTS = {
 
   // ── Perception (M2.4: perception.mjs) ─────────────────────────────── EXTRACTED
   perception: {
-    scanThresholds: { minimal: 12, partial: 15, full: 17 }, // INT+PER+1d10 vs these
+    scanThresholds: { minimal: 13, partial: 15, full: 17 }, // INT+PER+1d10 vs these — RED's DV ladder (R1: minimal was 12)
     coolShiftDivisor: 3, // counter-scan: +1 threshold per 3 target COOL
   },
 
@@ -464,6 +464,57 @@ export const TUNABLES_DEFAULTS = {
     // readPriority 0–3 → contribution multiplier (§29.4: a multiplier, not a
     // flag; index = authored value; absent reads as 1 · normal).
     readPriorityMult: [0.5, 1, 1.5, 2.5],
+    // R3 / plan §12: defaults per scSlot so plain CPR clothing sits on the body without authoring. Authored
+    // styleData wins field by field (engine/slot-defaults.mjs). layer: 0 skin-tight base … 4 outermost.
+    slotDefaults: {
+      hat: { regions: ["head"], layer: 1, coverage: "partial" },
+      hood: { regions: ["head"], layer: 2, coverage: "major" },
+      veil: { regions: ["face"], layer: 1, coverage: "partial" },
+      glasses: { regions: ["eyes"], layer: 1, coverage: "partial" },
+      mirrorshades: { regions: ["eyes"], layer: 1, coverage: "major" },
+      contacts: { regions: ["eyes"], layer: 0, coverage: "none" },
+      mask: { regions: ["face"], layer: 2, coverage: "major" },
+      respirator: { regions: ["face"], layer: 2, coverage: "major" },
+      makeup: { regions: ["face"], layer: 0, coverage: "none" },
+      necklace: { regions: ["neck"], layer: 1, coverage: "none" },
+      choker: { regions: ["neck"], layer: 1, coverage: "none" },
+      scarf: { regions: ["neck"], layer: 2, coverage: "partial" },
+      tie: { regions: ["neck"], layer: 1, coverage: "none" },
+      undershirt: { regions: ["torso"], layer: 0, coverage: "major" },
+      shirt: { regions: ["torso", "arms"], layer: 1, coverage: "major" },
+      overshirt: { regions: ["torso", "arms"], layer: 2, coverage: "major" },
+      vest: { regions: ["torso"], layer: 2, coverage: "partial" },
+      jacket: { regions: ["torso", "arms"], layer: 3, coverage: "major" },
+      coat: { regions: ["torso", "arms", "legs"], layer: 4, coverage: "major" },
+      cloak: { regions: ["back", "torso"], layer: 4, coverage: "major" },
+      cape: { regions: ["back"], layer: 4, coverage: "partial" },
+      harness: { regions: ["torso"], layer: 2, coverage: "none" },
+      gloves: { regions: ["hands"], layer: 1, coverage: "major" },
+      wristband: { regions: ["hands"], layer: 1, coverage: "none" },
+      watch: { regions: ["hands"], layer: 1, coverage: "none" },
+      ring: { regions: ["hands"], layer: 1, coverage: "none" },
+      nails: { regions: ["hands"], layer: 0, coverage: "none" },
+      belt: { regions: ["waist"], layer: 2, coverage: "none" },
+      sash: { regions: ["waist"], layer: 2, coverage: "none" },
+      chain: { regions: ["waist"], layer: 2, coverage: "none" },
+      holster: { regions: ["waist"], layer: 2, coverage: "none" },
+      pants: { regions: ["legs"], layer: 1, coverage: "major" },
+      skirt: { regions: ["legs"], layer: 1, coverage: "major" },
+      kilt: { regions: ["legs"], layer: 1, coverage: "major" },
+      shorts: { regions: ["legs"], layer: 1, coverage: "partial" },
+      leggings: { regions: ["legs"], layer: 0, coverage: "major" },
+      bodysuit: { regions: ["torso", "arms", "legs"], layer: 0, coverage: "major" },
+      socks: { regions: ["feet"], layer: 0, coverage: "major" },
+      shoes: { regions: ["feet"], layer: 1, coverage: "major" },
+      boots: { regions: ["feet"], layer: 1, coverage: "major" },
+      bag: { regions: ["accessory"], layer: 2, coverage: "none" },
+      backpack: { regions: ["back"], layer: 3, coverage: "partial" },
+      pin: { regions: ["accessory"], layer: 3, coverage: "none" },
+      badge: { regions: ["accessory"], layer: 3, coverage: "none" },
+      patch: { regions: ["accessory"], layer: 3, coverage: "none" },
+      charm: { regions: ["accessory"], layer: 3, coverage: "none" },
+      implantCover: { regions: ["arms"], layer: 1, coverage: "major" },
+    },
   },
 
   // ── Formality (M9.1: formality.mjs — NEW, §28) ────────────────────────── NEW
@@ -596,7 +647,57 @@ export const TUNABLES_DEFAULTS = {
     strongMin: 6,      // ≥ this reads "strongly X" in the descriptor
     descriptorMax: 2,  // tones named in the one-line descriptor (§22.4 #4)
   },
+
+  // ── RED-rules readouts (R1, 2026-11-11; engine/red-reads.mjs) ──────────── NEW
+  // The four table answers in Cyberpunk RED's own numbers: DVs on the 9/13/15/17/21/24 ladder, +1
+  // complementary bonuses, Facedown. Pure additions: none of these change the legacy reads.
+  red: {
+    // Perception DV to pick you out of a crowd, by heat band (hotter = easier to spot).
+    spotDv: { COLD: 17, WARM: 15, HOT: 13, BLAZING: 9 },
+    threat: {
+      facedownFromBand: 2, // 0 low · 1 moderate · 2 high · 3 extreme — at/above this, +1 to Facedown
+      facedownBonus: 1,
+    },
+    recognised: {
+      onSightRep: 7, // RED core p.193: at Rep 7 "others beyond your local area know you on sight"
+      heardOfDie: 10, // first meeting: roll 1d10; under your Rep = they've heard of you (p.193)
+    },
+    fit: {
+      styleFitsAt: 20, // district style fit (sum of the district's style modifiers × pieces) for "fits"
+      styleOutAt: -20, // …and for "stands out"
+      complementBonus: 1, // RED's complementary-skill bonus when the look fits
+      standsOutPenalty: 2, // used only when the stands-out setting is "penalty"
+      dvStep: 2, // used only when the setting is "dvStep": how far the DV rises
+    },
+    drip: {
+      topPieces: 3, // the outfit's price class = the average of its N priciest visible pieces
+    },
+    disguise: {
+      fullSetBonus: 1, // a full set of the part's pieces complements the Acting roll
+    },
+    conceal: {
+      coverLayerMin: 2, // a covering garment must sit at this layer or above (over the holster)
+    },
+    coverings: {
+      superChromeWeight: 1, // a SuperChrome-covered limb reads this much more chrome (RealSkinn hides it)
+    },
+  },
 };
+
+/**
+ * RED core price categories ("20eb (Everyday)", "10,000eb (Super Luxury)"): the price class an outfit's pieces read at.
+ * Structural (labels and order), not dials.
+ */
+export const RED_PRICE_CATEGORIES = Object.freeze([
+  { key: "cheap", label: "Cheap", price: 10 },
+  { key: "everyday", label: "Everyday", price: 20 },
+  { key: "costly", label: "Costly", price: 50 },
+  { key: "premium", label: "Premium", price: 100 },
+  { key: "expensive", label: "Expensive", price: 500 },
+  { key: "veryExpensive", label: "Very Expensive", price: 1000 },
+  { key: "luxury", label: "Luxury", price: 5000 },
+  { key: "superLuxury", label: "Super Luxury", price: 10000 },
+]);
 
 /**
  * Overlay provider — injected by the Integration layer (main.mjs) so this config
@@ -639,8 +740,19 @@ export function getTunables() {
     return TUNABLES_DEFAULTS; // settings not ready — defaults
   }
   if (!overlay || typeof overlay !== "object" || Object.keys(overlay).length === 0) return TUNABLES_DEFAULTS;
-  return deepMerge(TUNABLES_DEFAULTS, overlay);
+  // Cached on the overlay's content (it's sparse, so the signature is cheap): one read calls this dozens of
+  // times, and re-merging the whole defaults tree each time was the cost. A changed overlay re-merges.
+  // The result is shared (as TUNABLES_DEFAULTS already is): callers must treat it as read-only.
+  const sig = JSON.stringify(overlay);
+  if (sig !== _mergedSig) {
+    _merged = deepMerge(TUNABLES_DEFAULTS, overlay);
+    _mergedSig = sig;
+  }
+  return _merged;
 }
+
+let _merged = null;
+let _mergedSig = null;
 
 /**
  * Convenience: fetch one group (e.g. getTunableGroup("heat")). Throws on a typo'd

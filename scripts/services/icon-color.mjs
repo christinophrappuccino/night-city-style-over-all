@@ -9,7 +9,7 @@
  *     tinting the DOMINANT fill.
  *  3. Display INLINE by default (data URI, zero persistence — Wardrobe,
  *     lookbook, previews); BAKED on opt-in (colors.recolorIcon +
- *     FilePicker.upload → styleData.colors.recoloredImgPath).
+ *     filePicker().upload → styleData.colors.recoloredImgPath).
  *  4. Raster fallback: non-SVG icons get a CSS hue-rotate filter at render.
  *
  * recolorSvgText / hueRotateFilter / svgToDataUri are PURE (node-gated by
@@ -21,6 +21,12 @@
 import { hexToHsl } from "../engine/colors.mjs";
 import { dualReadStyleData } from "../data/sc-keys.mjs";
 import { updateStyleData } from "../data/flags.mjs";
+import * as cpr from "../data/cpr-adapter.mjs";
+import { MODULE_ID } from "../constants.mjs";
+import { getTunables } from "../config/tunables.mjs";
+import { withSlotDefaults } from "../engine/slot-defaults.mjs";
+import { garmentKind, garmentColors, isGenericIcon } from "../engine/garment-color.mjs";
+import { filePicker } from "../compat.mjs";
 
 // ── pure core ────────────────────────────────────────────────────────────────
 
@@ -151,13 +157,56 @@ export async function bakeRecoloredIcon(item, { setItemImg = true } = {}) {
     return null;
   }
   const dir = "ncsoa-recolored";
-  try { await FilePicker.createDirectory("data", dir); } catch { /* exists */ }
+  try { await filePicker().createDirectory("data", dir); } catch { /* exists */ }
   const name = `${item.id}-${(colors.primary ?? "").replace("#", "")}.svg`;
   const file = new File([svg], name, { type: "image/svg+xml" });
-  const up = await FilePicker.upload("data", dir, file, {});
+  const up = await filePicker().upload("data", dir, file, {});
   const path = up?.path;
   if (!path) return null;
   await updateStyleData(item, { colors: { ...colors, recoloredImgPath: path } });
   if (setItemImg) await item.update({ img: path });
   return path;
+}
+
+// ── R3 / plan §13: garment icons ────────────────────────────────────────────
+
+const _garmentSvg = new Map(); // kind → svg text (fetched once)
+const _garmentCache = new Map(); // item key → resolved icon
+
+/**
+ * The icon to show for a clothing item in the module's windows. A custom image keeps the colourway path above
+ * (iconFor). A generic CPR/Foundry placeholder becomes the module's garment icon for its kind, coloured by
+ * engine/garment-color.mjs (authored colours, name words, faction palette, CPR style).
+ * @param {Item} item
+ * @param {object} [opts]
+ * @param {object} [opts.factions] FACTIONS registry (for the item's faction palette)
+ * @returns {Promise<{src: string, filter: string|null, mode: string}>}
+ */
+export async function garmentIconFor(item, { factions = {} } = {}) {
+  if (!item) return { src: "", filter: null, mode: "plain" };
+  if (!isGenericIcon(item.img)) return iconFor(item, { always: true });
+  const sd0 = dualReadStyleData(item).styleData ?? {};
+  const sd = withSlotDefaults(sd0, { name: item.name, cprType: cpr.getClothingSlot(item) }, getTunables().slots ?? {});
+  const kind = garmentKind(sd.scSlot);
+  if (!kind) return iconFor(item, { always: true });
+  // The faction it leans toward most (styleData.faction is a weighted map), if that faction has a palette.
+  const topFaction = Object.entries(sd.faction ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0];
+  const palette = topFaction ? factions[topFaction]?.palette ?? null : null;
+  const colors = garmentColors({ id: item.id, name: item.name, cprStyle: cpr.getClothingStyle(item), authored: sd.colors ?? {}, palette });
+  const key = `${item.id}|${kind}|${colors.primary}|${colors.accent}`;
+  if (_garmentCache.has(key)) return _garmentCache.get(key);
+  let text = _garmentSvg.get(kind);
+  if (!text) {
+    try {
+      text = await (await fetch(`modules/${MODULE_ID}/icons/garments/${kind}.svg`)).text();
+      _garmentSvg.set(kind, text);
+    } catch (e) {
+      console.warn("Night City: Style Over All | garment icon fetch failed:", kind, e);
+      return iconFor(item, { always: true });
+    }
+  }
+  const { svg } = recolorSvgText(text, colors);
+  const resolved = { src: svgToDataUri(svg), filter: null, mode: "garment", source: colors.source };
+  _garmentCache.set(key, resolved);
+  return resolved;
 }

@@ -1,5 +1,184 @@
 # Changelog — Night City: Style Over All
 
+## 0.2.0 — not yet released (the rework, R0–R5)
+
+Everything below marked *Unreleased* ships as 0.2.0. Verified on Foundry v12 by the test gate only. **Still owed
+before tagging:** an in-world run on v12 (the windows and setting registrations have never rendered), importing the
+GM's private pack, and screenshots for the README. Docs: README rewritten around the readouts; `docs/gm-guide.md`.
+
+### R5 — v13 readiness
+- `scripts/compat.mjs` handles the v13 changes that would break the module (namespaced globals, the chat-card hook
+  rename, scene controls as objects, the AppV2 Token HUD, AppV2 actor and item sheets, AppV2 windows in live refresh).
+  The window classes stay V1 (still supported on v13) until the in-world test; the order is in `docs/appv2-migration.md`.
+- `module.json` stays `verified: "12"` until it's run on v13 (Cyberpunk RED isn't there yet).
+
+## [Unreleased] — R4: content packs
+
+- **Content packs** (GM Config → Config Data → Content packs; `services/content-pack.mjs` pure,
+  `content-pack-io.mjs` Foundry): import one JSON file of factions, districts, venues, brands, shops, trends,
+  uniforms and clothing into a world. Everything is tagged with the pack's id, so re-importing replaces the old
+  version (entries it dropped go too) and **Remove** takes out exactly what it brought. *Keep my own changes*
+  protects the GM's work, and a GM edit to a pack entry makes it theirs. Clothing goes into a world Item folder named
+  after the pack. **Export my homebrew** downloads the GM's own work as a pack.
+- **Where you are**: districts can carry a `securityCode` and `streetRules`, and venues their door notes. The
+  Wardrobe has a *Where you are* fold, the GM Dashboard's Scene tab shows them, and `getStyleSummary`'s `context`
+  carries them (`engine/summary.mjs sceneContext`).
+- Factions can carry `identifiers` (their street look); the faction editor has a *Street look* field.
+- The GM's private Night City 2045 pack is built from the book (in summaries, with page references) and kept outside
+  this repository. It is never part of the release.
+
+Gate 353/353.
+
+## [Unreleased] — R3: the windows
+
+- **One Wardrobe** (the Demiurge v22 design). Top: *Seen by* (anyone on the scene, the street, or a faction) and five
+  readouts that change as you try things on: what they read you as and why, **Fit**, **Spotted** (DV), **Threat** and
+  **Face**, with "was …" while you're previewing. Middle: a rail of body zones (Head, Face & eyes, Neck, Torso,
+  Arms & hands, Waist, Legs, Feet) and the open zone's **layer stack**, outer first, with coverage pips, the
+  open/closed (hood up, mask on …) toggle, and SHOWS / PARTLY SHOWS / COVERED. Concealed weapons show whether a
+  closed layer hides them or they print. The closet lists that zone's pieces with WEAR. Folded and closed by
+  default: **Pass as someone** (the Acting roll, with a *Roll Acting* chat card), Outfits, GM templates and uniforms,
+  and *The full read* (the old style, heat and danger cards, archetypes, chrome).
+- **Slot defaults** (plan §12): plain CPR clothing gets a slot from its name or CPR type ("Grey Trench Coat" →
+  coat, "Black Hoodie" → overshirt), plus a body region, layer and coverage. So a CPR jacket covers the tee under
+  it, and closing it hides a holster. Authored Style-tab values always win.
+- **Coloured garment icons** (plan §13): 21 original icons (tee, hoodie, jacket, coat, vest, pants, shorts, skirt,
+  boots, sneakers, hat, glasses, mirrorshades, mask, respirator, gloves, necklace, belt, bag, backpack, scarf)
+  replace CPR's generic clothing icons in the Wardrobe. Colour comes from the Style tab, then the item's name
+  ("black jeans" is black, "denim" is blue), then its faction's palette, then its CPR style, plus a small per-item
+  shade shift. Custom item art is never replaced. Setting: *Coloured garment icons*.
+- **GM Dashboard: three tabs** — **Scene** (everyone's Reads as / Fit / Spot DV / Threat / Heat for the scene's
+  district and venue, then folded sections for the heat map, Pins and Faction tension), **Door** (the venue check)
+  and **Disguise** (now shows each PC's Acting roll). Help is the header "?".
+- **Chat**: a disguise-roll card (RED d10); the token-scan read card adds Spot DV and Threat.
+- **Parked behind settings**: the classic Style Checker with The Garden and Crew tabs (off; the sheet's Style button
+  and `api.openStyleChecker` open the Wardrobe), the Shops button (off), faction tension (on).
+- **Folds and scroll survive live refreshes** (Wardrobe and GM Dashboard).
+- **Theme reach**: 159 raw colour values in the stylesheets now go through the `--ncsoa-*` tokens (a new
+  `--ncsoa-orange` covers the GM accent), so `api.setTheme` restyles every window. About 40 neutral overlays and
+  chart one-offs stay as they are.
+- Player tooltips no longer cite rule sections.
+
+Gate 346/346. Not yet run in Foundry.
+
+## [Unreleased] — R2: the style summary API
+
+- **`api.getStyleSummary(actor, opts)`** (`engine/summary.mjs` + `services/style-summary.mjs`): about 1 KB of plain
+  data covering what they take you for (gated by the observer's lens), fit here, Spot DV, heat band, threat,
+  recognised, drip class, vibes, concealment, the outfit by slot, and an optional disguise. It defaults to the
+  observed view, the street as observer, and the active scene's district and venue tags. Cached per actor revision:
+  live refresh invalidates it on changes that matter, a change by anyone on the scene invalidates the room, and
+  module settings or scene tags invalidate everything.
+- **`styleSummaryChanged` hook**: debounced per actor, with the list of changed fields; computed only while
+  something listens. **`styleCheckerThemeChanged`** fires on `api.setTheme`.
+- **Bands, not colours**: the summary carries bands only; `api.metricBands(key)` gives a metric's live thresholds.
+- **Openers focus the open window** and take options: `openWardrobe(actor, { observer, slot })`,
+  `openStyleChecker(actor, { tab, observer })` (a plain tab string still works).
+- **Observer picker**: the people on the scene come first, then factions grouped by family (Gang, Corpo, Lawman …),
+  A–Z. `api.observerOptions(actor)`, `api.sceneActors()`, `api.computeFit`, `api.computeDisguiseRoll`.
+- **Theme hook**: `api.setTheme(name)` sets `:root[data-ncsoa-theme]` for a skin to restyle the windows through the
+  `--ncsoa-*` tokens. Still to do: about 190 raw colour values in the stylesheets bypass the tokens (R3).
+
+Gate 338/338.
+
+## [Unreleased] — R1: the table readouts in Cyberpunk RED's numbers
+
+Engine only (`engine/red-reads.mjs`, pure and explainable, all numbers in Tuning → `red`); the windows show them in
+R3. Every read now carries `reads.red`:
+- **Spot DV**: the Perception DV to pick you out of a crowd, by heat band (Cold 17, Warm 15, Hot 13, Blazing 9).
+- **Threat**: low, moderate, high, extreme. High and up gives +1 to Facedown (COOL + Rep + 1d10).
+- **Recognised**: RED core p.193. A stranger has heard of you on a 1d10 roll under your Rep; at Rep 7 you're known
+  on sight, which beats any outfit. The on-sight Rep is a dial.
+- **Drip class**: the RED price category (Cheap … Super Luxury) of your three priciest *visible* pieces; counts
+  branded pieces, including CPR's own `system.brand`.
+- **Concealment**: a concealed weapon or armour piece needs a closed outer layer. An open jacket *prints*; no
+  covering layer means it's exposed. Spotting it is opposed Conceal/Reveal Object.
+- **Cyberlimb coverings**: an installed RealSkinn covering reads one cyberlimb of its type as flesh; SuperChrome
+  reads one as flashier.
+
+With context (`services/red-context.mjs`):
+- **Fit** (`computeFit`): fits / even / stands out for a district, a venue's door rules and a faction observer.
+  Fits gives +1 complementary to Persuasion, Bribery, Trading and Conversation. What "stands out" does is a new
+  world setting: the GM's call (default), a flat penalty, or a DV step.
+- **Disguise roll** (`computeDisguiseRoll`): passing as a faction is an Acting roll (COOL + Acting + 1d10) that sets
+  the DV. A full set of the group's pieces adds +1. The observer rolls Human Perception (who you are) or Perception
+  (the costume).
+
+Also: style scans use RED's die (a 10 explodes, a 1 fumbles) and RED's DV ladder (13 / 15 / 17; the first step was
+12). `effectiveStats` now reports Acting, Human Perception and Conceal/Reveal Object. The legacy reads are
+unchanged, so the default scoring preset is still the "Classic" one. Gate 334/334.
+
+## [Unreleased] — fixes after 0.1.0
+
+### Fixed
+- **Heat: false "style outlier" heat.** The heat read compared your style *rating* against the room's average
+  worn-clothing *cost* (two different units), so a character standing alone picked up outlier heat. It now compares
+  your scene score with the room average, as the original macro did, and you always count as part of your own room
+  (a character without a token no longer scores 0). (`services/style-reads.mjs`)
+- **Stashed gear read as carried.** Weapons and armor marked *owned* in CPR (yours, but not on you) counted as visible
+  weapons for heat and danger, or as concealed. Only *equipped* and *carried* gear counts now. (`engine/collect.mjs`)
+  Ammo is unchanged: CPR ammo items have no equip state, so stashed grenades can't be told apart from carried ones.
+- **Cyberware Humanity cost.** CPR stores `humanityLoss: {static, roll}`; the adapter read `total`/`base`, so every
+  piece fell back to the default cost. It now reads `static` (a real 0 for fashionware stays 0); older data keeps the
+  old fallback chain. (`data/cpr-adapter.mjs`, `engine/cyberware.mjs`)
+- **"Party" and "the room" were every token on the map.** Containers, Black ICE, demons and hidden tokens joined the
+  crew, the heat room and the observer list. Now one helper decides who's on the scene: people only (character, mook),
+  no hidden tokens, a linked PC with two tokens counts once, and each unlinked mook token is its own person (so a GM
+  override on one ganger writes to that token, not the base actor). The Wardrobe now reads the room live instead of
+  freezing it when the window opened. (`services/scene-actors.mjs`, the three apps, `services/observers.mjs`)
+- **Wardrobe "as they see it" ignored the staged outfit for brands.** The observer lens and quick reads looked up
+  the committed items; reads now carry the item set they were built from. (`services/style-reads.mjs`, `observers`,
+  `quick-read`)
+- **Duplicate windows.** Opening the Style Checker or Wardrobe again for the same character made a second window with
+  the same DOM id; it now focuses the open one (and keeps the Wardrobe's staging).
+- **Broken faction keys in the seeds.** `scavengers` → `scavvers` and `wraiths` dropped (scene gates);
+  `the_andersons` → `andersons` (Piranhas' rival); `arasaka_covert` dropped; the duplicate `culper_ring` entry
+  removed. These never matched, so the rules using them were dead. Still undefined, pending a decision:
+  `scythe_security`, `sk_security`, `los_perros_guardianes`, `netwatch`. A gate check now fails on any other
+  undefined key. Note: a world that saved its own copy of factions/gates keeps its saved copy.
+
+### Added
+- **Homebrew factions** (GM Config → Factions → *Your factions*): make new factions, change built-in ones, or hide
+  them in your world. The editor covers name, what they read as, description, how hard they are to fake, rivals
+  (set on both sides) and allies, and, folded away, their look (style leanings, colours, chrome) and money and
+  armour. Each row can be edited, undone, brought back or deleted.
+- **Custom content (schema 3).** Your factions, and later your districts, venues and brands, are stored apart from
+  the built-in lists, keeping only what you changed. Module updates now reach every world without touching your
+  work. Before this, the first save froze a world on that version of the built-in lists.
+
+- **20 Night City 2045 factions:** Scythe Security, SK Securities, Los Perros Guardianes, Netwatch (these four were
+  referenced but never defined, so their rules were dead), the Julliard Guild, MAX-TAC, Ward Security, Protective
+  Lightning, McCain Security, the NorCal Marshal Service, the San Luis Obispo County Sheriff, Tanson, Sanroo,
+  Tyger Phoenix, the Hellstriders (Firestation #1), Snake Nation, Jodes, Vyriy, the Pochinko Clan and the Dorado Clan.
+  Descriptions are original summaries; book pages sit in code comments.
+
+### Changed
+- **2045 pass: no more 2077 references.** Lizzie's Bar (the Mox) removed; "Corpo Plaza Restaurant" is now "Executive
+  Restaurant"; "Valentino captains" → El Norte lieutenants; Trauma Team "Platinum" → Executive; 6th Street is based at
+  The Armory in North Heywood. Old Japantown, Lazarus and the University District use their 2045 names.
+- **District friends and foes corrected** against Night City 2045: South Night City, NorCal, Downtown, Old Japantown,
+  North Heywood, University District, Pacifica, Reclamation Zone, Heywood Docks and the Hot Zone. For example, Zoners
+  are now South Night City's allies, and the Inquisitors are hostile in North Heywood. Netwatch now counts at the
+  Afterlife's door (its gate already listed them).
+- The golden parity checks now run on a frozen copy of the released data (`tests/fixtures/legacy-seeds/`), so they
+  keep proving the engine matches the macro while the content improves. `CHANGED-ON-PURPOSE.md` there lists every
+  content change.
+- **Migration 003** (runs once for the GM, after the automatic backup): converts a world's saved factions,
+  districts, venues and brands into custom content. Entries identical to any released version are dropped, so the
+  world gets the fixed built-ins; your real changes and homebrew are kept; old faction keys are cleaned. The old
+  saved copies stay untouched in the world settings. The Config Data tab no longer lists them; *Custom Content*
+  replaces them there (export and reset).
+
+### Performance
+- Live refresh no longer repaints on every actor update: HP changes repaint only when a wound band (25/50/75 %) is
+  crossed, and token setup, ownership, death saves, armour SP, Luck and other modules' flags never repaint. The GM
+  Dashboard only repaints for people on the scene. Tokens joining, leaving or being hidden do repaint the room-aware
+  windows. (`services/refresh-filter.mjs`, `hooks/live-refresh.mjs`)
+- Tunables with a GM preset are merged once and cached until the overlay changes (was re-merged dozens of times
+  per read). The GM Dashboard's Help tab no longer runs the whole pipeline.
+
+Parity gate 313/313 (303 + 10 new checks: scene actors, staged lens, config integrity, refresh filter).
+
 ## [Unreleased] — 0.1.0 (first public cut)
 
 The full conversion of the play-tested Style Checker macro into a proper module, M0–M8.

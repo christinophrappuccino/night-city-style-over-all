@@ -28,7 +28,27 @@ import { migrateScItems, resolveScopeItems, summarizeReport } from "../data/migr
 import { NCSOA_DIALOG } from "./components/register.mjs";
 import { getEngineConfig } from "../services/engine-config.mjs";
 import { rivalryPairs, areRivals, setRivalry } from "../services/faction-matrix.mjs";
+import { getCustomContent, saveEntries, revertEntry, builtInMap, newKeyFor } from "../services/custom-content.mjs";
+import { importPack, removePack, exportHomebrew, importedPacks } from "../services/content-pack-io.mjs";
+import { validatePack, packCounts } from "../services/content-pack.mjs";
+import { humanize } from "../config/style-tab-schema.mjs";
+import { formatStyleName } from "../engine/recommendations.mjs";
+import { STYLE_KEYS } from "../constants.mjs";
+
+const FACTION_EDITOR = `modules/${MODULE_ID}/templates/dialogs/faction-editor.hbs`;
+const CHROME_OPTIONS = [
+  ["", "Their archetype's default"], ["visible_chrome", "Visible chrome"], ["hidden_chrome", "Hidden chrome"],
+  ["bioware", "Bioware"], ["fashionware", "Fashionware"],
+];
+/** Plain-words names for the fields a GM edit can touch (the "changed:" line on the Factions tab). */
+const FIELD_WORDS = {
+  label: "name", archetype: "reads as", description: "description", disguiseDifficulty: "hard to fake", identifiers: "street look",
+  rivals: "rivals", allies: "allies", styleModifiers: "style", palette: "colours", chromeOverride: "chrome",
+  chromeWeightMod: "chrome weight", costOverride: "spend", armorMod: "armour",
+};
+const esc = (v) => foundry.utils.escapeHTML?.(String(v)) ?? String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 import { glossary } from "../engine/metrics.mjs";
+import { renderTpl, saveFile } from "../compat.mjs";
 
 // Curated dials. group → knobs[{path, label, step}]. path is a dot-path into tunables.
 const TUNING_SCHEMA = [
@@ -110,7 +130,9 @@ export class GMConfigApp extends FormApplication {
     const groups =
       this.tuningView === "full" ? this._fullGroups(effective) : this._commonGroups(effective);
     const overlay = this._overlay();
-    const configs = CONFIGS.map((c) => ({ key: c.key, name: c.journal.replace(/^Style Checker - /, ""), schema: this._schemaOf(c.key) }));
+    // Legacy registry blobs (schema < 3) aren't read any more; Custom Content holds the GM's versions.
+    const configs = CONFIGS.filter((c) => !c.legacy)
+      .map((c) => ({ key: c.key, name: c.journal.replace(/^Style Checker - /, ""), schema: this._schemaOf(c.key) }));
     return {
       tabs: [
         { id: "tuning", label: "Tuning", icon: "fa-sliders", active: this.currentTab === "tuning" },
@@ -132,6 +154,9 @@ export class GMConfigApp extends FormApplication {
       configs,
       migration: this._migrationContext(),
       matrix: this.currentTab === "factions" ? this._matrixData() : null,
+      yours: this.currentTab === "factions" ? this._yourFactionsData() : null,
+      packs: this.currentTab === "data" ? importedPacks().map((p) => ({ ...p, summary: Object.entries(p.counts ?? {}).filter(([, n]) => n).map(([k, n]) => `${n} ${k}`).join(" · ") })) : null,
+      keepMine: this.packKeepMine !== false,
       glossary: this.currentTab === "help" ? { entries: glossary(getTunables(), getEngineConfig()) } : null,
     };
   }
@@ -240,12 +265,178 @@ export class GMConfigApp extends FormApplication {
     };
   }
 
-  /** Toggle one rivalry pair symmetrically and persist the factions blob. */
+  /** Toggle one rivalry pair symmetrically; both sides save into the GM's custom content. */
   async _toggleRivalry(aKey, bKey, on) {
-    const entry = CONFIGS.find((c) => c.key === SETTINGS.CONFIG_FACTIONS);
-    const blob = foundry.utils.deepClone(getEngineConfig().factions);
-    blob.FACTIONS = setRivalry(blob.FACTIONS, aKey, bKey, on);
-    await DataStore.set(SETTINGS.CONFIG_FACTIONS, blob, entry?.schema);
+    const factions = foundry.utils.deepClone(this._factions());
+    const next = setRivalry(factions, aKey, bKey, on);
+    await saveEntries("factions", { [aKey]: next[aKey], [bKey]: next[bKey] });
+    this.render(false);
+  }
+
+  // ── Your factions: homebrew + edits over the built-ins (schema 3) ───────────
+
+  _yourFactionsData() {
+    const live = this._factions();
+    const archDefs = getEngineConfig().factions?.FACTION_ARCHETYPES ?? {};
+    const builtIns = builtInMap("factions");
+    const custom = getCustomContent().factions ?? {};
+    const rows = Object.entries(custom).map(([key, v]) => {
+      const status = v === null ? "hidden" : builtIns[key] ? "edited" : "homebrew";
+      return {
+        key, status,
+        label: v?.label || builtIns[key]?.label || key,
+        isHomebrew: status === "homebrew", isEdited: status === "edited", isHidden: status === "hidden",
+        changed: status === "edited" ? Object.keys(v).map((k) => FIELD_WORDS[k] ?? humanize(k)).join(", ") : null,
+        archetype: status !== "hidden" ? (archDefs[live[key]?.archetype]?.label ?? null) : null,
+        pack: v?._pack ? (getCustomContent()._packs?.[v._pack]?.name ?? v._pack) : null,
+      };
+    }).sort((a, b) => a.status.localeCompare(b.status) || a.label.localeCompare(b.label));
+    const editable = Object.entries(live)
+      .filter(([k]) => builtIns[k] && !(k in custom))
+      .map(([k, f]) => ({ key: k, label: f.label || k }))
+      .sort((a, b) => a.label.localeCompare(b.label));
+    return { rows, count: rows.length, homebrewCount: rows.filter((r) => r.isHomebrew).length, editable };
+  }
+
+  /** Open the faction editor: a new homebrew faction (no key) or any live faction. */
+  async _openFactionEditor(key = null) {
+    const config = getEngineConfig();
+    const live = config.factions?.FACTIONS ?? {};
+    const archDefs = config.factions?.FACTION_ARCHETYPES ?? {};
+    const builtIns = builtInMap("factions");
+    const cur = key
+      ? foundry.utils.deepClone(live[key])
+      : { label: "", archetype: Object.keys(archDefs)[0], rivals: [], allies: [], disguiseDifficulty: 2, description: "" };
+    if (!cur) return;
+
+    const groups = new Map();
+    for (const [k, a] of Object.entries(archDefs)) {
+      const g = a.parent || "other";
+      if (!groups.has(g)) groups.set(g, []);
+      groups.get(g).push({ key: k, label: a.label || humanize(k), selected: k === cur.archetype });
+    }
+    const relations = Object.entries(live)
+      .filter(([k]) => k !== key)
+      .map(([k, f]) => ({
+        key: k, label: f.label || k, labelLower: (f.label || k).toLowerCase(), homebrew: !builtIns[k],
+        rival: !!key && areRivals(live, key, k), ally: (cur.allies ?? []).includes(k),
+      }))
+      .sort((a, b) => a.label.localeCompare(b.label));
+    const ctx = {
+      isBuiltIn: !!(key && builtIns[key]),
+      label: cur.label ?? "", description: cur.description ?? "", disguiseDifficulty: cur.disguiseDifficulty ?? 2,
+      identifiers: cur.identifiers ?? "",
+      archetypeGroups: [...groups.entries()].sort(([a], [b]) => a.localeCompare(b))
+        .map(([g, options]) => ({ label: humanize(g), options: options.sort((x, y) => x.label.localeCompare(y.label)) })),
+      relations,
+      rivalCount: relations.filter((r) => r.rival).length,
+      allyCount: relations.filter((r) => r.ally).length,
+      styles: STYLE_KEYS.map((s) => ({ key: s, label: formatStyleName(s), value: cur.styleModifiers?.[s] ?? 0 })),
+      palette: [0, 1, 2].map((i) => ({ on: !!cur.palette?.[i], value: cur.palette?.[i] ?? "#808080" })),
+      chromeOptions: CHROME_OPTIONS.map(([k, label]) => ({ key: k, label, selected: (cur.chromeOverride ?? "") === k })),
+      chromeWeightMod: cur.chromeWeightMod ?? 0,
+      costFloor: cur.costOverride?.floor ?? "", costSweet: cur.costOverride?.sweet ?? "",
+      armorMod: cur.armorMod ?? 0,
+    };
+    const content = await renderTpl(FACTION_EDITOR, ctx);
+    new Dialog({
+      title: key ? `Edit faction: ${cur.label || key}` : "New faction",
+      content,
+      buttons: {
+        save: { icon: '<i class="fas fa-floppy-disk"></i>', label: "Save", callback: (html) => this._saveFaction(key, cur, html) },
+        cancel: { icon: '<i class="fas fa-xmark"></i>', label: "Cancel" },
+      },
+      default: "save",
+      render: (html) => {
+        html.find(".ncsoa-fx-search").on("input", (e) => {
+          const q = e.currentTarget.value.trim().toLowerCase();
+          html.find("[data-name]").each((_, el) => { el.style.display = !q || el.dataset.name.includes(q) ? "" : "none"; });
+        });
+        html.find("form.ncsoa-fx").on("submit", (e) => e.preventDefault());
+      },
+    }, { ...NCSOA_DIALOG, classes: [...NCSOA_DIALOG.classes, "ncsoa-fx-dialog"], width: 580, resizable: true }).render(true);
+  }
+
+  /** Read the editor form and save: the faction itself plus every faction whose rivalry changed. */
+  async _saveFaction(key, before, html) {
+    const form = html[0]?.querySelector?.("form.ncsoa-fx") ?? html.find("form")[0];
+    const fd = new FormData(form);
+    const label = String(fd.get("label") ?? "").trim();
+    if (!label) { ui.notifications?.warn("A faction needs a name."); return; }
+    const live = foundry.utils.deepClone(this._factions());
+    const finalKey = key ?? newKeyFor("factions", label, live);
+    const num = (name, fallback) => {
+      const raw = fd.get(name);
+      if (raw === null || raw === "") return fallback;
+      const n = Number(raw);
+      return Number.isFinite(n) ? n : fallback;
+    };
+    const styleModifiers = {};
+    for (const s of STYLE_KEYS) { const v = num(`style:${s}`, 0); if (v) styleModifiers[s] = v; }
+    const floor = num("costFloor", null);
+    const sweet = num("costSweet", null);
+    const others = Object.keys(live).filter((k) => k !== finalKey);
+
+    // Cleared optional fields are written as empty/null (not removed), so they also clear a built-in's value.
+    live[finalKey] = {
+      ...before,
+      label,
+      archetype: String(fd.get("archetype") ?? before.archetype),
+      description: String(fd.get("description") ?? "").trim(),
+      identifiers: String(fd.get("identifiers") ?? "").trim() || null,
+      disguiseDifficulty: Math.max(1, Math.min(5, Math.round(num("disguiseDifficulty", 2)))),
+      allies: others.filter((k) => fd.get(`ally:${k}`)),
+      rivals: before.rivals ?? [],
+      styleModifiers,
+      palette: [0, 1, 2].filter((i) => fd.get(`paletteOn:${i}`)).map((i) => String(fd.get(`palette:${i}`))),
+      chromeOverride: String(fd.get("chromeOverride") ?? "") || null,
+      chromeWeightMod: num("chromeWeightMod", 0),
+      costOverride: floor === null && sweet === null ? null : { ...(before.costOverride ?? {}), floor, sweet },
+      armorMod: num("armorMod", 0),
+    };
+
+    // Rivalries stay symmetric (faction-matrix invariant): toggle each changed pair through setRivalry.
+    let next = live;
+    for (const k of others) {
+      const want = !!fd.get(`rival:${k}`);
+      if (want !== areRivals(next, finalKey, k)) next = setRivalry(next, finalKey, k, want);
+    }
+    const changed = { [finalKey]: next[finalKey] };
+    for (const k of others) if (next[k] !== live[k]) changed[k] = next[k];
+    await saveEntries("factions", changed);
+    ui.notifications?.info(`Saved faction: ${label}.`);
+    this.render(false);
+  }
+
+  /** Revert an edited built-in, unhide a hidden one, or delete a homebrew faction. */
+  async _revertFaction(key) {
+    const custom = getCustomContent().factions ?? {};
+    if (!(key in custom)) return;
+    const builtIn = builtInMap("factions")[key];
+    const label = custom[key]?.label || builtIn?.label || key;
+    const what = !builtIn ? "Delete this homebrew faction"
+      : custom[key] === null ? "Bring this faction back" : "Undo your changes to this faction";
+    const ok = await Dialog.confirm({
+      options: NCSOA_DIALOG,
+      title: `${what}?`,
+      content: `<p>${what}: <strong>${esc(label)}</strong>?${!builtIn ? " Other factions' rivalries with it will stop matching." : ""}</p>`,
+    });
+    if (!ok) return;
+    await revertEntry("factions", key);
+    this.render(false);
+  }
+
+  /** Hide a built-in faction from this world (reversible from the list). */
+  async _hideFaction(key) {
+    const f = this._factions()[key];
+    if (!f || !builtInMap("factions")[key]) return;
+    const ok = await Dialog.confirm({
+      options: NCSOA_DIALOG,
+      title: "Hide this faction?",
+      content: `<p>Hide <strong>${esc(f.label || key)}</strong> in this world? It stops being read and drops out of lists. You can bring it back from <em>Your factions</em>.</p>`,
+    });
+    if (!ok) return;
+    await saveEntries("factions", { [key]: null });
     this.render(false);
   }
 
@@ -342,6 +533,50 @@ export class GMConfigApp extends FormApplication {
     this.render(false);
   }
 
+  // ── Content packs (R4) ──────────────────────────────────────────────────────
+
+  async _importPackFile(file) {
+    if (!file) return;
+    let pack;
+    try { pack = JSON.parse(await file.text()); } catch { ui.notifications?.error("That file isn't valid JSON."); return; }
+    const check = validatePack(pack, { factions: getEngineConfig().factions?.FACTIONS ?? {} });
+    if (!check.ok) { ui.notifications?.error(`Can't import: ${check.errors.join(" ")}`); return; }
+    const counts = Object.entries(packCounts(pack)).filter(([, n]) => n).map(([k, n]) => `<li>${n} ${k}</li>`).join("");
+    const again = importedPacks().some((p) => p.id === pack.id);
+    const keepMine = this.packKeepMine !== false;
+    const ok = await Dialog.confirm({
+      options: NCSOA_DIALOG,
+      title: `${again ? "Update" : "Import"} ${esc(pack.name ?? pack.id)}?`,
+      content: `<p>${esc(pack.note ?? "")}</p><ul>${counts}</ul>
+        <p>${keepMine ? "Anything you made or changed yourself is kept; the pack skips those." : "The pack overwrites matching entries, including your own changes."}
+        ${again ? " This replaces what the earlier version of this pack brought." : ""} Clothing goes into a world Item folder named after the pack.</p>
+        ${check.warnings.length ? `<details><summary>${check.warnings.length} warning(s)</summary><ul>${check.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details>` : ""}`,
+    });
+    if (!ok) return;
+    const r = await importPack(pack, { keepMine });
+    ui.notifications?.info(`Imported ${pack.name ?? pack.id}: ${r.added} added, ${r.updated} updated${r.skipped.length ? `, ${r.skipped.length} kept as yours` : ""}; items ${r.items.created} new, ${r.items.updated} updated.`);
+    this.render(false);
+  }
+
+  async _removePack(id) {
+    const p = importedPacks().find((x) => x.id === id);
+    if (!p) return;
+    const ok = await Dialog.confirm({
+      options: NCSOA_DIALOG,
+      title: `Remove ${esc(p.name)}?`,
+      content: "<p>Takes out every faction, district, venue, brand, shop, trend and uniform this pack brought. Your own work stays. Its clothing items stay in their folder; delete the folder yourself if you want them gone.</p>",
+    });
+    if (!ok) return;
+    await removePack(id);
+    ui.notifications?.info(`Removed ${p.name}.`);
+    this.render(false);
+  }
+
+  _exportHomebrew() {
+    const pack = exportHomebrew();
+    saveFile(JSON.stringify(pack, null, 2), "application/json", `${pack.id}.json`);
+  }
+
   async _resetConfig(key) {
     const entry = CONFIGS.find((c) => c.key === key);
     if (!entry) return;
@@ -360,7 +595,7 @@ export class GMConfigApp extends FormApplication {
     const entry = CONFIGS.find((c) => c.key === key);
     const data = DataStore.getEnvelope(key);
     if (!entry || !data) return;
-    saveDataToFile(JSON.stringify(data, null, 2), "application/json", `ncsoa-${key}.json`);
+    saveFile(JSON.stringify(data, null, 2), "application/json", `ncsoa-${key}.json`);
   }
 
   activateListeners(html) {
@@ -394,6 +629,12 @@ export class GMConfigApp extends FormApplication {
     html.find("[data-control='knob-search']").on("input", (e) => applyKnobSearch(e.currentTarget.value));
     if (this.tuningView === "full" && this.tuningSearch) applyKnobSearch(this.tuningSearch);
     html.find("[data-action='reset-config']").on("click", (e) => this._resetConfig(e.currentTarget.dataset.key));
+    // R4: content packs.
+    html.find("[data-action='pack-import']").on("click", () => html.find("[data-control='pack-file']").trigger("click"));
+    html.find("[data-control='pack-file']").on("change", (e) => this._importPackFile(e.currentTarget.files?.[0]));
+    html.find("[data-control='pack-keep']").on("change", (e) => { this.packKeepMine = e.currentTarget.checked; });
+    html.find("[data-action='pack-remove']").on("click", (e) => this._removePack(e.currentTarget.dataset.pack));
+    html.find("[data-action='pack-export']").on("click", () => this._exportHomebrew());
     html.find("[data-action='export-config']").on("click", (e) => this._exportConfig(e.currentTarget.dataset.key));
     html.find("[data-control='migration-scope']").on("change", (e) => { this.migrationScope = e.currentTarget.value; });
     html.find("[data-action='migrate-dry']").on("click", () => this._runMigration(true));
@@ -409,6 +650,15 @@ export class GMConfigApp extends FormApplication {
     });
     html.find("[data-action='unpair']").on("click", (e) => {
       this._toggleRivalry(e.currentTarget.dataset.a, e.currentTarget.dataset.b, false);
+    });
+    // Your factions (schema 3 custom content).
+    html.find("[data-action='faction-new']").on("click", () => this._openFactionEditor(null));
+    html.find("[data-action='faction-edit']").on("click", (e) => this._openFactionEditor(e.currentTarget.dataset.key));
+    html.find("[data-action='faction-revert']").on("click", (e) => this._revertFaction(e.currentTarget.dataset.key));
+    html.find("[data-action='faction-hide']").on("click", (e) => this._hideFaction(e.currentTarget.dataset.key));
+    html.find("[data-control='faction-builtin']").on("change", (e) => {
+      const key = e.currentTarget.value;
+      if (key) this._openFactionEditor(key);
     });
     // Rival list search: DOM filter (no re-render → the input keeps focus).
     const applyMatrixSearch = (term) => {

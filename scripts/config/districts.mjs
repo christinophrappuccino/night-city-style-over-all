@@ -5,6 +5,10 @@
  * StyleDataManager.getDefaultDistrictsData(). Do not hand-edit — regenerate via
  * tools/extract-config.mjs if the reference macro changes.
  *
+ * 2045 PASS (2026-11-11; re-apply if regenerated): friend/foe corrected against Night City 2045 (South Night City,
+ * NorCal, Downtown, Old Japantown, North Heywood, University District, Pacifica, Reclamation Zone, Heywood Docks,
+ * Hot Zone). See 05 - Dev/Style Over All - Night City 2045 Gaps.md, section 1b.
+ *
  * M9.1 EXCEPTION: `palette` fields (§9.2 district palette hints — on-palette
  * outfits nudge district fit) are a post-macro schema extension authored by
  * hand on select districts. If this file is ever regenerated, re-apply them
@@ -72,8 +76,8 @@ export const DISTRICTS = {
       "type": "corpo",
       "factions": {
         "controlling": ["whitewater_security"],
-        "friendly": ["eastern_tigers", "skiv_family"],
-        "hostile": ["undertow", "scavvers"]
+        "friendly": ["julliard_guild"],
+        "hostile": ["undertow", "scavvers", "eastern_tigers", "skiv_family"]
       },
       "modifiers": {
         "businesswear": 30,
@@ -97,7 +101,7 @@ export const DISTRICTS = {
       "type": "danger",
       "factions": {
         "controlling": ["maelstrom", "scavvers"],
-        "friendly": ["reckoners", "lightning_cats"],
+        "friendly": ["lightning_cats"],
         "hostile": ["ncpd", "militech", "trauma_team"]
       },
       "modifiers": {
@@ -147,7 +151,7 @@ export const DISTRICTS = {
       "factions": {
         "controlling": ["ncu_security"],
         "friendly": ["philharmonic_vampyres", "princesses_of_justice"],
-        "hostile": ["kill_krashers", "iron_sights"]
+        "hostile": ["kill_krashers", "bozos"]
       },
       "modifiers": {
         "bohemian": 25,
@@ -194,8 +198,8 @@ export const DISTRICTS = {
       "name": "Old Japantown",
       "type": "danger",
       "factions": {
-        "controlling": ["tyger_claws", "kimen_gumi"],
-        "friendly": ["kanzaki_family"],
+        "controlling": ["tyger_claws", "kimen_gumi", "sanroo"],
+        "friendly": [],
         "hostile": ["maelstrom", "red_chrome_legion", "iron_sights"]
       },
       "modifiers": {
@@ -220,8 +224,8 @@ export const DISTRICTS = {
       "type": "danger",
       "factions": {
         "controlling": ["scythe_security"],
-        "friendly": ["tyger_claws", "kill_krashers", "the_enhanced"],
-        "hostile": ["ncpd", "zoners"]
+        "friendly": ["zoners", "deadwoods", "sinful_adams", "the_enhanced"],
+        "hostile": ["ncpd", "kill_krashers", "bozos"]
       },
       "modifiers": {
         "gangColors": 30,
@@ -270,7 +274,7 @@ export const DISTRICTS = {
       "type": "mixed",
       "factions": {
         "controlling": ["los_perros_guardianes"],
-        "friendly": ["tombstone_preservers"],
+        "friendly": ["tombstone_preservers", "dorado_clan"],
         "hostile": ["scavvers", "kill_krashers"]
       },
       "modifiers": {
@@ -323,8 +327,8 @@ export const DISTRICTS = {
       "name": "NorCal Military Base",
       "type": "military",
       "factions": {
-        "controlling": ["militech", "norcal_military"],
-        "friendly": [],
+        "controlling": ["norcal_military"],
+        "friendly": ["militech"],
         "hostile": ["maelstrom", "scavvers", "tyger_claws"]
       },
       "modifiers": {
@@ -482,7 +486,7 @@ export const DISTRICTS = {
       "type": "industrial",
       "factions": {
         "controlling": ["sk_security"],
-        "friendly": ["skiv_family", "deadwoods"],
+        "friendly": ["skiv_family", "deadwoods", "snake_nation"],
         "hostile": ["scavvers", "maelstrom"]
       },
       "modifiers": {
@@ -506,8 +510,8 @@ export const DISTRICTS = {
       "type": "mixed",
       "factions": {
         "controlling": ["sixth_street"],
-        "friendly": ["inquisitors", "the_muses"],
-        "hostile": ["maelstrom", "the_enhanced", "toecutters"]
+        "friendly": ["the_muses"],
+        "hostile": ["maelstrom", "the_enhanced", "toecutters", "inquisitors"]
       },
       "modifiers": {
         "nomadLeathers": 15,
@@ -586,7 +590,7 @@ export const DISTRICTS = {
       "type": "mixed",
       "factions": {
         "controlling": ["militech"],
-        "friendly": ["sixth_street", "piranhas"],
+        "friendly": ["sixth_street", "piranhas", "tanson", "jodes", "protective_lightning"],
         "hostile": ["voodoo_boys", "mudang_gumi"]
       },
       "modifiers": {

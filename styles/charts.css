@@ -21,24 +21,24 @@
 .ncsoa .ncsoa-legend-key.dashed::before { border-top-style: dashed; border-top-color: var(--ncsoa-magenta); }
 
 /* ── radar (§25.1 — the signature visual) ── */
-.ncsoa-radar-grid { fill: none; stroke: rgba(215, 230, 242, 0.10); stroke-width: 1; }
-.ncsoa-radar-axis { stroke: rgba(215, 230, 242, 0.14); stroke-width: 1; }
-.ncsoa-radar-shape { fill: rgba(0, 217, 255, 0.18); stroke: var(--ncsoa-cyan); stroke-width: 1.5; stroke-linejoin: round; }
-.ncsoa-radar-overlay { fill: rgba(255, 0, 255, 0.10); stroke: var(--ncsoa-magenta); stroke-width: 1.5; stroke-dasharray: 5 3; stroke-linejoin: round; }
+.ncsoa-radar-grid { fill: none; stroke: color-mix(in srgb, var(--ncsoa-text) 10%, transparent); stroke-width: 1; }
+.ncsoa-radar-axis { stroke: color-mix(in srgb, var(--ncsoa-text) 14%, transparent); stroke-width: 1; }
+.ncsoa-radar-shape { fill: color-mix(in srgb, var(--ncsoa-cyan) 18%, transparent); stroke: var(--ncsoa-cyan); stroke-width: 1.5; stroke-linejoin: round; }
+.ncsoa-radar-overlay { fill: color-mix(in srgb, var(--ncsoa-magenta) 10%, transparent); stroke: var(--ncsoa-magenta); stroke-width: 1.5; stroke-dasharray: 5 3; stroke-linejoin: round; }
 .ncsoa-radar-dot { fill: var(--ncsoa-cyan); stroke: var(--ncsoa-bg); stroke-width: 1; }
 .ncsoa-radar-label { fill: var(--ncsoa-muted); font-size: 9px; letter-spacing: 0.5px; }
 .ncsoa-radar-label.dominant { fill: var(--ncsoa-cyan); font-weight: 700; }
 
 /* ── gauge (§25.1 — heat/danger; warm ramp by BAND KEY, labels on the arc) ── */
-.ncsoa-gauge-seg { fill: none; stroke-width: 12; stroke-linecap: butt; stroke: rgba(215, 230, 242, 0.15); }
-.ncsoa-gauge-seg.band-cold { stroke: rgba(91, 192, 222, 0.55); }
-.ncsoa-gauge-seg.band-warm { stroke: rgba(255, 193, 7, 0.55); }
-.ncsoa-gauge-seg.band-hot { stroke: rgba(253, 126, 20, 0.6); }
-.ncsoa-gauge-seg.band-blazing { stroke: rgba(220, 53, 69, 0.65); }
-.ncsoa-gauge-seg.band-low { stroke: rgba(40, 167, 69, 0.5); }
-.ncsoa-gauge-seg.band-moderate { stroke: rgba(255, 193, 7, 0.55); }
-.ncsoa-gauge-seg.band-high { stroke: rgba(253, 126, 20, 0.6); }
-.ncsoa-gauge-seg.band-extreme { stroke: rgba(220, 53, 69, 0.65); }
+.ncsoa-gauge-seg { fill: none; stroke-width: 12; stroke-linecap: butt; stroke: color-mix(in srgb, var(--ncsoa-text) 15%, transparent); }
+.ncsoa-gauge-seg.band-cold { stroke: color-mix(in srgb, var(--ncsoa-heat-cold) 55%, transparent); }
+.ncsoa-gauge-seg.band-warm { stroke: color-mix(in srgb, var(--ncsoa-yellow) 55%, transparent); }
+.ncsoa-gauge-seg.band-hot { stroke: color-mix(in srgb, var(--ncsoa-heat-hot) 60%, transparent); }
+.ncsoa-gauge-seg.band-blazing { stroke: color-mix(in srgb, var(--ncsoa-red) 65%, transparent); }
+.ncsoa-gauge-seg.band-low { stroke: color-mix(in srgb, var(--ncsoa-green) 50%, transparent); }
+.ncsoa-gauge-seg.band-moderate { stroke: color-mix(in srgb, var(--ncsoa-yellow) 55%, transparent); }
+.ncsoa-gauge-seg.band-high { stroke: color-mix(in srgb, var(--ncsoa-heat-hot) 60%, transparent); }
+.ncsoa-gauge-seg.band-extreme { stroke: color-mix(in srgb, var(--ncsoa-red) 65%, transparent); }
 .ncsoa-gauge-zone { fill: var(--ncsoa-muted); font-size: 8px; letter-spacing: 1px; text-transform: uppercase; }
 .ncsoa-gauge-needle { stroke: var(--ncsoa-text); stroke-width: 2; }
 .ncsoa-gauge-hub { fill: var(--ncsoa-text); }
@@ -55,7 +55,7 @@
 .ncsoa-gauge-band.band-blazing { fill: var(--ncsoa-heat-blazing); }
 
 /* ── ring (§25.1 — disguise confidence vs pass mark) ── */
-.ncsoa-ring-track { fill: none; stroke: rgba(215, 230, 242, 0.12); }
+.ncsoa-ring-track { fill: none; stroke: color-mix(in srgb, var(--ncsoa-text) 12%, transparent); }
 .ncsoa-ring-bar { fill: none; stroke: var(--ncsoa-cyan); stroke-linecap: round; }
 .ncsoa-ring.pass .ncsoa-ring-bar { stroke: var(--ncsoa-green); }
 .ncsoa-ring.fail .ncsoa-ring-bar { stroke: var(--ncsoa-red); }
@@ -74,11 +74,11 @@
 .ncsoa-fp-key.dominant { font-weight: 700; }
 .ncsoa-fp-key b { color: var(--ncsoa-muted); font-weight: 600; }
 .ncsoa-fp-swatch { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; }
-.ncsoa-fp-seg.c0, .ncsoa-fp-swatch.c0 { background: #00d9ff; }
-.ncsoa-fp-seg.c1, .ncsoa-fp-swatch.c1 { background: #ff00ff; }
-.ncsoa-fp-seg.c2, .ncsoa-fp-swatch.c2 { background: #ffc107; }
-.ncsoa-fp-seg.c3, .ncsoa-fp-swatch.c3 { background: #28a745; }
-.ncsoa-fp-seg.c4, .ncsoa-fp-swatch.c4 { background: #fd7e14; }
+.ncsoa-fp-seg.c0, .ncsoa-fp-swatch.c0 { background: var(--ncsoa-cyan); }
+.ncsoa-fp-seg.c1, .ncsoa-fp-swatch.c1 { background: var(--ncsoa-magenta); }
+.ncsoa-fp-seg.c2, .ncsoa-fp-swatch.c2 { background: var(--ncsoa-yellow); }
+.ncsoa-fp-seg.c3, .ncsoa-fp-swatch.c3 { background: var(--ncsoa-green); }
+.ncsoa-fp-seg.c4, .ncsoa-fp-swatch.c4 { background: var(--ncsoa-heat-hot); }
 .ncsoa-fp-seg.c5, .ncsoa-fp-swatch.c5 { background: #6f9fff; }
 .ncsoa-fp-seg.c6, .ncsoa-fp-swatch.c6 { background: #b07cff; }
 .ncsoa-fp-seg.c7, .ncsoa-fp-swatch.c7 { background: #8a93a6; }
@@ -98,20 +98,20 @@
 .ncsoa-hm-name { display: flex; align-items: center; gap: 6px; font-size: 0.85em; color: var(--ncsoa-text); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ncsoa-hm-name img { width: 20px; height: 20px; border-radius: 3px; border: none; object-fit: cover; }
 .ncsoa-hm-name .npc { font-size: 0.72em; color: var(--ncsoa-muted); }
-.ncsoa-hm-cell { text-align: center; padding: 3px 0; border-radius: 3px; font-size: 0.82em; font-weight: 700; color: var(--ncsoa-text); background: rgba(215, 230, 242, 0.04); }
+.ncsoa-hm-cell { text-align: center; padding: 3px 0; border-radius: 3px; font-size: 0.82em; font-weight: 700; color: var(--ncsoa-text); background: color-mix(in srgb, var(--ncsoa-text) 4%, transparent); }
 /* intensity ramp l0–l4 — warm ramp for heat/danger, cyan ramp for style, green for cohesion */
-.ncsoa-hm-cell.m-heat.l1, .ncsoa-hm-cell.m-danger.l1 { background: rgba(255, 193, 7, 0.14); }
-.ncsoa-hm-cell.m-heat.l2, .ncsoa-hm-cell.m-danger.l2 { background: rgba(255, 193, 7, 0.30); }
-.ncsoa-hm-cell.m-heat.l3, .ncsoa-hm-cell.m-danger.l3 { background: rgba(253, 126, 20, 0.42); }
-.ncsoa-hm-cell.m-heat.l4, .ncsoa-hm-cell.m-danger.l4 { background: rgba(220, 53, 69, 0.55); color: #fff; }
-.ncsoa-hm-cell.m-style.l1 { background: rgba(0, 217, 255, 0.10); }
-.ncsoa-hm-cell.m-style.l2 { background: rgba(0, 217, 255, 0.22); }
-.ncsoa-hm-cell.m-style.l3 { background: rgba(0, 217, 255, 0.34); }
-.ncsoa-hm-cell.m-style.l4 { background: rgba(0, 217, 255, 0.48); color: #04222b; }
-.ncsoa-hm-cell.m-cohesion.l1 { background: rgba(40, 167, 69, 0.12); }
-.ncsoa-hm-cell.m-cohesion.l2 { background: rgba(40, 167, 69, 0.24); }
-.ncsoa-hm-cell.m-cohesion.l3 { background: rgba(40, 167, 69, 0.38); }
-.ncsoa-hm-cell.m-cohesion.l4 { background: rgba(40, 167, 69, 0.52); color: #fff; }
+.ncsoa-hm-cell.m-heat.l1, .ncsoa-hm-cell.m-danger.l1 { background: color-mix(in srgb, var(--ncsoa-yellow) 14%, transparent); }
+.ncsoa-hm-cell.m-heat.l2, .ncsoa-hm-cell.m-danger.l2 { background: color-mix(in srgb, var(--ncsoa-yellow) 30%, transparent); }
+.ncsoa-hm-cell.m-heat.l3, .ncsoa-hm-cell.m-danger.l3 { background: color-mix(in srgb, var(--ncsoa-heat-hot) 42%, transparent); }
+.ncsoa-hm-cell.m-heat.l4, .ncsoa-hm-cell.m-danger.l4 { background: color-mix(in srgb, var(--ncsoa-red) 55%, transparent); color: #fff; }
+.ncsoa-hm-cell.m-style.l1 { background: color-mix(in srgb, var(--ncsoa-cyan) 10%, transparent); }
+.ncsoa-hm-cell.m-style.l2 { background: color-mix(in srgb, var(--ncsoa-cyan) 22%, transparent); }
+.ncsoa-hm-cell.m-style.l3 { background: color-mix(in srgb, var(--ncsoa-cyan) 34%, transparent); }
+.ncsoa-hm-cell.m-style.l4 { background: color-mix(in srgb, var(--ncsoa-cyan) 48%, transparent); color: #04222b; }
+.ncsoa-hm-cell.m-cohesion.l1 { background: color-mix(in srgb, var(--ncsoa-green) 12%, transparent); }
+.ncsoa-hm-cell.m-cohesion.l2 { background: color-mix(in srgb, var(--ncsoa-green) 24%, transparent); }
+.ncsoa-hm-cell.m-cohesion.l3 { background: color-mix(in srgb, var(--ncsoa-green) 38%, transparent); }
+.ncsoa-hm-cell.m-cohesion.l4 { background: color-mix(in srgb, var(--ncsoa-green) 52%, transparent); color: #fff; }
 
 /* ── §19 breakdown ── */
 .ncsoa-breakdown { display: flex; flex-direction: column; gap: 6px; min-width: 280px; }
@@ -139,7 +139,7 @@
 
 /* ── §19.2 glossary / Help tab ── */
 .ncsoa-glossary { display: flex; flex-direction: column; gap: 10px; }
-.ncsoa-gl-entry { border: 1px solid rgba(0, 217, 255, 0.10); border-radius: var(--ncsoa-r-card); padding: 7px 9px; background: var(--ncsoa-panel); }
+.ncsoa-gl-entry { border: 1px solid color-mix(in srgb, var(--ncsoa-cyan) 10%, transparent); border-radius: var(--ncsoa-r-card); padding: 7px 9px; background: var(--ncsoa-panel); }
 .ncsoa-gl-head { display: flex; justify-content: space-between; align-items: baseline; }
 .ncsoa-gl-label { font-weight: 700; color: var(--ncsoa-cyan); letter-spacing: 0.5px; }
 .ncsoa-gl-chart { font-size: 0.7em; color: var(--ncsoa-muted); letter-spacing: 1px; text-transform: uppercase; }

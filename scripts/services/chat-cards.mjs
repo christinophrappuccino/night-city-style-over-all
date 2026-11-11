@@ -26,6 +26,8 @@ import { computeActorReads } from "./style-reads.mjs";
 import { getEngineConfig } from "./engine-config.mjs";
 import { fireApiHook, API_HOOKS } from "../api-hooks.mjs";
 import { iconFor } from "./icon-color.mjs";
+import { redD10 } from "../engine/perception.mjs";
+import { renderTpl } from "../compat.mjs";
 
 const TPL = (name) => `modules/${MODULE_ID}/templates/chat/${name}.hbs`;
 
@@ -39,7 +41,7 @@ function ownersAndGM(actor) {
 }
 
 async function postCard(template, data, { actor, whisper, flavor } = {}) {
-  const content = await renderTemplate(template, data);
+  const content = await renderTpl(template, data);
   return ChatMessage.create({
     content,
     speaker: actor ? ChatMessage.getSpeaker({ actor }) : ChatMessage.getSpeaker(),
@@ -56,6 +58,29 @@ async function postCard(template, data, { actor, whisper, flavor } = {}) {
  * @param {string} [p.gateNotes] dress-code notes shown under the verdict
  * @param {{status:string, issues:{msg:string, severity:string}[]}} p.verdict evaluateGate() output
  */
+export { postDisguiseRoll };
+
+/**
+ * R3: passing as someone, rolled with RED's d10 (a 10 explodes, a 1 fumbles). The total is the DV an observer
+ * must beat with Human Perception or Perception. Whispered to the owner and the GM.
+ * @param {object} p
+ * @param {object} p.actor
+ * @param {object} p.roll  computeDisguiseRoll output (services/red-context.mjs)
+ */
+async function postDisguiseRoll({ actor, roll }) {
+  const first = await new Roll("1d10").evaluate();
+  const second = first.total === 10 || first.total === 1 ? await new Roll("1d10").evaluate() : null;
+  const die = redD10(first.total, second?.total ?? null);
+  const dieText = second ? `1d10 (${first.total}${die.crit === "success" ? "+" : "−"}${second.total})` : `1d10 (${first.total})`;
+  const total = roll.total + die.total;
+  return postCard(TPL("disguise-roll"), {
+    actorName: actor.name, actorImg: actor.img,
+    as: roll.asLabel ?? "someone", base: roll.actingBase, complement: roll.complement,
+    dieText, total, crit: die.crit === "success" ? "critical success" : die.crit === "failure" ? "critical failure" : null,
+    observer: roll.observer,
+  }, { actor });
+}
+
 export function postGateVerdict({ actor, gateName, gateNotes, verdict }) {
   const status = verdict.status;
   const label = status === "green" ? "CLEARED" : status === "yellow" ? "FLAGGED" : "TURNED AWAY";

@@ -5,6 +5,12 @@
  * StyleDataManager.getDefaultFactionsData(). Do not hand-edit — regenerate via
  * tools/extract-config.mjs if the reference macro changes.
  *
+ * 2045 PASS (2026-11-11; re-apply if regenerated): 2077-only text removed ("Valentino captains" → El Norte,
+ * Trauma Team "Platinum" → Executive, 6th Street's Arroyo home → The Armory in North Heywood, "Japantown" →
+ * Old Japantown, "Lazarus Group" → Lazarus, "University City" → University District); 20 missing Night City 2045
+ * groups added (marked "2045 ADDITIONS", book pages in comments; descriptions are original summaries); a few
+ * ally links added for them. Plus the R0 key fixes (andersons, arasaka_covert, the duplicate culper_ring).
+ *
  * M9.1 EXCEPTION: `palette` fields (§9.2 faction colorways — signature colors
  * read as soft affiliation) are a post-macro schema extension authored by hand
  * on select factions. If this file is ever regenerated, re-apply them (git
@@ -301,7 +307,7 @@ export const FACTIONS = {
         gang_boss: {
           label: "Crime Lord",
           parent: "gang",
-          description: "The top of the food chain. Tyger Claw oyabun in tailored silk with clan tattoos visible at the collar, Valentino captain in a custom suit with gold-plated iron, Maelstrom boss who cleaned up enough to negotiate territory deals over expensive whiskey. Gang colors meet corporate money — the outfit says 'I own this block and I can afford to prove it.'",
+          description: "The top of the food chain. Tyger Claw oyabun in tailored silk with clan tattoos visible at the collar, El Norte lieutenant in a custom suit with gold-plated iron, Maelstrom boss who cleaned up enough to negotiate territory deals over expensive whiskey. Gang colors meet corporate money — the outfit says 'I own this block and I can afford to prove it.'",
           styleProfile: {
             gangColors: 0.30,
             highFashion: 0.30,
@@ -716,7 +722,7 @@ export const FACTIONS = {
         solo_corpo: {
           label: "Corporate Operative",
           parent: "solo",
-          description: "Arasaka wet-work specialists, Militech counter-terrorism agents, Lazarus Group extraction teams. Not security guards — those are corpo_security. Not freelance muscle — those are solo_merc. These are the corporate killers who arrive in tailored suits with suppressed weapons and leave before anyone realizes what happened. The person corpo_agent calls when negotiation fails.",
+          description: "Arasaka wet-work specialists, Militech counter-terrorism agents, Lazarus extraction teams. Not security guards — those are corpo_security. Not freelance muscle — those are solo_merc. These are the corporate killers who arrive in tailored suits with suppressed weapons and leave before anyone realizes what happened. The person corpo_agent calls when negotiation fails.",
           styleProfile: {
             businesswear: 0.40,
             highFashion: 0.25,
@@ -1104,7 +1110,7 @@ export const FACTIONS = {
         medtech_trauma: {
           label: "Trauma Team Operative",
           parent: "medtech",
-          description: "Militarized paramedics. Trauma Team platinum response — armed AV extraction, combat triage under fire, and a corporate mandate that says 'keep the client alive, bill them later.' Tactical gear meets medical equipment, bioware for surgical precision in a firefight. They dress like soldiers because that's what the job requires.",
+          description: "Militarized paramedics. Trauma Team Executive response — armed AV extraction, combat triage under fire, and a corporate mandate that says 'keep the client alive, bill them later.' Tactical gear meets medical equipment, bioware for surgical precision in a firefight. They dress like soldiers because that's what the job requires.",
           styleProfile: {
             urbanFlash: 0.30,
             businesswear: 0.25,
@@ -1490,7 +1496,7 @@ export const FACTIONS = {
         // ATHLETE — 2 Sub-Archetypes
         // ═══════════════════════════════════════
         // Night City runs on blood sport. Pit fights in Kabuki, combat cab
-        // derbies in the Badlands, martial arts dojos in Japantown. The
+        // derbies in the Badlands, martial arts dojos in Old Japantown. The
         // athletes are the ones Leisurewear was actually designed for.
 
         athlete_competitor: {
@@ -1540,7 +1546,7 @@ export const FACTIONS = {
         // CLERGY — 2 Sub-Archetypes
         // ═══════════════════════════════════════
         // Night City has real spiritual communities. Church of the Resurrection,
-        // Zen temples in Japantown, storefront churches in South Night City.
+        // Zen temples in Old Japantown, storefront churches in South Night City.
         // Not to be confused with Gang Cults — these are community pillars.
 
         clergy_street: {
@@ -1895,17 +1901,6 @@ export const FACTIONS = {
         disguiseDifficulty: 3,
         description: "Reunification zealots embedded inside the Estero Bay Military COG, working to bring NorCal back under the US flag. Nobody knows how deep they go or how many members they have. Their cover identities are flawless because they were never covers — these people live their roles."
       },
-      culper_ring: {
-        label: "Culper Ring",
-        archetype: "corpo_agent",
-        rivals: ["nccs", "arasaka"],
-        allies: ["militech", "sixth_street"],
-        chromeWeightMod: -0.10,
-        costOverride: { floor: 500, sweet: 2000 },
-        armorMod: +10,
-        disguiseDifficulty: 3,
-        description: "Reunification zealots embedded inside the Estero Bay Military COG, working to bring NorCal back under the US flag. Nobody knows how deep they go or how many members they have. Their cover identities are flawless because they were never covers — these people live their roles."
-      },
       ncu_security: {
         label: "NCU Campus Security",
         archetype: "lawman_deputy",
@@ -1976,7 +1971,7 @@ export const FACTIONS = {
         armorMod: +15,
         disguiseDifficulty: 2,
         palette: ["#1f3fae", "#b22222", "#f2f2f2"], // flag blue, red, white (§9.2)
-        description: "4th Corporate War veterans who took up arms to protect their Arroyo neighborhood when NCPD couldn't. Patriotic, militaristic, and suspicious of anyone who isn't from the block. Military surplus mixed with gang colors, American flags on everything, and enough firepower to make Militech nervous — or proud."
+        description: "4th Corporate War veterans who took up arms to protect their streets when NCPD couldn't, now working out of The Armory in North Heywood as a deputized security outfit, a kind of budget Militech. Patriotic, militaristic, and suspicious of anyone who isn't from the block. Military surplus with the gang's logo on military-style patches, and enough firepower to make Militech nervous — or proud."
       },
       rat_kings: {
         label: "Rat Kings",
@@ -2060,7 +2055,7 @@ export const FACTIONS = {
         label: "Skiv Family",
         archetype: "fixer_syndicate",
         rivals: ["deadwoods"],
-        allies: ["whitewater_security"],
+        allies: ["whitewater_security", "sk_security"],
         styleModifiers: { businesswear: +0.15, genericChic: +0.05, asiaPop: -0.15, gangColors: -0.05 },
         chromeWeightMod: -0.05,
         costOverride: { floor: 1000, sweet: 3500 },
@@ -2206,7 +2201,7 @@ export const FACTIONS = {
         label: "The Consortium",
         archetype: "fixer_syndicate",
         rivals: ["eastern_tigers"],
-        allies: ["thelas", "sovoil"],
+        allies: ["thelas", "sovoil", "vyriy"],
         styleModifiers: { businesswear: +0.12, genericChic: +0.08, asiaPop: -0.15, urbanFlash: -0.05 },
         chromeWeightMod: +0.05,
         costOverride: { floor: 800, sweet: 2800 },
@@ -2285,7 +2280,7 @@ export const FACTIONS = {
       piranhas: {
         label: "Piranhas",
         archetype: "rocker_idol",
-        rivals: ["the_andersons"],
+        rivals: ["andersons"], // was "the_andersons" (undefined key; R0 2026-11-11)
         allies: ["voodoo_boys"],
         styleModifiers: { highFashion: +0.10, urbanFlash: +0.08, bohemian: -0.10, genericChic: -0.08 },
         costOverride: { floor: 1500, sweet: 5000 },
@@ -2423,7 +2418,7 @@ export const FACTIONS = {
         label: "The Zoners",
         archetype: "rocker_rebel",
         rivals: ["kill_krashers", "reckoners"],
-        allies: ["undertow", "street_queens"],
+        allies: ["undertow", "street_queens", "jodes"],
         styleModifiers: { genericChic: +0.08, gangColors: +0.05, highFashion: -0.08, urbanFlash: -0.05 },
         chromeWeightMod: -0.05,
         costOverride: { floor: 100, sweet: 500 },
@@ -2602,7 +2597,7 @@ export const FACTIONS = {
         styleModifiers: { bohemian: +0.05, businesswear: +0.05, gangColors: -0.05, urbanFlash: -0.05 },
         costOverride: { floor: 400, sweet: 1500 },
         disguiseDifficulty: 1,
-        description: "The largest educational institution left standing in Night City. NCU survived the 4th War, the Hot Zone, and annual budget cuts. Faculty range from idealistic scholars to corporate-funded researchers. The campus in University City is half ivory tower, half fortified compound."
+        description: "The largest educational institution left standing in Night City. NCU survived the 4th War, the Hot Zone, and annual budget cuts. Faculty range from idealistic scholars to corporate-funded researchers. The campus in the University District is half ivory tower, half fortified compound."
       },
       church_resurrection: {
         label: "Church of the Resurrection",
@@ -2651,11 +2646,11 @@ export const FACTIONS = {
         label: "Corporate Black Operations",
         archetype: "solo_corpo",
         rivals: ["afterlife_regulars", "edgerunners_local"],
-        allies: ["culper_ring", "arasaka_covert", "lazarus"],
+        allies: ["culper_ring", "lazarus"], // "arasaka_covert" dropped: undefined key, never matched (R0 2026-11-11)
         styleModifiers: { businesswear: +0.05, highFashion: +0.03, gangColors: -0.10, bagLadyChic: -0.10 },
         costOverride: { floor: 2500, sweet: 6000 },
         disguiseDifficulty: 4,
-        description: "The people corporations send when negotiation fails and deniability is required. Arasaka wet-work teams, Militech counter-terrorism units, Lazarus Group extraction specialists. They look like executives until the shooting starts — then they look like the reason you should have stayed home."
+        description: "The people corporations send when negotiation fails and deniability is required. Arasaka wet-work teams, Militech counter-terrorism units, Lazarus extraction specialists. They look like executives until the shooting starts — then they look like the reason you should have stayed home."
       },
 
       corpo_netops: {
@@ -2710,7 +2705,7 @@ export const FACTIONS = {
         styleModifiers: { urbanFlash: +0.05, asiaPop: +0.05, businesswear: -0.10, highFashion: -0.05 },
         costOverride: { floor: 300, sweet: 1000 },
         disguiseDifficulty: 2,
-        description: "The illegal side of the NET. Intrusion specialists, data thieves, ICE crackers for hire. They meet in Japantown basement cafes and Kabuki back rooms, trading exploit code and war stories about corporate architecture. The digital equivalent of edgerunners — freelance, dangerous, and always one job away from a Black ICE flatline."
+        description: "The illegal side of the NET. Intrusion specialists, data thieves, ICE crackers for hire. They meet in Old Japantown basement cafes and Kabuki back rooms, trading exploit code and war stories about corporate architecture. The digital equivalent of edgerunners — freelance, dangerous, and always one job away from a Black ICE flatline."
       },
 
       syndicate_bosses: {
@@ -2721,7 +2716,7 @@ export const FACTIONS = {
         styleModifiers: { gangColors: +0.05, highFashion: +0.05, bagLadyChic: -0.10, bohemian: -0.10 },
         costOverride: { floor: 3000, sweet: 8000 },
         disguiseDifficulty: 3,
-        description: "The executive tier of Night City's criminal organizations. Tyger Claw oyabun, Valentino captains, the Maelstrom leadership who cleaned up enough to negotiate territory over expensive whiskey. They run the gangs like corporations because at this level, the difference is just branding."
+        description: "The executive tier of Night City's criminal organizations. Tyger Claw oyabun, El Norte lieutenants, the Maelstrom leadership who cleaned up enough to negotiate territory over expensive whiskey. They run the gangs like corporations because at this level, the difference is just branding."
       },
 
       protest_circuit: {
@@ -2755,7 +2750,219 @@ export const FACTIONS = {
         costOverride: { floor: 50, sweet: 400 },
         disguiseDifficulty: 1,
         description: "The aspirational underclass. Knockoff flash on a scav's budget, running small cons and moving small product. Every one of them thinks they're one big score from the Afterlife. Most of them are one bad week from the gutter. Night City runs on their optimism and feeds on their failure."
-      }
+      },
+
+      // ── 2045 ADDITIONS (Night City 2045; pages = printed; descriptions are original summaries) ──
+      scythe_security: { // NC2045 pp.51, 137-138
+        label: "Scythe Security",
+        archetype: "lawman_deputy",
+        rivals: ["kill_krashers", "bozos"],
+        allies: [],
+        styleModifiers: { bagLadyChic: +0.08, genericChic: +0.05, businesswear: -0.08 },
+        costOverride: { floor: 100, sweet: 400 },
+        armorMod: +5,
+        disguiseDifficulty: 1,
+        description: "A tiny firm that landed South Night City's deputization deal this year on suspicious terms, with nowhere near the people or gear to cover the district. Its agents look shabby in patched salvage armor and cheap shotguns, and mostly guard whatever blocks the City Manager values."
+      },
+      sk_security: { // NC2045 pp.47, 51, 240
+        label: "SK Securities",
+        archetype: "lawman_deputy",
+        rivals: ["thelas"],
+        allies: ["skiv_family"],
+        styleModifiers: { businesswear: +0.05, genericChic: +0.05, urbanFlash: -0.05 },
+        costOverride: { floor: 300, sweet: 1000 },
+        armorMod: +5,
+        disguiseDifficulty: 2,
+        description: "The Skiv Family's own company, deputized to run and patrol the Heywood Docks. Guards wear spotless blue uniforms and fight like street brawlers, many are convicts on contract, and a bribe usually works."
+      },
+      los_perros_guardianes: { // NC2045 pp.49, 157-158
+        label: "Los Perros Guardianes",
+        archetype: "lawman_deputy",
+        rivals: ["scavvers", "kill_krashers"],
+        allies: ["dorado_clan"],
+        styleModifiers: { nomadLeathers: +0.15, highFashion: -0.10, businesswear: -0.08 },
+        costOverride: { floor: 100, sweet: 400 },
+        disguiseDifficulty: 3,
+        description: "The Reclamation Zone's community militia: every adult trains as a reserve while a small volunteer core patrols with cyber-enhanced dogs. They wear road leathers, carry clubs and pistols, and try to settle trouble before NCPD has an excuse to roll in."
+      },
+      netwatch: { // NC2045 pp.50, 120, 278 (Deck Three of the Ascension)
+        label: "Netwatch",
+        archetype: "techie_corponet",
+        rivals: ["net_underground", "mudang_gumi"],
+        allies: ["ncpd"],
+        styleModifiers: { businesswear: +0.05, genericChic: +0.05, urbanFlash: -0.05 },
+        costOverride: { floor: 1000, sweet: 3000 },
+        armorMod: +5,
+        disguiseDifficulty: 3,
+        description: "The worldwide NET police, licensed by NorCal to pursue Old Net, CitiNet and AI crimes with full arrest powers; the local office rents space aboard the Ascension in Pacifica. Agents are investigators more than shooters: light armor, sidearms, upgraded senses and often a deck."
+      },
+      julliard_guild: { // NC2045 pp.36, 86
+        label: "Julliard Guild",
+        archetype: "rocker_underground",
+        rivals: [],
+        allies: ["piranhas"],
+        styleModifiers: { bohemian: +0.10, urbanFlash: +0.05, businesswear: -0.05 },
+        costOverride: { floor: 150, sweet: 700 },
+        armorMod: +5,
+        disguiseDifficulty: 1,
+        description: "A buskers' guild turned union that licenses street performance across the city, taking a cut in return for armed backing and the best pitches. Members mark their instrument cases with guild stickers, perform armed, and own the Nightingale Theater in Downtown."
+      },
+      max_tac: { // NC2045 pp.49, 143
+        label: "MAX-TAC",
+        archetype: "corpo_security",
+        rivals: ["maelstrom", "the_enhanced"],
+        allies: ["ncpd"],
+        styleModifiers: { genericChic: +0.05, highFashion: -0.10, bohemian: -0.05 },
+        chromeOverride: "visible_chrome",
+        chromeWeightMod: +0.20,
+        costOverride: { floor: 2000, sweet: 5000 },
+        armorMod: +15,
+        disguiseDifficulty: 4,
+        description: "The old NCPD cyberpsycho unit, now a private security and bounty company that still answers rampages and then bills whoever it saved. Agents carry heavy chrome and anti-armor weapons, and treat anyone visibly loaded with chrome and acting violent as fair game."
+      },
+      ward_security: { // NC2045 pp.51, 229-230
+        label: "Ward Security",
+        archetype: "solo_bodyguard",
+        rivals: [],
+        allies: [],
+        styleModifiers: { businesswear: +0.10, highFashion: +0.08, gangColors: -0.10, urbanFlash: -0.05 },
+        costOverride: { floor: 1500, sweet: 4000 },
+        armorMod: -10,
+        disguiseDifficulty: 2,
+        description: "A Charter Hill agency renting personally trained bodyguards to the comfortably rich and modestly famous. The job is to keep clients safe and make them look good, so agents dress sharp and keep armor, guns and cyberweapons out of sight."
+      },
+      protective_lightning: { // NC2045 pp.50-51, 302
+        label: "Protective Lightning",
+        archetype: "corpo_security",
+        rivals: ["bozos"],
+        allies: ["piranhas", "militech"],
+        styleModifiers: { genericChic: +0.08, highFashion: -0.05 },
+        costOverride: { floor: 200, sweet: 700 },
+        armorMod: +5,
+        disguiseDifficulty: 1,
+        description: "Playland by the Sea's on-site security, which relies on armed drones far more than on staff. The few human agents are ordinary rent-a-cops with pistols and light armor."
+      },
+      mccain_security: { // NC2045 pp.49, 123
+        label: "McCain Security",
+        archetype: "corpo_security",
+        rivals: [],
+        allies: ["ncpd"],
+        styleModifiers: { businesswear: +0.05, genericChic: +0.05 },
+        costOverride: { floor: 500, sweet: 1500 },
+        armorMod: +5,
+        disguiseDifficulty: 2,
+        description: "Raven Microcybernetics' in-house guard company, protecting the corp's Night City offices in The Glen. Better trained than typical corporate guards but on standard-issue gear, with shotguns kept at the posts rather than carried."
+      },
+      norcal_marshals: { // NC2045 p.50
+        label: "NorCal Marshal Service",
+        archetype: "lawman_beat",
+        rivals: ["raffen_shiv", "toecutters"],
+        allies: ["ncpd"],
+        styleModifiers: { nomadLeathers: +0.05, genericChic: +0.05, highFashion: -0.10 },
+        costOverride: { floor: 800, sweet: 2500 },
+        armorMod: +15,
+        disguiseDifficulty: 3,
+        description: "NorCal's statewide police: Highway Patrol marshals on the roads, Ranger fugitive hunters, and inspectors for big cross-jurisdiction cases. They work alone or in pairs, so they gear up heavy, with real armor, big guns and bikes as good as any nomad's."
+      },
+      slo_county_sheriff: { // NC2045 pp.51, 294
+        label: "San Luis Obispo County Sheriff",
+        archetype: "lawman_beat",
+        rivals: ["raffen_shiv"],
+        allies: [],
+        styleModifiers: { nomadLeathers: +0.05, genericChic: +0.05, highFashion: -0.10 },
+        costOverride: { floor: 150, sweet: 600 },
+        armorMod: +5,
+        disguiseDifficulty: 2,
+        description: "The county lawmen covering the Outskirts beyond city limits: short on money and staff, long on badge-proud bullies. Pistols, shotguns and light armorjack are the norm, and locals trust their neighbors more."
+      },
+      tanson: { // NC2045 pp.20, 38, 278, 281
+        label: "Tanson Group",
+        archetype: "corpo_suit",
+        rivals: ["ncpd", "militech"],
+        allies: ["mudang_gumi"], // rumored sponsor only (p.38)
+        styleModifiers: { asiaPop: +0.10, businesswear: +0.05, bagLadyChic: -0.10 },
+        costOverride: { floor: 1500, sweet: 4000 },
+        disguiseDifficulty: 3,
+        description: "A Korean megacorp with an Advisory Seat that claims its Pacifica holdings as self-policed ground; staff live in the Dream Forest Development and the domed HQ fires on anything flying overhead. Its guards answer to no city force, and uninvited visitors sometimes vanish."
+      },
+      sanroo: { // NC2045 pp.48, 128, 133, 205
+        label: "Sanroo",
+        archetype: "corpo_suit",
+        rivals: [],
+        allies: ["nccs", "tyger_claws", "kimen_gumi", "danger_gal", "snake_nation"],
+        styleModifiers: { asiaPop: +0.15, highFashion: +0.05, bagLadyChic: -0.10, nomadLeathers: -0.05 },
+        costOverride: { floor: 1500, sweet: 4500 },
+        disguiseDifficulty: 2,
+        description: "A Japanese NCCS member that bought Old Japantown's government outright and painted its regional complex in pastels and pink; its showroom is in Kabuki. It makes the pink Hello Cutie gun line, is allied with the Tyger Claws, and its City Manager is a noted clotheshorse."
+      },
+      tyger_phoenix: { // NC2045 p.203
+        label: "Tyger Phoenix",
+        archetype: "gang_organized",
+        rivals: ["tyger_claws", "kimen_gumi"],
+        allies: ["kanzaki_family"], // rumored talks only
+        styleModifiers: { asiaPop: +0.12, urbanFlash: +0.05, genericChic: -0.08 },
+        costOverride: { floor: 600, sweet: 2500 },
+        disguiseDifficulty: 2,
+        description: "A Tyger Claws faction that lost the gang's succession fight and now runs Houou, a Kabuki club-casino whose upstairs sells new faces and fake SINs. Word is it's talking alliance with the Kanzaki Family."
+      },
+      hellstriders: { // NC2045 pp.218, 220 (a firefighting squad, not a gang)
+        label: "Hellstriders (NC Firestation #1)",
+        archetype: "lawman_trauma",
+        rivals: [],
+        allies: [],
+        styleModifiers: { genericChic: +0.05, highFashion: -0.10 },
+        chromeOverride: "visible_chrome",
+        chromeWeightMod: +0.25,
+        armorMod: +10,
+        disguiseDifficulty: 4,
+        description: "Not a gang: the elite squad of Night City Firestation #1 in New Westbrook, full-body cyborgs in Brimstone and Sheol bodies sent into the worst fires, chemical spills and plant explosions. Their conversion bodies are the uniform."
+      },
+      snake_nation: { // NC2045 pp.17, 34, 133, 155, 243
+        label: "Snake Nation",
+        archetype: "nomad_clan",
+        rivals: [],
+        allies: ["deadwoods", "thelas", "sanroo", "dorado_clan"],
+        styleModifiers: { nomadLeathers: +0.12, genericChic: +0.05, highFashion: -0.10 },
+        disguiseDifficulty: 2,
+        description: "The rail nomads who run freight, plus a passenger car, through Night City and keep the Port and Heywood Docks railyards working. The DeadWoods guard their trains for free, and Sanroo pays them to haul its goods."
+      },
+      jodes: { // NC2045 pp.14, 20, 140, 279
+        label: "Jodes",
+        archetype: "nomad_clan",
+        rivals: [],
+        allies: ["zoners"],
+        styleModifiers: { nomadLeathers: +0.12, leisurewear: +0.05, highFashion: -0.10 },
+        disguiseDifficulty: 2,
+        description: "A nomad nation whose container-and-trailer camp in Pacifica polices itself and serves convoys heading south and east, with a market, a tent ripperdoc and a sumo school. It split into its own camp after a deadly 2041 convoy clash with the Aldecaldos."
+      },
+      vyriy: { // NC2045 pp.17, 20, 45, 150
+        label: "Vyriy",
+        archetype: "nomad_trader",
+        rivals: [],
+        allies: ["consortium"],
+        styleModifiers: { nomadLeathers: +0.10, genericChic: +0.05, asiaPop: -0.05 },
+        disguiseDifficulty: 3,
+        description: "Russian sea nomads outside the Seven Nations whose ships cross the Pacific without Thelas routes. Their partnership with the Consortium makes them a major smuggling pipeline through the Port."
+      },
+      pochinko_clan: { // NC2045 pp.193, 196
+        label: "Pochinko Clan",
+        archetype: "entertainer_performer",
+        rivals: ["bozos"],
+        allies: [],
+        styleModifiers: { bohemian: +0.10, urbanFlash: +0.08, businesswear: -0.10 },
+        costOverride: { floor: 200, sweet: 800 },
+        disguiseDifficulty: 2,
+        description: "A Blood Nation nomad clan running a carnival in Watson whose headline act is classically trained mask-and-clown performers. They despise the Bozos and pay a bounty for genuine Bozo noses."
+      },
+      dorado_clan: { // NC2045 pp.13, 158
+        label: "Dorado Clan",
+        archetype: "nomad_clan",
+        rivals: ["scavvers"],
+        allies: ["los_perros_guardianes", "snake_nation"],
+        styleModifiers: { nomadLeathers: +0.08, genericChic: +0.05, highFashion: -0.08 },
+        disguiseDifficulty: 2,
+        description: "Ex-Snake Nation nomads, many families rather than one bloodline, who took over and rebuilt the Reclamation Zone in 2039; their elder Santos Dorado is City Manager. About half are Muslim, and they staff Los Perros Guardianes."
+      },
     },
 
     // ═══════════════════════════════════════

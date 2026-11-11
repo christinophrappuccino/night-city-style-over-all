@@ -23,11 +23,11 @@
 .ncsoa-chat-card {
   --ncsoa-bg: #0a0e16;
   --ncsoa-panel: #111726;
-  --ncsoa-edge: rgba(0, 217, 255, 0.22);
+  --ncsoa-edge: color-mix(in srgb, var(--ncsoa-cyan) 22%, transparent);
   --ncsoa-cyan: #00d9ff;
-  --ncsoa-dim: rgba(0, 217, 255, 0.6);
+  --ncsoa-dim: color-mix(in srgb, var(--ncsoa-cyan) 60%, transparent);
   --ncsoa-text: #d7e6f2;
-  --ncsoa-muted: rgba(215, 230, 242, 0.45);
+  --ncsoa-muted: color-mix(in srgb, var(--ncsoa-text) 45%, transparent);
   --ncsoa-yellow: #ffc107;
   --ncsoa-red: #dc3545;
   --ncsoa-green: #28a745;
@@ -41,7 +41,8 @@
   --ncsoa-worn: #28e07b;       /* outfit currently on the body */
   --ncsoa-template: #e040fb;   /* GM quick-dress template */
   --ncsoa-brand: #e040fb;      /* branded gear / house pages (same hue, own meaning) */
-  --ncsoa-trend-hot: #ff6b00;
+  --ncsoa-orange: #ff6b00;     /* GM accent (dashboard) */
+  --ncsoa-trend-hot: var(--ncsoa-orange);
   --ncsoa-trend-cold: #4fc3f7;
 
   /* Rhythm — spacing on a 4px grid, three radii, one clock */
@@ -58,8 +59,8 @@
      terminal, content stays quiet sans) */
   --ncsoa-font-display: "Share Tech Mono", "Consolas", monospace;
   --ncsoa-bracket: #ffed4e;                       /* [SECTION] bracket accent */
-  --ncsoa-glow-cyan: 0 0 10px rgba(0, 217, 255, 0.55);
-  --ncsoa-glow-soft: 0 0 6px rgba(0, 217, 255, 0.35);
+  --ncsoa-glow-cyan: 0 0 10px color-mix(in srgb, var(--ncsoa-cyan) 55%, transparent);
+  --ncsoa-glow-soft: 0 0 6px color-mix(in srgb, var(--ncsoa-cyan) 35%, transparent);
 }
 
 /* ── Motion kit (macro keyframes, rebuilt) ────────────────────────────────── */
@@ -72,8 +73,8 @@
   to   { opacity: 1; transform: none; }
 }
 @keyframes ncsoa-box-pulse {
-  0%, 100% { box-shadow: 0 0 8px var(--ncsoa-pulse-color, rgba(220, 53, 69, 0.55)); }
-  50%      { box-shadow: 0 0 18px var(--ncsoa-pulse-color, rgba(220, 53, 69, 0.85)); }
+  0%, 100% { box-shadow: 0 0 8px var(--ncsoa-pulse-color, color-mix(in srgb, var(--ncsoa-red) 55%, transparent)); }
+  50%      { box-shadow: 0 0 18px var(--ncsoa-pulse-color, color-mix(in srgb, var(--ncsoa-red) 85%, transparent)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ncsoa, .ncsoa *, .ncsoa-chat-card, .ncsoa-chat-card * { animation: none !important; transition: none !important; }
@@ -111,7 +112,7 @@
 .ncsoa :where(button:focus-visible) { outline: 1px solid var(--ncsoa-cyan); outline-offset: 1px; }
 .ncsoa :where(button:disabled) { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 .ncsoa :where(button.primary) {
-  background: rgba(0, 217, 255, 0.14);
+  background: color-mix(in srgb, var(--ncsoa-cyan) 14%, transparent);
   color: var(--ncsoa-cyan);
   border-color: var(--ncsoa-cyan);
 }
@@ -141,7 +142,7 @@
    Every app window and NCSOA_DIALOG carries .ncsoa on the outer element. */
 .ncsoa.window-app { background: var(--ncsoa-bg); border: 1px solid var(--ncsoa-edge); box-shadow: 0 0 18px rgba(0, 0, 0, 0.65); }
 .ncsoa .window-header {
-  background: linear-gradient(to bottom, rgba(0, 217, 255, 0.10), rgba(0, 217, 255, 0.02));
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--ncsoa-cyan) 10%, transparent), color-mix(in srgb, var(--ncsoa-cyan) 2%, transparent));
   border-bottom: 1px solid var(--ncsoa-edge);
   color: var(--ncsoa-text);
 }
@@ -159,11 +160,11 @@
 .ncsoa ::-webkit-scrollbar { width: 7px; height: 7px; }
 .ncsoa ::-webkit-scrollbar-track { background: transparent; box-shadow: none; }
 .ncsoa ::-webkit-scrollbar-thumb {
-  background: rgba(0, 217, 255, 0.22);
+  background: color-mix(in srgb, var(--ncsoa-cyan) 22%, transparent);
   border: none;
   border-radius: var(--ncsoa-r-btn);
 }
-.ncsoa ::-webkit-scrollbar-thumb:hover { background: rgba(0, 217, 255, 0.4); }
+.ncsoa ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--ncsoa-cyan) 40%, transparent); }
 
 /* Disclosure baseline — every <details> fold opens with the same soft reveal.
    (max-height can't transition on details without JS; a fade+rise reads smooth.)

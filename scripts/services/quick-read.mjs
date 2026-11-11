@@ -20,7 +20,7 @@
 
 import * as cpr from "../data/cpr-adapter.mjs";
 import { effectiveStats } from "../engine/collect.mjs";
-import { scanThresholds, scanTier } from "../engine/perception.mjs";
+import { scanThresholds, scanTier, redD10 } from "../engine/perception.mjs";
 import { formatStyleName } from "../engine/recommendations.mjs";
 import { collectWornBrands, recognizeBrands } from "../engine/recognition.mjs";
 import { bestUniformMatch } from "../engine/uniforms.mjs";
@@ -65,6 +65,9 @@ export function buildTieredRead(tier, reads, config, target, { scannerInt = 0, s
     const styles = Object.entries(reads.collected.styles).sort((a, b) => b[1] - a[1]);
     rows.push({ label: "Primary style", value: styles[0] ? formatStyleName(styles[0][0]) : "—" });
     rows.push({ label: "Heat", value: reads.heat.level });
+    // R3: the table numbers (R1) — how easy they are to pick out, and whether they look like trouble.
+    if (reads.red?.spot) rows.push({ label: "Spot DV", value: String(reads.red.spot.dv) });
+    if (reads.red?.threat) rows.push({ label: "Threat", value: reads.red.threat.plus ? `${reads.red.threat.band} (+${reads.red.threat.plus} Facedown)` : reads.red.threat.band });
 
     // Brand recognition (§13.3/§23.2) — only labels this scanner clocks.
     // Hidden chrome's brand surfaces only at the deep tier; a counterfeit reads
@@ -74,7 +77,7 @@ export function buildTieredRead(tier, reads, config, target, { scannerInt = 0, s
     const brands = recognizeBrands(
       {
         wornBrands: collectWornBrands({
-          items: cpr.getItems(reads.actor),
+          items: reads.items ?? cpr.getItems(reads.actor), // the read's own set
           visibility: reads.visibility?.value,
           hiddenItemIds,
         }),
@@ -144,8 +147,12 @@ export async function performQuickRead({ scanner, target, config = getEngineConf
   // The counter-scan: thresholds shift with the target's effective COOL.
   const sStats = effectiveStats(scanner);
   const thresholds = scanThresholds(reads.collected.socialStats.cool);
-  const roll = await new Roll("1d10").evaluate();
-  const total = roll.total + sStats.int + sStats.perception;
+  // RED's die (R1): a 10 explodes, a 1 fumbles (engine/perception.mjs redD10).
+  const first = await new Roll("1d10").evaluate();
+  const second = first.total === 10 || first.total === 1 ? await new Roll("1d10").evaluate() : null;
+  const die = redD10(first.total, second?.total ?? null);
+  const dieText = second ? `1d10(${first.total}${die.crit === "success" ? "+" : "−"}${second.total})` : `1d10(${first.total})`;
+  const total = die.total + sStats.int + sStats.perception;
   const tier = scanTier(total, thresholds);
 
   const read = buildTieredRead(tier, reads, config, target, {
@@ -155,7 +162,7 @@ export async function performQuickRead({ scanner, target, config = getEngineConf
   await postStyleRead({
     scanner, target,
     tier: tier === "failed" ? "none" : tier,
-    roll: { formula: `1d10(${roll.total}) + INT ${sStats.int} + PER ${sStats.perception}`, total },
+    roll: { formula: `${dieText} + INT ${sStats.int} + PER ${sStats.perception}`, total, crit: die.crit },
     read, whisper,
   });
 

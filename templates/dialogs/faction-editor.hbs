@@ -1,0 +1,93 @@
+{{!-- Faction editor (schema 3 custom content). Built-in factions save only what you change; homebrew saves whole. --}}
+<form class="ncsoa-fx" autocomplete="off">
+  {{#if isBuiltIn}}
+    <p class="ncsoa-fx-note"><i class="fas fa-circle-info"></i> A built-in faction. Only what you change is saved, so updates to the rest still reach your world. <em>Revert</em> on the Factions tab undoes your changes.</p>
+  {{/if}}
+
+  <div class="ncsoa-fx-row">
+    <label>Name</label>
+    <input type="text" name="label" value="{{label}}" placeholder="e.g. The Neon Saints" required />
+  </div>
+  <div class="ncsoa-fx-row">
+    <label>Reads as</label>
+    <select name="archetype">
+      {{#each archetypeGroups}}
+        <optgroup label="{{this.label}}">
+          {{#each this.options}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+        </optgroup>
+      {{/each}}
+    </select>
+  </div>
+  <div class="ncsoa-fx-row ncsoa-fx-top">
+    <label>Description</label>
+    <textarea name="description" rows="3" placeholder="Who they are and how they look on the street.">{{description}}</textarea>
+  </div>
+  <div class="ncsoa-fx-row">
+    <label>Street look <span class="ncsoa-fx-hint">what people know them by</span></label>
+    <input type="text" name="identifiers" value="{{identifiers}}" placeholder="e.g. gold puffy jackets, logo on a patch" />
+  </div>
+  <div class="ncsoa-fx-row">
+    <label>Hard to fake <span class="ncsoa-fx-hint">1 easy · 4 very hard</span></label>
+    <input type="number" name="disguiseDifficulty" min="1" max="5" step="1" value="{{disguiseDifficulty}}" />
+  </div>
+
+  <details class="ncsoa-fx-fold">
+    <summary><i class="fas fa-people-arrows"></i> Rivals and allies <span class="ncsoa-fx-count">{{rivalCount}} rival(s) · {{allyCount}} all(y/ies)</span></summary>
+    <p class="ncsoa-fx-hint">Rivals are set on both sides. Allies are this faction's own view.</p>
+    <input type="search" class="ncsoa-fx-search" placeholder="Filter factions…" />
+    <div class="ncsoa-fx-rel">
+      {{#each relations}}
+        <div class="ncsoa-fx-relrow" data-name="{{this.labelLower}}">
+          <span>{{this.label}}{{#if this.homebrew}} <i class="fas fa-flask" title="Homebrew"></i>{{/if}}</span>
+          <label class="rival"><input type="checkbox" name="rival:{{this.key}}" {{#if this.rival}}checked{{/if}} /> Rival</label>
+          <label class="ally"><input type="checkbox" name="ally:{{this.key}}" {{#if this.ally}}checked{{/if}} /> Ally</label>
+        </div>
+      {{/each}}
+    </div>
+  </details>
+
+  <details class="ncsoa-fx-fold">
+    <summary><i class="fas fa-shirt"></i> Their look <span class="ncsoa-fx-count">style leanings, colours, chrome</span></summary>
+    <p class="ncsoa-fx-hint">How much each CPR clothing style pulls someone toward reading as this faction (−0.25 to +0.25; 0 = no effect).</p>
+    <div class="ncsoa-fx-grid">
+      {{#each styles}}
+        <label>{{this.label}} <input type="number" name="style:{{this.key}}" min="-0.5" max="0.5" step="0.01" value="{{this.value}}" /></label>
+      {{/each}}
+    </div>
+    <div class="ncsoa-fx-row">
+      <label>Colours <span class="ncsoa-fx-hint">their signature colours</span></label>
+      <span class="ncsoa-fx-colors">
+        {{#each palette}}
+          <input type="checkbox" name="paletteOn:{{@index}}" {{#if this.on}}checked{{/if}} title="Use this colour" />
+          <input type="color" name="palette:{{@index}}" value="{{this.value}}" />
+        {{/each}}
+      </span>
+    </div>
+    <div class="ncsoa-fx-row">
+      <label>Chrome they show</label>
+      <select name="chromeOverride">
+        {{#each chromeOptions}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+      </select>
+    </div>
+    <div class="ncsoa-fx-row">
+      <label>Chrome weight <span class="ncsoa-fx-hint">−0.25 to +0.15</span></label>
+      <input type="number" name="chromeWeightMod" min="-0.5" max="0.5" step="0.05" value="{{chromeWeightMod}}" />
+    </div>
+  </details>
+
+  <details class="ncsoa-fx-fold">
+    <summary><i class="fas fa-coins"></i> Money and armour <span class="ncsoa-fx-count">what their kit costs</span></summary>
+    <div class="ncsoa-fx-row">
+      <label>Outfit spend: floor (eb)</label>
+      <input type="number" name="costFloor" min="0" step="50" value="{{costFloor}}" />
+    </div>
+    <div class="ncsoa-fx-row">
+      <label>Outfit spend: typical (eb)</label>
+      <input type="number" name="costSweet" min="0" step="50" value="{{costSweet}}" />
+    </div>
+    <div class="ncsoa-fx-row">
+      <label>Armour expected <span class="ncsoa-fx-hint">−10 to +15</span></label>
+      <input type="number" name="armorMod" min="-20" max="20" step="1" value="{{armorMod}}" />
+    </div>
+  </details>
+</form>

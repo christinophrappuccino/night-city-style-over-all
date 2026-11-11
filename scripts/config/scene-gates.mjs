@@ -5,6 +5,11 @@
  * StyleDataManager.getDefaultSceneGatesData(). Do not hand-edit — regenerate via
  * tools/extract-config.mjs if the reference macro changes.
  *
+ * HAND FIXES (2026-11-11, R0; re-apply if regenerated): "scavengers" → "scavvers" (the real faction key)
+ * and "wraiths" dropped (no faction entry; a 2020 gang). Undefined keys never match, so those rules were dead.
+ * 2045 PASS (2026-11-11): Lizzie's Bar (a 2077 Mox venue) removed; "Corpo Plaza Restaurant" (a 2077 place name)
+ * renamed to a generic executive restaurant (key kept: corpo_restaurant).
+ *
  * Top-level keys: 1.
  */
 
@@ -37,7 +42,7 @@ export const SCENE_GATES = {
           }
         },
         "corpo_restaurant": {
-          name: "Corpo Plaza Restaurant",
+          name: "Executive Restaurant",
           icon: "fa-utensils",
           description: "High-end executive dining. Formal only.",
           criteria: {
@@ -46,7 +51,7 @@ export const SCENE_GATES = {
             requiredStyles: ["highFashion", "businesswear"],
             bannedStyles: ["gangColors", "nomadLeathers", "bagLadyChic"],
             factionCheck: null,
-            hostileFactions: ["maelstrom", "scavengers", "wraiths"],
+            hostileFactions: ["maelstrom", "scavvers"],
             visibleChromePolicy: "banned",
             visibleWeaponsPolicy: "banned",
             concealedWeaponsPolicy: "tolerated",
@@ -98,7 +103,7 @@ export const SCENE_GATES = {
             requiredStyles: ["asiaPop"],
             bannedStyles: ["gangColors"],
             factionCheck: "tyger_claws",
-            hostileFactions: ["maelstrom", "sixth_street", "wraiths"],
+            hostileFactions: ["maelstrom", "sixth_street"],
             visibleChromePolicy: "tolerated",
             visibleWeaponsPolicy: "banned",
             concealedWeaponsPolicy: "tolerated",
@@ -112,32 +117,6 @@ export const SCENE_GATES = {
             minGrooming: null,
             minWS: null,
             notes: "Faction check active. Wrong affiliation = confrontation. Keep your composure."
-          }
-        },
-        "lizzie_bar": {
-          name: "Lizzie's Bar",
-          icon: "fa-heart",
-          description: "Mox territory. Safe space vibes.",
-          criteria: {
-            minStyleScore: null,
-            maxStyleScore: null,
-            requiredStyles: [],
-            bannedStyles: [],
-            factionCheck: null,
-            hostileFactions: ["tyger_claws", "scavengers"],
-            visibleChromePolicy: "tolerated",
-            visibleWeaponsPolicy: "banned",
-            concealedWeaponsPolicy: "tolerated",
-            minTier: null,
-            maxVisibleChrome: null,
-            minVisibleChrome: null,
-            dressCode: null,
-            minCool: null,
-            minRep: null,
-            maxRep: null,
-            minGrooming: null,
-            minWS: null,
-            notes: "Weapons at the door. Hostile factions get bounced."
           }
         }
       }

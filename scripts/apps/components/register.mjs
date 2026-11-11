@@ -15,6 +15,7 @@ import { breakdownView } from "./breakdown.mjs";
 import { metricMeta, glossary } from "../../engine/metrics.mjs";
 import { getTunables } from "../../config/tunables.mjs";
 import { getEngineConfig } from "../../services/engine-config.mjs";
+import { renderTpl, loadTpls } from "../../compat.mjs";
 
 const P = (name) => `modules/${MODULE_ID}/templates/partials/${name}.hbs`;
 
@@ -45,7 +46,7 @@ export const PARTIALS = {
  * @returns {Promise} resolves when every partial is compiled
  */
 export function registerChartPartials() {
-  return loadTemplates(PARTIALS);
+  return loadTpls(PARTIALS);
 }
 
 /**
@@ -54,7 +55,7 @@ export function registerChartPartials() {
  * instead; both read the same engine metric metadata.
  */
 export async function openGlossaryDialog() {
-  const content = await renderTemplate(PARTIALS["ncsoa-glossary"], {
+  const content = await renderTpl(PARTIALS["ncsoa-glossary"], {
     entries: glossary(getTunables(), getEngineConfig()),
   });
   new Dialog(
@@ -88,7 +89,7 @@ export function bindInfoAffordances(html, resolveResult) {
 
     const parts = [];
     if (meta) parts.push(`<p class="ncsoa-bd-blurb"><strong>${meta.label}</strong> — ${meta.definition}</p>`);
-    if (result) parts.push(await renderTemplate(PARTIALS["ncsoa-breakdown"], breakdownView(result)));
+    if (result) parts.push(await renderTpl(PARTIALS["ncsoa-breakdown"], breakdownView(result)));
     if (!parts.length) parts.push(`<p class="ncsoa-chart-empty">No definition registered for "${key}".</p>`);
 
     new Dialog(

@@ -31,23 +31,30 @@ import { matchSoftUniform } from "../engine/uniforms.mjs";
 import { getUniforms, uniformForGroup } from "./uniforms.mjs";
 import { collectWornBrands, recognizeBrands } from "../engine/recognition.mjs";
 import { getTunables } from "../config/tunables.mjs";
+import { actorKey } from "./scene-actors.mjs";
 
 /**
  * The observer dropdown's option list (grouped). Values are stable strings the
- * app can persist across renders: "street" | "faction:<key>" | "token:<actorId>".
+ * app can persist across renders: "street" | "faction:<key>" | "token:<actorKey>" (UUID; id for mocks).
  * @param {object} config engine config (factions)
  * @param {{actors?: object[], selfId?: string}} [ctx] scene actors for token observers
  */
 export function observerOptions(config, { actors = [], selfId = null } = {}) {
   const factions = config.factions?.FACTIONS ?? {};
+  const archetypes = config.factions?.FACTION_ARCHETYPES ?? {};
+  const family = (f) => {
+    const p = archetypes[f.archetype]?.parent;
+    return p ? p.charAt(0).toUpperCase() + p.slice(1) : "Other";
+  };
+  // R2: the people actually here come first, then factions grouped by family (Gang, Corpo, Lawman…), A–Z.
   return [
     { value: "street", label: "The street (generic observer)", group: "" },
-    ...Object.entries(factions).map(([k, f]) => ({
-      value: `faction:${k}`, label: f.label || k, group: "Factions",
-    })),
     ...actors
-      .filter((a) => a && a.id !== selfId)
-      .map((a) => ({ value: `token:${a.id}`, label: a.name, group: "On the scene" })),
+      .filter((a) => a && actorKey(a) !== selfId)
+      .map((a) => ({ value: `token:${actorKey(a)}`, label: a.name, group: "On the scene" })),
+    ...Object.entries(factions)
+      .map(([k, f]) => ({ value: `faction:${k}`, label: f.label || k, group: family(f) }))
+      .sort((a, b) => a.group.localeCompare(b.group) || a.label.localeCompare(b.label)),
   ];
 }
 
@@ -72,7 +79,7 @@ export function resolveObserver(selection, config, { actors = [] } = {}, tunable
   }
   if (sel.startsWith("token:")) {
     const id = sel.slice("token:".length);
-    const a = actors.find((x) => x?.id === id);
+    const a = actors.find((x) => x && actorKey(x) === id);
     if (a) {
       const s = effectiveStats(a);
       return {
@@ -110,7 +117,7 @@ export function applyObserverLens({ reads, observer, config, tunables = getTunab
   const brands = recognizeBrands(
     {
       wornBrands: collectWornBrands({
-        items: cpr.getItems(reads.actor),
+        items: reads.items ?? cpr.getItems(reads.actor), // the read's own set (Wardrobe staging)
         visibility: reads.visibility?.value,
         hiddenItemIds,
       }),

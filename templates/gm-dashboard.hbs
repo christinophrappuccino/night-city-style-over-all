@@ -3,6 +3,7 @@
   <header class="ncsoa-gm-header">
     <div class="ncsoa-gm-title"><i class="fas fa-chess-king"></i> GM DASHBOARD</div>
     <div class="ncsoa-gm-counts">{{counts.pcs}} PC · {{counts.npcs}} NPC on scene</div>
+    <button type="button" class="ncsoa-wb-refresh" data-action="help" title="What do these mean?"><i class="fas fa-circle-question"></i></button>
   </header>
 
   <nav class="ncsoa-sc-tabs">
@@ -18,26 +19,34 @@
   {{#if error}}<div class="ncsoa-sc-error"><i class="fas fa-triangle-exclamation"></i> Compute failed — see console.</div>{{/if}}
   {{#if empty}}<div class="ncsoa-wb-empty">No tokens on the scene.</div>{{/if}}
 
-  {{!-- ───── SCENE HEATMAP (§25.1, M9.2) ───── --}}
+  {{!-- ───── SCENE (R3): everyone's table answers, in RED's numbers ───── --}}
   {{#if isScene}}
-    <div class="ncsoa-wb-section-title">SCENE AT A GLANCE</div>
-    {{> ncsoa-heatmap heatmap}}
-  {{/if}}
-
-  {{!-- ───── READOUT / SCENE (shared table) ───── --}}
-  {{#if rows}}
-    <div class="ncsoa-gm-table">
-      <div class="ncsoa-gm-trow head"><span>Character</span><span>Style</span><span>Heat</span><span>Danger</span><span>Reads As</span></div>
-      {{#each rows}}
+    <div class="ncsoa-gm-gatehead">
+      {{#if sceneTags.district}}District: <strong>{{sceneTags.district}}</strong>{{/if}}
+      {{#if sceneTags.code}} · Security Code <strong>{{sceneTags.code.level}}</strong>{{#if sceneTags.code.responder}} ({{sceneTags.code.responder}}{{#if sceneTags.code.intensity}}, {{sceneTags.code.intensity}}{{/if}}){{/if}}{{/if}}
+      {{#if sceneTags.gate}} · Venue: <strong>{{sceneTags.gate}}</strong>{{/if}}
+      {{#if sceneTags.door}}<div class="ncsoa-gm-notes">{{sceneTags.door}}</div>{{/if}}
+      {{#if sceneTags.rules.length}}<ul class="ncsoa-gm-rules">{{#each sceneTags.rules}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+      {{#unless sceneTags.district}}{{#unless sceneTags.gate}}Tag this scene with a district or venue (scene config) to see who fits.{{/unless}}{{/unless}}
+    </div>
+    <div class="ncsoa-gm-table ncsoa-gm-people">
+      <div class="ncsoa-gm-trow head"><span>Character</span><span>Reads as</span><span>Fit</span><span>Spot DV</span><span>Threat</span><span>Heat</span></div>
+      {{#each people}}
         <div class="ncsoa-gm-trow">
-          <span class="tc-name"><img src="{{this.img}}" alt="" />{{this.name}}{{#unless this.isPC}} <span class="npc">NPC</span>{{/unless}}</span>
-          <span class="tc-style">{{this.style}} <span class="grade">{{this.grade}}</span></span>
-          <span class="tc-heat {{this.heat.cls}}">{{this.heat.value}}{{#if this.heat.manual}} <i class="fas fa-thumbtack manual" title="GM override — pinned, not computed (§14.3)"></i>{{/if}}</span>
-          <span class="tc-danger" style="--danger:{{this.danger.color}}">{{this.danger.value}}</span>
-          <span class="tc-arch">{{this.arch}}{{#if this.archManual}} <i class="fas fa-thumbtack manual" title="GM override — pinned, not computed (§14.3)"></i>{{/if}}</span>
+          <span class="tc-name"><img src="{{this.img}}" alt="" />{{this.name}}{{#unless this.isPC}} <span class="npc">NPC</span>{{/unless}}{{#if this.recognised}} <i class="fas fa-star" title="Known on sight (Reputation)"></i>{{/if}}</span>
+          <span class="tc-arch">{{this.arch}}{{#if this.archManual}} <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i>{{/if}}{{#if this.drip}} <small>{{this.drip}}</small>{{/if}}</span>
+          <span class="tc-fit {{this.fit.verdict}}" title="{{this.fit.why}}">{{#if this.fit}}{{this.fit.label}}{{else}}—{{/if}}</span>
+          <span class="tc-spot">{{this.spot}}{{#if this.conceal}} <i class="fas fa-gun {{this.conceal}}" title="Hidden weapon: {{this.conceal}}"></i>{{/if}}</span>
+          <span class="tc-threat {{this.threat.cls}}">{{this.threat.band}}{{#if this.threat.plus}} <small>+{{this.threat.plus}} Facedown</small>{{/if}}</span>
+          <span class="tc-heat {{this.heat.cls}}">{{this.heat.value}}{{#if this.heat.manual}} <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i>{{/if}}</span>
         </div>
       {{/each}}
     </div>
+
+    <details class="ncsoa-wd-fold" data-fold="glance">
+      <summary><i class="fas fa-table-cells"></i> At a glance <span class="meta">heat map</span></summary>
+      {{> ncsoa-heatmap heatmap}}
+    </details>
   {{/if}}
 
   {{!-- ───── SCENE GATE ───── --}}
@@ -85,15 +94,17 @@
           <div class="dname">{{this.name}}</div>
           <div class="dreads">reads as {{this.readsAs}}</div>
           <div class="dconf">{{#if this.gearDisguise}}<i class="fas fa-mask" title="Gear disguise active (sc.faction / sc.disguise.dc modifiers applied)"></i>{{/if}}{{#with this.uniform}} <i class="fas fa-user-tie" title="Wearing {{this.name}} — {{this.grade}} uniform match (+{{this.bonus}})"></i>{{/with}}</div>
-          <div class="ddc">DC {{this.dc}}</div>
-          <div class="dverdict">{{#if this.detected}}<i class="fas fa-eye"></i> BLOWN{{#unless this.forced}} (+{{this.margin}}){{/unless}}{{else}}<i class="fas fa-user-secret"></i> HOLDS{{#unless this.forced}} ({{this.margin}}){{/unless}}{{/if}}{{#if this.forced}} <i class="fas fa-thumbtack manual" title="GM override — the verdict is pinned (§14.3)"></i>{{/if}}{{#if this.familiar}} <span class="fam">familiar</span>{{/if}}</div>
+          <div class="ddc" title="Acting (COOL + Acting{{#if this.roll.complement}} + full set{{/if}}) + 1d10 sets the DV; they roll Human Perception ({{this.roll.identity}}) or Perception ({{this.roll.costume}}) + 1d10">Acting {{this.roll.total}}+1d10</div>
+          <div class="dverdict">{{#if this.detected}}<i class="fas fa-eye"></i> BLOWN{{#unless this.forced}} (+{{this.margin}}){{/unless}}{{else}}<i class="fas fa-user-secret"></i> HOLDS{{#unless this.forced}} ({{this.margin}}){{/unless}}{{/if}}{{#if this.forced}} <i class="fas fa-thumbtack manual" title="GM override — the verdict is pinned"></i>{{/if}}{{#if this.familiar}} <span class="fam">familiar</span>{{/if}}</div>
         </div>
       {{/each}}
     </div>
   {{/if}}
 
-  {{!-- ───── GM OVERRIDES (§14.3, M9.3c) ───── --}}
-  {{#if isOverrides}}
+  {{!-- ───── PINS (GM overrides), folded into Scene ───── --}}
+  {{#if isScene}}
+    <details class="ncsoa-wd-fold" data-fold="pins">
+    <summary><i class="fas fa-thumbtack"></i> Pins <span class="meta">fix a read by hand</span></summary>
     <div class="ncsoa-gm-gatehead">Pin a read on an actor <strong>regardless of gear</strong> — narrative control. Pinned values wear a <i class="fas fa-thumbtack manual"></i> everywhere they surface; clear a control to hand the read back to the engine.</div>
     <div class="ncsoa-gm-ovlist">
       {{#each overrides.rows}}
@@ -135,16 +146,14 @@
         </div>
       {{/each}}
     </div>
+    </details>
   {{/if}}
 
-  {{!-- ───── HELP (§19.2 glossary, M9.3c) ───── --}}
-  {{#if isHelp}}
-    <div class="ncsoa-wb-section-title">EVERY METRIC, IN PLAIN WORDS <span class="ncsoa-wb-section-meta">thresholds read live from your dials</span></div>
-    {{> ncsoa-glossary glossary}}
-  {{/if}}
 
-  {{!-- ───── FACTION TENSIONS ───── --}}
-  {{#if isTension}}
+  {{!-- ───── FACTION TENSIONS, folded into Scene (setting) ───── --}}
+  {{#if tension}}
+    <details class="ncsoa-wd-fold" data-fold="tension">
+    <summary><i class="fas fa-bolt"></i> Faction tension <span class="meta">rivals on the scene</span></summary>
     <div class="ncsoa-gm-controls">
       <label>District</label>
       <select data-control="district">
@@ -173,6 +182,7 @@
         </div>
       {{/each}}
     {{/if}}
+    </details>
   {{/if}}
 
   </div>

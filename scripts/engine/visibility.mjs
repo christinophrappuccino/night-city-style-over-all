@@ -46,6 +46,7 @@ import { getStyleData } from "../data/flags.mjs";
 import { scSourcesFromAe, styleDataFromChanges } from "../data/sc-keys.mjs";
 import { COVERAGE } from "../constants.mjs";
 import { result, component } from "./explain.mjs";
+import { withSlotDefaults } from "./slot-defaults.mjs";
 
 /** Equip states that participate in the worn stack (matches cascade.mjs). */
 const ACTIVE_EQUIP_STATES = new Set([cpr.EQUIP.EQUIPPED, "installed"]);
@@ -92,7 +93,11 @@ export function resolveVisibility({ items = [] } = {}, slotTunables = {}) {
   const entries = [];
   for (const item of items) {
     if (!ACTIVE_EQUIP_STATES.has(cpr.getEquipState(item))) continue;
-    const sd = slotData(item);
+    // R3 / plan §12: plain CPR clothing gets slot defaults (authored styleData wins field by field).
+    const isClothing = item.type === cpr.ITEM_TYPE.CLOTHING;
+    const sd = isClothing
+      ? withSlotDefaults(slotData(item), { name: item.name, cprType: cpr.getClothingSlot(item) }, T)
+      : slotData(item);
     const ownRegions = Array.isArray(sd.regions) && sd.regions.length
       ? sd.regions
       : (sd.region ? [sd.region] : []);
@@ -101,7 +106,8 @@ export function resolveVisibility({ items = [] } = {}, slotTunables = {}) {
     const coverage = sd.coverage ?? "none";
     const eff = effectiveCoverage(coverage, wearMode, T);
     entries.push({
-      id: item.id, name: item.name,
+      id: item.id, name: item.name, img: item.img ?? null,
+      scSlot: sd.scSlot ?? null, defaulted: sd._defaulted ?? [],
       regions, occludes: ownRegions, // an anchored pin never hides its anchor
       layer: Number.isFinite(sd.layer) ? sd.layer : 0,
       wearMode, coverage, effectiveCoverage: eff,

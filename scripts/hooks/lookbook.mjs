@@ -11,10 +11,10 @@
  */
 
 import { performQuickRead } from "../services/quick-read.mjs";
+import { onChatMessageRender } from "../compat.mjs";
 
 export function registerLookbookChat() {
-  Hooks.on("renderChatMessage", (message, html) => {
-    const $html = html instanceof jQuery ? html : $(html);
+  onChatMessageRender((message, $html) => {
     const btn = $html.find("[data-action='ncsoa-quick-read']");
     if (!btn.length) return;
     btn.on("click", async (e) => {

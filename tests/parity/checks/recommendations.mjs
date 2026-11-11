@@ -8,8 +8,8 @@
  * Dormant until the re-run lands fix.outputs.budgetPlan + fix.inputs.budgetMeta.
  */
 
-import DISTRICTS from "../../../scripts/config/districts.mjs";
-import FACTIONS from "../../../scripts/config/factions.mjs";
+import DISTRICTS from "../../fixtures/legacy-seeds/districts.mjs";
+import FACTIONS from "../../fixtures/legacy-seeds/factions.mjs";
 import { optimizeBudget } from "../../../scripts/engine/recommendations.mjs";
 
 export default function recommendationChecks(fix) {

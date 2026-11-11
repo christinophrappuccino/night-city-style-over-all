@@ -29,7 +29,21 @@ import { StyleCheckerApp } from "./apps/style-checker-app.mjs";
 import { GMDashboardApp } from "./apps/gm-dashboard-app.mjs";
 import { ShopApp } from "./apps/shop-app.mjs";
 import { GMConfigApp } from "./apps/gm-config-app.mjs";
-import { API_HOOKS } from "./api-hooks.mjs";
+import { API_HOOKS, fireApiHook } from "./api-hooks.mjs";
+import { getStyleSummary } from "./services/style-summary.mjs";
+import { computeFit, computeDisguiseRoll } from "./services/red-context.mjs";
+import { sceneActors } from "./services/scene-actors.mjs";
+import { observerOptions } from "./services/observers.mjs";
+import { metricScale } from "./engine/metrics.mjs";
+
+/** R2 theme hook: skins restyle the module's windows with `:root[data-ncsoa-theme="<name>"] .ncsoa { --ncsoa-*: … }`. */
+function setTheme(theme) {
+  const root = globalThis.document?.documentElement;
+  if (!root) return;
+  if (theme) root.dataset.ncsoaTheme = String(theme);
+  else delete root.dataset.ncsoaTheme;
+  fireApiHook(API_HOOKS.THEME_CHANGED, { theme: theme ?? null });
+}
 
 /** Build the api object attached at init. */
 export function buildApi() {
@@ -43,6 +57,22 @@ export function buildApi() {
     previewItemCascade,
     /** Actor-wide sc-key + styleData modifiers, dual-read (D4/M5). */
     collectScMods,
+
+    // ── R2: the summary other modules display (~1 KB, cached per actor revision) ──
+    /** opts: { observer: "street"|"faction:<key>"|"token:<actorKey>", district, gate, disguiseAs, view } */
+    getStyleSummary,
+    /** R1 context readouts: fits/even/stands out, and passing as a faction (Acting roll). */
+    computeFit,
+    computeDisguiseRoll,
+    /** The people on the current scene (people only, no hidden tokens). opts: { self, includeHidden } */
+    sceneActors,
+    /** The observer picker's options (street, on-scene people, factions grouped by family). */
+    observerOptions: (actor = null) => observerOptions(getEngineConfig(), { actors: sceneActors(actor ? { self: actor } : {}), selfId: actor?.uuid ?? actor?.id ?? null }),
+    /** A metric's live bands ([{label, min}]), so a skin colours by band, not by our palette. */
+    metricBands: (key) => metricScale(key, getTunables(), getEngineConfig()),
+    /** Theme hook: sets :root[data-ncsoa-theme]; null clears it. */
+    setTheme,
+    getTheme: () => globalThis.document?.documentElement?.dataset?.ncsoaTheme ?? null,
 
     // ── quick reads (§16.2/§16.3) ────────────────────────────────────────────
     /** Roll a live read of `target` by `scanner` and post the whispered card. */
@@ -79,8 +109,17 @@ export function buildApi() {
     migration: { migrateScItems, resolveScopeItems, classifyScItem },
 
     // ── app openers ──────────────────────────────────────────────────────────
-    openStyleChecker: (actor, tab) => StyleCheckerApp.openForActor(actor, tab),
-    openWardrobe: (actor) => WardrobeApp.openForActor(actor),
+    /** Opens or focuses. Second arg: a tab id, or { tab, observer }. */
+    openStyleChecker: (actor, opts) => {
+      // R3: the Wardrobe replaces the Style Checker unless the GM brought the classic one back.
+      let classic = false;
+      try { classic = game.settings.get("night-city-style-over-all", "classicStyleChecker"); } catch { classic = false; }
+      if (classic) return StyleCheckerApp.openForActor(actor, opts);
+      const o = typeof opts === "string" ? {} : (opts ?? {});
+      return WardrobeApp.openForActor(actor, { observer: o.observer ?? null, fold: "full" });
+    },
+    /** Opens or focuses. opts: { observer, slot } — observer turns on the "as they see it" lens. */
+    openWardrobe: (actor, opts) => WardrobeApp.openForActor(actor, opts),
     openGMDashboard: (tab) => GMDashboardApp.open(tab),
     openShops: () => ShopApp.open(),
     openConfig: () => new GMConfigApp().render(true),

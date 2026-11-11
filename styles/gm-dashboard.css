@@ -6,20 +6,20 @@
 
 .ncsoa-gm {
   --gm-accent: #ff6b00;
-  --gm-edge: rgba(255, 107, 0, 0.3);
+  --gm-edge: color-mix(in srgb, var(--ncsoa-orange) 30%, transparent);
 }
 .ncsoa-gm .window-content {
   background-color: var(--ncsoa-bg);
   /* GM scanlines run orange — same grit, the tool's own hue */
   background-image:
-    repeating-linear-gradient(0deg, rgba(255, 107, 0, 0.025) 0px, transparent 1px, transparent 2px, rgba(255, 107, 0, 0.025) 3px),
-    repeating-linear-gradient(90deg, rgba(255, 107, 0, 0.018) 0px, transparent 1px, transparent 2px, rgba(255, 107, 0, 0.018) 3px);
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--ncsoa-orange) 2.5%, transparent) 0px, transparent 1px, transparent 2px, color-mix(in srgb, var(--ncsoa-orange) 2.5%, transparent) 3px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--ncsoa-orange) 1.8%, transparent) 0px, transparent 1px, transparent 2px, color-mix(in srgb, var(--ncsoa-orange) 1.8%, transparent) 3px);
   color: var(--ncsoa-text);
   padding: 0;
 }
 /* GM tool = orange window chrome (same cue as its tabs) */
 .ncsoa-gm .window-header {
-  background: linear-gradient(to bottom, rgba(255, 107, 0, 0.10), rgba(255, 107, 0, 0.02));
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--ncsoa-orange) 10%, transparent), color-mix(in srgb, var(--ncsoa-orange) 2%, transparent));
   border-bottom-color: var(--gm-edge);
 }
 .ncsoa-gm .window-header a:hover { color: var(--gm-accent); text-shadow: 0 0 6px var(--gm-edge); }
@@ -27,20 +27,20 @@
 
 /* Header */
 .ncsoa-gm-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--gm-edge); }
-.ncsoa-gm-title { font-family: var(--ncsoa-font-display); text-transform: uppercase; font-weight: 800; letter-spacing: 2px; color: var(--gm-accent); text-shadow: 0 0 10px rgba(255, 107, 0, 0.45); }
-.ncsoa-gm .window-header .window-title { text-shadow: 0 0 8px rgba(255, 107, 0, 0.35); }
+.ncsoa-gm-title { font-family: var(--ncsoa-font-display); text-transform: uppercase; font-weight: 800; letter-spacing: 2px; color: var(--gm-accent); text-shadow: 0 0 10px color-mix(in srgb, var(--ncsoa-orange) 45%, transparent); }
+.ncsoa-gm .window-header .window-title { text-shadow: 0 0 8px color-mix(in srgb, var(--ncsoa-orange) 35%, transparent); }
 .ncsoa-gm-counts { font-size: 0.82em; color: var(--ncsoa-muted); }
 
 /* GM-accent tabs (override the cyan player tabs) */
 .ncsoa-gm .ncsoa-sc-tabs { border-bottom-color: var(--gm-edge); }
-.ncsoa-gm .ncsoa-sc-tab:hover { color: var(--gm-accent); background: rgba(255, 107, 0, 0.08); }
-.ncsoa-gm .ncsoa-sc-tab.active { color: var(--gm-accent); border-bottom-color: var(--gm-accent); text-shadow: 0 0 8px rgba(255, 107, 0, 0.5); }
+.ncsoa-gm .ncsoa-sc-tab:hover { color: var(--gm-accent); background: color-mix(in srgb, var(--ncsoa-orange) 8%, transparent); }
+.ncsoa-gm .ncsoa-sc-tab.active { color: var(--gm-accent); border-bottom-color: var(--gm-accent); text-shadow: 0 0 8px color-mix(in srgb, var(--ncsoa-orange) 50%, transparent); }
 
 /* Readout / scene table */
 .ncsoa-gm-table { display: flex; flex-direction: column; gap: 2px; }
 .ncsoa-gm-trow { display: grid; grid-template-columns: 1.6fr 0.8fr 0.5fr 0.6fr 1.2fr; align-items: center; gap: 8px; padding: 5px 8px; border-radius: var(--ncsoa-r-btn); font-size: 0.85em; transition: background var(--ncsoa-fast); }
 .ncsoa-gm-trow:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
-.ncsoa-gm-trow:not(.head):hover { background: rgba(255, 107, 0, 0.07); }
+.ncsoa-gm-trow:not(.head):hover { background: color-mix(in srgb, var(--ncsoa-orange) 7%, transparent); }
 .ncsoa-gm-trow.head { font-family: var(--ncsoa-font-display); color: var(--ncsoa-muted); font-size: 0.7em; letter-spacing: 1.5px; text-transform: uppercase; border-bottom: 1px solid var(--gm-edge); }
 .ncsoa-gm-trow .tc-name { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ncsoa-gm-trow .tc-name img { width: 24px; height: 24px; border-radius: 3px; object-fit: cover; }
@@ -63,7 +63,7 @@
 .ncsoa-gm-controls input { width: 64px; }
 .ncsoa-gm-rungate {
   margin-left: auto;
-  background: rgba(0, 217, 255, 0.14); color: var(--ncsoa-cyan);
+  background: color-mix(in srgb, var(--ncsoa-cyan) 14%, transparent); color: var(--ncsoa-cyan);
   border: 1px solid var(--ncsoa-cyan); border-radius: var(--ncsoa-r-btn);
   padding: 4px 12px; cursor: pointer; font-size: 0.86em; white-space: nowrap;
 }
@@ -89,7 +89,7 @@
 /* Disguise results */
 .ncsoa-gm-dislist { display: flex; flex-direction: column; gap: 5px; }
 .ncsoa-gm-disrow { display: grid; grid-template-columns: 72px 1.2fr 1.1fr 0.5fr 0.55fr 1.25fr; align-items: center; gap: 8px; padding: 6px 10px; border-radius: var(--ncsoa-r-card); background: var(--ncsoa-panel); border-left: 3px solid var(--ncsoa-green); font-size: 0.85em; animation: ncsoa-slide-in 0.3s ease; }
-.ncsoa-gm-disrow.blown { --ncsoa-pulse-color: rgba(220, 53, 69, 0.4); animation: ncsoa-slide-in 0.3s ease, ncsoa-box-pulse 2.5s ease-in-out infinite; }
+.ncsoa-gm-disrow.blown { --ncsoa-pulse-color: color-mix(in srgb, var(--ncsoa-red) 40%, transparent); animation: ncsoa-slide-in 0.3s ease, ncsoa-box-pulse 2.5s ease-in-out infinite; }
 /* M9.2 — the disguise ring column (§25.1 ring partial) */
 .ncsoa-gm-disrow .dring figure.ncsoa-ring { gap: 0; }
 .ncsoa-gm-disrow .dring .ncsoa-ring-verdict { font-size: 0.62em; }
@@ -137,3 +137,17 @@
 .ncsoa-gm-ovrow label { display: flex; flex-direction: column; gap: 2px; font-size: 0.74em; color: var(--ncsoa-muted); letter-spacing: 0.5px; text-transform: uppercase; }
 .ncsoa-gm-ovrow label select, .ncsoa-gm-ovrow label input { font-size: 1.05em; text-transform: none; letter-spacing: 0; }
 .ncsoa-gm-ovrow input[data-override='heat-value'] { width: 64px; }
+
+/* R3 — Scene tab: everyone's table answers in RED's numbers (tokens only, themeable) */
+.ncsoa-gm-people .ncsoa-gm-trow { grid-template-columns: 1.6fr 1.4fr 0.9fr 0.6fr 1fr 0.5fr; }
+.ncsoa-gm-people small { color: var(--ncsoa-muted); font-size: 0.78em; }
+.ncsoa-gm-people .tc-fit.fits { color: var(--ncsoa-green); }
+.ncsoa-gm-people .tc-fit.out { color: var(--ncsoa-red); }
+.ncsoa-gm-people .tc-threat { text-transform: capitalize; }
+.ncsoa-gm-people .tc-threat.high { color: var(--ncsoa-heat-hot); }
+.ncsoa-gm-people .tc-threat.extreme { color: var(--ncsoa-red); }
+.ncsoa-gm-people .tc-spot i.prints, .ncsoa-gm-people .tc-spot i.exposed { color: var(--ncsoa-red); }
+.ncsoa-gm-people .tc-spot i.hidden { color: var(--ncsoa-muted); }
+.ncsoa-gm-people .tc-name i.fa-star { color: var(--ncsoa-yellow); font-size: 0.8em; }
+.ncsoa-gm .ncsoa-wd-fold { margin-top: 6px; }
+.ncsoa-gm-header .ncsoa-wb-refresh { margin-left: auto; }

@@ -1,0 +1,89 @@
+/**
+ * services/red-context.mjs — the R1 readouts that need a context: where you are, which door, who's looking.
+ *
+ * `computeActorReads` already carries the context-free ones (reads.red: spot DV, threat, recognised, drip class,
+ * concealment). This adds:
+ *   computeFit(reads, ctx)          — fits / even / stands out for a district, a venue (scene gate) and an observer
+ *   computeDisguiseRoll(reads, ctx) — passing as a faction: the Acting roll, its complement, what the observer rolls
+ * The math is pure (engine/red-reads.mjs); this file only gathers inputs from config, settings and actors.
+ */
+
+import { MODULE_ID, SETTINGS } from "../constants.mjs";
+import { districtFactionDanger, districtStyleFit } from "../engine/districts.mjs";
+import { evaluateGate } from "../engine/scene-gate.mjs";
+import { fitVerdict, observerStance, disguiseRoll, STANDS_OUT_MODES } from "../engine/red-reads.mjs";
+import { matchSoftUniform } from "../engine/uniforms.mjs";
+import { effectiveStats } from "../engine/collect.mjs";
+import { getTunables } from "../config/tunables.mjs";
+import { getEngineConfig } from "./engine-config.mjs";
+import { getUniforms, uniformForGroup } from "./uniforms.mjs";
+import { tokenDataFromReads } from "./style-reads.mjs";
+
+/** The GM's "when a look stands out" setting (default: the GM's call). */
+export function standsOutMode() {
+  try {
+    return globalThis.game?.settings?.get(MODULE_ID, SETTINGS.STANDS_OUT_MODE) ?? STANDS_OUT_MODES.GM;
+  } catch {
+    return STANDS_OUT_MODES.GM;
+  }
+}
+
+/**
+ * Fit for one moment.
+ * @param {object} reads  computeActorReads output (observed view is the honest one for a door)
+ * @param {object} [ctx]
+ * @param {string} [ctx.districtKey]
+ * @param {string} [ctx.gateKey]      a scene gate (venue) key
+ * @param {{kind, factionKey?, label}} [ctx.observer]  resolveObserver output
+ */
+export function computeFit(reads, { districtKey = null, gateKey = null, gateResult = null, observer = null, config = getEngineConfig(), mode = standsOutMode(), tunables = getTunables() } = {}) {
+  const factions = config.factions?.FACTIONS ?? {};
+  const top = reads.archetypes?.[0];
+  let district = null;
+  const d = districtKey ? config.districts?.[districtKey] : null;
+  if (d) {
+    const danger = districtFactionDanger({
+      playerArchetypeKey: top?.key, district: d, factions,
+      roleData: reads.collected?.roleData, roleProfiles: config.factions?.ROLE_PROFILES, tunables,
+    });
+    district = { name: d.name ?? districtKey, level: danger.level, styleScore: districtStyleFit(reads.collected?.styles ?? {}, d).currentScore };
+  }
+  let gate = null;
+  const g = gateKey ? config.sceneGates?.gates?.[gateKey] : null;
+  if (g && gateResult) {
+    gate = { name: g.name ?? gateKey, status: gateResult.status, issues: gateResult.issues };
+  } else if (g) {
+    const verdict = evaluateGate({ tokenData: tokenDataFromReads(reads.actor, reads), criteria: g.criteria ?? {}, factions, tunables });
+    gate = { name: g.name ?? gateKey, status: verdict.status, issues: verdict.issues };
+  }
+  let obs = null;
+  if (observer?.factionKey) {
+    obs = { label: observer.label, stance: observerStance({ readArchetypeKey: top?.key, observerFactionKey: observer.factionKey, factions }) };
+  }
+  return fitVerdict({ district, gate, observer: obs }, mode, tunables);
+}
+
+/**
+ * Passing as a faction: the Acting roll and what the observer rolls against it.
+ * @param {object} reads  computeActorReads output (the outfit being worn or staged)
+ * @param {object} ctx
+ * @param {string} ctx.factionKey      who they're passing as
+ * @param {object} [ctx.observerActor] a specific observer; else the generic street observer
+ */
+export function computeDisguiseRoll(reads, { factionKey, observerActor = null, config = getEngineConfig(), tunables = getTunables() } = {}) {
+  const faction = config.factions?.FACTIONS?.[factionKey];
+  const uniform = factionKey ? uniformForGroup(getUniforms(), factionKey) : null;
+  const match = uniform?.soft
+    ? matchSoftUniform({ collected: reads.collected, cyberwareData: reads.cyberwareData, scMods: reads.scMods, signature: uniform.soft })
+    : null;
+  const G = tunables.observer.generic;
+  const o = observerActor ? effectiveStats(observerActor) : null;
+  return disguiseRoll({
+    actor: reads.collected?.effectiveStats ?? {},
+    observer: o
+      ? { int: o.int, perception: o.perception, emp: o.emp, humanPerception: o.humanPerception }
+      : { int: G.int, perception: G.perception, emp: G.int, humanPerception: G.perception },
+    uniformGrade: match?.grade ?? null,
+    asLabel: faction?.label ?? factionKey,
+  }, tunables);
+}

@@ -24,6 +24,7 @@ import { addEventPost, eventPostFromTemplate } from "../services/garden.mjs";
 import { humanize } from "../config/style-tab-schema.mjs";
 import { NCSOA_DIALOG } from "./components/register.mjs";
 import { getEngineConfig } from "../services/engine-config.mjs";
+import { textEditor } from "../compat.mjs";
 
 /** Brand-tier display rank — haute couture leads the catwalk. */
 const TIER_RANK = { hauteCouture: 0, luxury: 1, premium: 2, massMarket: 3, street: 4 };
@@ -259,7 +260,7 @@ export class ShopApp extends Application {
   /** GM drags an item from the sidebar/compendium onto the window → manual stock. */
   async _onDrop(event) {
     if (!game.user?.isGM) return;
-    const data = TextEditor.getDragEventData(event);
+    const data = textEditor().getDragEventData(event);
     if (data?.type !== "Item" || !data.uuid) return;
     const shop = getShops().find((s) => s.id === this.shopId);
     if (!shop) { ui.notifications?.warn("Create a shop first."); return; }

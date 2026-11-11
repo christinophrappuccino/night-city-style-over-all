@@ -73,6 +73,32 @@ export const DataStore = {
       type: Boolean,
       default: true,
     });
+    game.settings.register(MODULE_ID, SETTINGS.STANDS_OUT_MODE, {
+      name: "NCSOA.Settings.StandsOut.Name",
+      hint: "NCSOA.Settings.StandsOut.Hint",
+      scope: "world",
+      config: true,
+      type: String,
+      choices: {
+        gm: "NCSOA.Settings.StandsOut.GM",
+        penalty: "NCSOA.Settings.StandsOut.Penalty",
+        dvStep: "NCSOA.Settings.StandsOut.DvStep",
+      },
+      default: "gm",
+    });
+    // R3: the parked extras. Off by default except tension; flip on to bring them back.
+    for (const [key, def, req] of [
+      [SETTINGS.CLASSIC_STYLE_CHECKER, false, true],
+      [SETTINGS.SHOPS_ENABLED, false, true],
+      [SETTINGS.TENSION_ENABLED, true, false],
+      [SETTINGS.GARMENT_ICONS, true, false],
+    ]) {
+      const n = { classicStyleChecker: "ClassicStyleChecker", shopsEnabled: "Shops", tensionEnabled: "Tension", garmentIcons: "GarmentIcons" }[key];
+      game.settings.register(MODULE_ID, key, {
+        name: `NCSOA.Settings.${n}.Name`, hint: `NCSOA.Settings.${n}.Hint`,
+        scope: "world", config: true, type: Boolean, default: def, requiresReload: req,
+      });
+    }
     game.settings.register(MODULE_ID, SETTINGS.CONDITION_DYNAMICS, {
       name: "NCSOA.Settings.ConditionDynamics.Name",
       hint: "NCSOA.Settings.ConditionDynamics.Hint",

@@ -18,6 +18,7 @@ import { confidence as disguiseConfidence, dc as disguiseDC, disguiseDetection, 
 import { matchSoftUniform } from "../engine/uniforms.mjs";
 import { getUniforms, uniformForGroup } from "../services/uniforms.mjs";
 import { computeSceneTokens } from "../services/style-reads.mjs";
+import { sceneActors, resolveActorKey } from "../services/scene-actors.mjs";
 import { getEngineConfig } from "../services/engine-config.mjs";
 import { activeSceneStyle } from "../data/flags.mjs";
 import { postGateVerdict } from "../services/chat-cards.mjs";
@@ -29,16 +30,20 @@ import { getTunables } from "../config/tunables.mjs";
 import { getOverrides, setOverrides } from "../data/flags.mjs";
 import { glossary } from "../engine/metrics.mjs";
 import { humanize } from "../config/style-tab-schema.mjs";
+import { computeFit, computeDisguiseRoll } from "../services/red-context.mjs";
+import { sceneContext } from "../engine/summary.mjs";
+import { openGlossaryDialog } from "./components/register.mjs";
+import { bindFolds } from "./components/folds.mjs";
 
+// R3: seven tabs became three. Pins (overrides) and faction tension fold into Scene; Help is the header "?".
 const TABS = [
-  { id: "readout", label: "Party", icon: "fa-th-list" },
-  { id: "scene", label: "All Scene", icon: "fa-street-view" },
-  { id: "gate", label: "Scene Gate", icon: "fa-door-open" },
+  { id: "scene", label: "Scene", icon: "fa-street-view" },
+  { id: "gate", label: "Door", icon: "fa-door-open" },
   { id: "disguise", label: "Disguise", icon: "fa-mask" },
-  { id: "tension", label: "Tensions", icon: "fa-bolt" },
-  { id: "overrides", label: "Overrides", icon: "fa-thumbtack" },
-  { id: "help", label: "Help", icon: "fa-circle-question" },
 ];
+/** Old tab ids (API callers, saved state) → the tab that holds them now. */
+const TAB_ALIAS = { readout: "scene", overrides: "scene", tension: "scene", help: "scene" };
+const THREAT_CLASS = { low: "low", moderate: "moderate", high: "high", extreme: "extreme" };
 
 const HEAT_CLASS = { COLD: "cold", WARM: "warm", HOT: "hot", BLAZING: "blazing" };
 const DEFAULT_PERCEPTION = 12;
@@ -46,7 +51,7 @@ const DEFAULT_PERCEPTION = 12;
 export class GMDashboardApp extends Application {
   constructor(options = {}) {
     super(options);
-    this.currentTab = options.tab || "readout";
+    this.currentTab = TAB_ALIAS[options.tab] ?? options.tab ?? "scene";
     this.gateKey = null;
     this.disguiseFaction = null;
     this.perception = DEFAULT_PERCEPTION;
@@ -60,6 +65,7 @@ export class GMDashboardApp extends Application {
       template: `modules/${MODULE_ID}/templates/gm-dashboard.hbs`,
       width: 820,
       height: 880,
+      scrollY: [".ncsoa-sc-content", ".window-content"], // R3: live refresh keeps your place
       resizable: true,
       title: "Style Checker — GM Dashboard",
     });
@@ -73,18 +79,16 @@ export class GMDashboardApp extends Application {
 
   static open(tab) {
     const app = (this._instance ??= new GMDashboardApp());
-    if (tab) app.currentTab = tab;
+    if (tab === "help") openGlossaryDialog();
+    if (tab) app.currentTab = TAB_ALIAS[tab] ?? tab;
     app.render(true);
     if (app.rendered) app.bringToTop();
     return app;
   }
 
-  /** Unique actors behind the placed tokens. */
+  /** The people on the scene (services/scene-actors.mjs: people only, no hidden tokens, unlinked tokens apart). */
   _sceneActors() {
-    const placed = canvas?.tokens?.placeables ?? [];
-    const seen = new Map();
-    for (const t of placed) if (t.actor && !seen.has(t.actor.id)) seen.set(t.actor.id, t.actor);
-    return [...seen.values()];
+    return sceneActors();
   }
 
   getData() {
@@ -93,26 +97,39 @@ export class GMDashboardApp extends Application {
 
     try {
       const config = getEngineConfig();
-      const tokens = computeSceneTokens(this._sceneActors(), config);
-      const pcs = tokens.filter((t) => t.isPC);
-      const npcs = tokens.filter((t) => !t.isPC);
-      base.counts = { pcs: pcs.length, npcs: npcs.length, total: tokens.length };
+      const actors = this._sceneActors();
+      const pcCount = actors.filter((a) => a.hasPlayerOwner).length;
+      base.counts = { pcs: pcCount, npcs: actors.length - pcCount, total: actors.length };
 
-      // Help works with an empty scene; everything else needs tokens.
-      if (this.currentTab === "help") {
-        return { ...base, isHelp: true, glossary: { entries: glossary(getTunables(), config) } };
-      }
-      if (tokens.length === 0) return { ...base, empty: true };
+      if (!TABS.some((t) => t.id === this.currentTab)) this.currentTab = "scene";
+      if (actors.length === 0) return { ...base, empty: true };
+
+      const tokens = computeSceneTokens(actors, config);
+      const pcs = tokens.filter((t) => t.isPC);
 
       switch (this.currentTab) {
-        case "overrides": return { ...base, isOverrides: true, overrides: this._overridesData(tokens, config) };
-        // §25.1 heatmap (M9.2): characters × metrics, color-coded with the
-        // number always inside the cell — the crowded-scene view at one look.
-        case "scene": return { ...base, isScene: true, heatmap: heatmapView(tokens), rows: tokens.map((t) => this._row(t)) };
+        case "scene": {
+          let tags = {};
+          try { tags = activeSceneStyle(); } catch { tags = {}; }
+          const gate = tags.gate ? config.sceneGates?.gates?.[tags.gate] : null;
+          return {
+            ...base, isScene: true,
+            sceneTags: (() => {
+              const c = sceneContext({ districtKey: tags.district ?? null, gateKey: tags.gate ?? null }, config);
+              return {
+                district: c.districtName, gate: c.gateName,
+                code: c.securityCode, rules: c.streetRules, door: c.venueNotes,
+              };
+            })(),
+            people: tokens.map((t) => this._sceneRow(t, tags, gate, config)),
+            heatmap: heatmapView(tokens),
+            overrides: this._overridesData(tokens, config),
+            tension: this._tensionOn() ? this._tensionData(tokens, config) : null,
+          };
+        }
         case "gate": return { ...base, isGate: true, gate: this._gateData(tokens, config) };
         case "disguise": return { ...base, isDisguise: true, disguise: this._disguiseData(pcs, config) };
-        case "tension": return { ...base, isTension: true, tension: this._tensionData(tokens, config) };
-        default: return { ...base, isReadout: true, rows: pcs.map((t) => this._row(t)) };
+        default: return { ...base, empty: true };
       }
     } catch (e) {
       console.error("Night City: Style Over All | GM Dashboard compute failed:", e);
@@ -121,6 +138,30 @@ export class GMDashboardApp extends Application {
   }
 
   // ── shapers ────────────────────────────────────────────────────────────────
+
+  _tensionOn() {
+    try { return game.settings.get(MODULE_ID, "tensionEnabled"); } catch { return true; }
+  }
+
+  /** R3 Scene row: the table answers per person, in RED's numbers (from the R1 readouts). */
+  _sceneRow(t, tags, gate, config) {
+    const gateResult = gate ? evaluateGate({ tokenData: t, criteria: gate.criteria ?? {}, factions: config.factions.FACTIONS }) : null;
+    const fit = (tags.district || gate)
+      ? computeFit(t, { districtKey: tags.district ?? null, gateKey: tags.gate ?? null, gateResult, config })
+      : null;
+    const red = t.red ?? {};
+    return {
+      name: t.name, img: t.img, isPC: t.isPC,
+      arch: t.topArch?.label || "—", archManual: !!t.topArch?.pinned,
+      fit: fit ? { verdict: fit.verdict, label: fit.label, why: fit.components.map((c) => `${c.term}: ${c.source}`).join("; ") } : null,
+      spot: red.spot?.dv ?? null,
+      threat: red.threat ? { band: red.threat.band, cls: THREAT_CLASS[red.threat.band] ?? "low", plus: red.threat.plus } : null,
+      heat: { value: t.heat.value, cls: HEAT_CLASS[t.heat.level] || "cold", manual: !!t.heat.overridden },
+      conceal: red.conceal?.status && red.conceal.status !== "none" ? red.conceal.status : null,
+      recognised: red.recognised?.onSight ?? false,
+      drip: red.drip?.label ?? null,
+    };
+  }
 
   _row(t) {
     return {
@@ -141,10 +182,10 @@ export class GMDashboardApp extends Application {
     const archOptions = Object.entries(archetypeDefs).map(([key, a]) => ({ key, label: a.label || humanize(key) }));
     const tierOptions = Object.keys(getTunables().brand?.tierCost ?? {}).map((key) => ({ key, label: humanize(key) }));
     const rows = tokens.map((t) => {
-      const actor = game.actors?.get(t.actorId);
+      const actor = resolveActorKey(t.actorKey);
       const o = actor ? getOverrides(actor) ?? {} : {};
       return {
-        actorId: t.actorId, name: t.name, img: t.img, isPC: t.isPC,
+        actorId: t.actorKey, name: t.name, img: t.img, isPC: t.isPC,
         computed: { arch: t.topArch?.label || "—", heat: t.heat.value },
         any: Object.keys(o).length > 0,
         archetype: o.archetype ?? "",
@@ -160,8 +201,8 @@ export class GMDashboardApp extends Application {
   }
 
   /** Write one actor's override record from its editor row's controls. */
-  async _writeOverrides(actorId, rowEl) {
-    const actor = game.actors?.get(actorId);
+  async _writeOverrides(key, rowEl) {
+    const actor = resolveActorKey(key);
     if (!actor) return;
     const $row = $(rowEl);
     const val = (name) => $row.find(`[data-override='${name}']`).val();
@@ -232,7 +273,10 @@ export class GMDashboardApp extends Application {
         value: Math.round(uni.confidence), threshold: getTunables().disguise.labels.passable,
         label: uni.label, size: 64,
       });
+      // R1: the disguise as a RED roll — Acting sets the DV; the observer's Human Perception / Perception beats it.
+      const roll = computeDisguiseRoll(t, { factionKey: selected, config });
       return {
+        roll: { total: roll.total, complement: roll.complement, identity: roll.observer?.identity, costume: roll.observer?.costume },
         name: t.name, img: t.img, readsAs: t.topArch?.label, ring,
         confidence: uni.confidence, label: uni.label, forced: !!forced,
         dc: inj.dcTarget, detected: forced ? forced === "blown" : det.detected,
@@ -295,7 +339,7 @@ export class GMDashboardApp extends Application {
 
       const tally = { green: 0, yellow: 0, red: 0 };
       for (const t of pcs) {
-        const actor = game.actors?.get(t.actorId);
+        const actor = resolveActorKey(t.actorKey);
         if (!actor) continue;
         const verdict = evaluateGate({ tokenData: t, criteria: gate.criteria, factions: config.factions.FACTIONS });
         tally[verdict.status] = (tally[verdict.status] ?? 0) + 1;
@@ -322,6 +366,8 @@ export class GMDashboardApp extends Application {
 
   activateListeners(html) {
     super.activateListeners(html);
+    bindFolds(this, html); // R3: folds keep their state across live refreshes
+    html.find("[data-action='help']").on("click", () => openGlossaryDialog());
     html.find("[data-action='run-gate']").on("click", () => this._runGate());
     html.find("[data-tab]").on("click", (e) => { this.currentTab = e.currentTarget.dataset.tab; this.render(false); });
     html.find("[data-control='gate']").on("change", (e) => { this.gateKey = e.currentTarget.value; this.render(false); });
@@ -334,7 +380,7 @@ export class GMDashboardApp extends Application {
       if (row) this._writeOverrides(row.dataset.overrideActor, row);
     });
     html.find("[data-action='clear-overrides']").on("click", async (e) => {
-      const actor = game.actors?.get(e.currentTarget.dataset.actor);
+      const actor = resolveActorKey(e.currentTarget.dataset.actor);
       if (actor) { await setOverrides(actor, {}); this.render(false); }
     });
   }

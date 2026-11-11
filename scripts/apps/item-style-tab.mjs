@@ -24,6 +24,7 @@ import { buildTabSchema, humanize } from "../config/style-tab-schema.mjs";
 import { getEngineConfig } from "../services/engine-config.mjs";
 import { previewItemCascade } from "../services/item-preview.mjs";
 import { openTailorDialog } from "./tailor-dialog.mjs";
+import { renderTpl } from "../compat.mjs";
 
 const TAB_KEY = "ncsoa-style";
 const TEMPLATE = `modules/${MODULE_ID}/templates/item-style-tab.hbs`;
@@ -193,14 +194,14 @@ class ItemStyleTabController {
   _deactivate() { this.$link.removeClass("active"); this.$section.removeClass("active"); }
 
   async _renderBody() {
-    const html = await renderTemplate(TEMPLATE, buildContext(this.state));
+    const html = await renderTpl(TEMPLATE, buildContext(this.state));
     this.$section.html(html);
     this._bind();
   }
 
   /** Re-render only the preview panel (cheap path for value edits). */
   async _refreshPreview() {
-    const html = await renderTemplate(TEMPLATE, buildContext(this.state));
+    const html = await renderTpl(TEMPLATE, buildContext(this.state));
     const $fresh = $("<div>").html(html).find(".ncsoa-ist-preview");
     this.$section.find(".ncsoa-ist-preview").replaceWith($fresh);
   }

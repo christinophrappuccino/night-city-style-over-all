@@ -23,6 +23,7 @@ import CYBERWARE_SEED from "../config/cyberware.mjs";
 import DISTRICTS_SEED from "../config/districts.mjs";
 import SCENE_GATES_SEED from "../config/scene-gates.mjs";
 import BRANDS_SEED from "../config/brands.mjs";
+import { buildRegistries, canonicalJson } from "./registry-overlay.mjs";
 
 /** DataStore.get(key) with a hard seed fallback (settings unregistered / absent). */
 function live(key, seed) {
@@ -47,10 +48,31 @@ function live(key, seed) {
 export function getEngineConfig() {
   return {
     ratings: live(SETTINGS.CONFIG_RATINGS, RATINGS_SEED),
-    factions: live(SETTINGS.CONFIG_FACTIONS, FACTIONS_SEED),
     cyberware: live(SETTINGS.CONFIG_CYBERWARE, CYBERWARE_SEED),
-    districts: live(SETTINGS.CONFIG_DISTRICTS, DISTRICTS_SEED),
-    sceneGates: live(SETTINGS.CONFIG_SCENE_GATES, SCENE_GATES_SEED),
-    brands: live(SETTINGS.CONFIG_BRANDS, BRANDS_SEED),
+    ...registries(),
   };
+}
+
+/**
+ * Schema 3: factions, districts, venues (scene gates) and brands = the built-in seed + the GM's custom content
+ * (homebrew, edits, hidden entries). Cached on the custom content so a render doesn't re-merge 90+ factions.
+ * Callers must treat the result as read-only (deepClone before editing, as the faction matrix does).
+ */
+/** The built-in seed of each overlaid registry (custom-content.mjs diffs edits against these). */
+export const REGISTRY_SEEDS = Object.freeze({
+  factions: FACTIONS_SEED, districts: DISTRICTS_SEED, gates: SCENE_GATES_SEED, brands: BRANDS_SEED,
+});
+
+let _regCache = null;
+let _regSig = null;
+function registries() {
+  const custom = live(SETTINGS.CUSTOM_CONTENT, null);
+  const sig = custom ? canonicalJson(custom) : "";
+  if (_regCache && sig === _regSig) return _regCache;
+  _regCache = buildRegistries(
+    { factions: FACTIONS_SEED, districts: DISTRICTS_SEED, sceneGates: SCENE_GATES_SEED, brands: BRANDS_SEED },
+    custom ?? undefined
+  );
+  _regSig = sig;
+  return _regCache;
 }

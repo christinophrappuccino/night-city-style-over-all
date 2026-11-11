@@ -5,7 +5,7 @@
  * detectAllArchetypes (no wound/injury heat; that's heat-only).
  */
 
-import FACTIONS from "../../../scripts/config/factions.mjs";
+import FACTIONS from "../../fixtures/legacy-seeds/factions.mjs";
 import { detectAllArchetypes, detectChromeProfile } from "../../../scripts/engine/archetypes.mjs";
 
 export default function archetypeChecks(fix) {

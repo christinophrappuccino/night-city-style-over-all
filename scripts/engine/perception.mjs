@@ -28,6 +28,19 @@ export function scanThresholds(targetCool = 0, tunables = getTunables()) {
 }
 
 /**
+ * RED's d10 (core, Critical Success / Critical Failure): a natural 10 explodes (roll again, add), a natural 1 fumbles (roll again, subtract).
+ * Pure: the caller rolls the dice (so Foundry's dice UI shows them) and passes the faces in.
+ * @param {number} first   the first d10 face
+ * @param {number} [second] the follow-up face, rolled only when first is 10 or 1
+ * @returns {{total:number, crit: "success"|"failure"|null, needsSecond: boolean}}
+ */
+export function redD10(first, second = null) {
+  if (first === 10) return { total: second == null ? 10 : 10 + second, crit: "success", needsSecond: second == null };
+  if (first === 1) return { total: second == null ? 1 : 1 - second, crit: "failure", needsSecond: second == null };
+  return { total: first, crit: null, needsSecond: false };
+}
+
+/**
  * Map a scan roll total (INT + PER + 1d10) to an information tier.
  * @param {number} rollTotal
  * @param {{minimal:number, partial:number, full:number}} thresholds

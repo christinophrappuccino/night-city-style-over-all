@@ -2,7 +2,7 @@
  * checks/danger.mjs — parity for engine/danger.mjs (dangerScore).
  */
 
-import FACTIONS from "../../../scripts/config/factions.mjs";
+import FACTIONS from "../../fixtures/legacy-seeds/factions.mjs";
 import { dangerScore } from "../../../scripts/engine/danger.mjs";
 
 export default function dangerChecks(fix) {

@@ -18,6 +18,16 @@ The module reads a character's equipped gear and computes how they "read" in Nig
 
 ## Current status
 
+**REWORK (2026-11-11) — read first.** The GM's rework plan supersedes the M9 "next steps" below:
+`C:\Users\cphan\Desktop\CyberpunkRED - Phanthasyland\05 - Dev\Style Over All - Rework Plan.md` (phases R0–R5, each
+phase's status paragraph). R0–R5 are built in this working copy, UNCOMMITTED and not yet run in Foundry (gate
+353/353; see CHANGELOG; R4 content packs: services/content-pack*.mjs; R5 v13 shims: scripts/compat.mjs). Key new pieces: `services/scene-actors.mjs`, `services/refresh-filter.mjs`, schema 3 custom
+content (`services/registry-overlay.mjs`, `services/custom-content.mjs`, migration 003), `engine/red-reads.mjs` +
+`services/red-context.mjs` (RED-rules readouts), `engine/summary.mjs` + `services/style-summary.mjs`
+(`api.getStyleSummary`), `engine/slot-defaults.mjs`, `engine/garment-color.mjs` + `icons/garments/`, the v22
+Wardrobe. Golden parity checks read frozen seeds in `tests/fixtures/legacy-seeds/` (content changes are listed in
+CHANGED-ON-PURPOSE.md there). Commit only when the GM asks.
+
 **M8 RELEASED (v0.1.0 live on GitHub; CLI-verified; in-Foundry fresh-world check + README screenshots still pending) — M9 IN PROGRESS: M9.1 DONE (246/246) · M9.2 DONE (265/265; charts confirmed in-world, button-skin follow-up landed) · M9.3 CODE-COMPLETE (gate 294/294) — all five chunks: a (Style Checker headline + observer lens) · b (Wardrobe wearMode toggles + as-target-sees-it) · c (GM Overrides §14.3) · d (lookbook §16.4 + unified quick-read §16.3) · e (faction matrix editor §14.7 + brand house pages §13 + Help everywhere). POLISH + TERMINAL ELEVATION LANDED 2026-06-11 · M9.4 CODE-COMPLETE same day except the AppV2 class-swap (gate 303/303): a tuning panel+presets · b public API+hooks · c SVG recolor · d documented path (docs/appv2-migration.md). NEXT: THE BIG IN-WORLD SWEEP (M9.2→M9.4 + the look), then AppV2 one-app-per-session.** M0–M7 are complete and verified in-world:
 - **M0** scaffold · **M1** data layer + Migration 001 + config seeds + backup.
 - **M2** engine extraction — all engine modules ported pure/explainable; parity gate green (`node tests/parity/run.mjs`) + M2.5 in-world 10/10.

@@ -9,8 +9,7 @@
  * Integration layer: dialogs + hooks only; the flag helpers live in data/flags.mjs.
  */
 
-import { SETTINGS } from "../constants.mjs";
-import { DataStore } from "../data/data-store.mjs";
+import { getEngineConfig } from "../services/engine-config.mjs";
 import { getSceneStyle, setSceneStyle } from "../data/flags.mjs";
 import { GMDashboardApp } from "../apps/gm-dashboard-app.mjs";
 import { NCSOA_DIALOG } from "../apps/components/register.mjs";
@@ -19,8 +18,8 @@ import { NCSOA_DIALOG } from "../apps/components/register.mjs";
 export async function openSceneStyleDialog(scene) {
   if (!scene || !game.user?.isGM) return;
   const current = getSceneStyle(scene);
-  const districts = DataStore.get(SETTINGS.CONFIG_DISTRICTS) ?? {};
-  const gates = DataStore.get(SETTINGS.CONFIG_SCENE_GATES)?.gates ?? {};
+  const { districts = {}, sceneGates } = getEngineConfig(); // built-ins + the GM's custom content
+  const gates = sceneGates?.gates ?? {};
 
   const districtOpts = ['<option value="">— none —</option>',
     ...Object.entries(districts).map(([k, d]) =>
@@ -60,7 +59,7 @@ export function registerSceneStyle() {
     if (!changes.active || !game.user?.isGM) return;
     const tags = getSceneStyle(scene);
     if (!tags.gate && !tags.district) return;
-    const gates = DataStore.get(SETTINGS.CONFIG_SCENE_GATES)?.gates ?? {};
+    const gates = getEngineConfig().sceneGates?.gates ?? {};
     if (tags.gate) {
       ui.notifications?.info(`Scene gate armed: ${gates[tags.gate]?.name ?? tags.gate} (${scene.name}).`);
     }

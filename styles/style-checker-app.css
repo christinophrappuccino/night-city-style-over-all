@@ -8,8 +8,8 @@
   background-color: var(--ncsoa-bg);
   /* CRT scanline grit (macro lines 17916-17921) — barely-there grid noise */
   background-image:
-    repeating-linear-gradient(0deg, rgba(0, 217, 255, 0.03) 0px, transparent 1px, transparent 2px, rgba(0, 217, 255, 0.03) 3px),
-    repeating-linear-gradient(90deg, rgba(0, 217, 255, 0.02) 0px, transparent 1px, transparent 2px, rgba(0, 217, 255, 0.02) 3px);
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--ncsoa-cyan) 3%, transparent) 0px, transparent 1px, transparent 2px, color-mix(in srgb, var(--ncsoa-cyan) 3%, transparent) 3px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--ncsoa-cyan) 2%, transparent) 0px, transparent 1px, transparent 2px, color-mix(in srgb, var(--ncsoa-cyan) 2%, transparent) 3px);
   color: var(--ncsoa-text);
   padding: 0;
 }
@@ -38,8 +38,8 @@
   transition: color var(--ncsoa-fast), border-color var(--ncsoa-fast), background var(--ncsoa-fast);
 }
 .ncsoa-sc-tab i { font-size: 1.3em; }
-.ncsoa-sc-tab:hover { color: var(--ncsoa-cyan); background: rgba(0, 217, 255, 0.06); }
-.ncsoa-sc-tab.active { color: var(--ncsoa-cyan); border-bottom-color: var(--ncsoa-cyan); text-shadow: 0 0 8px rgba(0, 217, 255, 0.5); }
+.ncsoa-sc-tab:hover { color: var(--ncsoa-cyan); background: color-mix(in srgb, var(--ncsoa-cyan) 6%, transparent); }
+.ncsoa-sc-tab.active { color: var(--ncsoa-cyan); border-bottom-color: var(--ncsoa-cyan); text-shadow: 0 0 8px color-mix(in srgb, var(--ncsoa-cyan) 50%, transparent); }
 
 /* Content scroll area */
 .ncsoa-sc-content { flex: 1 1 auto; overflow-y: auto; padding: var(--ncsoa-sp-3) var(--ncsoa-sp-4) var(--ncsoa-sp-4); display: flex; flex-direction: column; gap: var(--ncsoa-sp-3); }
@@ -63,7 +63,7 @@
 .ncsoa-sc-districts { display: flex; flex-direction: column; gap: 4px; }
 .ncsoa-sc-district { display: grid; grid-template-columns: 150px 44px 1fr; align-items: center; gap: 8px; padding: 4px 6px; border-radius: var(--ncsoa-r-btn); font-size: 0.85em; transition: background var(--ncsoa-fast); }
 .ncsoa-sc-district:nth-child(odd) { background: rgba(255, 255, 255, 0.02); }
-.ncsoa-sc-district:hover { background: rgba(0, 217, 255, 0.06); }
+.ncsoa-sc-district:hover { background: color-mix(in srgb, var(--ncsoa-cyan) 6%, transparent); }
 .ncsoa-sc-district.best { border: 1px solid var(--ncsoa-edge); }
 .ncsoa-sc-district .dname { color: var(--ncsoa-text); }
 .ncsoa-sc-district .dscore { font-weight: 700; text-align: right; color: var(--ncsoa-green); }
@@ -74,7 +74,7 @@
 /* Shopping plan */
 .ncsoa-sc-planmeta { font-size: 0.86em; color: var(--ncsoa-cyan); }
 .ncsoa-sc-plan { display: flex; flex-direction: column; gap: 8px; }
-.ncsoa-sc-alloc { background: var(--ncsoa-panel); border: 1px solid rgba(0, 217, 255, 0.12); border-radius: var(--ncsoa-r-card); padding: var(--ncsoa-sp-2) 10px; }
+.ncsoa-sc-alloc { background: var(--ncsoa-panel); border: 1px solid color-mix(in srgb, var(--ncsoa-cyan) 12%, transparent); border-radius: var(--ncsoa-r-card); padding: var(--ncsoa-sp-2) 10px; }
 .ncsoa-sc-alloc.primary { border-color: var(--ncsoa-cyan); }
 .ncsoa-sc-alloc .alloc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .ncsoa-sc-alloc .alabel { font-weight: 600; color: var(--ncsoa-cyan); }
@@ -83,10 +83,10 @@
 
 /* Crew */
 .ncsoa-sc-roles { display: flex; flex-wrap: wrap; gap: 5px; }
-.ncsoa-sc-roles .rolechip { font-size: 0.82em; background: var(--ncsoa-panel); border: 1px solid rgba(0, 217, 255, 0.12); border-radius: 12px; padding: 2px 9px; }
+.ncsoa-sc-roles .rolechip { font-size: 0.82em; background: var(--ncsoa-panel); border: 1px solid color-mix(in srgb, var(--ncsoa-cyan) 12%, transparent); border-radius: 12px; padding: 2px 9px; }
 .ncsoa-sc-roles .rolechip b { color: var(--ncsoa-cyan); text-transform: capitalize; }
 .ncsoa-sc-members { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.ncsoa-sc-member { display: flex; align-items: center; gap: 8px; background: var(--ncsoa-panel); border: 1px solid rgba(0, 217, 255, 0.12); border-radius: var(--ncsoa-r-card); padding: 5px 8px; }
+.ncsoa-sc-member { display: flex; align-items: center; gap: 8px; background: var(--ncsoa-panel); border: 1px solid color-mix(in srgb, var(--ncsoa-cyan) 12%, transparent); border-radius: var(--ncsoa-r-card); padding: 5px 8px; }
 .ncsoa-sc-member img { width: 30px; height: 30px; border-radius: 4px; object-fit: cover; }
 .ncsoa-sc-member .mid { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
 .ncsoa-sc-member .mname { color: var(--ncsoa-text); font-size: 0.86em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -108,9 +108,9 @@
 .ncsoa-sc-hero {
   display: flex; flex-direction: column; gap: 6px; align-items: stretch;
   background:
-    linear-gradient(-45deg, transparent calc(50% - 1px), rgba(0, 217, 255, 0.55) 50%, transparent calc(50% + 1px)) 0 0 / 9px 9px no-repeat,
-    linear-gradient(-45deg, transparent calc(50% - 1px), rgba(0, 217, 255, 0.55) 50%, transparent calc(50% + 1px)) 100% 100% / 9px 9px no-repeat,
-    rgba(0, 217, 255, 0.04);
+    linear-gradient(-45deg, transparent calc(50% - 1px), color-mix(in srgb, var(--ncsoa-cyan) 55%, transparent) 50%, transparent calc(50% + 1px)) 0 0 / 9px 9px no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 1px), color-mix(in srgb, var(--ncsoa-cyan) 55%, transparent) 50%, transparent calc(50% + 1px)) 100% 100% / 9px 9px no-repeat,
+    color-mix(in srgb, var(--ncsoa-cyan) 4%, transparent);
   background-origin: border-box;
   border-left: 3px solid var(--ncsoa-cyan);
   clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
@@ -127,16 +127,16 @@
   clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
   padding: 4px 12px; font-family: var(--ncsoa-font-display); font-size: 0.78em; letter-spacing: 1.5px; text-transform: uppercase;
 }
-.ncsoa-sc-lens.active { background: rgba(0, 217, 255, 0.14); color: var(--ncsoa-cyan); border-color: var(--ncsoa-cyan); }
+.ncsoa-sc-lens.active { background: color-mix(in srgb, var(--ncsoa-cyan) 14%, transparent); color: var(--ncsoa-cyan); border-color: var(--ncsoa-cyan); }
 .ncsoa-sc-lensbar select { flex: 1; max-width: 300px; margin-left: auto; }
 
 .ncsoa-sc-headline {
   font-size: 1.18em; line-height: 1.35; color: #fff;
   padding: var(--ncsoa-sp-2) var(--ncsoa-sp-3); border-left: 3px solid var(--ncsoa-cyan);
-  background: rgba(0, 217, 255, 0.06);
+  background: color-mix(in srgb, var(--ncsoa-cyan) 6%, transparent);
   border-radius: 0;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
-  text-shadow: 0 0 10px rgba(0, 217, 255, 0.18);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--ncsoa-cyan) 18%, transparent);
   animation: ncsoa-slide-in 0.3s ease;
 }
 
@@ -155,8 +155,8 @@
 .ncsoa-sc-archcallout .ac-runner { display: grid; grid-template-columns: minmax(70px, auto) 1fr; gap: 8px; align-items: center; font-size: 0.8em; color: var(--ncsoa-muted); }
 
 /* progressive-disclosure folds (§25.2 "everything else collapsible") */
-.ncsoa-sc-fold { border: 1px solid rgba(0, 217, 255, 0.10); border-radius: var(--ncsoa-r-card); background: var(--ncsoa-panel); padding: 0; transition: border-color var(--ncsoa-fast); }
-.ncsoa-sc-fold:hover { border-color: rgba(0, 217, 255, 0.25); }
+.ncsoa-sc-fold { border: 1px solid color-mix(in srgb, var(--ncsoa-cyan) 10%, transparent); border-radius: var(--ncsoa-r-card); background: var(--ncsoa-panel); padding: 0; transition: border-color var(--ncsoa-fast); }
+.ncsoa-sc-fold:hover { border-color: color-mix(in srgb, var(--ncsoa-cyan) 25%, transparent); }
 .ncsoa-sc-fold > summary {
   cursor: pointer; padding: 7px 10px; font-size: 0.8em;
   font-family: var(--ncsoa-font-display);
@@ -167,12 +167,12 @@
 .ncsoa-sc-fold > summary::before { content: "▸"; color: var(--ncsoa-bracket); margin-right: 7px; }
 .ncsoa-sc-fold[open] > summary::before { content: "▾"; }
 .ncsoa-sc-fold > summary:hover { color: var(--ncsoa-cyan); }
-.ncsoa-sc-fold[open] > summary { border-bottom: 1px solid rgba(0, 217, 255, 0.10); }
+.ncsoa-sc-fold[open] > summary { border-bottom: 1px solid color-mix(in srgb, var(--ncsoa-cyan) 10%, transparent); }
 .ncsoa-sc-fold > :not(summary) { margin: 8px 10px; }
 
 /* as-seen-by framing (§24) — observer panels slide in on lens switch */
 .ncsoa-sc-observerline { font-size: 0.95em; color: var(--ncsoa-text); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; animation: ncsoa-slide-in 0.3s ease; }
-.ncsoa-sc-observerline strong { color: var(--ncsoa-magenta); text-shadow: 0 0 8px rgba(255, 0, 255, 0.4); }
+.ncsoa-sc-observerline strong { color: var(--ncsoa-magenta); text-shadow: 0 0 8px color-mix(in srgb, var(--ncsoa-magenta) 40%, transparent); }
 .ncsoa-sc-disguise { animation: ncsoa-slide-in 0.3s ease; }
 .ncsoa-sc-noread { animation: ncsoa-slide-in 0.3s ease; }
 .ncsoa-sc-knownfor { font-size: 0.82em; color: var(--ncsoa-yellow); }

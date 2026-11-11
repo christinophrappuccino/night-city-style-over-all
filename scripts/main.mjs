@@ -26,6 +26,7 @@ import { registerLookbookChat } from "./hooks/lookbook.mjs";
 import { registerSocket, onSocket, MESSAGE, isPrimaryGM } from "./services/sockets.mjs";
 import { recordPublicRead } from "./services/known-for.mjs";
 import { registerChartPartials } from "./apps/components/register.mjs";
+import { addTokenTool } from "./compat.mjs";
 
 /** Namespaced console logging so module output is easy to filter. */
 const LOG_PREFIX = "Night City: Style Over All |";
@@ -58,16 +59,16 @@ Hooks.once("init", () => {
   if (mod) mod.api = buildApi();
 });
 
+/** A module world setting, or the fallback when settings aren't ready. */
+function setting(key, fallback = false) {
+  try { return game.settings.get(MODULE_ID, key); } catch { return fallback; }
+}
+
 // Scene-control launch points: GM Dashboard (GM-only, guide §6 M3) and the Shop
 // browser (everyone — players buy for their own characters, §21.1 M6).
 Hooks.on("getSceneControlButtons", (controls) => {
-  const tokenControl = Array.isArray(controls) ? controls.find((c) => c.name === "token") : controls?.token;
-  const tools = tokenControl?.tools;
-  if (!tools) return;
-  const add = (button) => {
-    if (Array.isArray(tools)) tools.push(button);
-    else tools[button.name] = button;
-  };
+  // v12: array of controls, tools array, onClick. v13: object keyed "tokens", tools object, onChange (compat).
+  const add = ({ name, title, icon, onClick }) => addTokenTool(controls, { name, title, icon, onClick });
   if (game.user?.isGM) {
     add({
       name: "ncsoa-gm-dashboard",
@@ -77,7 +78,7 @@ Hooks.on("getSceneControlButtons", (controls) => {
       onClick: () => GMDashboardApp.open(),
     });
   }
-  add({
+  if (setting(SETTINGS.SHOPS_ENABLED)) add({
     name: "ncsoa-shops",
     title: "Night City Shops",
     icon: "fas fa-bag-shopping",
@@ -88,6 +89,21 @@ Hooks.on("getSceneControlButtons", (controls) => {
 
 // Actor-sheet launch points (guide §6 M3): header buttons that open the full Style
 // Checker and the read-only Wardrobe. Character/mook actors only.
+/** The style buttons for an actor sheet (shared by V1 header buttons and V2 header controls). */
+function styleSheetButtons(actor) {
+  if (!actor || (actor.type !== "character" && actor.type !== "mook")) return [];
+  const out = [{ label: "Wardrobe", icon: "fas fa-shirt", cls: "ncsoa-wardrobe-btn", onClick: () => WardrobeApp.openForActor(actor) }];
+  if (setting(SETTINGS.CLASSIC_STYLE_CHECKER)) out.push({ label: "Style", icon: "fas fa-id-card", cls: "ncsoa-style-btn", onClick: () => StyleCheckerApp.openForActor(actor) });
+  return out;
+}
+
+// v13 (and any AppV2 actor sheet): header controls, for when Cyberpunk RED moves its sheets to ApplicationV2.
+Hooks.on("getHeaderControlsActorSheetV2", (sheet, controls) => {
+  for (const b of styleSheetButtons(sheet?.actor ?? sheet?.document)) {
+    controls.push({ icon: b.icon, label: b.label, action: b.cls, onClick: b.onClick, visible: true });
+  }
+});
+
 Hooks.on("getActorSheetHeaderButtons", (sheet, buttons) => {
   const actor = sheet?.actor;
   if (!actor || (actor.type !== "character" && actor.type !== "mook")) return;
@@ -97,7 +113,8 @@ Hooks.on("getActorSheetHeaderButtons", (sheet, buttons) => {
     icon: "fas fa-shirt",
     onclick: () => WardrobeApp.openForActor(actor),
   });
-  buttons.unshift({
+  // R3: the Wardrobe is the one style window; the classic Style Checker is parked behind a setting.
+  if (setting(SETTINGS.CLASSIC_STYLE_CHECKER)) buttons.unshift({
     label: "Style",
     class: "ncsoa-style-btn",
     icon: "fas fa-id-card",
@@ -109,6 +126,9 @@ Hooks.on("getActorSheetHeaderButtons", (sheet, buttons) => {
 // tab into clothing/cyberware/weapon/armor/gear item sheets — retires the sc.* AE
 // workflow. Guarded inside the handler on item type + CPR system being active.
 Hooks.on("renderItemSheet", injectItemStyleTab);
+// AppV2 item sheets (v13+, once Cyberpunk RED moves): best effort — the tab injection expects CPR's V1 tab markup and
+// logs (doesn't break the sheet) if the structure differs.
+Hooks.on("renderItemSheetV2", (app, html) => injectItemStyleTab(app, html));
 
 // Live layer (guide §6 M7): item/actor/effect changes re-render open Style windows;
 // scene tags (district/gate) author + auto-arm.

@@ -17,7 +17,7 @@
   text-align: center;
 }
 .ncsoa-wb-card-label { font-family: var(--ncsoa-font-display); font-size: 0.62em; letter-spacing: 1.5px; color: var(--ncsoa-muted); }
-.ncsoa-wb-card-value { font-family: var(--ncsoa-font-display); font-size: 1.7em; font-weight: 800; line-height: 1.1; color: #fff; text-shadow: 0 0 8px rgba(215, 230, 242, 0.22); }
+.ncsoa-wb-card-value { font-family: var(--ncsoa-font-display); font-size: 1.7em; font-weight: 800; line-height: 1.1; color: #fff; text-shadow: 0 0 8px color-mix(in srgb, var(--ncsoa-text) 22%, transparent); }
 .ncsoa-wb-card-tag { font-size: 0.68em; color: var(--ncsoa-dim); margin-top: 2px; }
 .ncsoa-wb-card-tag .grade { font-weight: 700; color: var(--ncsoa-cyan); }
 .ncsoa-wb-card.style .ncsoa-wb-card-value { color: var(--ncsoa-cyan); }
@@ -28,7 +28,7 @@
 /* no idle UI on dangerous states (macro rule): blazing heat pulses */
 .ncsoa-wb-card.heat.blazing {
   border-color: var(--ncsoa-heat-blazing);
-  --ncsoa-pulse-color: rgba(220, 53, 69, 0.5);
+  --ncsoa-pulse-color: color-mix(in srgb, var(--ncsoa-red) 50%, transparent);
   animation: ncsoa-box-pulse 2s ease-in-out infinite;
 }
 .ncsoa-wb-card.danger .ncsoa-wb-card-value { color: var(--danger, var(--ncsoa-green)); }
@@ -43,7 +43,7 @@
   font-size: 0.72em;
   letter-spacing: 1.5px;
   color: var(--ncsoa-dim);
-  border-bottom: 1px solid rgba(0, 217, 255, 0.12);
+  border-bottom: 1px solid color-mix(in srgb, var(--ncsoa-cyan) 12%, transparent);
   padding-bottom: 3px;
   display: flex;
   justify-content: flex-start;
@@ -60,7 +60,7 @@
 .ncsoa-wb-chip {
   display: flex; flex-direction: column;
   background: var(--ncsoa-panel);
-  border: 1px solid rgba(0, 217, 255, 0.12);
+  border: 1px solid color-mix(in srgb, var(--ncsoa-cyan) 12%, transparent);
   border-radius: var(--ncsoa-r-card);
   padding: var(--ncsoa-sp-1) var(--ncsoa-sp-2);
   font-size: 0.82em;
@@ -84,7 +84,7 @@
   transition: background var(--ncsoa-fast);
 }
 .ncsoa-wb-bd-row:nth-child(odd) { background: rgba(255, 255, 255, 0.02); }
-.ncsoa-wb-bd-row:hover { background: rgba(0, 217, 255, 0.06); }
+.ncsoa-wb-bd-row:hover { background: color-mix(in srgb, var(--ncsoa-cyan) 6%, transparent); }
 .ncsoa-wb-bd-row .bd-label { color: var(--ncsoa-text); }
 .ncsoa-wb-bd-row .bd-raw { color: var(--ncsoa-muted); font-size: 0.9em; text-align: right; }
 .ncsoa-wb-bd-row .bd-weighted { color: var(--ncsoa-cyan); text-align: right; font-weight: 600; }

@@ -12,7 +12,7 @@
   gap: 12px;
   align-items: center;
   background: var(--ncsoa-panel);
-  border: 1px solid rgba(0, 217, 255, 0.25);
+  border: 1px solid color-mix(in srgb, var(--ncsoa-cyan) 25%, transparent);
   border-radius: var(--ncsoa-r-card);
   padding: 10px var(--ncsoa-sp-3);
 }
@@ -26,7 +26,7 @@
   color: var(--ncsoa-dim); border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-pill);
   padding: 0 8px; font-size: 0.74em;
 }
-.gdn-tag.known { color: var(--ncsoa-yellow); border-color: rgba(255, 193, 7, 0.4); }
+.gdn-tag.known { color: var(--ncsoa-yellow); border-color: color-mix(in srgb, var(--ncsoa-yellow) 40%, transparent); }
 .gdn-followers { display: flex; flex-direction: column; align-items: flex-end; }
 .gdn-count { color: var(--ncsoa-cyan); font-family: var(--ncsoa-font-display); font-weight: 700; font-size: 1.3em; text-shadow: var(--ncsoa-glow-soft); }
 .gdn-count-label { color: var(--ncsoa-muted); font-size: 0.72em; letter-spacing: 1.5px; text-transform: uppercase; }
@@ -47,11 +47,11 @@
 .ncsoa-gdn-feed { display: flex; flex-direction: column; gap: 7px; }
 .ncsoa-gdn-post {
   background: var(--ncsoa-panel);
-  border: 1px solid rgba(0, 217, 255, 0.12);
+  border: 1px solid color-mix(in srgb, var(--ncsoa-cyan) 12%, transparent);
   border-radius: var(--ncsoa-r-card);
   padding: var(--ncsoa-sp-2) 10px;
 }
-.ncsoa-gdn-post.event { border-color: rgba(255, 193, 7, 0.45); }
+.ncsoa-gdn-post.event { border-color: color-mix(in srgb, var(--ncsoa-yellow) 45%, transparent); }
 .gdn-post-head { display: flex; align-items: baseline; gap: 8px; font-size: 0.8em; }
 .gdn-user { color: #fff; font-weight: 700; }
 .gdn-platform { font-size: 0.95em; }
@@ -63,8 +63,8 @@
 /* Ads */
 .ncsoa-gdn-ad {
   display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
-  background: rgba(224, 64, 251, 0.05);
-  border: 1px dashed rgba(224, 64, 251, 0.35);
+  background: color-mix(in srgb, var(--ncsoa-template) 5%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--ncsoa-template) 35%, transparent);
   border-radius: var(--ncsoa-r-card);
   padding: 6px 10px;
   font-size: 0.84em;

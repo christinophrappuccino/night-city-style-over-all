@@ -21,6 +21,11 @@ export const API_HOOKS = {
   OUTFIT_APPLIED: "styleCheckerOutfitApplied",
   /** A lookbook card was shared to chat (§16.4). payload: { actor } */
   LOOKBOOK_SHARED: "styleCheckerLookbookShared",
+  /** R2: an actor's style summary changed (debounced; computed only while someone listens).
+   *  payload: { actorId, actorUuid, observer, summary, changed: ["fit", "spot", …] } */
+  SUMMARY_CHANGED: "styleSummaryChanged",
+  /** R2: the theme the module's windows wear changed (api.setTheme). payload: { theme } */
+  THEME_CHANGED: "styleCheckerThemeChanged",
 };
 
 /** Fire a custom hook, never letting a subscriber's error break the caller. */

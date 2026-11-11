@@ -10,7 +10,7 @@
  * see the capture macro's crew block). Returns [] before then so parity stays green.
  */
 
-import FACTIONS from "../../../scripts/config/factions.mjs";
+import FACTIONS from "../../fixtures/legacy-seeds/factions.mjs";
 import { analyzeCrew } from "../../../scripts/engine/crew.mjs";
 
 /** Rebuild one crew member's decomposed input from a per-actor fixture. `imgById`
