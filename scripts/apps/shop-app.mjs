@@ -24,7 +24,7 @@ import { addEventPost, eventPostFromTemplate } from "../services/garden.mjs";
 import { humanize } from "../config/style-tab-schema.mjs";
 import { NCSOA_DIALOG } from "./components/register.mjs";
 import { getEngineConfig } from "../services/engine-config.mjs";
-import { textEditor } from "../compat.mjs";
+import { textEditor, esc } from "../compat.mjs";
 
 /** Brand-tier display rank — haute couture leads the catwalk. */
 const TIER_RANK = { hauteCouture: 0, luxury: 1, premium: 2, massMarket: 3, street: 4 };
@@ -239,7 +239,7 @@ export class ShopApp extends Application {
     const ok = await Dialog.confirm({
       options: NCSOA_DIALOG,
       title: "Close shop?",
-      content: `<p>Delete <strong>${shop.name}</strong>? Stock references are discarded; the items themselves are untouched.</p>`,
+      content: `<p>Delete <strong>${esc(shop.name)}</strong>? Stock references are discarded; the items themselves are untouched.</p>`,
     });
     if (!ok) return;
     await setShops(getShops().filter((s) => s.id !== shop.id));
@@ -375,7 +375,7 @@ export class ShopApp extends Application {
     const ok = await Dialog.confirm({
       options: NCSOA_DIALOG,
       title: "Confirm purchase",
-      content: `<p><strong>${buyer.name}</strong> buys <strong>${item.name}</strong> for <strong>€$${price}</strong> at ${shop.name}?</p>`,
+      content: `<p><strong>${esc(buyer.name)}</strong> buys <strong>${esc(item.name)}</strong> for <strong>€$${price}</strong> at ${esc(shop.name)}?</p>`,
     });
     if (!ok) return;
 

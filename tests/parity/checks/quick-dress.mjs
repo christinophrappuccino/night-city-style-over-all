@@ -80,7 +80,8 @@ export default function quickDressChecks() {
     clothing("a", "Kabuki Coat", "jacket", "owned", { uuid: "Actor.x.Item.a", img: "coat.png" }),
     clothing("b", "Worn Boots", "footwear", "equipped", { uuid: "Actor.x.Item.b", img: "boots.png" }),
   ];
-  const stagedView = buildStagedItems(realItems, { jacket: "a", footwear: null });
+  // Body-slot keys: "Kabuki Coat" is a coat, "Worn Boots" are boots.
+  const stagedView = buildStagedItems(realItems, { coat: "a", boots: null });
   checks.push({
     name: "quick-dress.snapshotTemplateEntries — staged view, real uuids",
     actual: snapshotTemplateEntries(stagedView, realItems),

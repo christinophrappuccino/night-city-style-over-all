@@ -11,7 +11,7 @@
  *     computeActorReads on an actor whose items really are in the committed state.
  */
 
-import { normalizeStaged, buildStagedItems, buildCommitUpdates } from "../../../scripts/services/wardrobe-staging.mjs";
+import { normalizeStaged, buildStagedItems, buildCommitUpdates, stagingKey } from "../../../scripts/services/wardrobe-staging.mjs";
 import { computeActorReads } from "../../../scripts/services/style-reads.mjs";
 
 // ── mocks ────────────────────────────────────────────────────────────────────
@@ -72,7 +72,8 @@ export default function wardrobeStagingChecks() {
   });
 
   // 2 — staged-empty unequips the slot in the preview.
-  const bare = buildStagedItems(items, { top: null });
+  // Staging keys are body slots now (a CPR "top" named "top1" guesses as a shirt).
+  const bare = buildStagedItems(items, { shirt: null });
   checks.push({
     name: "wardrobe.buildStagedItems — staged-empty slot",
     actual: { top1: stateOf(bare, "top1"), j1: stateOf(bare, "j1") },
@@ -82,16 +83,16 @@ export default function wardrobeStagingChecks() {
   // 3 — normalizeStaged drops no-ops, keeps real stages.
   checks.push({
     name: "wardrobe.normalizeStaged — no-op stages drop",
-    actual: normalizeStaged(items, { jacket: "j1", top: "top1", hats: null, bottoms: null, footwear: "j2" }),
-    // jacket/top stage their current occupants → drop; hats/bottoms stage-empty already-empty slots → drop;
-    // footwear keeps its (odd, but explicit) stage.
-    expected: { footwear: "j2" },
+    actual: normalizeStaged(items, { jacket: "j1", shirt: "top1", hat: null, pants: null, shoes: "j2" }),
+    // jacket/shirt stage their current occupants → drop; hat/pants stage-empty already-empty slots → drop;
+    // shoes keeps its (odd, but explicit) stage.
+    expected: { shoes: "j2" },
   });
 
   // 4 — commit payload: minimal records, no-ops emit none.
   checks.push({
     name: "wardrobe.buildCommitUpdates — batched minimal records",
-    actual: buildCommitUpdates(items, { jacket: "j2", top: null }),
+    actual: buildCommitUpdates(items, { jacket: "j2", shirt: null }),
     expected: [
       { _id: "j1", "system.equipped": "owned" },
       { _id: "j2", "system.equipped": "equipped" },
@@ -123,5 +124,30 @@ export default function wardrobeStagingChecks() {
     expected: readCore(committedReads),
   });
 
+
+  // 6 — layering (2026-11-11): a hoodie and a tee are both CPR "top" but different body slots, so trying on the
+  //     hoodie keeps the tee on; stackable pieces (necklaces, rings…) each stage on their own.
+  {
+    const tee = { ...clothing("tee", { slot: "top", equipped: "equipped" }), name: "Black Tee" };
+    const hoodie = { ...clothing("hoodie", { slot: "top", equipped: "owned" }), name: "Grey Hoodie" };
+    const chain = { ...clothing("chain", { slot: "jewelry", equipped: "equipped" }), name: "Gold Chain" };
+    const ring = { ...clothing("ring", { slot: "jewelry", equipped: "owned" }), name: "Silver Ring" };
+    const set = [tee, hoodie, chain, ring];
+    const view = buildStagedItems(set, { [stagingKey(hoodie)]: "hoodie", [stagingKey(ring)]: "ring" });
+    checks.push({
+      name: "wardrobe.staging — layers and stackable pieces don't knock each other off",
+      actual: {
+        keys: [stagingKey(tee), stagingKey(hoodie), stagingKey(chain), stagingKey(ring)],
+        tee: stateOf(view, "tee"), hoodie: stateOf(view, "hoodie"), chain: stateOf(view, "chain"), ring: stateOf(view, "ring"),
+        offOne: stateOf(buildStagedItems(set, { [stagingKey(chain)]: null }), "chain"),
+        ringStaysOff: stateOf(buildStagedItems(set, { [stagingKey(chain)]: null }), "ring"),
+      },
+      expected: {
+        keys: ["shirt", "overshirt", "item:chain", "item:ring"],
+        tee: "equipped", hoodie: "equipped", chain: "equipped", ring: "equipped",
+        offOne: "owned", ringStaysOff: "owned",
+      },
+    });
+  }
   return checks;
 }

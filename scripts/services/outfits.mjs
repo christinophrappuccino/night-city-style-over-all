@@ -22,6 +22,7 @@
 
 import * as cpr from "../data/cpr-adapter.mjs";
 import { CLOTHING_SLOTS } from "../engine/collect.mjs";
+import { stagingKey } from "./wardrobe-staging.mjs";
 
 /**
  * Snapshot the equipped clothing of an item list (real or staged view) into
@@ -60,15 +61,17 @@ export function makePreset({ id, name, items, icon = null, note = "" }) {
  */
 export function outfitToStaged(preset, items) {
   const byId = new Map(items.map((i) => [i.id, i]));
+  // Complete look: every body slot the actor has clothing for starts empty (stackable pieces each their own key),
+  // then the preset's pieces go in. Entries still record the CPR type, so presets saved earlier keep working.
   const stagedBySlot = {};
-  for (const slot of CLOTHING_SLOTS) stagedBySlot[slot] = null;
+  for (const i of items) if (i.type === cpr.ITEM_TYPE.CLOTHING) stagedBySlot[stagingKey(i)] = null;
 
   const missing = [];
   for (const entry of preset?.items ?? []) {
     const item = byId.get(entry.itemId);
     const resolvable =
       item && item.type === cpr.ITEM_TYPE.CLOTHING && cpr.getClothingSlot(item) === entry.slot;
-    if (resolvable) stagedBySlot[entry.slot] = entry.itemId;
+    if (resolvable) stagedBySlot[stagingKey(item)] = entry.itemId;
     else missing.push(entry);
   }
   return { stagedBySlot, missing };

@@ -6,16 +6,38 @@
  * (`computeActorReads(actor, {items})`) for the live preview — zero writes. Commit
  * is one batched `updateEmbeddedDocuments` payload built here.
  *
- * Staging model: ONE item per CPR clothing slot. `stagedBySlot` is a plain object
- * `{ <slot>: itemId | null }` — an itemId stages that item into the slot
- * (displacing whatever is equipped there); `null` stages the slot empty. Slots
- * absent from the map are untouched.
+ * Staging model (reworked 2026-11-11): ONE item per BODY SLOT, keyed by the item's staging key
+ * (`stagingKey`): its scSlot (authored, or guessed from its name and CPR type: tank top → undershirt,
+ * tee → shirt, hoodie → overshirt, jacket, coat …), so layers no longer knock each other off the way they did
+ * when everything CPR calls "top" shared one slot. STACKABLE slots (necklaces, chains, rings, wristbands,
+ * watches, pins, badges, patches, charms) key each item on its own (`item:<id>`), so wearing one never takes
+ * another off. `stagedBySlot` is `{ <key>: itemId | null }`: an itemId stages that item in (displacing what
+ * shares its key); `null` stages the key empty. Keys absent from the map are untouched.
  *
  * Pure: items in, shims/updates out, all CPR paths via the adapter. Node-testable
  * with plain mock items — no Foundry, no documents mutated.
  */
 
 import * as cpr from "../data/cpr-adapter.mjs";
+import { getStyleData } from "../data/flags.mjs";
+import { getTunables } from "../config/tunables.mjs";
+import { withSlotDefaults } from "../engine/slot-defaults.mjs";
+
+/** Body slots that hold several items at once. */
+export const STACKABLE_SLOTS = Object.freeze(["necklace", "choker", "chain", "ring", "wristband", "watch", "pin", "badge", "patch", "charm"]);
+
+/**
+ * The key an item stages under: its body slot, or its own key for stackable slots.
+ * @param {object} item
+ * @param {object} [slotTunables] tunables.slots (for the slot guess)
+ */
+export function stagingKey(item, slotTunables = getTunables().slots ?? {}) {
+  let sd = {};
+  try { sd = getStyleData(item) ?? {}; } catch { sd = {}; }
+  const scSlot = withSlotDefaults(sd, { name: item?.name ?? "", cprType: cpr.getClothingSlot(item) }, slotTunables).scSlot
+    ?? cpr.getClothingSlot(item) ?? "other";
+  return STACKABLE_SLOTS.includes(scSlot) ? `item:${item.id}` : scSlot;
+}
 
 /** Items shadowed by a staged slot keep their identity but swap equip state. */
 function withEquipState(item, state) {
@@ -39,7 +61,7 @@ const isClothing = (item) => item.type === cpr.ITEM_TYPE.CLOTHING;
 export function normalizeStaged(items, stagedBySlot = {}) {
   const out = {};
   for (const [slot, stagedId] of Object.entries(stagedBySlot)) {
-    const inSlot = items.filter((i) => isClothing(i) && cpr.getClothingSlot(i) === slot);
+    const inSlot = items.filter((i) => isClothing(i) && stagingKey(i) === slot);
     const equipped = inSlot.filter((i) => cpr.isEquipped(i));
     const isNoop = stagedId === null
       ? equipped.length === 0
@@ -62,7 +84,7 @@ export function buildStagedItems(items, stagedBySlot = {}) {
   if (!slots.length) return items;
   return items.map((item) => {
     if (!isClothing(item)) return item;
-    const slot = cpr.getClothingSlot(item);
+    const slot = stagingKey(item);
     if (!(slot in stagedBySlot)) return item;
     const stagedId = stagedBySlot[slot];
     if (item.id === stagedId) {
@@ -85,7 +107,7 @@ export function buildCommitUpdates(items, stagedBySlot = {}) {
   const updates = [];
   for (const [slot, stagedId] of Object.entries(stagedBySlot)) {
     for (const item of items) {
-      if (!isClothing(item) || cpr.getClothingSlot(item) !== slot) continue;
+      if (!isClothing(item) || stagingKey(item) !== slot) continue;
       if (item.id === stagedId) {
         if (!cpr.isEquipped(item)) updates.push(cpr.equipUpdateRecord(item, cpr.EQUIP.EQUIPPED));
       } else if (cpr.isEquipped(item)) {

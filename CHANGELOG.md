@@ -6,6 +6,20 @@ Everything below marked *Unreleased* ships as 0.2.0. Verified on Foundry v12 by 
 before tagging:** an in-world run on v12 (the windows and setting registrations have never rendered), importing the
 GM's private pack, and screenshots for the README. Docs: README rewritten around the readouts; `docs/gm-guide.md`.
 
+### Release hardening and layered try-on
+- **Known For reports are checked by the GM.** A player's public read used to be counted on the client's word
+  (any actor, any archetype). Now the GM's client counts it only if the player owns the reading character and isn't
+  building their own reputation, at most once a minute per reader and target (`knownFor.minSecondsBetween`), and
+  it works out the archetype itself from the target's look.
+- **Names are escaped** wherever they go into dialog HTML (Wardrobe, Shop, Style Checker, scene tags):
+  `compat.mjs esc()`.
+- **Try-on is by body slot, not CPR clothing type.** CPR files a tank top, a shirt and a hoodie all as "top", and a
+  jacket and a coat both as "jacket", so trying on one used to take the other off. Staging now keys on the body slot
+  (`wardrobe-staging.mjs stagingKey`), and stackable slots (necklace, chain, ring, wristband, watch, pin, badge,
+  patch, charm) hold several pieces at once. Saved outfits keep working. Checked live: Brandino's vest comes off and
+  his tank stays on.
+- "Tank" on its own now reads as an undershirt.
+
 ### Design pass 1 — controls that slipped back to default skins (checked live in Foundry v12)
 - **Cyberpunk RED's own stylesheet** paints every window's buttons and inputs light grey with black text and a red
   hover, through its own variables. Inside the module's windows and chat cards those variables now point at the

@@ -55,6 +55,7 @@ import summaryChecks from "./checks/summary.mjs";
 import slotDefaultChecks from "./checks/slot-defaults.mjs";
 import garmentColorChecks from "./checks/garment-color.mjs";
 import contentPackChecks from "./checks/content-pack.mjs";
+import hardeningChecks from "./checks/hardening.mjs";
 
 // Per-actor modules: invoked once per fixture.
 const CHECK_MODULES = [
@@ -108,6 +109,7 @@ const AGGREGATE_MODULES = [
   slotDefaultChecks,
   garmentColorChecks,
   contentPackChecks,
+  hardeningChecks,
 ];
 
 // ── Syntax gate ──────────────────────────────────────────────────────────────

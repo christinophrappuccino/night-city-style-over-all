@@ -62,6 +62,29 @@ export function tallyRead(record, topArch, tunables = getTunables()) {
 }
 
 /** Record a public read on an actor (GM-side write; callers gate on ownership). */
+/**
+ * Should the GM count a read a player's client reported? (Release hardening: the socket used to trust any client.)
+ * Pure: the caller passes Foundry objects in. The GM recomputes the archetype itself; the reported one is ignored.
+ * @param {object} p
+ * @param {object} p.sender   the reporting User
+ * @param {object} p.scanner  the actor the player says did the reading
+ * @param {object} p.target   the actor that was read
+ * @param {number|null} p.lastAt  when this reader last had a read of this target counted (ms), or null
+ * @param {number} p.now
+ * @returns {{ ok: boolean, reason: string|null }}
+ */
+export function checkReadReport({ sender, scanner, target, lastAt = null, now = Date.now() }, tunables = getTunables()) {
+  if (!sender || sender.isGM) return { ok: false, reason: "no sender" };
+  if (!target) return { ok: false, reason: "no target" };
+  if (!scanner) return { ok: false, reason: "no scanner" };
+  if (!scanner.testUserPermission?.(sender, "OWNER")) return { ok: false, reason: "sender doesn't own the scanner" };
+  if (target.testUserPermission?.(sender, "OWNER")) return { ok: false, reason: "can't build your own reputation" };
+  if (scanner.id === target.id) return { ok: false, reason: "self-read" };
+  const gapMs = (tunables.knownFor?.minSecondsBetween ?? 60) * 1000;
+  if (lastAt != null && now - lastAt < gapMs) return { ok: false, reason: "too soon" };
+  return { ok: true, reason: null };
+}
+
 export async function recordPublicRead(actor, topArch) {
   if (!actor || !topArch?.key) return null;
   const prefs = getActorPrefs(actor);

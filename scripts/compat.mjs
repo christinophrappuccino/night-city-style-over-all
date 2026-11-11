@@ -70,3 +70,10 @@ export function addTokenTool(controls, { name, title, icon, onClick }) {
   if (Array.isArray(tools)) tools.push(tool);
   else tools[name] = { ...tool, order: Object.keys(tools).length };
 }
+
+/** Escape text for HTML (names typed by GMs and players go into dialog markup). */
+export function esc(value) {
+  const s = String(value ?? "");
+  const f = ns("foundry.utils.escapeHTML");
+  return f ? f(s) : s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}

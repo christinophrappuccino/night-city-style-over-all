@@ -13,6 +13,7 @@ import { getEngineConfig } from "../services/engine-config.mjs";
 import { getSceneStyle, setSceneStyle } from "../data/flags.mjs";
 import { GMDashboardApp } from "../apps/gm-dashboard-app.mjs";
 import { NCSOA_DIALOG } from "../apps/components/register.mjs";
+import { esc } from "../compat.mjs";
 
 /** GM dialog: pick the scene's district + gate. */
 export async function openSceneStyleDialog(scene) {
@@ -23,10 +24,10 @@ export async function openSceneStyleDialog(scene) {
 
   const districtOpts = ['<option value="">— none —</option>',
     ...Object.entries(districts).map(([k, d]) =>
-      `<option value="${k}" ${current.district === k ? "selected" : ""}>${d.name || k}</option>`)].join("");
+      `<option value="${k}" ${current.district === k ? "selected" : ""}>${esc(d.name || k)}</option>`)].join("");
   const gateOpts = ['<option value="">— none —</option>',
     ...Object.entries(gates).map(([k, g]) =>
-      `<option value="${k}" ${current.gate === k ? "selected" : ""}>${g.name || k}</option>`)].join("");
+      `<option value="${k}" ${current.gate === k ? "selected" : ""}>${esc(g.name || k)}</option>`)].join("");
 
   const picked = await Dialog.prompt({
     options: NCSOA_DIALOG,

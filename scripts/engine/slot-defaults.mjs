@@ -26,7 +26,7 @@ export const NAME_SLOT_RULES = Object.freeze([
   [/\bcape\b/i, "cape"],
   [/\b(hoodie|hooded)\b/i, "overshirt"],
   [/\b(vest|waistcoat)\b/i, "vest"],
-  [/\b(tank ?top|undershirt|singlet|camisole)\b/i, "undershirt"],
+  [/\b(tank( ?top)?|undershirt|singlet|camisole)\b/i, "undershirt"],
   [/\b(bodysuit|jumpsuit|coverall|overalls|catsuit)\b/i, "bodysuit"],
   [/\b(respirator|gas ?mask|rebreather|smog ?mask|anti-?smog)\b/i, "respirator"],
   [/\bmask\b/i, "mask"],

@@ -24,9 +24,10 @@ import { registerTokenScan } from "./hooks/token-scan.mjs";
 import { registerConditionDynamics } from "./hooks/condition-dynamics.mjs";
 import { registerLookbookChat } from "./hooks/lookbook.mjs";
 import { registerSocket, onSocket, MESSAGE, isPrimaryGM } from "./services/sockets.mjs";
-import { recordPublicRead } from "./services/known-for.mjs";
+import { recordPublicRead, checkReadReport } from "./services/known-for.mjs";
 import { registerChartPartials } from "./apps/components/register.mjs";
 import { addTokenTool } from "./compat.mjs";
+import { computeActorReads } from "./services/style-reads.mjs";
 
 /** Namespaced console logging so module output is easy to filter. */
 const LOG_PREFIX = "Night City: Style Over All |";
@@ -149,10 +150,24 @@ Hooks.once("ready", async () => {
   });
   // Players can't write Known For tallies on actors they don't own — the
   // primary GM client does it for them (§16.6).
-  onSocket(MESSAGE.RECORD_READ, ({ actorId, topArch }) => {
+  // A player's public read builds the target's Known For tally. The GM checks the report (the sender owns the
+  // reader, isn't building their own reputation, not too often) and works out the archetype itself rather than
+  // trusting the client's word.
+  const lastCounted = new Map(); // "senderId|targetUuid" → ms
+  onSocket(MESSAGE.RECORD_READ, async ({ actorId, actorUuid, scannerId }, msg) => {
     if (!isPrimaryGM()) return;
-    const actor = game.actors?.get(actorId);
-    if (actor) recordPublicRead(actor, topArch);
+    const sender = game.users?.get(msg?.senderId);
+    let target = null;
+    try { target = actorUuid ? fromUuidSync(actorUuid) : null; } catch { target = null; }
+    target ??= game.actors?.get(actorId) ?? null;
+    const scanner = game.actors?.get(scannerId) ?? null;
+    const key = `${sender?.id}|${target?.uuid ?? actorId}`;
+    const check = checkReadReport({ sender, scanner, target, lastAt: lastCounted.get(key) ?? null, now: Date.now() });
+    if (!check.ok) { console.debug(`${LOG_PREFIX} read report ignored: ${check.reason}`); return; }
+    const top = computeActorReads(target, { view: "observed" }).archetypes?.[0];
+    if (!top) return;
+    lastCounted.set(key, Date.now());
+    await recordPublicRead(target, { key: top.key, label: top.label });
   });
 
   try {

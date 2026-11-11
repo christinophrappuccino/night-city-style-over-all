@@ -46,7 +46,7 @@ function zoneForSlot(slot) {
   return zoneOf(regions);
 }
 import { getEngineConfig } from "../services/engine-config.mjs";
-import { normalizeStaged, buildStagedItems, buildCommitUpdates } from "../services/wardrobe-staging.mjs";
+import { normalizeStaged, buildStagedItems, buildCommitUpdates, stagingKey } from "../services/wardrobe-staging.mjs";
 import { fireApiHook, API_HOOKS } from "../api-hooks.mjs";
 import { iconFor, garmentIconFor } from "../services/icon-color.mjs";
 import { snapshotOutfit, makePreset, outfitToStaged, addOutfit, removeOutfit, renameOutfit } from "../services/outfits.mjs";
@@ -57,6 +57,7 @@ import { getOutfits, setOutfits } from "../data/flags.mjs";
 import { openTailorDialog } from "./tailor-dialog.mjs";
 import { humanize } from "../config/style-tab-schema.mjs";
 import { NCSOA_DIALOG, openGlossaryDialog } from "./components/register.mjs";
+import { esc } from "../compat.mjs";
 
 const SLOT_LABELS = {
   top: "Top", bottoms: "Bottoms", jacket: "Jacket", footwear: "Footwear", hats: "Hat",
@@ -452,7 +453,7 @@ export class WardrobeApp extends Application {
         status: st, statusWord: STATUS_WORD[st],
         coveredBy: w.coveredBy?.join(", ") || null,
         wear: toggleTo ? { mode: w.wearMode, next: toggleTo, label: humanize(w.wearMode).toUpperCase() } : null,
-        staged: slot in this.staged,
+        staged: item ? stagingKey(item) in this.staged : false,
         chip: item ? headlineChip(item, config.factions) : null,
         defaulted: (w.defaulted ?? []).length > 0,
       };
@@ -549,9 +550,8 @@ export class WardrobeApp extends Application {
   /** Take a worn piece off (stage its CPR slot empty). */
   _takeOff(itemId) {
     const item = this.actor.items?.get?.(itemId);
-    const slot = item ? cpr.getClothingSlot(item) : null;
-    if (!slot) return;
-    this.staged[slot] = null;
+    if (!item) return;
+    this.staged[stagingKey(item)] = null; // its body slot (or its own key, for stackable pieces)
     this.render(false);
   }
 
@@ -560,9 +560,8 @@ export class WardrobeApp extends Application {
   _stage(itemId) {
     const item = this.actor.items?.get?.(itemId);
     if (!item || item.type !== cpr.ITEM_TYPE.CLOTHING) return;
-    const slot = cpr.getClothingSlot(item);
-    if (!slot) return;
-    this.staged[slot] = itemId;
+    // Stages into its body slot (a hoodie no longer knocks off the tee under it); stackable pieces add on.
+    this.staged[stagingKey(item)] = itemId;
     this.render(false);
   }
 
@@ -648,7 +647,7 @@ export class WardrobeApp extends Application {
     const ok = await Dialog.confirm({
       options: NCSOA_DIALOG,
       title: "Delete outfit?",
-      content: `<p>Delete the saved outfit <strong>${preset.name}</strong>? The clothes stay in the wardrobe.</p>`,
+      content: `<p>Delete the saved outfit <strong>${esc(preset.name)}</strong>? The clothes stay in the wardrobe.</p>`,
     });
     if (!ok) return;
     await setOutfits(this.actor, removeOutfit(getOutfits(this.actor), id));
@@ -683,7 +682,7 @@ export class WardrobeApp extends Application {
     const ok = await Dialog.confirm({
       options: NCSOA_DIALOG,
       title: "Quick-dress?",
-      content: `<p>Dress <strong>${this.actor.name}</strong> as <strong>${template.name}</strong>? ` +
+      content: `<p>Dress <strong>${esc(this.actor.name)}</strong> as <strong>${esc(template.name)}</strong>? ` +
         `Pieces they don't own are imported; the current outfit comes off. This writes immediately.</p>`,
     });
     if (!ok) return;
@@ -705,7 +704,7 @@ export class WardrobeApp extends Application {
     const ok = await Dialog.confirm({
       options: NCSOA_DIALOG,
       title: "Delete template?",
-      content: `<p>Delete the quick-dress template <strong>${template.name}</strong> for the whole world?</p>`,
+      content: `<p>Delete the quick-dress template <strong>${esc(template.name)}</strong> for the whole world?</p>`,
     });
     if (!ok) return;
     await setStyleTemplates(getStyleTemplates().filter((t) => t.id !== id));
@@ -726,13 +725,13 @@ export class WardrobeApp extends Application {
     }
     const factions = getEngineConfig().factions?.FACTIONS ?? {};
     const options = Object.entries(factions)
-      .map(([key, f]) => `<option value="${key}">${f.label || key}</option>`)
+      .map(([key, f]) => `<option value="${key}">${esc(f.label || key)}</option>`)
       .join("");
     const picked = await Dialog.prompt({
       options: NCSOA_DIALOG,
       title: "Save as uniform",
       content:
-        `<p><label>Name</label><input type="text" name="ncsoa-uni-name" value="${this.actor.name} uniform" style="width:100%" /></p>` +
+        `<p><label>Name</label><input type="text" name="ncsoa-uni-name" value="${esc(this.actor.name)} uniform" style="width:100%" /></p>` +
         `<p><label>Group (recognition + disguise hooks)</label><select name="ncsoa-uni-group" style="width:100%">` +
         `<option value="">— none / crew only —</option>${options}</select></p>` +
         `<p class="notes">The soft signature (style lean · chrome · gear signals) is derived from the previewed look.</p>`,
@@ -763,7 +762,7 @@ export class WardrobeApp extends Application {
     const ok = await Dialog.confirm({
       options: NCSOA_DIALOG,
       title: "Wear uniform?",
-      content: `<p>Dress <strong>${this.actor.name}</strong> in <strong>${uniform.name}</strong>? ` +
+      content: `<p>Dress <strong>${esc(this.actor.name)}</strong> in <strong>${esc(uniform.name)}</strong>? ` +
         `Pieces they don't own are imported; the current outfit comes off. This writes immediately.</p>`,
     });
     if (!ok) return;
@@ -784,7 +783,7 @@ export class WardrobeApp extends Application {
     const ok = await Dialog.confirm({
       options: NCSOA_DIALOG,
       title: "Delete uniform?",
-      content: `<p>Delete <strong>${uniform.name}</strong> for the whole world? Recognition and disguise hooks for it stop.</p>`,
+      content: `<p>Delete <strong>${esc(uniform.name)}</strong> for the whole world? Recognition and disguise hooks for it stop.</p>`,
     });
     if (!ok) return;
     await setUniforms(getUniforms().filter((u) => u.id !== id));
@@ -795,7 +794,7 @@ export class WardrobeApp extends Application {
     return Dialog.prompt({
       options: NCSOA_DIALOG,
       title,
-      content: `<p><input type="text" name="ncsoa-outfit-name" value="${initial ?? ""}" style="width:100%" /></p>`,
+      content: `<p><input type="text" name="ncsoa-outfit-name" value="${esc(initial ?? "")}" style="width:100%" /></p>`,
       label: "Save",
       callback: (html) => html.find("[name='ncsoa-outfit-name']").val()?.trim() || null,
       rejectClose: false,

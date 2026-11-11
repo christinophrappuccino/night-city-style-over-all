@@ -564,6 +564,7 @@ export const TUNABLES_DEFAULTS = {
   knownFor: {
     threshold: 5,   // public reads as the same archetype before it sticks
     tallyCap: 20,   // rolling cap so an old reputation can eventually be outgrown
+    minSecondsBetween: 60, // one counted read per reader per target in this window (anti-farming)
   },
 
   // ── Trends (M7.7: services/trends.mjs) ────────────────────────────── NEW (§14.4)

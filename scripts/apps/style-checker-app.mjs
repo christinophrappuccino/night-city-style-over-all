@@ -33,6 +33,7 @@ import { composeHeadline } from "../engine/headline.mjs";
 import { observerOptions, resolveObserver, applyObserverLens } from "../services/observers.mjs";
 import { getKnownFor } from "../services/known-for.mjs";
 import { postLookbook } from "../services/chat-cards.mjs";
+import { esc } from "../compat.mjs";
 
 const TABS = [
   { id: "profile", label: "Style Profile", icon: "fa-id-card" },
@@ -389,7 +390,7 @@ export class StyleCheckerApp extends Application {
       content:
         `<p><label>Post</label><textarea name="g-text" rows="3" style="width:100%" placeholder="The city saw something…"></textarea></p>` +
         `<p><label>About (actor name; empty = the whole table sees it on every profile)</label>` +
-        `<input type="text" name="g-about" value="${this.actor.name}" style="width:100%"/></p>`,
+        `<input type="text" name="g-about" value="${esc(this.actor.name)}" style="width:100%"/></p>`,
       label: "Post",
       rejectClose: false,
       callback: (html) => ({

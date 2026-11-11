@@ -171,7 +171,8 @@ export async function performQuickRead({ scanner, target, config = getEngineConf
   if (tier !== "failed" && reads.archetypes[0]) {
     const topArch = { key: reads.archetypes[0].key, label: reads.archetypes[0].label };
     if (game.user.isGM) await recordPublicRead(target, topArch);
-    else emitSocket(MESSAGE.RECORD_READ, { actorId: target.id, topArch });
+    // The GM checks the report and recomputes the archetype itself (main.mjs RECORD_READ handler).
+    else emitSocket(MESSAGE.RECORD_READ, { actorId: target.id, actorUuid: target.uuid ?? null, scannerId: scanner.id });
   }
 
   fireApiHook(API_HOOKS.SCAN_COMPLETE, { scanner, target, tier, total, read });

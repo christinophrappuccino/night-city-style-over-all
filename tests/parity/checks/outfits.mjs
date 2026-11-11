@@ -43,7 +43,7 @@ export default function outfitChecks() {
   // 1b — snapshot of a STAGED view follows the preview, not the documents.
   checks.push({
     name: "outfits.snapshotOutfit — staged view snapshots the preview",
-    actual: snapshotOutfit(buildStagedItems(items, { jacket: "j2", top: null })),
+    actual: snapshotOutfit(buildStagedItems(items, { jacket: "j2", shirt: null })),
     expected: [{ itemId: "j2", slot: "jacket", name: "Item j2" }],
   });
 
@@ -61,10 +61,8 @@ export default function outfitChecks() {
     name: "outfits.outfitToStaged — complete-look staging + missing report",
     actual: resolved,
     expected: {
-      stagedBySlot: {
-        top: null, bottoms: "b1", jacket: "j2", footwear: null, hats: null,
-        glasses: null, mirrorshades: null, contactLenses: null, jewelry: null,
-      },
+      // Keys are the body slots the actor has clothing for (jacket, shirt, pants), all empty but the preset's.
+      stagedBySlot: { jacket: "j2", shirt: null, pants: "b1" },
       missing: [{ itemId: "gone", slot: "hats", name: "Sold Hat" }],
     },
   });
