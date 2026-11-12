@@ -17,6 +17,17 @@
   font-display: swap;
 }
 
+/* Design pass 2 faces (all SIL OFL 1.1, bundled in fonts/ with their licences — OFL-*.txt):
+   Saira Extra Condensed = numbers and verdict stamps · Chakra Petch = names, buttons, tabs · Barlow = reading text.
+   Only the weights the design uses ship; the browser picks the nearest for anything else. */
+@font-face { font-family: "Saira Extra Condensed"; src: url("../fonts/SairaExtraCondensed-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Saira Extra Condensed"; src: url("../fonts/SairaExtraCondensed-ExtraBold.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("../fonts/ChakraPetch-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("../fonts/ChakraPetch-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+
 /* Chat cards render in Foundry's chat log, outside any .ncsoa window —
    scoping the tokens to .ncsoa-chat-card too lets them share the palette. */
 .ncsoa,

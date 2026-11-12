@@ -211,3 +211,12 @@ Additions keep `api.apiVersion`; renames/removals bump it.
 ## License
 
 TBD — see `LICENSE`. Any code license applies to this module's original code and content only; the Cyberpunk IP remains with its respective owners.
+
+### Fonts
+
+Bundled in `fonts/`, each under the SIL Open Font License 1.1 (licence text alongside):
+
+- **Saira Extra Condensed** — The Saira Project Authors (`OFL-SairaExtraCondensed.txt`)
+- **Chakra Petch** — The Chakra Petch Project Authors (`OFL-ChakraPetch.txt`)
+- **Barlow** — The Barlow Project Authors (`OFL-Barlow.txt`)
+- **Share Tech Mono** — Carrois Type Design, Ralph du Carrois (`OFL.txt`)

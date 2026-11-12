@@ -2,9 +2,20 @@
 
 ## 0.2.0 — not yet released (the rework, R0–R5)
 
-Everything below marked *Unreleased* ships as 0.2.0. Verified on Foundry v12 by the test gate only. **Still owed
-before tagging:** an in-world run on v12 (the windows and setting registrations have never rendered), importing the
-GM's private pack, and screenshots for the README. Docs: README rewritten around the readouts; `docs/gm-guide.md`.
+Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Foundry v12 world (R0–R4 tested by the
+GM; both design passes checked live). **Still owed before tagging:** importing the GM's private pack, and screenshots
+for the README.
+
+### Design pass 2
+- **One look everywhere.** Wardrobe, GM Dashboard, GM Config, every chat card, the item Style tab and the token HUD
+  share one set of pieces (`styles/soa-design.css`): cut-corner boxes with the diagonal edge drawn, tiles for people,
+  factions and venues, and one verdict stamp per result (FITS, STANDS OUT, HOLDS, SEEN THROUGH, LET IN, FLAGGED,
+  TURNED AWAY …).
+- **Searchable lists.** Long dropdowns (factions, venues, archetypes, styles) become a picker you can type into.
+- **Disguise odds.** The Pass-as card and the Dashboard show how often a disguise holds, from RED's d10 (ties hold).
+- **RED dials in plain words.** Spot DVs, "known on sight" Rep, the Facedown band and the fit thresholds now sit at
+  the top of GM Config → Tuning.
+- **Fonts bundled:** Saira Extra Condensed, Chakra Petch and Barlow (SIL OFL 1.1, licences in `fonts/`). Docs: README rewritten around the readouts; `docs/gm-guide.md`.
 
 ### Release hardening and layered try-on
 - **Known For reports are checked by the GM.** A player's public read used to be counted on the client's word
