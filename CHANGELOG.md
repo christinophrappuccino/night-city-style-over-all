@@ -6,6 +6,12 @@ Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Fou
 GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). Licensed MIT (`LICENSE`, shipped in the release zip). **Still owed before tagging:** a player-to-GM Tailor request tried with a real
 player login.
 
+### Small fixes (GM 2026-11-12)
+- **Item sheets stay put**: changing a colour, material or anything else on an item's Style tab no longer jumps back
+  to the Description tab and the top; the tab, open sections and scroll position survive the save.
+- **Tuning → Words on the cards**: the Style mix word boxes stay inside their rows.
+- **Pass as**: the "Your look as…" line has room to breathe.
+
 ### The rebel tone, and "cool" only where it means something (GM 2026-11-12)
 - **New tone, rebel** (twelve spokes): punk, Rockerboys, anti-corp: defiant rather than dangerous (menacing) or poor
   (scrappy). Guessed from words like punk, studs, safety pins, slogans, patches, tartan, chains, anti-corp; tartan

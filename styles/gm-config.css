@@ -191,5 +191,11 @@
 .ncsoa .soa-words-row { display: contents; }
 .ncsoa .soa-words-row em { font-style: normal; color: var(--ncsoa-muted); }
 .ncsoa .soa-words-row.changed input { border-color: var(--ncsoa-amber, #f3c13a); }
-.ncsoa .window-content .soa-words .soa-dial input[type="text"] { width: 190px; font: 500 14px var(--ncsoa-font-body); text-align: left; letter-spacing: 0; }
+.ncsoa .window-content .soa-words .soa-dial input[type="text"] { width: 100%; min-width: 0; box-sizing: border-box; font: 500 14px var(--ncsoa-font-body); text-align: left; letter-spacing: 0; }
 .ncsoa .soa-words .soa-dials { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+/* Words on the cards (2026-11-13, GM: "the dropdowns go beyond the border"): the word box gets its own column that
+   shrinks with the window instead of a fixed 190px inside a 92px column. */
+.ncsoa .soa-words .soa-dial { grid-template-columns: minmax(0, 1fr) minmax(120px, 42%); }
+.ncsoa .soa-words .soa-dial > span:last-child { min-width: 0; }
+.ncsoa .soa-words .soa-dials { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }

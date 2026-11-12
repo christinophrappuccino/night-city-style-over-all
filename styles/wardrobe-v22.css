@@ -378,3 +378,6 @@
 .ncsoa .soa-num-chip.reg-2 { background: #4b5563; }
 .ncsoa .soa-num-chip.reg-3 { background: #1d4ed8; }
 .ncsoa .soa-num-chip.reg-4 { background: #a16207; }
+
+/* Pass as (2026-11-13, GM: "Your look as…" pressed against the edges): the same side padding as the roll above it. */
+.ncsoa .soa-roll .soa-look { margin: 6px 0 8px; padding: 8px 14px; border-top: 1px solid color-mix(in srgb, var(--ncsoa-text) 14%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--ncsoa-text) 14%, transparent); }

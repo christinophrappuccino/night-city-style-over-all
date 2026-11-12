@@ -268,6 +268,22 @@ function findSheetParts($html) {
 
 // ── the controller (one per open sheet render) ──────────────────────────────
 
+/**
+ * What a sheet remembers across its own re-renders (2026-11-13, GM: changing a colour or material jumped back to the
+ * top and to the Description tab). A save updates the item, CPR redraws the whole sheet and a fresh controller is
+ * made, so the Style tab being open, the open folds and the scroll positions live here, keyed by the sheet app.
+ */
+const SHEET_MEMO = new WeakMap();
+const memoOf = (app) => { let m = SHEET_MEMO.get(app); if (!m) { m = { styleActive: false, open: new Set(), scroll: [] }; SHEET_MEMO.set(app, m); } return m; };
+/** The scrolling boxes around the tab (the tab body, the window content), outermost last. */
+function scrollers($section) {
+  const out = [];
+  for (let el = $section?.[0]; el && !el.classList?.contains("window-app"); el = el.parentElement) {
+    if (el.scrollHeight > el.clientHeight + 1) out.push(el);
+  }
+  return out;
+}
+
 class ItemStyleTabController {
   constructor(app, $html) {
     this.app = app;
@@ -280,7 +296,32 @@ class ItemStyleTabController {
     this.working = flag ? foundry.utils.deepClone(flag) : {};
     this.canEdit = !!game.user?.isGM || (this.item.isOwner && !!setting(SETTINGS.PLAYERS_EDIT_STYLE, false));
     this._debounce = null;
-    this._open = new Set(); // folds the GM opened, kept across re-renders
+    this.memo = memoOf(app);
+    this._open = this.memo.open; // folds the GM opened, kept across re-renders (and across the sheet's own redraws)
+  }
+
+  /** Note where the GM is (tab open, scroll) just before a write makes the sheet redraw. */
+  _remember() {
+    if (!this.$section) return;
+    this.memo.styleActive = this.$section.hasClass("active");
+    this.memo.scroll = scrollers(this.$section).map((el) => ({ cls: el.className, top: el.scrollTop }));
+  }
+
+  /** After a redraw: back to the Style tab and the same scroll. */
+  _restore() {
+    if (!this.memo.styleActive) return;
+    this._activate();
+    const want = this.memo.scroll ?? [];
+    const apply = () => {
+      const now = scrollers(this.$section);
+      for (const s of want) {
+        const el = now.find((e) => e.className === s.cls);
+        if (el) el.scrollTop = s.top;
+      }
+    };
+    apply();
+    requestAnimationFrame(apply); // after CPR's own post-render work
+    setTimeout(apply, 60);
   }
 
   get state() { return { working: this.working, item: this.item, mode: this.mode, scSources: this.scSources, canEdit: this.canEdit }; }
@@ -301,10 +342,11 @@ class ItemStyleTabController {
     this.$link = nav.find(`a.ncsoa-tab-link[data-tab="${TAB_KEY}"]`);
 
     // Manual activation: the sheet's Tabs controller binds at render and won't know about links added afterward.
-    this.$link.on("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); this._activate(); });
-    nav.find("a[data-tab]").not(this.$link).on("click", () => this._deactivate());
+    this.$link.on("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); this._activate(); this.memo.styleActive = true; });
+    nav.find("a[data-tab]").not(this.$link).on("click", () => { this._deactivate(); this.memo.styleActive = false; this.memo.scroll = []; });
 
     await this._renderBody();
+    this._restore();
   }
 
   _activate() {
@@ -333,6 +375,7 @@ class ItemStyleTabController {
   _persist(immediate = false) {
     clearTimeout(this._debounce);
     const write = () => {
+      this._remember();
       const clean = cleanStyleData(this.working);
       clean.schema = CURRENT_SCHEMA;
       if (!clean._source) clean._source = "manual";
