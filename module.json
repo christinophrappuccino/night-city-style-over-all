@@ -3,6 +3,7 @@
   "title": "Night City: Style Over All",
   "description": "Archetype detection, heat index, disguises, district fit, a living brand economy, wardrobe management, and a full GM dashboard. Reads your equipped gear and tells you who Night City thinks you are.",
   "version": "0.2.0",
+  "license": "LICENSE",
   "compatibility": { "minimum": "12", "verified": "12" },
   "relationships": {
     "systems": [{ "id": "cyberpunk-red-core", "type": "system", "compatibility": {} }]

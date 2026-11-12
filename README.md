@@ -227,7 +227,9 @@ Additions keep `api.apiVersion`; renames/removals bump it.
 
 ## License
 
-TBD — see `LICENSE`. Any code license applies to this module's original code and content only; the Cyberpunk IP remains with its respective owners.
+[MIT](LICENSE). You can use, change and share this module, including in your own projects, as long as the copyright
+notice and licence text stay with it. It covers this module's original code and content only; Cyberpunk, Cyberpunk RED
+and Night City belong to their respective owners, and the bundled fonts keep their own licences (below).
 
 ### Fonts
 
