@@ -129,9 +129,9 @@ export const FACTIONS = {
           parent: "exec",
           description: "Board members, majority shareholders, the names on the buildings. They don't need to dress flashy — everyone already knows who they are. Tailored businesswear, discreet chrome, Lazarus on speed-dial.",
           styleProfile: {
-            businesswear: 0.45,
-            highFashion: 0.40,
-            leisurewear: 0.15
+            highFashion: 0.50,
+            businesswear: 0.40,
+            leisurewear: 0.10
           },
           antiStyles: {
             bagLadyChic: -40,
@@ -473,10 +473,10 @@ export const FACTIONS = {
           parent: "techie",
           description: "R&D labs, corporate server farms, the people who keep Night Corp's reconstruction algorithms running or Raven Microcybernetics' prototypes on schedule. Technical skill wrapped in business-casual packaging.",
           styleProfile: {
-            businesswear: 0.35,
             genericChic: 0.35,
-            urbanFlash: 0.15,
-            leisurewear: 0.15
+            urbanFlash: 0.25,
+            businesswear: 0.20,
+            leisurewear: 0.20
           },
           antiStyles: {
             gangColors: -20,
@@ -484,8 +484,8 @@ export const FACTIONS = {
             nomadLeathers: -10,
             bohemian: -10
           },
-          chromeProfile: "hidden_chrome",
-          chromeWeight: 0.20,
+          chromeProfile: "visible_chrome",
+          chromeWeight: 0.3,
           costExpectation: { floor: 500, sweet: 1500, ceiling: 4000 },
           armorTolerance: -15
         },
@@ -659,10 +659,11 @@ export const FACTIONS = {
           parent: "solo",
           description: "Corporate protection details, exec escorts, VIP security. They need to look professional enough to stand next to a boardroom and lethal enough that nobody tests them. Business-adjacent wardrobe with combat chrome underneath.",
           styleProfile: {
-            businesswear: 0.35,
-            genericChic: 0.25,
-            urbanFlash: 0.25,
-            nomadLeathers: 0.15
+            businesswear: 0.45,
+            genericChic: 0.20,
+            urbanFlash: 0.15,
+            highFashion: 0.10,
+            nomadLeathers: 0.10
           },
           antiStyles: {
             bagLadyChic: -25,
@@ -702,10 +703,10 @@ export const FACTIONS = {
           parent: "solo",
           description: "The high-end contractor. Arasaka sends them when they want deniability and elegance in the same package. They blend into a cocktail party, leave through the kitchen, and the target doesn't make the morning news. Expensive taste, hidden chrome, and the kind of calm that makes Fixers nervous.",
           styleProfile: {
-            businesswear: 0.30,
-            highFashion: 0.25,
-            genericChic: 0.25,
-            urbanFlash: 0.20
+            genericChic: 0.35,
+            businesswear: 0.25,
+            urbanFlash: 0.20,
+            highFashion: 0.20
           },
           antiStyles: {
             bagLadyChic: -30,
@@ -715,7 +716,7 @@ export const FACTIONS = {
           },
           chromeProfile: "hidden_chrome",
           chromeWeight: 0.30,
-          costExpectation: { floor: 2000, sweet: 3500, ceiling: 8000 },
+          costExpectation: { floor: 1000, sweet: 2500, ceiling: 6000 },
           armorTolerance: -5
         },
 
@@ -725,9 +726,9 @@ export const FACTIONS = {
           description: "Arasaka wet-work specialists, Militech counter-terrorism agents, Lazarus extraction teams. Not security guards — those are corpo_security. Not freelance muscle — those are solo_merc. These are the corporate killers who arrive in tailored suits with suppressed weapons and leave before anyone realizes what happened. The person corpo_agent calls when negotiation fails.",
           styleProfile: {
             businesswear: 0.40,
-            highFashion: 0.25,
             genericChic: 0.20,
-            urbanFlash: 0.15
+            highFashion: 0.20,
+            urbanFlash: 0.20
           },
           antiStyles: {
             bagLadyChic: -35,
@@ -738,7 +739,7 @@ export const FACTIONS = {
           chromeProfile: "hidden_chrome",
           chromeWeight: 0.35,
           costExpectation: { floor: 2500, sweet: 6000, ceiling: null },
-          armorTolerance: -10
+          armorTolerance: 5
         },
 
         // ═══════════════════════════════════════
@@ -752,10 +753,11 @@ export const FACTIONS = {
           parent: "fixer",
           description: "Afterlife regulars, high-end deal makers, the ones who move contracts worth more than most districts. Expensive enough to be trusted, connected enough to be feared. They dress like execs but carry themselves like predators.",
           styleProfile: {
-            highFashion: 0.30,
-            businesswear: 0.30,
-            genericChic: 0.20,
-            leisurewear: 0.20
+            highFashion: 0.35,
+            businesswear: 0.25,
+            leisurewear: 0.15,
+            urbanFlash: 0.15,
+            genericChic: 0.10
           },
           antiStyles: {
             bagLadyChic: -30,
@@ -764,7 +766,7 @@ export const FACTIONS = {
           },
           chromeProfile: "hidden_chrome",
           chromeWeight: 0.10,
-          costExpectation: { floor: 2000, sweet: 5000, ceiling: 10000 },
+          costExpectation: { floor: 1500, sweet: 4000, ceiling: 6000 },
           armorTolerance: -20
         },
 
@@ -836,10 +838,10 @@ export const FACTIONS = {
           parent: "fixer",
           description: "The internal fixer who never left the tower. Corporate headhunters, asset managers, the people who 'arrange things' inside the machine. They don't make deals in bars — they make them in conference rooms with NDAs and armed security outside the door. HR meets espionage meets logistics. Different from an Exec who commands — Handlers connect, facilitate, and take their cut.",
           styleProfile: {
-            businesswear: 0.40,
+            businesswear: 0.45,
             highFashion: 0.30,
-            genericChic: 0.15,
-            leisurewear: 0.15
+            leisurewear: 0.15,
+            genericChic: 0.10
           },
           antiStyles: {
             bagLadyChic: -35,
@@ -848,8 +850,8 @@ export const FACTIONS = {
             bohemian: -15
           },
           chromeProfile: "hidden_chrome",
-          chromeWeight: 0.10,
-          costExpectation: { floor: 3000, sweet: 7000, ceiling: null },
+          chromeWeight: 0.05,
+          costExpectation: { floor: 3000, sweet: 7000, ceiling: 12000 },
           armorTolerance: -20
         },
 
@@ -885,8 +887,8 @@ export const FACTIONS = {
           parent: "rockerboy",
           description: "Manufactured stars, club headliners, the faces on billboards and braindance ads. High fashion meets stage presence — Asia Pop influence, cutting-edge fashionware, and a look designed to sell records and break hearts.",
           styleProfile: {
-            highFashion: 0.35,
-            asiaPop: 0.30,
+            asiaPop: 0.35,
+            highFashion: 0.30,
             urbanFlash: 0.20,
             leisurewear: 0.15
           },
@@ -948,10 +950,10 @@ export const FACTIONS = {
           parent: "rockerboy",
           description: "The rockerboy who took the corpo deal. Energy drink sponsorships, branded concert tours, corpo event appearances. High fashion meets stage presence, every outfit worth more than a Combat Zone apartment. Hated by the underground, loved by the mainstream, visible everywhere. The tension between art and commerce is their entire identity.",
           styleProfile: {
-            highFashion: 0.35,
-            urbanFlash: 0.30,
-            leisurewear: 0.20,
-            asiaPop: 0.15
+            urbanFlash: 0.35,
+            highFashion: 0.30,
+            leisurewear: 0.25,
+            asiaPop: 0.10
           },
           antiStyles: {
             bagLadyChic: -35,
@@ -975,10 +977,10 @@ export const FACTIONS = {
           parent: "lawman",
           description: "Standard Night City Police Department patrol officers. Underpaid, undermanned, and covering the districts that can't afford better. Practical gear, standard-issue chrome, and a strong preference for not dying before pension kicks in.",
           styleProfile: {
-            genericChic: 0.40,
-            businesswear: 0.30,
-            urbanFlash: 0.15,
-            nomadLeathers: 0.15
+            genericChic: 0.45,
+            nomadLeathers: 0.20,
+            businesswear: 0.20,
+            urbanFlash: 0.15
           },
           antiStyles: {
             gangColors: -30,
@@ -989,7 +991,7 @@ export const FACTIONS = {
           chromeProfile: "hidden_chrome",
           chromeWeight: 0.15,
           costExpectation: { floor: 300, sweet: 1200, ceiling: 3500 },
-          armorTolerance: 20
+          armorTolerance: 30
         },
 
         lawman_deputy: {
@@ -997,8 +999,8 @@ export const FACTIONS = {
           parent: "lawman",
           description: "Kimen-Gumi in Old Japantown, Whitewater in Downtown, Scythe in South Night City — private security forces operating with district authority. Better equipped than NCPD, answering to whoever pays the contract. Corporate law with a badge.",
           styleProfile: {
-            businesswear: 0.35,
-            genericChic: 0.30,
+            genericChic: 0.40,
+            businesswear: 0.25,
             urbanFlash: 0.20,
             nomadLeathers: 0.15
           },
@@ -1011,7 +1013,7 @@ export const FACTIONS = {
           chromeProfile: "hidden_chrome",
           chromeWeight: 0.20,
           costExpectation: { floor: 500, sweet: 1800, ceiling: 4500 },
-          armorTolerance: 15
+          armorTolerance: 25
         },
 
         lawman_trauma: {
@@ -1019,10 +1021,10 @@ export const FACTIONS = {
           parent: "lawman",
           description: "The most elite emergency response in Night City. Armed medics in full tactical gear who extract paying clients from any situation — gunfight, building collapse, cyberpsycho incident. Medical chrome and military hardware, dressed to save lives by force.",
           styleProfile: {
-            genericChic: 0.35,
-            businesswear: 0.30,
-            urbanFlash: 0.20,
-            nomadLeathers: 0.15
+            urbanFlash: 0.35,
+            genericChic: 0.25,
+            nomadLeathers: 0.25,
+            businesswear: 0.15
           },
           antiStyles: {
             gangColors: -25,
@@ -1031,10 +1033,10 @@ export const FACTIONS = {
             highFashion: -10,
             asiaPop: -10
           },
-          chromeProfile: "bioware",
-          chromeWeight: 0.25,
+          chromeProfile: "combat_chrome",
+          chromeWeight: 0.3,
           costExpectation: { floor: 1000, sweet: 3000, ceiling: 6000 },
-          armorTolerance: 25
+          armorTolerance: 30
         },
 
 
@@ -1112,10 +1114,10 @@ export const FACTIONS = {
           parent: "medtech",
           description: "Militarized paramedics. Trauma Team Executive response — armed AV extraction, combat triage under fire, and a corporate mandate that says 'keep the client alive, bill them later.' Tactical gear meets medical equipment, bioware for surgical precision in a firefight. They dress like soldiers because that's what the job requires.",
           styleProfile: {
-            urbanFlash: 0.30,
+            genericChic: 0.35,
             businesswear: 0.25,
-            genericChic: 0.25,
-            nomadLeathers: 0.20
+            urbanFlash: 0.25,
+            nomadLeathers: 0.15
           },
           antiStyles: {
             bagLadyChic: -25,
@@ -1124,7 +1126,7 @@ export const FACTIONS = {
             asiaPop: -10
           },
           chromeProfile: "bioware",
-          chromeWeight: 0.20,
+          chromeWeight: 0.3,
           costExpectation: { floor: 1500, sweet: 3000, ceiling: 6000 },
           armorTolerance: 15
         },
@@ -1404,9 +1406,9 @@ export const FACTIONS = {
           parent: "civilian",
           description: "Data entry clerks, receptionists, mail room runners. They wear businesswear because the dress code says so, not because they have power. The corpo machine needs cogs, and these are the ones who show up on time and pray their health insurance covers chrome maintenance.",
           styleProfile: {
-            businesswear: 0.35,
+            businesswear: 0.40,
             genericChic: 0.35,
-            leisurewear: 0.20,
+            leisurewear: 0.15,
             urbanFlash: 0.10
           },
           antiStyles: {
@@ -1418,6 +1420,69 @@ export const FACTIONS = {
           chromeWeight: 0.05,
           costExpectation: { floor: 200, sweet: 600, ceiling: 2000 },
           armorTolerance: -20
+        },
+
+        civilian_service: {
+          label: "Bartender / Service Staff",
+          parent: "civilian",
+          description: "Bartenders, servers, hotel staff, the kid behind the noodle counter. Clean, practical, a little worn at the cuffs, and invisible in any venue: nobody looks twice at the person refilling their glass. The best cover in Night City is an apron.",
+          styleProfile: {
+            genericChic: 0.40,
+            leisurewear: 0.30,
+            urbanFlash: 0.20,
+            businesswear: 0.10
+          },
+          antiStyles: {
+            highFashion: -15,
+            gangColors: -15,
+            nomadLeathers: -10
+          },
+          chromeProfile: "hidden_chrome",
+          chromeWeight: 0.1,
+          costExpectation: { floor: 100, sweet: 300, ceiling: 1000 },
+          armorTolerance: -20
+        },
+
+        civilian_salaryman: {
+          label: "Salaryman / Commuter",
+          parent: "civilian",
+          description: "The grey crowd on the NCART at seven in the morning: the same suit, the same tie, the same tired face. Not power, not money, just the corporate uniform worn by thousands. Stand in a carriage of them and you disappear.",
+          styleProfile: {
+            businesswear: 0.60,
+            genericChic: 0.30,
+            leisurewear: 0.10
+          },
+          antiStyles: {
+            gangColors: -20,
+            bagLadyChic: -15,
+            urbanFlash: -15,
+            asiaPop: -10
+          },
+          chromeProfile: "hidden_chrome",
+          chromeWeight: 0.05,
+          costExpectation: { floor: 300, sweet: 900, ceiling: 2500 },
+          armorTolerance: -25
+        },
+
+        civilian_tourist: {
+          label: "Tourist / Out-of-Towner",
+          parent: "civilian",
+          description: "Comfortable shoes, a souvenir jacket, a camera out, and no idea which street not to walk down. Night City reads them in a second: an easy mark for every hustler, cabbie and boostergang between Playland and the Afterlife.",
+          styleProfile: {
+            leisurewear: 0.45,
+            genericChic: 0.30,
+            bohemian: 0.15,
+            asiaPop: 0.10
+          },
+          antiStyles: {
+            gangColors: -25,
+            nomadLeathers: -10,
+            bagLadyChic: -10
+          },
+          chromeProfile: "hidden_chrome",
+          chromeWeight: 0.05,
+          costExpectation: { floor: 300, sweet: 800, ceiling: 3000 },
+          armorTolerance: -30
         },
 
 
@@ -1475,10 +1540,11 @@ export const FACTIONS = {
           parent: "entertainer",
           description: "Night City's oldest profession, legitimized and licensed in most districts. High fashion meets urban flash meets whatever the client's paying for tonight. Fashionware-enhanced, biosculpted, and dressed to make an impression that costs by the hour.",
           styleProfile: {
-            highFashion: 0.30,
-            urbanFlash: 0.30,
-            asiaPop: 0.25,
-            leisurewear: 0.15
+            highFashion: 0.40,
+            leisurewear: 0.25,
+            businesswear: 0.15,
+            asiaPop: 0.10,
+            urbanFlash: 0.10
           },
           antiStyles: {
             bagLadyChic: -30,
@@ -1575,19 +1641,20 @@ export const FACTIONS = {
           parent: "clergy",
           description: "Corpo-funded spiritual advisors, megachurch leaders, the kind of faith that comes with a marketing budget. Businesswear sharp enough for a board meeting, faith accessories that cost more than a street preacher's entire wardrobe. God works in mysterious ways — especially when there's a tax benefit.",
           styleProfile: {
-            businesswear: 0.40,
-            highFashion: 0.30,
-            genericChic: 0.20,
-            leisurewear: 0.10
+            businesswear: 0.45,
+            genericChic: 0.30,
+            bohemian: 0.15,
+            highFashion: 0.10
           },
           antiStyles: {
             bagLadyChic: -25,
             gangColors: -20,
-            nomadLeathers: -15
+            nomadLeathers: -15,
+            urbanFlash: -15
           },
           chromeProfile: "hidden_chrome",
           chromeWeight: 0.05,
-          costExpectation: { floor: 1500, sweet: 3000, ceiling: 8000 },
+          costExpectation: { floor: 800, sweet: 2000, ceiling: 5000 },
           armorTolerance: -25
         },
 
@@ -2406,7 +2473,7 @@ export const FACTIONS = {
       },
       tombstone_preservers: {
         label: "Tombstone Preservers",
-        archetype: "rocker_rebel",
+        archetype: "solo_bodyguard",
         rivals: ["reckoners", "scavvers"],
         allies: ["sinful_adams"],
         styleModifiers: { bohemian: +0.08, bagLadyChic: +0.05, urbanFlash: -0.08, highFashion: -0.05 },
@@ -2974,7 +3041,7 @@ export const FACTIONS = {
         icon: "fas fa-crosshairs",
         archetypeAffinity: {
           primary: ["solo", "edgerunner"],
-          secondary: ["lawman", "corpo", "fixer"],
+          secondary: ["lawman", "corpo", "fixer", "athlete", "chromer"],
           conflicting: ["civilian", "media", "medtech", "entertainer"]
         },
         styleExpectation: {
@@ -3045,7 +3112,7 @@ export const FACTIONS = {
         archetypeAffinity: {
           primary: ["exec", "corpo"],
           secondary: ["fixer", "operative"],
-          conflicting: ["gang", "nomad", "streetrat", "edgerunner"]
+          conflicting: ["gang", "nomad", "streetrat", "edgerunner", "chromer"]
         },
         styleExpectation: {
           businesswear: 0.40, highFashion: 0.35, genericChic: 0.15, leisurewear: 0.10
@@ -3117,7 +3184,7 @@ export const FACTIONS = {
         icon: "fas fa-handshake",
         archetypeAffinity: {
           primary: ["fixer"],
-          secondary: ["corpo", "exec", "civilian", "operative"],
+          secondary: ["corpo", "exec", "civilian", "operative", "courier"],
           conflicting: ["solo", "gang"]
         },
         styleExpectation: {
@@ -3187,7 +3254,7 @@ export const FACTIONS = {
         archetypeAffinity: {
           primary: ["lawman"],
           secondary: ["corpo", "solo", "operative"],
-          conflicting: ["gang", "streetrat", "edgerunner", "nomad"]
+          conflicting: ["gang", "streetrat", "edgerunner", "nomad", "chromer"]
         },
         styleExpectation: {
           genericChic: 0.35, businesswear: 0.25, urbanFlash: 0.25, nomadLeathers: 0.15
@@ -3257,7 +3324,7 @@ export const FACTIONS = {
         icon: "fas fa-broadcast-tower",
         archetypeAffinity: {
           primary: ["media", "entertainer"],
-          secondary: ["civilian", "exec", "rockerboy"],
+          secondary: ["civilian", "exec", "rockerboy", "clergy"],
           conflicting: ["solo", "gang", "streetrat"]
         },
         styleExpectation: {
@@ -3326,7 +3393,7 @@ export const FACTIONS = {
         icon: "fas fa-heartbeat",
         archetypeAffinity: {
           primary: ["medtech", "civilian"],
-          secondary: ["corpo", "fixer", "techie"],
+          secondary: ["corpo", "fixer", "techie", "academic", "clergy"],
           conflicting: ["solo", "gang", "edgerunner", "nomad"]
         },
         styleExpectation: {
@@ -3394,7 +3461,7 @@ export const FACTIONS = {
         icon: "fas fa-network-wired",
         archetypeAffinity: {
           primary: ["techie", "techie_netrunner"],
-          secondary: ["civilian", "fixer", "medtech", "edgerunner_freelance"],
+          secondary: ["civilian", "fixer", "medtech", "edgerunner_freelance", "academic"],
           conflicting: ["exec", "gang"]
         },
         styleExpectation: {
@@ -3466,7 +3533,7 @@ export const FACTIONS = {
         icon: "fas fa-truck-monster",
         archetypeAffinity: {
           primary: ["nomad"],
-          secondary: ["solo", "edgerunner"],
+          secondary: ["solo", "edgerunner", "courier"],
           conflicting: ["exec", "corpo", "entertainer"]
         },
         styleExpectation: {
@@ -3612,7 +3679,7 @@ export const FACTIONS = {
         icon: "fas fa-wrench",
         archetypeAffinity: {
           primary: ["techie", "techie_maker"],
-          secondary: ["civilian", "fixer", "medtech", "techie_corpo"],
+          secondary: ["civilian", "fixer", "medtech", "techie_corpo", "academic"],
           conflicting: ["exec", "gang"]
         },
         styleExpectation: {
@@ -3684,7 +3751,7 @@ export const FACTIONS = {
         icon: "fas fa-user",
         archetypeAffinity: {
           primary: ["civilian"],
-          secondary: ["entertainer", "medtech"],
+          secondary: ["entertainer", "medtech", "athlete", "clergy", "courier", "academic"],
           conflicting: ["solo", "exec", "gang", "edgerunner"]
         },
         styleExpectation: {

@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { loadFixtures, matchesSubset, Reporter } from "./harness.mjs";
 import ratingsChecks from "./checks/ratings.mjs";
 import csvChecks from "./checks/csv.mjs";
+import archetypeSeparationChecks from "./checks/archetype-separation.mjs";
 import profileChecks from "./checks/profile.mjs";
 import heatChecks from "./checks/heat.mjs";
 import dangerChecks from "./checks/danger.mjs";
@@ -112,6 +113,7 @@ const AGGREGATE_MODULES = [
   contentPackChecks,
   hardeningChecks,
   csvChecks,
+  archetypeSeparationChecks,
 ];
 
 // ── Syntax gate ──────────────────────────────────────────────────────────────

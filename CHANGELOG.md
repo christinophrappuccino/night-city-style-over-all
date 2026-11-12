@@ -6,6 +6,22 @@ Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Fou
 GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). Licensed MIT (`LICENSE`, shipped in the release zip). **Still owed before tagging:** a player-to-GM Tailor request tried with a real
 player login.
 
+### Archetype rework, phase A1 (the GM accepted the proposal 2026-11-12)
+- **Look-alike archetypes told apart.** Built from its own profile, every archetype now wins its own read: 74 of 74
+  (before: 65 of 71). Each change follows the archetype's description: the Corporate Chaplain dresses modest and
+  cheaper than a Corporate Suit; the Corporate Technician has visible tool chrome; a Solo Bodyguard wears a good suit
+  while Deputized Security and NCPD wear the uniform and a visible vest; the Solo Assassin blends in and doesn't flash
+  corp money; the Power Broker keeps a foot in the street (and a 6,000eb ceiling) while the Corporate Handler stays a
+  corporate insider; the Exec Power Broker leads with high fashion; the Pop Idol is stage Asia Pop, the Licensed
+  Companion discreet luxury, the Brand Rocker sponsor streetwear; Trauma Team's armed crew has combat chrome and
+  armour, its medic bioware. A new check (checks/archetype-separation.mjs) keeps every archetype winnable.
+- **Three everyday archetypes:** Bartender / Service Staff, Salaryman / Commuter, Tourist / Out-of-Towner. Every
+  civilian and everyday archetype stays (the GM's favourites).
+- **The Role table now places the five groups it never mentioned** (athlete, clergy, courier, academic, chromer), so
+  a character's Role can pull toward or away from them.
+- **Tombstone Preservers read as Solo Bodyguards** (bald heads, dark tailored suits, martial-arts Solos), not rebel
+  rockers.
+
 ### Readability, passing as someone, venues and spreadsheets
 - **Passing as someone now depends on the look.** Before, every faction gave the same odds: only a registered uniform
   changed the roll. Now how well the outfit reads as the faction (the disguise-confidence score, gear and uniform
