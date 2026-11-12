@@ -44,6 +44,7 @@ function doorRules(c = {}) {
   return out;
 }
 import { evaluateGate } from "../engine/scene-gate.mjs";
+import { venueOptions } from "./components/venue-options.mjs";
 import { scanFactionTensions } from "../engine/faction-tension.mjs";
 import { confidence as disguiseConfidence, dc as disguiseDC, disguiseDetection, applyScModsToDisguise, applyUniformToDisguise } from "../engine/disguise.mjs";
 import { matchSoftUniform } from "../engine/uniforms.mjs";
@@ -160,8 +161,7 @@ export class GMDashboardApp extends Application {
             placeOptions: {
               districts: [{ key: "", name: "No district", selected: !tags.district },
                 ...Object.entries(districts).map(([k, d]) => ({ key: k, name: d.name || humanize(k), selected: k === tags.district })).sort(byName)],
-              gates: [{ key: "", name: "No venue", selected: !tags.gate },
-                ...Object.entries(gatesAll).map(([k, g]) => ({ key: k, name: g.name || humanize(k), selected: k === tags.gate })).sort(byName)],
+              gates: venueOptions(gatesAll, districts, { selected: tags.gate ?? null, district: tags.district ?? null }),
             },
             heatView: this.sceneView === "heat",
             sceneTags: (() => {
@@ -296,7 +296,7 @@ export class GMDashboardApp extends Application {
     return {
       rules: doorRules(gate.criteria),
       icon: gate.icon ?? "fa-door-open",
-      options: keys.map((k) => ({ key: k, name: gates[k].name, selected: k === selected })),
+      options: venueOptions(gates, config.districts, { selected, district: activeSceneStyle().district ?? null, none: null }),
       selectedName: gate.name,
       description: gate.description,
       notes: gate.criteria.notes,
@@ -340,7 +340,7 @@ export class GMDashboardApp extends Application {
       // R1: the disguise as a RED roll — Acting sets the DV; the observer's Human Perception / Perception beats it.
       const roll = computeDisguiseRoll(t, { factionKey: selected, config });
       return {
-        roll: { total: roll.total, complement: roll.complement, identity: roll.observer?.identity, costume: roll.observer?.costume },
+        roll: { total: roll.total, costumeTotal: roll.costumeTotal, complement: roll.complement, identity: roll.observer?.identity, costume: roll.observer?.costume, look: roll.look ? `${roll.look.label.toLowerCase()}${roll.look.mod ? ` (${roll.look.mod > 0 ? "+" : ""}${roll.look.mod} vs Perception)` : ""}` : null },
         holdPct: Math.round((roll.odds?.worst ?? 0) * 100),
         initial: initial(t.name),
         duelStamp: forced
@@ -443,8 +443,9 @@ export class GMDashboardApp extends Application {
     html.find("[data-control='scene-district'], [data-control='scene-gate']").on("change", async () => {
       const scene = game.scenes?.active ?? canvas?.scene;
       if (!scene) { ui.notifications?.warn("There's no active scene to tag."); return; }
-      const district = html.find("[data-control='scene-district']").val() || null;
+      let district = html.find("[data-control='scene-district']").val() || null;
       const gate = html.find("[data-control='scene-gate']").val() || null;
+      if (gate && !district) district = getEngineConfig().sceneGates?.gates?.[gate]?.district ?? null;
       await setSceneStyle(scene, { district, gate });
       this.gateKey = gate ?? this.gateKey; this.districtKey = district ?? this.districtKey;
       this.render(false);

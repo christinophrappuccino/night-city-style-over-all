@@ -675,6 +675,9 @@ export const TUNABLES_DEFAULTS = {
     },
     disguise: {
       fullSetBonus: 1, // a full set of the part's pieces complements the Acting roll
+      // How well the look reads as the faction (the disguise-confidence band) modifies the roll against the
+      // observer's Perception (the costume) only; Human Perception (who you are) is Acting alone.
+      lookMods: { "DEEP COVER": 2, CONVINCING: 1, PASSABLE: 0, SUSPICIOUS: -2, BLOWN: -4 },
     },
     conceal: {
       coverLayerMin: 2, // a covering garment must sit at this layer or above (over the holster)

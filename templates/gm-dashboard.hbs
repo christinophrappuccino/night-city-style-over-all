@@ -32,7 +32,7 @@
               <select data-control="scene-district" data-search="Which district?" data-icon="fa-map">{{#each placeOptions.districts}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>{{/each}}</select>
             </label>
             <label><span>Venue</span>
-              <select data-control="scene-gate" data-search="Which venue?" data-icon="fa-door-open">{{#each placeOptions.gates}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>{{/each}}</select>
+              <select data-control="scene-gate" data-search="Which venue?" data-icon="fa-door-open">{{#each placeOptions.gates}}<option value="{{this.key}}" data-group="{{this.group}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>{{/each}}</select>
             </label>
           </div>
           {{#if sceneTags.door}}<p>{{sceneTags.door}}</p>{{/if}}
@@ -118,7 +118,7 @@
     <div class="soa-fold-tools soa-toolrow">
       <span class="soa-toollabel">Venue</span>
       <select data-control="gate" data-search="Which venue?" data-icon="fa-door-open" data-search-width="260px">
-        {{#each gate.options}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>{{/each}}
+        {{#each gate.options}}<option value="{{this.key}}" data-group="{{this.group}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>{{/each}}
       </select>
     </div>
     <div class="soa-cut soa-venue">
@@ -159,7 +159,7 @@
           <div class="soa-cut soa-av pc">{{#if this.img}}<img src="{{this.img}}" alt="" />{{else}}{{this.initial}}{{/if}}</div>
           <div class="soa-who">
             <b>{{this.name}} as {{../disguise.selectedName}}</b>
-            <small>Acting <em>{{this.roll.total}} + 1d10</em> vs their Human Perception {{this.roll.identity}} · Perception {{this.roll.costume}}{{#if this.uniform}} · wearing {{this.uniform.name}}{{/if}}{{#if this.forced}} · <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i> pinned{{/if}}</small>
+            <small>{{#if this.roll.look}}Look reads <em>{{this.roll.look}}</em> · {{/if}}Acting <em>{{this.roll.total}} + 1d10</em> vs their Human Perception {{this.roll.identity}} · Perception {{this.roll.costume}}{{#if this.uniform}} · wearing {{this.uniform.name}}{{/if}}{{#if this.forced}} · <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i> pinned{{/if}}</small>
             <div class="soa-odds mini"><i style="width:{{this.holdPct}}%"></i></div>
           </div>
           <div class="soa-right">

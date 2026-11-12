@@ -90,13 +90,15 @@ async function postDisguiseRoll({ actor, roll }) {
   const dieText = second ? `1d10 (${first.total}${die.crit === "success" ? "+" : "−"}${second.total})` : `1d10 (${first.total})`;
   const total = roll.total + die.total;
   const obs = roll.observer;
-  const street = obs ? Math.max(Number(obs.identity) || 0, Number(obs.costume) || 0) : null;
+  const costumeDV = total + (roll.lookMod || 0);
+  const holds = obs ? Math.min(holdsAgainst(total, Number(obs.identity) || 0), holdsAgainst(costumeDV, Number(obs.costume) || 0)) : null;
   return postCard(TPL("disguise-roll"), {
     actorName: actor.name, actorImg: actor.img,
     as: roll.asLabel ?? "someone", base: roll.actingBase, complement: roll.complement,
     dieText, total, crit: die.crit === "success" ? "Critical success: the 10 exploded." : die.crit === "failure" ? "Critical failure: the 1 cost you." : null,
     critKind: die.crit ?? null,
-    observer: obs, holdPct: street != null ? holdsAgainst(total, street) : null,
+    observer: obs, holdPct: holds,
+    costumeDV: roll.lookMod ? costumeDV : null, look: roll.look ? `${roll.look.label.toLowerCase()} (${roll.look.mod > 0 ? "+" : ""}${roll.look.mod})` : null,
   }, { actor });
 }
 

@@ -6,6 +6,29 @@ Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Fou
 GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). Licensed MIT (`LICENSE`, shipped in the release zip). **Still owed before tagging:** a player-to-GM Tailor request tried with a real
 player login.
 
+### Readability, passing as someone, venues and spreadsheets
+- **Passing as someone now depends on the look.** Before, every faction gave the same odds: only a registered uniform
+  changed the roll. Now how well the outfit reads as the faction (the disguise-confidence score, gear and uniform
+  included) sets a band — deep cover, convincing, passable, suspicious, blown — and the band is a modifier on the
+  observer's Perception (costume) check only; Human Perception (who you are) is still Acting alone. Tunable
+  (`red.disguise.lookMods`). The Wardrobe, the Dashboard's Disguise tab and the chat card show the look, both DVs and
+  what to wear more or less of.
+- **More contrast in CPR's look**, light and dark: near-black secondary text (about 10:1 on the panel, from 5:1),
+  firmer rules, deeper greens and ambers; in dark mode a lighter red (CPR's own is 2.6:1 on charcoal) with dark text on
+  red fills. Nothing in the Wardrobe goes under 11px (the slot list's item names were under 9px).
+- **Every dropdown is searchable**, in every module window and dialog (`data-native` opts out). Several-choice lists
+  (shop styles, trend styles) are a filterable checklist instead of ctrl-click.
+- **Twenty generic venues** (original): dive bar, street food, night market, mall, nightclub, VIP club, underground
+  rave, fixer bar, gang hangout, corporate lobby, upscale and capsule hotels, gallery opening, corporate gala,
+  ripperdoc, braindance parlour, gym or dojo, church or temple, NCPD precinct, checkpoint.
+- **Venues have a district** (optional `district` on a gate). Every venue list groups by district (the scene's own
+  first, then "Anywhere", then the rest; search matches district names), and picking a venue fills in the scene's
+  district if it has none.
+- **Spreadsheets.** GM Config → Config Data → Spreadsheets exports venues, districts, factions, brands, shops, trends
+  or uniforms as CSV (one row each; nested fields as dot columns; lists in one cell split by semicolons) and imports
+  one back: a preview lists new and changed rows, unchanged rows are left alone, changed ones are saved as the GM's
+  own version. Excel-safe (BOM, CRLF, semicolon-separated sheets read too). Pure in `services/csv.mjs`, 7 checks.
+
 ### Design pass 3
 - **Matches Cyberpunk RED everywhere.** The "Look" setting (per player, default on) now covers every window, dialog,
   the item Style tab and every chat card, old ones included: CPR's light theme or its dark mode, whichever is set,

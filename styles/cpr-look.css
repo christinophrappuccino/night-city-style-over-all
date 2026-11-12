@@ -23,27 +23,28 @@ body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) {
   --ncsoa-panel: color-mix(in srgb, var(--cpr-background-box, #eaeaea) 88%, var(--cpr-text-normal, #0d0b0c));
   --ncsoa-panel2: var(--cpr-background-foundry-input, #eaeaea);
   --ncsoa-text: var(--cpr-text-normal, #0d0b0c);
-  --ncsoa-muted: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 62%, transparent);
-  --ncsoa-line: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 22%, transparent);
-  --ncsoa-line2: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 40%, transparent);
+  /* contrast pass (2026-11-12): secondary text near-black, rules you can see */
+  --ncsoa-muted: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 82%, transparent);
+  --ncsoa-line: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 32%, transparent);
+  --ncsoa-line2: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 58%, transparent);
   --ncsoa-edge: var(--ncsoa-line);
   --ncsoa-cyan: var(--cpr-text-icon-highlight, #b90202);
-  --ncsoa-dim: color-mix(in srgb, var(--cpr-text-icon-highlight, #b90202) 75%, transparent);
+  --ncsoa-dim: color-mix(in srgb, var(--cpr-text-icon-highlight, #b90202) 88%, #000000);
   --ncsoa-on-accent: #ffffff;
   --ncsoa-hot: var(--cpr-text-icon-highlight, #b90202);
   --ncsoa-red: var(--ncsoa-hot);
-  --ncsoa-ok: #1d7a43;
+  --ncsoa-ok: #0f5c33;
   --ncsoa-green: var(--ncsoa-ok);
   --ncsoa-worn: var(--ncsoa-ok);
-  --ncsoa-amber: #9a6100;
+  --ncsoa-amber: #774600;
   --ncsoa-yellow: var(--ncsoa-amber);
   --ncsoa-bracket: var(--ncsoa-amber);
-  --ncsoa-orange: #b85400;
-  --ncsoa-template: #8e24aa;
-  --ncsoa-brand: #8e24aa;
-  --ncsoa-heat-cold: #1f6f99;
-  --ncsoa-heat-hot: #b85400;
-  --ncsoa-trend-cold: #1f6f99;
+  --ncsoa-orange: #8f3f00;
+  --ncsoa-template: #6e1b85;
+  --ncsoa-brand: #6e1b85;
+  --ncsoa-heat-cold: #155577;
+  --ncsoa-heat-hot: #8f3f00;
+  --ncsoa-trend-cold: #155577;
   --ncsoa-glow-cyan: none;
   --ncsoa-glow-soft: none;
   --ncsoa-font-body: var(--cpr-font-primary, "Jost"), "Barlow", sans-serif;
@@ -55,8 +56,15 @@ body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) {
 html[data-cpr-theme="darkmode"] body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) {
   color-scheme: dark;
   --ncsoa-panel: color-mix(in srgb, var(--cpr-background-box) 90%, #ffffff);
-  --ncsoa-muted: color-mix(in srgb, var(--cpr-text-normal) 78%, transparent);
-  --ncsoa-line2: color-mix(in srgb, var(--cpr-text-normal) 45%, transparent);
+  --ncsoa-muted: color-mix(in srgb, var(--cpr-text-normal) 90%, transparent);
+  --ncsoa-line: color-mix(in srgb, var(--cpr-text-normal) 34%, transparent);
+  --ncsoa-line2: color-mix(in srgb, var(--cpr-text-normal) 60%, transparent);
+  /* CPR's dark-mode red is 2.6:1 on charcoal; the module's red text is lifted to about 5.5:1 */
+  --ncsoa-cyan: #ff7272;
+  --ncsoa-hot: #ff7272;
+  --ncsoa-red: #ff7272;
+  --ncsoa-dim: #ff9a9a;
+  --ncsoa-on-accent: #1b0606;
   --ncsoa-ok: #6fd39b;
   --ncsoa-amber: #f2b134;
   --ncsoa-orange: #ff9a4d;

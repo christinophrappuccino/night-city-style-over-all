@@ -258,11 +258,14 @@ export function dripClass(pieces = [], brandedCount = 0, tunables = getTunables(
  * @param {"full"|"partial"|"none"|null} [p.uniformGrade]  soft-uniform match for the target group
  * @param {string} [p.asLabel]  who they're passing as
  */
-export function disguiseRoll({ actor = {}, observer = null, uniformGrade = null, asLabel = null }, tunables = getTunables()) {
+export function disguiseRoll({ actor = {}, observer = null, uniformGrade = null, asLabel = null, look = null }, tunables = getTunables()) {
   const D = tunables.red.disguise;
   const actingBase = (actor.cool ?? 0) + (actor.acting ?? 0);
   const fullSet = uniformGrade === "full";
   const complement = fullSet ? D.fullSetBonus : 0; // complements don't stack: the best one applies
+  // The look: how well the outfit reads as the part, as a modifier against the costume check (Perception) only.
+  const lookMod = look ? (D.lookMods?.[look.label] ?? 0) : 0;
+  const costumeTotal = actingBase + complement + lookMod;
   const optional = [
     { skill: "Wardrobe & Style", base: actor.wardrobeAndStyle ?? 0, note: "a good roll first gives +1 (GM's call)" },
     { skill: "Personal Grooming", base: actor.personalGrooming ?? 0, note: "a good roll first gives +1 (GM's call)" },
@@ -277,17 +280,21 @@ export function disguiseRoll({ actor = {}, observer = null, uniformGrade = null,
     ...result({
       value: actingBase + complement,
       label: `Acting ${actingBase + complement} + 1d10`,
-      blurb: `${asLabel ? `Passing as ${asLabel}: ` : ""}roll Acting (COOL + Acting${complement ? ` + ${complement} full set` : ""} + 1d10); the result is the DV to see through you.`,
+      blurb: `${asLabel ? `Passing as ${asLabel}: ` : ""}roll Acting (COOL + Acting${complement ? ` + ${complement} full set` : ""} + 1d10); the result is the DV to see through you.${lookMod ? ` Against the costume (Perception) the look counts ${lookMod > 0 ? "+" : ""}${lookMod}.` : ""}`,
       components: [
         component("COOL", actor.cool ?? 0, "stat"),
         component("Acting", actor.acting ?? 0, "skill"),
         ...(complement ? [component("full set of the part's pieces", complement, "complement")] : []),
+        ...(lookMod ? [component(`the look reads ${String(look.label).toLowerCase()} (vs Perception)`, lookMod, "look")] : []),
       ],
-      tunablesApplied: { "red.disguise.fullSetBonus": D.fullSetBonus },
+      tunablesApplied: { "red.disguise.fullSetBonus": D.fullSetBonus, ...(look ? { [`red.disguise.lookMods.${look.label}`]: lookMod } : {}) },
     }),
     actingBase,
     complement,
     total: actingBase + complement,
+    costumeTotal,
+    lookMod,
+    look: look ? { ...look, mod: lookMod } : null,
     fullSet,
     asLabel,
     optionalComplements: optional,
@@ -295,8 +302,8 @@ export function disguiseRoll({ actor = {}, observer = null, uniformGrade = null,
     // RED: the observer must BEAT your Acting roll (ties go to you). Odds against each of their checks.
     odds: obs ? {
       identity: defenderHolds(actingBase + complement, obs.identity),
-      costume: defenderHolds(actingBase + complement, obs.costume),
-      worst: Math.min(defenderHolds(actingBase + complement, obs.identity), defenderHolds(actingBase + complement, obs.costume)),
+      costume: defenderHolds(costumeTotal, obs.costume),
+      worst: Math.min(defenderHolds(actingBase + complement, obs.identity), defenderHolds(costumeTotal, obs.costume)),
     } : null,
   };
 }

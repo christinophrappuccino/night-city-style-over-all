@@ -28,12 +28,14 @@ import { registerSocket, onSocket, MESSAGE, isPrimaryGM } from "./services/socke
 import { recordPublicRead, checkReadReport } from "./services/known-for.mjs";
 import { registerChartPartials } from "./apps/components/register.mjs";
 import { addTokenTool } from "./compat.mjs";
+import { registerDialogPickers } from "./apps/components/picker.mjs";
 import { computeActorReads } from "./services/style-reads.mjs";
 
 /** Namespaced console logging so module output is easy to filter. */
 const LOG_PREFIX = "Night City: Style Over All |";
 
 Hooks.once("init", () => {
+  registerDialogPickers(); // every dropdown in a module dialog is searchable (2026-11-12)
   console.log(`${LOG_PREFIX} init`);
 
   DataStore.registerSettings();

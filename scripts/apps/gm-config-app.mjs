@@ -50,6 +50,7 @@ const FIELD_WORDS = {
 const esc = (v) => foundry.utils.escapeHTML?.(String(v)) ?? String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 import { glossary } from "../engine/metrics.mjs";
 import { renderTpl, saveFile } from "../compat.mjs";
+import { CSV_SETS, csvSetList, exportCsv, planCsv, applyCsv } from "../services/csv-io.mjs";
 
 // Curated dials. group → knobs[{path, label, step}]. path is a dot-path into tunables.
 const TUNING_SCHEMA = [
@@ -173,6 +174,7 @@ export class GMConfigApp extends FormApplication {
       yours: this.currentTab === "factions" ? this._yourFactionsData() : null,
       packs: this.currentTab === "data" ? importedPacks().map((p) => ({ ...p, summary: Object.entries(p.counts ?? {}).filter(([, n]) => n).map(([k, n]) => `${n} ${k}`).join(" · ") })) : null,
       keepMine: this.packKeepMine !== false,
+      csvSets: this.currentTab === "data" ? csvSetList().map((s) => ({ ...s, selected: s.key === (this.csvSet ?? "gates") })) : null,
       glossary: this.currentTab === "help" ? { entries: glossary(getTunables(), getEngineConfig()) } : null,
     };
   }
@@ -604,6 +606,40 @@ export class GMConfigApp extends FormApplication {
     this.render(false);
   }
 
+  // ── Spreadsheets (2026-11-12) ─────────────────────────────────────────────────
+
+  _exportCsv() {
+    const set = this.csvSet ?? "gates";
+    saveFile(exportCsv(set), "text/csv", `ncsoa-${CSV_SETS[set].label.toLowerCase()}.csv`);
+  }
+
+  async _importCsvFile(file) {
+    if (!file) return;
+    const set = this.csvSet ?? "gates";
+    const label = CSV_SETS[set].label;
+    let plan;
+    try { plan = planCsv(set, await file.text()); } catch (e) { ui.notifications?.error(`Can't read that CSV: ${e.message}`); return; }
+    const added = Object.keys(plan.added); const changed = Object.keys(plan.changed);
+    const nameOf = (k) => esc(plan.added[k]?.name ?? plan.added[k]?.label ?? plan.changed[k]?.name ?? plan.changed[k]?.label ?? k);
+    const list = (keys) => keys.slice(0, 12).map((k) => `<li>${nameOf(k)}</li>`).join("") + (keys.length > 12 ? `<li>and ${keys.length - 12} more</li>` : "");
+    if (!added.length && !changed.length) {
+      ui.notifications?.info(`Nothing to change in ${label}: ${plan.same.length} row(s) match${plan.errors.length ? `, ${plan.errors.length} row(s) couldn't be read` : ""}.`);
+      return;
+    }
+    const ok = await Dialog.confirm({
+      options: NCSOA_DIALOG,
+      title: `Import ${esc(file.name)} into ${label}?`,
+      content: `${added.length ? `<p><b>${added.length} new</b></p><ul>${list(added)}</ul>` : ""}
+        ${changed.length ? `<p><b>${changed.length} changed</b> (saved as your own version; a pack won't overwrite them)</p><ul>${list(changed)}</ul>` : ""}
+        <p>${plan.same.length} row(s) unchanged are left alone.</p>
+        ${plan.errors.length ? `<details open><summary>${plan.errors.length} row(s) skipped</summary><ul>${plan.errors.slice(0, 10).map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>` : ""}`,
+    });
+    if (!ok) return;
+    const n = await applyCsv(set, plan);
+    ui.notifications?.info(`${label}: ${n} row(s) saved from ${file.name}.`);
+    this.render(false);
+  }
+
   _exportHomebrew() {
     const pack = exportHomebrew();
     saveFile(JSON.stringify(pack, null, 2), "application/json", `${pack.id}.json`);
@@ -668,6 +704,10 @@ export class GMConfigApp extends FormApplication {
     html.find("[data-control='pack-keep']").on("change", (e) => { this.packKeepMine = e.currentTarget.checked; });
     html.find("[data-action='pack-remove']").on("click", (e) => this._removePack(e.currentTarget.dataset.pack));
     html.find("[data-action='pack-export']").on("click", () => this._exportHomebrew());
+    html.find("[data-control='csv-set']").on("change", (e) => { this.csvSet = e.currentTarget.value; });
+    html.find("[data-action='csv-export']").on("click", () => this._exportCsv());
+    html.find("[data-action='csv-import']").on("click", () => html.find("[data-control='csv-file']").trigger("click"));
+    html.find("[data-control='csv-file']").on("change", (e) => { this._importCsvFile(e.currentTarget.files?.[0]); e.currentTarget.value = ""; });
     html.find("[data-action='export-config']").on("click", (e) => this._exportConfig(e.currentTarget.dataset.key));
     html.find("[data-control='migration-scope']").on("change", (e) => { this.migrationScope = e.currentTarget.value; });
     html.find("[data-action='migrate-dry']").on("click", () => this._runMigration(true));

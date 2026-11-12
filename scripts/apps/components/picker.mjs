@@ -1,8 +1,9 @@
 /**
  * apps/components/picker.mjs — the searchable picker (design pass 2).
  *
- * Long native dropdowns failed the GM (about 110 factions, no search, hard to scroll). Any
- * `<select data-search>` inside a module window is upgraded in place: a cut-corner button showing the current choice,
+ * Long native dropdowns failed the GM (about 110 factions, no search, hard to scroll). Every `<select>` inside a
+ * module window or dialog is upgraded in place (2026-11-12: "anything with a dropdown"; `data-native` opts out;
+ * `data-search="Placeholder"` sets the search text). A `<select multiple>` becomes a filterable checklist. Single ones get a cut-corner button showing the current choice,
  * and a menu with a search box and options grouped by each option's `data-group` (falls back to <optgroup> labels).
  * Options may carry `data-swatch="#hex,#hex"` (colour chips) and `data-key` (a short tag shown on the button).
  *
@@ -45,12 +46,13 @@ function renderList(menu, options, current, query) {
   return hits;
 }
 
-/** Upgrade every `select[data-search]` under `root` (jQuery or element). Safe to call on every render. */
+/** Upgrade every `select` under `root` (jQuery or element). Safe to call on every render. */
 export function enhancePickers(root) {
   const el = root?.[0] ?? root;
   if (!el?.querySelectorAll) return;
-  for (const select of el.querySelectorAll("select[data-search]")) {
+  for (const select of el.querySelectorAll("select:not([data-native])")) {
     if (select.classList.contains("soa-picked")) continue;
+    if (select.multiple) { enhanceMulti(select); continue; }
     select.classList.add("soa-picked");
     const options = readOptions(select);
     const wrap = document.createElement("div");
@@ -61,8 +63,11 @@ export function enhancePickers(root) {
     wrap.innerHTML = `
       <button type="button" class="soa-cut" aria-haspopup="listbox"><i class="fas ${escHtml(select.dataset.icon ?? "fa-magnifying-glass")}"></i><span class="v"></span><span class="k"></span><i class="fas fa-chevron-down"></i></button>
       <div class="soa-menu soa-cut" role="listbox"><div class="q"><i class="fas fa-magnifying-glass"></i><input type="text" placeholder="${escHtml(placeholder)}" aria-label="${escHtml(placeholder)}" /></div><div class="scroll"></div></div>`;
+    if (/100%/.test(select.style.width)) wrap.classList.add("full");
     select.after(wrap);
     const btn = wrap.querySelector("button");
+    btn.disabled = select.disabled;
+    if (select.title) btn.title = select.title;
     const menu = wrap.querySelector(".soa-menu");
     const input = menu.querySelector("input");
     let hits = [];
@@ -146,4 +151,47 @@ export function enhancePickers(root) {
     menu.addEventListener("click", (e) => { const o = e.target.closest(".opt"); if (o) choose(o.dataset.value); });
     paint();
   }
+}
+
+
+/** A several-choice list: a search box over a checklist; ticking sets the option's selected state and fires change. */
+function enhanceMulti(select) {
+  select.classList.add("soa-picked");
+  const options = readOptions(select);
+  const wrap = document.createElement("div");
+  wrap.className = "soa-multi soa-cut";
+  const placeholder = select.dataset.search && select.dataset.search !== "true" ? select.dataset.search : "Filter…";
+  wrap.innerHTML = `<div class="q"><i class="fas fa-magnifying-glass"></i><input type="text" placeholder="${escHtml(placeholder)}" aria-label="${escHtml(placeholder)}" /><span class="n"></span></div><div class="scroll" role="listbox" aria-multiselectable="true"></div>`;
+  select.after(wrap);
+  const input = wrap.querySelector("input");
+  const list = wrap.querySelector(".scroll");
+  const count = () => { const n = [...select.options].filter((o) => o.selected).length; wrap.querySelector(".n").textContent = n ? `${n} chosen` : ""; };
+  const paint = () => {
+    const q = input.value.trim().toLowerCase();
+    const hits = options.filter((o) => !o.disabled && (!q || o.label.toLowerCase().includes(q) || o.group.toLowerCase().includes(q)));
+    list.innerHTML = hits.length ? hits.map((o) => {
+      const on = [...select.options].find((x) => x.value === o.value)?.selected;
+      return `<label class="opt${on ? " cur" : ""}"><input type="checkbox" data-value="${escHtml(o.value)}" ${on ? "checked" : ""} />${escHtml(o.label)}</label>`;
+    }).join("") : `<div class="none">Nothing matches "${escHtml(input.value)}".</div>`;
+    count();
+  };
+  input.addEventListener("input", paint);
+  list.addEventListener("change", (e) => {
+    const box = e.target.closest("input[type=checkbox]");
+    if (!box) return;
+    const opt = [...select.options].find((o) => o.value === box.dataset.value);
+    if (opt) opt.selected = box.checked;
+    box.closest(".opt")?.classList.toggle("cur", box.checked);
+    count();
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  paint();
+}
+
+/** Module dialogs (Dialog.prompt/confirm with the module's classes) get the same pickers. */
+export function registerDialogPickers() {
+  Hooks.on("renderDialog", (app, html) => {
+    const el = html?.[0] ?? html;
+    if (app?.options?.classes?.includes?.("ncsoa") || el?.closest?.(".ncsoa")) enhancePickers(el);
+  });
 }

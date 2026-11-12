@@ -25,6 +25,7 @@ import { humanize } from "../config/style-tab-schema.mjs";
 import { NCSOA_DIALOG } from "./components/register.mjs";
 import { getEngineConfig } from "../services/engine-config.mjs";
 import { textEditor, esc } from "../compat.mjs";
+import { enhancePickers } from "./components/picker.mjs";
 
 /** Brand-tier display rank — haute couture leads the catwalk. */
 const TIER_RANK = { hauteCouture: 0, luxury: 1, premium: 2, massMarket: 3, street: 4 };
@@ -176,7 +177,7 @@ export class ShopApp extends Application {
       `<p><label>Price modifier (1 = list price)</label><input type="number" step="0.05" min="0" name="s-mod" value="${existing?.priceModifier ?? 1}" style="width:100%"/></p>` +
       `<hr/><p><strong>Stock query</strong> — what this shop sells (leave everything empty for a manual-only shop; drag items onto the window to hand-pick stock).</p>` +
       `<p><label>Item types</label><br/>${typeBoxes}</p>` +
-      `<p><label>Clothing styles (ctrl-click for several)</label><select name="q-styles" multiple size="4" style="width:100%">${styleOpts}</select></p>` +
+      `<p><label>Clothing styles (tick any)</label><select name="q-styles" multiple size="4" style="width:100%">${styleOpts}</select></p>` +
       `<p style="display:flex;gap:8px;"><span style="flex:1"><label>Min base price</label><input type="number" name="q-min" value="${q.priceMin ?? ""}" style="width:100%"/></span>` +
       `<span style="flex:1"><label>Max base price</label><input type="number" name="q-max" value="${q.priceMax ?? ""}" style="width:100%"/></span></p>` +
       `<p><label>Name contains</label><input type="text" name="q-name" value="${q.nameContains ?? ""}" style="width:100%"/></p>`;
@@ -291,7 +292,7 @@ export class ShopApp extends Application {
         `<p><label>Name</label><input type="text" name="t-name" value="This Week's Look" style="width:100%"/></p>` +
         `<p><label>Wire copy (optional flavor for the announcement)</label><input type="text" name="t-note" style="width:100%"/></p>` +
         `<p style="display:flex;gap:8px;">` +
-        `<span style="flex:1"><label>Hot styles (ctrl-click)</label><select name="t-hot" multiple size="4" style="width:100%">${styleOpts}</select></span>` +
+        `<span style="flex:1"><label>Hot styles (tick any)</label><select name="t-hot" multiple size="4" style="width:100%">${styleOpts}</select></span>` +
         `<span style="flex:1"><label>Cold styles</label><select name="t-cold" multiple size="4" style="width:100%">${styleOpts}</select></span></p>` +
         `<p style="display:flex;gap:8px;">` +
         `<span style="flex:1"><label>Hot ×</label><input type="number" step="0.05" name="t-hotm" value="${D.hotMultiplier}" style="width:100%"/></span>` +
@@ -395,6 +396,7 @@ export class ShopApp extends Application {
 
   activateListeners(html) {
     super.activateListeners(html);
+    enhancePickers(html); // every dropdown searchable (2026-11-12)
     html.find("[data-action='toggle-brands']").on("click", () => {
       this.view = this.view === "brands" ? "shops" : "brands";
       this.render(false);

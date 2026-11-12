@@ -163,6 +163,7 @@
             <span class="vs">vs</span>
             <div class="side r"><span class="l">{{this.observerLabel}} rolls</span><b>{{this.observer.identity}} · {{this.observer.costume}}</b><small>Human Perception · Perception</small></div>
           </div>
+          {{#if this.look}}<div class="soa-look {{#if this.look.minus}}hot{{/if}}{{#if this.look.plus}}ok{{/if}}"><b>Your look reads {{this.look.label}}</b> ({{this.look.confidence}}%){{#if this.look.mod}}: {{#if this.look.plus}}+{{/if}}{{this.look.mod}} against the costume check, so {{this.costumeTotal}} + 1d10 vs Perception{{else}}: no change to the roll{{/if}}.{{#if this.look.need}} <span class="meta">More of: {{this.look.need}}.</span>{{/if}}{{#if this.look.remove}} <span class="meta">Less of: {{this.look.remove}}.</span>{{/if}}</div>{{/if}}
           <div class="soa-odds"><i style="width:{{this.holdPct}}%"></i></div>
           <div class="soa-oddsl"><span>Holds about {{this.holdPct}}% of the time</span><span>Seen through {{this.seenPct}}%</span></div>
           <div class="acts"><button type="button" class="soa-cut soa-btn primary" data-action="roll-disguise"><i class="fas fa-dice-d10"></i> Roll Acting</button></div>

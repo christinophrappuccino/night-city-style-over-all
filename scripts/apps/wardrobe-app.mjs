@@ -546,6 +546,7 @@ export class WardrobeApp extends Application {
         roll: disguise ? {
           as: disguise.asLabel, total: disguise.total, complement: disguise.complement, fullSet: disguise.fullSet, observer: disguise.observer,
           base: disguise.actingBase,
+          costumeTotal: disguise.costumeTotal, look: disguise.look ? { label: disguise.look.label.toLowerCase(), mod: disguise.look.mod, plus: disguise.look.mod > 0, minus: disguise.look.mod < 0, confidence: disguise.look.confidence, need: disguise.look.need.map(humanize).join(", "), remove: disguise.look.remove.map(humanize).join(", ") } : null,
           holdPct: Math.round((disguise.odds?.worst ?? 0) * 100),
           seenPct: 100 - Math.round((disguise.odds?.worst ?? 0) * 100),
           observerLabel: observer.kind === "street" ? "The street" : observer.label,

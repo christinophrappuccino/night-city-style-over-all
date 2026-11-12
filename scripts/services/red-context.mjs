@@ -17,6 +17,7 @@ import { effectiveStats } from "../engine/collect.mjs";
 import { getTunables } from "../config/tunables.mjs";
 import { getEngineConfig } from "./engine-config.mjs";
 import { getUniforms, uniformForGroup } from "./uniforms.mjs";
+import { confidence as disguiseConfidence, applyScModsToDisguise, applyUniformToDisguise, dc as disguiseDC, confidenceBand } from "../engine/disguise.mjs";
 import { tokenDataFromReads } from "./style-reads.mjs";
 
 /** The GM's "when a look stands out" setting (default: the GM's call). */
@@ -76,9 +77,19 @@ export function computeDisguiseRoll(reads, { factionKey, observerActor = null, c
   const match = uniform?.soft
     ? matchSoftUniform({ collected: reads.collected, cyberwareData: reads.cyberwareData, scMods: reads.scMods, signature: uniform.soft })
     : null;
+  // How well the look reads as the part: the faction-fit score, gear injections and the group's uniform.
+  let look = null;
+  if (faction) {
+    const conf = disguiseConfidence({ collected: reads.collected, cyberwareData: reads.cyberwareData, targetFactionKey: factionKey, factions: config.factions.FACTIONS, archetypes: config.factions.FACTION_ARCHETYPES, tunables });
+    const inj = applyScModsToDisguise({ confidence: conf.confidence, label: conf.label, dcTarget: disguiseDC(conf.confidence, null, tunables).dc, scMods: reads.scMods, targetFactionKey: factionKey, tunables });
+    const uni = applyUniformToDisguise({ confidence: inj.confidence, label: inj.label, uniformMatch: match, tunables });
+    const value = Math.round(uni.confidence);
+    look = { confidence: value, label: confidenceBand(value, tunables), need: (conf.need ?? []).slice(0, 3), remove: (conf.remove ?? []).slice(0, 3) };
+  }
   const G = tunables.observer.generic;
   const o = observerActor ? effectiveStats(observerActor) : null;
   return disguiseRoll({
+    look,
     actor: reads.collected?.effectiveStats ?? {},
     observer: o
       ? { int: o.int, perception: o.perception, emp: o.emp, humanPerception: o.humanPerception }

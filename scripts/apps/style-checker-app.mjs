@@ -34,6 +34,7 @@ import { observerOptions, resolveObserver, applyObserverLens } from "../services
 import { getKnownFor } from "../services/known-for.mjs";
 import { postLookbook } from "../services/chat-cards.mjs";
 import { esc } from "../compat.mjs";
+import { enhancePickers } from "./components/picker.mjs";
 
 const TABS = [
   { id: "profile", label: "Style Profile", icon: "fa-id-card" },
@@ -405,6 +406,7 @@ export class StyleCheckerApp extends Application {
 
   activateListeners(html) {
     super.activateListeners(html);
+    enhancePickers(html); // every dropdown searchable (2026-11-12)
     html.find("[data-tab]").on("click", (e) => {
       this.currentTab = e.currentTarget.dataset.tab;
       this.render(false);

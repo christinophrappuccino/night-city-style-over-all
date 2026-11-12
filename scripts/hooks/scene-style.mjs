@@ -14,6 +14,7 @@ import { getSceneStyle, setSceneStyle } from "../data/flags.mjs";
 import { GMDashboardApp } from "../apps/gm-dashboard-app.mjs";
 import { NCSOA_DIALOG } from "../apps/components/register.mjs";
 import { esc } from "../compat.mjs";
+import { venueOptions } from "../apps/components/venue-options.mjs";
 
 /** GM dialog: pick the scene's district + gate. */
 export async function openSceneStyleDialog(scene) {
@@ -25,9 +26,8 @@ export async function openSceneStyleDialog(scene) {
   const districtOpts = ['<option value="">— none —</option>',
     ...Object.entries(districts).map(([k, d]) =>
       `<option value="${k}" ${current.district === k ? "selected" : ""}>${esc(d.name || k)}</option>`)].join("");
-  const gateOpts = ['<option value="">— none —</option>',
-    ...Object.entries(gates).map(([k, g]) =>
-      `<option value="${k}" ${current.gate === k ? "selected" : ""}>${esc(g.name || k)}</option>`)].join("");
+  const gateOpts = venueOptions(gates, districts, { selected: current.gate ?? null, district: current.district ?? null, none: "— none —" })
+    .map((o) => `<option value="${o.key}" data-group="${esc(o.group)}" ${o.selected ? "selected" : ""}>${esc(o.name)}</option>`).join("");
 
   const picked = await Dialog.prompt({
     options: NCSOA_DIALOG,
@@ -37,10 +37,10 @@ export async function openSceneStyleDialog(scene) {
       `<p><label>Scene gate (auto-arms in the GM dashboard when this scene is active)</label><select name="ss-gate" style="width:100%">${gateOpts}</select></p>`,
     label: "Save tags",
     rejectClose: false,
-    callback: (html) => ({
-      district: html.find("[name='ss-district']").val() || null,
-      gate: html.find("[name='ss-gate']").val() || null,
-    }),
+    callback: (html) => {
+      const gate = html.find("[name='ss-gate']").val() || null;
+      return { district: html.find("[name='ss-district']").val() || gates[gate]?.district || null, gate };
+    },
   });
   if (!picked) return;
   await setSceneStyle(scene, picked);

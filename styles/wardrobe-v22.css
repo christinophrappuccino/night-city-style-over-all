@@ -224,3 +224,17 @@
   .ncsoa .soa-layer { grid-template-columns: 36px minmax(0, 1fr) auto auto; }
   .ncsoa .soa-layer .ly, .ncsoa .soa-layer .soa-pips { display: none; }
 }
+
+/* ── readability floor (2026-11-12) ──────────────────────────────────────────────────
+   Nested em sizes shrank the slot list's item names to under 9px. Nothing in the Wardrobe goes below 11px now. */
+.ncsoa .window-content :is(.ncsoa-wd-zone small, .ncsoa-wd-zone em, .ncsoa-wd-layer .t small, .ncsoa-wd-layer .ly, .ncsoa-wd-layer em,
+  .ncsoa-wd-tog, .ncsoa-wd-ci small, .ncsoa-wd-ci em, .ncsoa-wd-hidden small, .ncsoa-wd-pane-h small, .ncsoa-wd-how,
+  .ncsoa-wd-as small, .ncsoa-wd-pill small, .ncsoa-wd-tier, .ncsoa-gm-rules) { font-size: max(11px, 1em * 0.8); }
+.ncsoa .window-content :is(.ncsoa-wd-zone b, .ncsoa-wd-layer .t b, .ncsoa-wd-ci b, .ncsoa-wd-hidden b) { font-size: max(12.5px, 0.86em); }
+.ncsoa .window-content .ncsoa-wd-zone small { color: var(--ncsoa-text); opacity: .82; }
+/* The look line under a disguise roll. */
+.ncsoa .soa-look { margin: 8px 0 2px; font-size: 13px; line-height: 1.45; color: var(--ncsoa-text); }
+.ncsoa .soa-look b { font-weight: 700; }
+.ncsoa .soa-look.hot b { color: var(--ncsoa-hot); }
+.ncsoa .soa-look.ok b { color: var(--ncsoa-ok); }
+.ncsoa .soa-look .meta { color: var(--ncsoa-muted); }
