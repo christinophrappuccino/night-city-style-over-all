@@ -13,6 +13,10 @@
  */
 
 import { MODULE_ID, SLOT_LABELS } from "../constants.mjs";
+import { evaluateGate } from "../engine/scene-gate.mjs";
+import { tokenDataFromReads } from "./style-reads.mjs";
+import { VERDICTS, WEAR_MODE_TOGGLE } from "../constants.mjs";
+import { getStyleData } from "../data/flags.mjs";
 import { buildStyleSummary, summaryChanges, sceneContext } from "../engine/summary.mjs";
 import { computeActorReads } from "./style-reads.mjs";
 import { computeFit, computeDisguiseRoll } from "./red-context.mjs";
@@ -81,8 +85,33 @@ export function getStyleSummary(actor, opts = {}) {
   const observerActor = observer.kind === "token" ? resolveActorKey(observer.actorId) ?? room.find((a) => actorKey(a) === observer.actorId) : null;
   const disguise = opts.disguiseAs ? computeDisguiseRoll(reads, { factionKey: opts.disguiseAs, observerActor, config }) : null;
 
+  // v2: the door at the venue, and the worn pieces.
+  let door = null;
+  const gate = context.gateKey ? config.sceneGates?.gates?.[context.gateKey] : null;
+  if (gate) {
+    try {
+      const v = evaluateGate({ tokenData: tokenDataFromReads(actor, reads), criteria: gate.criteria ?? {}, factions: config.factions?.FACTIONS ?? {} });
+      const word = { green: VERDICTS.letIn, yellow: VERDICTS.flagged, red: VERDICTS.turnedAway }[v.status];
+      door = { status: v.status, word: word?.word ?? word ?? v.status, venue: gate.name ?? context.gateKey, checks: (v.checks ?? v.issues ?? []).map((c) => ({ severity: c.severity, type: c.type, msg: c.msg })) };
+    } catch (e) { console.warn(`${MODULE_ID} | door read failed:`, e); }
+  }
+  const vis = new Map((reads.visibility?.items ?? []).map((v) => [v.id, v]));
+  const pieces = (reads.items ?? []).filter((i) => i.type === cpr.ITEM_TYPE.CLOTHING && cpr.getEquipState(i) === cpr.EQUIP.EQUIPPED).map((i) => {
+    const v = vis.get(i.id) ?? {};
+    const sd = getStyleData(i) ?? {};
+    const shows = v.visibility ?? 1;
+    return {
+      id: i.id, uuid: i.uuid ?? null, name: i.name, img: i.img ?? null, slot: v.scSlot ?? sd.scSlot ?? null, regions: v.regions ?? [], layer: v.layer ?? 0,
+      shows: shows >= 0.99 ? "shows" : shows > 0 ? "partly" : "covered",
+      wearMode: v.wearMode && v.wearMode !== "none" ? v.wearMode : null,
+      nextWear: v.wearMode && WEAR_MODE_TOGGLE[v.wearMode] ? WEAR_MODE_TOGGLE[v.wearMode] : null,
+      coverage: v.coverage ?? null, condition: sd.condition ?? null, brand: sd.brand ?? cpr.getBrandName(i) ?? null,
+      formality: Number.isFinite(sd.formality) ? sd.formality : null, vibe: sd.vibe ?? null,
+    };
+  });
+
   const summary = buildStyleSummary({
-    reads, lens, observer, fit, disguise, context,
+    reads, lens, observer, fit, disguise, context, door, pieces,
     archetypeDefs: config.factions?.FACTION_ARCHETYPES ?? {},
     slots: SLOT_LABELS,
   });

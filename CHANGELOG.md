@@ -28,6 +28,14 @@ player login.
   import (new spreadsheets: clothing items, types); pack entries without a built-in say "Remove", not "Undo".
 - Migration is no longer in the window; `api.migration.migrateScItems` still runs it. GM Config opens wider (760).
 
+### Style summary v2 for skins (2026-11-13, for the Demiurge Skin)
+- `api.getStyleSummary` now also returns: `whose` (the faction read: read / off-type / hint / none, with its signs),
+  `readAs.reasons` and `readAs.parts`, `tones` (leading, descriptor, top), `register` (level, label, guessed),
+  `door` (verdict word and every check when a venue is set), `pieces` (worn clothing: icon, layer, what shows, wear
+  state and the next one, condition, brand, set register and tones), and on `disguise` the look word and modifier,
+  need / remove, register penalty, and how often it holds. `v` is 2; v1 fields are unchanged.
+- New API: `setWear(item, mode?)`, `wash(item)`, `passOptions()`, `places()`.
+
 ### Streets of 2045: a public Night City pack that ships with the module (GM 2026-11-13: bundled)
 - `content/streets-of-2045.json`: 104 factions, 27 districts, 411 venues, 12 brands, 15 shops, 6 trends, 8 uniforms and
   15 clothing items, with the private pack's mechanics and every description, note, street rule and item text

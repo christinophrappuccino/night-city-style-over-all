@@ -9,7 +9,7 @@
  * (services/style-summary.mjs) gathers the inputs; this shapes them.
  */
 
-export const SUMMARY_VERSION = 1;
+export const SUMMARY_VERSION = 2; // 2026-11-13: whose, tones, register, door, pieces, type reasons/parts, disguise look + odds
 
 /**
  * The "where are you" block: district name, its security code and street rules, the venue and its door notes.
@@ -61,7 +61,7 @@ export function faceRead(worn = []) {
  * @param {object} [p.archetypeDefs] FACTION_ARCHETYPES (for the parent family)
  * @param {object} [p.slots]   { slotKey: label } to name the outfit slots
  */
-export function buildStyleSummary({ reads, lens = null, observer = null, fit = null, disguise = null, context = {}, archetypeDefs = {}, slots = {} }) {
+export function buildStyleSummary({ reads, lens = null, observer = null, fit = null, disguise = null, context = {}, archetypeDefs = {}, slots = {}, door = null, pieces = null }) {
   const top = reads.archetypes?.[0] ?? null;
   const red = reads.red ?? {};
   const seen = !lens || lens.reveal?.archetype !== false;
@@ -92,6 +92,8 @@ export function buildStyleSummary({ reads, lens = null, observer = null, fit = n
           parent: archetypeDefs[top.key]?.parent ?? null,
           confidence: Math.round(top.confidence ?? 0),
           pinned: !!top.pinned,
+          reasons: (top.reasons ?? []).slice(0, 3),
+          parts: (top.parts ?? []).map((p) => ({ name: p.name, score: Math.round((p.score ?? 0) * 100), why: p.why ?? "" })),
           runnersUp: (lens ? lens.reveal?.archetypeRunnersUp : true)
             ? (reads.archetypes ?? []).slice(1, 3).map((a) => ({ key: a.key, label: a.label ?? a.key, confidence: Math.round(a.confidence ?? 0) }))
             : [],
@@ -116,8 +118,37 @@ export function buildStyleSummary({ reads, lens = null, observer = null, fit = n
 
     outfit,
     disguise: disguise
-      ? { as: disguise.asLabel ?? null, total: disguise.total, complement: disguise.complement, fullSet: disguise.fullSet, observer: disguise.observer }
+      ? {
+          as: disguise.asLabel ?? null, total: disguise.total, complement: disguise.complement, fullSet: disguise.fullSet, observer: disguise.observer,
+          // v2: how close the look is, what it does to the costume check, and the odds it holds
+          look: disguise.look ? { word: disguise.look.word, mod: disguise.look.mod ?? 0, confidence: disguise.look.confidence ?? null, need: disguise.look.need ?? [], remove: disguise.look.remove ?? [], registerPenalty: disguise.look.registerPenalty ?? 0 } : null,
+          holdPct: disguise.odds ? Math.round((disguise.odds.worst ?? 0) * 100) : null,
+          costumeHoldPct: disguise.odds ? Math.round((disguise.odds.costume ?? 0) * 100) : null,
+          identityHoldPct: disguise.odds ? Math.round((disguise.odds.identity ?? 0) * 100) : null,
+        }
       : null,
+
+    // ── v2 (2026-11-13) ──
+    // Whose do you look like: the affiliation read (read = colours plus a sign; off = their signs on the wrong type;
+    // hint = their colours only).
+    whose: (() => {
+      const A = reads.affiliation;
+      if (!A || (lens && lens.reveal?.archetype === false)) return null;
+      const e = (A.entries ?? [])[0];
+      const state = e?.read ? "read" : e?.offType ? "off" : e?.hint ? "hint" : "none";
+      return { state, key: state === "none" ? null : e.key, label: state === "none" ? null : e.label, signs: state === "none" ? [] : (e.signs ?? []).map((s) => s.detail), line: A.label ?? null, blurb: A.blurb ?? null, active: !!A.active };
+    })(),
+    // The tones the look leads with, and its dress register.
+    tones: (lens && lens.reveal?.vibeDescriptor === false) ? null : {
+      leading: reads.vibes?.leading ?? [],
+      descriptor: reads.vibes?.descriptor ?? null,
+      top: (reads.vibes?.spokes ?? []).filter((s) => s.value > 0).sort((a, b) => b.value - a.value).slice(0, 5).map((s) => ({ tag: s.tag, value: Math.round(s.value * 10) / 10 })),
+    },
+    register: reads.formality ? { level: reads.formality.register, label: reads.formality.labelKey, value: Math.round((reads.formality.value ?? 0) * 100) / 100, guessed: (reads.formality.guessedCount ?? 0) > 0 } : null,
+    // The door at a venue: its verdict and every check, worst first.
+    door,
+    // What you're wearing, as a wardrobe needs it (icon, layer, what shows, wear state, condition).
+    pieces,
   };
 }
 

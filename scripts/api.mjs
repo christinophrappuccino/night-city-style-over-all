@@ -35,6 +35,8 @@ import { computeFit, computeDisguiseRoll } from "./services/red-context.mjs";
 import { sceneActors } from "./services/scene-actors.mjs";
 import { observerOptions } from "./services/observers.mjs";
 import { metricScale } from "./engine/metrics.mjs";
+import { getStyleData, patchStyleData } from "./data/flags.mjs";
+import { WEAR_MODE_TOGGLE } from "./constants.mjs";
 
 /** R2 theme hook: skins restyle the module's windows with `:root[data-ncsoa-theme="<name>"] .ncsoa { --ncsoa-*: … }`. */
 function setTheme(theme) {
@@ -123,6 +125,37 @@ export function buildApi() {
     openGMDashboard: (tab) => GMDashboardApp.open(tab),
     openShops: () => ShopApp.open(),
     openConfig: () => new GMConfigApp().render(true),
+    // 2026-11-13 (Demiurge Skin): change what you're wearing from a skin's own panels.
+    /** Zip a coat, raise a hood…: set (or flip) an item's wear state. */
+    setWear: async (item, mode = null) => {
+      const cur = getStyleData(item)?.wearMode ?? null;
+      const next = mode ?? (cur ? WEAR_MODE_TOGGLE[cur] : null);
+      if (!next) return null;
+      await patchStyleData(item, { wearMode: next });
+      return next;
+    },
+    /** Wash a bloodied piece: back to what it was before the blood, or worn. */
+    wash: async (item) => {
+      const sd = getStyleData(item) ?? {};
+      if (sd.condition !== "bloodied") return null;
+      const to = sd.conditionBeforeBlood || "worn";
+      await patchStyleData(item, { condition: to, conditionBeforeBlood: null });
+      return to;
+    },
+    /** The factions someone could pass as: [{ key, label, family }]. */
+    passOptions: () => {
+      const c = getEngineConfig();
+      const A = c.factions?.FACTION_ARCHETYPES ?? {};
+      return Object.entries(c.factions?.FACTIONS ?? {}).map(([key, f]) => ({ key, label: f.label || key, family: A[f.archetype]?.parent ?? null })).sort((a, b) => a.label.localeCompare(b.label));
+    },
+    /** Venues and districts, for a "where are you" picker: { venues: [{key,name,district}], districts: [{key,name}] }. */
+    places: () => {
+      const c = getEngineConfig();
+      return {
+        venues: Object.entries(c.sceneGates?.gates ?? {}).map(([key, g]) => ({ key, name: g.name ?? key, district: g.district ?? null })).sort((a, b) => a.name.localeCompare(b.name)),
+        districts: Object.entries(c.districts ?? {}).map(([key, d]) => ({ key, name: d.name ?? key })).sort((a, b) => a.name.localeCompare(b.name)),
+      };
+    },
 
     // ── custom hooks (subscribe with Hooks.on(api.HOOKS.…)) ─────────────────
     HOOKS: API_HOOKS,
