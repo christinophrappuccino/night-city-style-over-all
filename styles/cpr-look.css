@@ -1,0 +1,120 @@
+/*
+ * cpr-look.css — design pass 3 (2026-11-11): every Style Over All surface in Cyberpunk RED's own look.
+ *
+ * The setting "Look" (key itemTabLook, per user) puts `ncsoa-cpr-look` on <body>. Then every module window, dialog,
+ * the item Style tab and every chat card (old ones too) takes its colours from CPR's variables, so it follows CPR's
+ * light theme (off-white, red, near-black header bars) or its dark mode (charcoal, brighter red) by itself.
+ * The layout and pieces are the same as the Night City look (soa-design.css); only tokens and a few accents change.
+ *
+ * Loaded after every other sheet. Specificity: `body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card)` (0,2,1) beats the
+ * base `.ncsoa` token block (0,1,0).
+ */
+
+body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) {
+  color-scheme: light;
+  /* base.css remaps these CPR values inside every .ncsoa panel (design pass 1, for the Night City look). Here we want
+     CPR's real ones, and the tokens below read them, so take them from around the element (or the two would loop). */
+  --cpr-text-foundry-input: inherit; --cpr-background-foundry-input: inherit; --cpr-background-foundry-button: inherit;
+  --cpr-background-foundry-hover: inherit; --cpr-text-foundry-hover: inherit; --cpr-text-foundry-hint: inherit;
+  --cpr-text-normal: inherit; --cpr-background-window: inherit;
+
+  --ncsoa-void: var(--cpr-background-window, #eaeaea);
+  --ncsoa-bg: var(--cpr-background-window, #eaeaea);
+  --ncsoa-panel: color-mix(in srgb, var(--cpr-background-box, #eaeaea) 88%, var(--cpr-text-normal, #0d0b0c));
+  --ncsoa-panel2: var(--cpr-background-foundry-input, #eaeaea);
+  --ncsoa-text: var(--cpr-text-normal, #0d0b0c);
+  --ncsoa-muted: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 62%, transparent);
+  --ncsoa-line: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 22%, transparent);
+  --ncsoa-line2: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 40%, transparent);
+  --ncsoa-edge: var(--ncsoa-line);
+  --ncsoa-cyan: var(--cpr-text-icon-highlight, #b90202);
+  --ncsoa-dim: color-mix(in srgb, var(--cpr-text-icon-highlight, #b90202) 75%, transparent);
+  --ncsoa-on-accent: #ffffff;
+  --ncsoa-hot: var(--cpr-text-icon-highlight, #b90202);
+  --ncsoa-red: var(--ncsoa-hot);
+  --ncsoa-ok: #1d7a43;
+  --ncsoa-green: var(--ncsoa-ok);
+  --ncsoa-worn: var(--ncsoa-ok);
+  --ncsoa-amber: #9a6100;
+  --ncsoa-yellow: var(--ncsoa-amber);
+  --ncsoa-bracket: var(--ncsoa-amber);
+  --ncsoa-orange: #b85400;
+  --ncsoa-template: #8e24aa;
+  --ncsoa-brand: #8e24aa;
+  --ncsoa-heat-cold: #1f6f99;
+  --ncsoa-heat-hot: #b85400;
+  --ncsoa-trend-cold: #1f6f99;
+  --ncsoa-glow-cyan: none;
+  --ncsoa-glow-soft: none;
+  --ncsoa-font-body: var(--cpr-font-primary, "Jost"), "Barlow", sans-serif;
+  --ncsoa-font-ui: var(--cpr-font-primary, "Jost"), "Chakra Petch", sans-serif;
+  --ncsoa-font-display: var(--cpr-font-primary, "Jost"), sans-serif;
+  /* numbers keep the condensed face: CPR's Rubik is too wide for the readout boxes */
+  --ncsoa-font-num: "Saira Extra Condensed", var(--cpr-font-hero, "Rubik"), sans-serif;
+}
+html[data-cpr-theme="darkmode"] body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) {
+  color-scheme: dark;
+  --ncsoa-panel: color-mix(in srgb, var(--cpr-background-box) 90%, #ffffff);
+  --ncsoa-muted: color-mix(in srgb, var(--cpr-text-normal) 78%, transparent);
+  --ncsoa-line2: color-mix(in srgb, var(--cpr-text-normal) 45%, transparent);
+  --ncsoa-ok: #6fd39b;
+  --ncsoa-amber: #f2b134;
+  --ncsoa-orange: #ff9a4d;
+  --ncsoa-template: #e07cf0;
+  --ncsoa-brand: #e07cf0;
+  --ncsoa-heat-cold: #7cc7e8;
+  --ncsoa-heat-hot: #ff9a4d;
+  --ncsoa-trend-cold: #7cc7e8;
+}
+
+/* ── window frame: CPR's near-black title bar, no neon ─────────────────────────────── */
+body.ncsoa-cpr-look .ncsoa.window-app { border: 1px solid var(--cpr-background-header, #0d0b0c); box-shadow: 0 0 14px rgba(0, 0, 0, 0.45); }
+body.ncsoa-cpr-look .ncsoa .window-header {
+  background: var(--cpr-background-header, #0d0b0c); color: var(--cpr-text-header, #eaeaea);
+  border-bottom: 2px solid var(--cpr-text-header-line, #b90202);
+}
+body.ncsoa-cpr-look .ncsoa .window-header .window-title {
+  color: var(--cpr-text-header, #eaeaea); font: 600 14px var(--ncsoa-font-ui); text-transform: none; letter-spacing: .2px; text-shadow: none;
+}
+body.ncsoa-cpr-look .ncsoa .window-header a { color: color-mix(in srgb, var(--cpr-text-header, #eaeaea) 80%, transparent); }
+body.ncsoa-cpr-look .ncsoa .window-header a:hover { color: var(--cpr-text-header, #eaeaea); text-shadow: none; }
+
+/* ── section strips become CPR's header bars (windows, item tab and chat cards) ───────── */
+body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) :is(.soa-strip, .soa-cc-strip) {
+  background: var(--cpr-background-header, #0d0b0c); border-bottom: 2px solid var(--cpr-text-header-line, #b90202);
+}
+body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) :is(.soa-strip, .soa-cc-strip) > b { color: var(--cpr-text-header, #eaeaea); font: 600 15px/1.05 var(--ncsoa-font-ui); letter-spacing: .2px; }
+body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) :is(.soa-strip, .soa-cc-strip) :is(.meta, > span) { color: color-mix(in srgb, var(--cpr-text-header, #eaeaea) 70%, transparent); }
+body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) :is(.soa-strip, .soa-cc-strip) > i { color: var(--cpr-text-header-line, #b90202); }
+body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) .soa-strip :is(.soa-stamp) { --soa-fill: var(--cpr-background-header, #0d0b0c); color: var(--cpr-text-header, #eaeaea); }
+
+/* ── stamps, menus, accent fills ───────────────────────────────────────────────────── */
+body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) .soa-stamp { --soa-fill: color-mix(in srgb, currentColor 10%, var(--ncsoa-void)); }
+body.ncsoa-cpr-look .ncsoa .soa-menu { --soa-fill: var(--cpr-background-window, #eaeaea); }
+body.ncsoa-cpr-look .ncsoa .soa-av .tag { color: var(--ncsoa-on-accent); }
+body.ncsoa-cpr-look :is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone.main { color: var(--ncsoa-on-accent); }
+
+/* primary buttons: CPR's solid red with white text, everywhere */
+body.ncsoa-cpr-look :is(.ncsoa .window-content, .window-content .ncsoa, .ncsoa-chat-card) .soa-btn.primary {
+  --soa-edge: var(--cpr-text-icon-highlight, #b90202); --soa-fill: var(--cpr-text-icon-highlight, #b90202); color: #fff;
+}
+body.ncsoa-cpr-look :is(.ncsoa .window-content, .window-content .ncsoa, .ncsoa-chat-card) .soa-btn.primary:hover { color: #fff; filter: brightness(1.12); }
+body.ncsoa-cpr-look .window-app.dialog.ncsoa .dialog-buttons button.default { --soa-fill: var(--ncsoa-cyan); color: #fff; }
+body.ncsoa-cpr-look .window-app.dialog.ncsoa .dialog-buttons button.default:hover { color: #fff; filter: brightness(1.12); }
+body.ncsoa-cpr-look .window-app.dialog.ncsoa .window-content { background: var(--cpr-background-window, #eaeaea); color: var(--ncsoa-text); }
+
+/* ── the item Style tab ────────────────────────────────────────────────────────────── */
+body.ncsoa-cpr-look .ncsoa .ist-read { --soa-edge: var(--cpr-text-header-line, #b90202); --soa-fill: color-mix(in srgb, var(--cpr-background-box, #eaeaea) 94%, #ffffff); }
+body.ncsoa-cpr-look .ncsoa .ist-read .ist-ic { --soa-fill: var(--cpr-background-header, #0d0b0c); --soa-edge: var(--cpr-background-header, #0d0b0c); }
+body.ncsoa-cpr-look .ncsoa .ncsoa-ist-readthrough { --soa-fill: color-mix(in srgb, var(--ncsoa-amber) 10%, var(--ncsoa-void)); }
+
+/* ── chat cards: a light card inside CPR's message, header bar on top ─────────────── */
+body.ncsoa-cpr-look .ncsoa-chat-card.soa-cc { --soa-fill: color-mix(in srgb, var(--cpr-background-box, #eaeaea) 94%, #ffffff); }
+body.ncsoa-cpr-look .ncsoa-chat-card.soa-cc.red { --soa-edge: var(--ncsoa-hot); }
+body.ncsoa-cpr-look .ncsoa-chat-card.soa-cc.yellow { --soa-edge: var(--ncsoa-amber); }
+body.ncsoa-cpr-look .ncsoa-chat-card.soa-cc.green { --soa-edge: var(--ncsoa-ok); }
+body.ncsoa-cpr-look .ncsoa-chat-card .soa-cc-strip { margin: 1px 1px 0; }
+body.ncsoa-cpr-look .ncsoa-chat-card.soa-cc.red .soa-cc-strip,
+body.ncsoa-cpr-look .ncsoa-chat-card.soa-cc.yellow .soa-cc-strip { background: var(--cpr-background-header, #0d0b0c); }
+body.ncsoa-cpr-look .ncsoa-chat-card .soa-cc-chips span { color: var(--ncsoa-cyan); border-color: color-mix(in srgb, var(--ncsoa-cyan) 45%, transparent); }
+body.ncsoa-cpr-look .ncsoa-chat-card:not(.soa-cc) { background: color-mix(in srgb, var(--cpr-background-box, #eaeaea) 94%, #ffffff); }

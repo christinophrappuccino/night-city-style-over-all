@@ -141,6 +141,13 @@ registerConditionDynamics();
 registerLookbookChat();
 registerTailorRequests(); // design pass 2: players' Tailor work waits for the GM
 
+// Design pass 3: one look for every surface, switched by a class on <body> (so chat cards already posted follow too).
+Hooks.once("setup", () => {
+  let look = "cpr";
+  try { look = game.settings.get(MODULE_ID, SETTINGS.ITEM_TAB_LOOK); } catch { /* not registered yet */ }
+  document.body.classList.toggle("ncsoa-cpr-look", look !== "nightCity");
+});
+
 Hooks.once("ready", async () => {
   // Socket layer (M7): typed GM→player pushes ride module.<id>.
   registerSocket();

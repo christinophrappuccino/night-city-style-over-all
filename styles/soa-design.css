@@ -102,7 +102,7 @@
 .ncsoa .soa-tile.sel { --soa-edge: var(--ncsoa-cyan); --soa-fill: color-mix(in srgb, var(--ncsoa-cyan) 8%, var(--ncsoa-panel)); }
 .ncsoa .soa-tile.dim { opacity: 0.55; }
 .ncsoa .soa-av, .ncsoa-chat-card .soa-av {
-  --soa-c: 7px; --soa-edge: var(--ncsoa-line2); --soa-fill: #17202e;
+  --soa-c: 7px; --soa-edge: var(--ncsoa-line2); --soa-fill: var(--ncsoa-panel2);
   width: 44px; height: 44px; display: grid; place-items: center; overflow: hidden;
   font: 800 22px/1 var(--ncsoa-font-num); color: var(--ncsoa-text);
 }
@@ -170,7 +170,7 @@
 .ncsoa .soa-dial small { color: var(--ncsoa-muted); font: 12px var(--ncsoa-font-display); }
 :is(.ncsoa .window-content, .window-content .ncsoa) .soa-dial input {
   width: 100%; text-align: right; padding: 4px 8px; font: 700 19px/1 var(--ncsoa-font-num);
-  background: #0a1018; color: var(--ncsoa-text); border: 1px solid var(--ncsoa-line2); border-radius: 0;
+  background: var(--ncsoa-void); color: var(--ncsoa-text); border: 1px solid var(--ncsoa-line2); border-radius: 0;
 }
 .ncsoa .soa-dial .def { font: 11px var(--ncsoa-font-display); color: var(--ncsoa-muted); text-align: right; display: block; margin-top: 2px; }
 .ncsoa .soa-dial.changed { --soa-edge: var(--ncsoa-amber); }
@@ -189,7 +189,7 @@
 .ncsoa .soa-pick > button .k { font: 12px var(--ncsoa-font-display); color: var(--ncsoa-muted); }
 .ncsoa .soa-pick > button > i { color: var(--ncsoa-dim); }
 .ncsoa .soa-menu {
-  --soa-c: 10px; --soa-edge: var(--ncsoa-cyan); --soa-fill: #0b111b;
+  --soa-c: 10px; --soa-edge: var(--ncsoa-cyan); --soa-fill: var(--ncsoa-void);
   position: absolute; z-index: 50; top: calc(100% + 4px); left: 0; width: max(100%, 300px); padding: 8px; display: none;
 }
 .ncsoa .soa-pick.open .soa-menu, .ncsoa .soa-menu.open { display: block; }
@@ -252,6 +252,4 @@
 .window-app.dialog.ncsoa .dialog-buttons button.default {
   --soa-edge: var(--ncsoa-cyan); --soa-fill: color-mix(in srgb, var(--ncsoa-cyan) 16%, var(--ncsoa-panel)); color: var(--ncsoa-cyan);
 }
-.window-app.dialog.ncsoa.soa-cpr-look .dialog-buttons button.default { --soa-fill: var(--ncsoa-cyan); color: #fff; }
-.window-app.dialog.ncsoa.soa-cpr-look .dialog-buttons button.default:hover { color: #fff; filter: brightness(1.12); }
 .window-app.dialog.ncsoa .dialog-buttons button i { font-size: 0.95em; }

@@ -149,60 +149,6 @@
 #token-hud .control-icon.ncsoa-scan i { color: #00d9ff; }
 #token-hud .control-icon.ncsoa-scan:hover { box-shadow: 0 0 0 1px #00d9ff, 0 0 8px rgba(0, 217, 255, .5); }
 
-/* ── Match the Cyberpunk RED sheet (setting "Item Style tab look", default) ─────────────────────────────
-   Same layout and pieces, but every module token points at CPR's own colour values, so the tab and the Tailor
-   follow CPR's light theme (off-white, red, black header bars) or its dark mode (charcoal, brighter red). */
-.ncsoa.soa-cpr-look {
-  color-scheme: light;
-  /* base.css remaps these CPR values inside every .ncsoa panel (design pass 1). Here we want CPR's real ones, and
-     the tokens below read them, so take them from around the element (otherwise the two would loop). */
-  --cpr-text-foundry-input: inherit; --cpr-background-foundry-input: inherit; --cpr-background-foundry-button: inherit;
-  --cpr-background-foundry-hover: inherit; --cpr-text-foundry-hover: inherit; --cpr-text-foundry-hint: inherit;
-  --cpr-text-normal: inherit; --cpr-background-window: inherit;
-  --ncsoa-void: var(--cpr-background-window, #eaeaea);
-  --ncsoa-bg: var(--cpr-background-window, #eaeaea);
-  --ncsoa-panel: color-mix(in srgb, var(--cpr-background-box, #eaeaea) 88%, var(--cpr-text-normal, #0d0b0c));
-  --ncsoa-panel2: var(--cpr-background-foundry-input, #eaeaea);
-  --ncsoa-text: var(--cpr-text-normal, #0d0b0c);
-  --ncsoa-muted: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 62%, transparent);
-  --ncsoa-line: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 22%, transparent);
-  --ncsoa-line2: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 40%, transparent);
-  --ncsoa-edge: var(--ncsoa-line);
-  --ncsoa-cyan: var(--cpr-text-icon-highlight, #b90202);
-  --ncsoa-dim: color-mix(in srgb, var(--cpr-text-icon-highlight, #b90202) 75%, transparent);
-  --ncsoa-hot: var(--cpr-text-icon-highlight, #b90202);
-  --ncsoa-red: var(--ncsoa-hot);
-  --ncsoa-ok: #1d7a43;
-  --ncsoa-amber: #9a6100;
-  --ncsoa-yellow: var(--ncsoa-amber);
-  --ncsoa-font-body: var(--cpr-font-primary, "Jost"), "Barlow", sans-serif;
-  --ncsoa-font-ui: var(--cpr-font-primary, "Jost"), "Chakra Petch", sans-serif;
-  --ncsoa-font-display: var(--cpr-font-primary, "Jost"), sans-serif;
-  --ncsoa-font-num: var(--cpr-font-hero, "Rubik"), "Saira Extra Condensed", sans-serif;
-}
-html[data-cpr-theme="darkmode"] .ncsoa.soa-cpr-look {
-  color-scheme: dark;
-  --ncsoa-panel: color-mix(in srgb, var(--cpr-background-box) 90%, #ffffff);
-  --ncsoa-muted: color-mix(in srgb, var(--cpr-text-normal) 78%, transparent);
-  --ncsoa-line2: color-mix(in srgb, var(--cpr-text-normal) 45%, transparent);
-  --ncsoa-ok: #6fd39b;
-  --ncsoa-amber: #f2b134;
-}
-/* section strips become CPR's header bars */
-.ncsoa.soa-cpr-look .soa-strip { background: var(--cpr-background-header, #0d0b0c); border-bottom: 2px solid var(--cpr-text-header-line, #b90202); }
-.ncsoa.soa-cpr-look .soa-strip > b { color: var(--cpr-text-header, #eaeaea); font: 600 15px/1 var(--ncsoa-font-ui); letter-spacing: .3px; }
-.ncsoa.soa-cpr-look .soa-strip .meta { color: color-mix(in srgb, var(--cpr-text-header, #eaeaea) 70%, transparent); }
-.ncsoa.soa-cpr-look .ist-read { --soa-edge: var(--cpr-text-header-line, #b90202); --soa-fill: color-mix(in srgb, var(--cpr-background-box, #eaeaea) 94%, #ffffff); }
-.ncsoa.soa-cpr-look .ist-read .ist-ic { --soa-fill: var(--cpr-background-header, #0d0b0c); --soa-edge: var(--cpr-background-header, #0d0b0c); }
-.ncsoa.soa-cpr-look .soa-stamp { --soa-fill: color-mix(in srgb, currentColor 10%, var(--ncsoa-void)); }
-.ncsoa.soa-cpr-look .soa-menu { --soa-fill: var(--cpr-background-window, #eaeaea); }
-.ncsoa.soa-cpr-look .ncsoa-ist-readthrough { --soa-fill: color-mix(in srgb, var(--ncsoa-amber) 10%, var(--ncsoa-void)); }
-:is(.window-app .ncsoa.soa-cpr-look, .window-app.ncsoa.soa-cpr-look) .soa-btn.primary { --soa-edge: var(--cpr-text-icon-highlight, #b90202); --soa-fill: var(--cpr-text-icon-highlight, #b90202); color: #fff; }
-:is(.window-app .ncsoa.soa-cpr-look, .window-app.ncsoa.soa-cpr-look) .soa-btn.primary:hover { color: #fff; filter: brightness(1.12); }
-:is(.window-app .ncsoa.soa-cpr-look, .window-app.ncsoa.soa-cpr-look) .soa-strip .soa-btn.primary { --soa-edge: var(--cpr-text-icon-highlight, #b90202); }
-/* the Tailor dialog's own frame in the CPR look */
-.window-app.ncsoa.soa-cpr-look .window-content { background: var(--cpr-background-window, #eaeaea); color: var(--ncsoa-text); }
-
 /* CPR's lower pane is a grid column sized `auto` (to its widest content); with this tab inside, keep it to the
    sheet's width so our rows wrap instead of pushing past the edge. */
 .item-sheet .item-bottom-pane:has(> .item-bottom-content-section > .ncsoa-style-tab) { grid-template-columns: minmax(0, 1fr); }

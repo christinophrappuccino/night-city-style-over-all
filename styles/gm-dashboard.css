@@ -39,7 +39,7 @@
 /* Readout / scene table */
 .ncsoa-gm-table { display: flex; flex-direction: column; gap: 2px; }
 .ncsoa-gm-trow { display: grid; grid-template-columns: 1.6fr 0.8fr 0.5fr 0.6fr 1.2fr; align-items: center; gap: 8px; padding: 5px 8px; border-radius: var(--ncsoa-r-btn); font-size: 0.85em; transition: background var(--ncsoa-fast); }
-.ncsoa-gm-trow:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+.ncsoa-gm-trow:nth-child(even) { background: color-mix(in srgb, var(--ncsoa-text) 3%, transparent); }
 .ncsoa-gm-trow:not(.head):hover { background: color-mix(in srgb, var(--ncsoa-orange) 7%, transparent); }
 .ncsoa-gm-trow.head { font-family: var(--ncsoa-font-display); color: var(--ncsoa-muted); font-size: 0.7em; letter-spacing: 1.5px; text-transform: uppercase; border-bottom: 1px solid var(--gm-edge); }
 .ncsoa-gm-trow .tc-name { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -113,7 +113,7 @@
 .ncsoa-gm-tension .tsev { font-size: 0.68em; text-transform: uppercase; letter-spacing: 1px; color: var(--ncsoa-muted); }
 .ncsoa-gm-tension .tpair { font-weight: 600; font-size: 0.88em; }
 .ncsoa-gm-tension .trivals { display: flex; flex-wrap: wrap; gap: 5px; }
-.ncsoa-gm-tension .rp { font-size: 0.76em; color: var(--ncsoa-muted); background: rgba(255, 255, 255, 0.03); border-radius: 3px; padding: 1px 5px; }
+.ncsoa-gm-tension .rp { font-size: 0.76em; color: var(--ncsoa-muted); background: color-mix(in srgb, var(--ncsoa-text) 4%, transparent); border-radius: 3px; padding: 1px 5px; }
 .ncsoa-gm-warn { padding: 6px 10px; border-radius: var(--ncsoa-r-card); background: var(--ncsoa-panel); border-left: 3px solid var(--ncsoa-red); margin-bottom: 5px; font-size: 0.86em; }
 .ncsoa-gm-warn.level-MIXED { border-left-color: var(--ncsoa-yellow); }
 .ncsoa-gm-warn .rtension { font-size: 0.82em; color: var(--ncsoa-muted); margin-top: 2px; }
@@ -170,3 +170,34 @@
 .ncsoa .soa-pinctl select, .ncsoa .soa-pinctl input { width: 100%; }
 .ncsoa .soa-gm .ncsoa-sc-content { padding-top: 0; }
 @media (max-width: 760px) { .ncsoa .soa-pinctl { grid-template-columns: 1fr 1fr; } }
+
+/* ── Design pass 3: Dashboard tidy ─────────────────────────────────────────────────── */
+.ncsoa .soa-gm-head { display: flex; align-items: center; gap: 12px; }
+.ncsoa .soa-gm-actions { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.ncsoa .soa-gm-sub { margin-left: 10px; font: 13px var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+.ncsoa .soa-place .soa-place-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-bottom: 8px; }
+.ncsoa .soa-place .soa-place-pick label { display: grid; gap: 3px; min-width: 0; }
+.ncsoa .soa-place .soa-place-pick label > span { font: 12.5px var(--ncsoa-font-ui); color: var(--ncsoa-muted); }
+.ncsoa .soa-place .soa-place-pick .soa-pick { min-width: 0; width: 100%; }
+.ncsoa .soa-viewbar { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px; flex-wrap: wrap; }
+.ncsoa .soa-viewbar .soa-note { margin: 0; }
+.ncsoa .soa-heatwrap { --soa-c: 10px; padding: 10px 12px; }
+.ncsoa .soa-person { display: grid; gap: 0; }
+.ncsoa .soa-pinbtn.pinned { color: var(--ncsoa-amber); }
+:is(.ncsoa .window-content) .soa-btn.soa-pinbtn.open { --soa-edge: var(--ncsoa-cyan); --soa-fill: var(--ncsoa-panel2); color: var(--ncsoa-cyan); }
+.ncsoa .soa-pindrawer {
+  --soa-c: 10px; --soa-edge: var(--ncsoa-cyan); margin: -1px 0 0 18px; padding: 10px 12px 10px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px;
+}
+.ncsoa .soa-pindrawer > label { display: grid; gap: 3px; min-width: 0; }
+.ncsoa .soa-pindrawer > label > span { font: 12.5px var(--ncsoa-font-ui); color: var(--ncsoa-muted); }
+.ncsoa .soa-pindrawer .soa-pick { min-width: 0; width: 100%; }
+.ncsoa .soa-pindrawer select, .ncsoa .soa-pindrawer input { width: 100%; min-width: 0; height: 30px; }
+.ncsoa .soa-pinheat { display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 6px; }
+.ncsoa .soa-pinfoot { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
+.ncsoa .soa-pinfoot .soa-btn { margin-left: auto; }
+.ncsoa .soa-toolrow { justify-content: flex-start; align-items: center; gap: 10px; }
+.ncsoa .soa-toolrow .soa-note { margin: 0; }
+.ncsoa .soa-toollabel { font: 13px var(--ncsoa-font-ui); color: var(--ncsoa-muted); }
+.ncsoa .soa-gm-head { padding-left: 14px; padding-right: 10px; }
+.ncsoa .soa-gm-actions .soa-btn { margin-left: 0; }

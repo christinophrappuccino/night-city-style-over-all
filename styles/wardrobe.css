@@ -35,7 +35,7 @@
   flex: 0 0 auto;
 }
 .ncsoa-wb-id { flex: 1 1 auto; min-width: 0; }
-.ncsoa-wb-id h2 { margin: 0; font-family: var(--ncsoa-font-display); text-transform: uppercase; font-size: 1.25em; font-weight: 700; color: #fff; border: none; letter-spacing: 1.5px; text-shadow: var(--ncsoa-glow-soft); }
+.ncsoa-wb-id h2 { margin: 0; font-family: var(--ncsoa-font-display); text-transform: uppercase; font-size: 1.25em; font-weight: 700; color: var(--ncsoa-text); border: none; letter-spacing: 1.5px; text-shadow: var(--ncsoa-glow-soft); }
 .ncsoa-wb-sub { color: var(--ncsoa-dim); font-size: 0.85em; margin-top: 2px; }
 .ncsoa-wb-dirtytag { color: var(--ncsoa-yellow); }
 .ncsoa .window-content .ncsoa-wb-refresh {
@@ -87,7 +87,7 @@
 }
 .ncsoa-wb-slotcell .cell-img.placeholder {
   display: flex; align-items: center; justify-content: center;
-  color: var(--ncsoa-muted); background: rgba(255, 255, 255, 0.03);
+  color: var(--ncsoa-muted); background: color-mix(in srgb, var(--ncsoa-text) 4%, transparent);
 }
 .ncsoa-wb-slotcell .cell-info { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
 .ncsoa-wb-slotcell .cell-label { color: var(--ncsoa-muted); font-size: 0.72em; letter-spacing: 0.6px; text-transform: uppercase; }
@@ -212,7 +212,7 @@
 }
 .ncsoa-wb-closet-item .ci-img.placeholder {
   display: flex; align-items: center; justify-content: center;
-  color: var(--ncsoa-muted); background: rgba(255, 255, 255, 0.03);
+  color: var(--ncsoa-muted); background: color-mix(in srgb, var(--ncsoa-text) 4%, transparent);
 }
 .ncsoa-wb-closet-item .ci-info { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
 .ncsoa-wb-closet-item .ci-name { color: var(--ncsoa-text); font-size: 0.88em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -238,7 +238,7 @@
 /* ── Deltas on the headline cards ──────────────────────────────────────────── */
 .ncsoa-wb-delta { margin-left: 5px; font-size: 0.55em; font-weight: 700; vertical-align: middle; }
 .ncsoa-wb-delta.good { color: var(--ncsoa-worn); }
-.ncsoa-wb-delta.bad { color: #ff5470; }
+.ncsoa-wb-delta.bad { color: var(--ncsoa-hot); }
 
 /* ── Dirty bar ─────────────────────────────────────────────────────────────── */
 .ncsoa-wb-dirtybar {
@@ -301,6 +301,6 @@
   background: color-mix(in srgb, var(--ncsoa-magenta) 4%, transparent); padding: var(--ncsoa-sp-2) 10px;
   animation: ncsoa-slide-in 0.3s ease;
 }
-.ncsoa-wb-seenby .sb-read { font-size: 0.95em; color: #fff; }
+.ncsoa-wb-seenby .sb-read { font-size: 0.95em; color: var(--ncsoa-text); }
 .ncsoa-wb-seenby .sb-facts { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.8em; color: var(--ncsoa-text); }
 .ncsoa-wb-seenby .sb-fact b { color: var(--ncsoa-muted); font-weight: 600; text-transform: uppercase; font-size: 0.85em; letter-spacing: 1px; }

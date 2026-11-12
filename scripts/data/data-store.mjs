@@ -96,7 +96,7 @@ export const DataStore = {
       type: String,
       choices: { cpr: "NCSOA.Settings.ItemTabLook.CPR", nightCity: "NCSOA.Settings.ItemTabLook.NightCity" },
       default: "cpr",
-      onChange: (v) => document.querySelectorAll(".ncsoa-style-tab").forEach((el) => el.classList.toggle("soa-cpr-look", v !== "nightCity")),
+      onChange: (v) => document.body?.classList.toggle("ncsoa-cpr-look", v !== "nightCity"), // windows, dialogs, item tab, chat cards
     });
     game.settings.register(MODULE_ID, SETTINGS.TAILOR_APPROVAL, {
       name: "NCSOA.Settings.TailorApproval.Name",

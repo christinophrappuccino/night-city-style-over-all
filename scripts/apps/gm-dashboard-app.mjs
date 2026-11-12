@@ -65,15 +65,19 @@ import { computeFit, computeDisguiseRoll } from "../services/red-context.mjs";
 import { sceneContext } from "../engine/summary.mjs";
 import { openGlossaryDialog } from "./components/register.mjs";
 import { bindFolds } from "./components/folds.mjs";
+import { setSceneStyle } from "../data/flags.mjs";
+import { GMConfigApp } from "./gm-config-app.mjs";
 
-// R3: seven tabs became three. Pins (overrides) and faction tension fold into Scene; Help is the header "?".
+// Design pass 3: one job per tab. Pins live on each person in Scene; faction tension has its own tab; Help and
+// Tuning are header buttons.
 const TABS = [
   { id: "scene", label: "Scene", icon: "fa-street-view" },
   { id: "gate", label: "Door", icon: "fa-door-open" },
   { id: "disguise", label: "Disguise", icon: "fa-mask" },
+  { id: "tension", label: "Tension", icon: "fa-bolt" },
 ];
 /** Old tab ids (API callers, saved state) → the tab that holds them now. */
-const TAB_ALIAS = { readout: "scene", overrides: "scene", tension: "scene", help: "scene" };
+const TAB_ALIAS = { readout: "scene", overrides: "scene", help: "scene" };
 const THREAT_CLASS = { low: "low", moderate: "moderate", high: "high", extreme: "extreme" };
 
 const HEAT_CLASS = { COLD: "cold", WARM: "warm", HOT: "hot", BLAZING: "blazing" };
@@ -123,7 +127,7 @@ export class GMDashboardApp extends Application {
   }
 
   getData() {
-    const tabs = TABS.map((t) => ({ ...t, active: t.id === this.currentTab }));
+    const tabs = TABS.filter((t) => t.id !== "tension" || this._tensionOn()).map((t) => ({ ...t, active: t.id === this.currentTab }));
     const base = { tabs, tab: this.currentTab };
 
     try {
@@ -132,7 +136,8 @@ export class GMDashboardApp extends Application {
       const pcCount = actors.filter((a) => a.hasPlayerOwner).length;
       base.counts = { pcs: pcCount, npcs: actors.length - pcCount, total: actors.length };
 
-      if (!TABS.some((t) => t.id === this.currentTab)) this.currentTab = "scene";
+      if (!tabs.some((t) => t.id === this.currentTab)) this.currentTab = "scene";
+      base.tabWord = tabs.find((t) => t.id === this.currentTab)?.label ?? "Scene";
       if (actors.length === 0) return { ...base, empty: true };
 
       const tokens = computeSceneTokens(actors, config);
@@ -143,8 +148,22 @@ export class GMDashboardApp extends Application {
           let tags = {};
           try { tags = activeSceneStyle(); } catch { tags = {}; }
           const gate = tags.gate ? config.sceneGates?.gates?.[tags.gate] : null;
+          const pins = Object.fromEntries(this._overridesData(tokens, config).rows.map((r) => [r.actorId, r]));
+          this._pinOpen ??= new Set();
+          const districts = config.districts ?? {};
+          const gatesAll = config.sceneGates?.gates ?? {};
+          const byName = (a, b) => a.name.localeCompare(b.name);
           return {
             ...base, isScene: true,
+            sceneName: tags.scene?.name ?? null,
+            hasPlace: !!(tags.district || tags.gate),
+            placeOptions: {
+              districts: [{ key: "", name: "No district", selected: !tags.district },
+                ...Object.entries(districts).map(([k, d]) => ({ key: k, name: d.name || humanize(k), selected: k === tags.district })).sort(byName)],
+              gates: [{ key: "", name: "No venue", selected: !tags.gate },
+                ...Object.entries(gatesAll).map(([k, g]) => ({ key: k, name: g.name || humanize(k), selected: k === tags.gate })).sort(byName)],
+            },
+            heatView: this.sceneView === "heat",
             sceneTags: (() => {
               const c = sceneContext({ districtKey: tags.district ?? null, gateKey: tags.gate ?? null }, config);
               return {
@@ -152,12 +171,16 @@ export class GMDashboardApp extends Application {
                 code: c.securityCode, rules: c.streetRules, door: c.venueNotes,
               };
             })(),
-            people: tokens.map((t) => this._sceneRow(t, tags, gate, config)).sort((a, b) => b.sortKey - a.sortKey),
+            people: tokens.map((t) => {
+              const row = this._sceneRow(t, tags, gate, config);
+              row.pin = pins[t.actorKey] ?? null;
+              row.pinOpen = this._pinOpen.has(t.actorKey);
+              return row;
+            }).sort((a, b) => b.sortKey - a.sortKey),
             heatmap: heatmapView(tokens),
-            overrides: this._overridesData(tokens, config),
-            tension: this._tensionOn() ? this._tensionData(tokens, config) : null,
           };
         }
+        case "tension": return { ...base, isTension: true, tension: this._tensionData(tokens, config) };
         case "gate": return { ...base, isGate: true, gate: this._gateData(tokens, config) };
         case "disguise": return { ...base, isDisguise: true, disguise: this._disguiseData(pcs, config) };
         default: return { ...base, empty: true };
@@ -415,6 +438,23 @@ export class GMDashboardApp extends Application {
     bindFolds(this, html); // R3: folds keep their state across live refreshes
     enhancePickers(html); // design pass 2: searchable venue / faction / archetype lists
     html.find("[data-action='help']").on("click", () => openGlossaryDialog());
+    html.find("[data-action='tuning']").on("click", () => new GMConfigApp().render(true));
+    // Scene: the place is picked here now (saved on the active scene, as the scene-sidebar dialog does).
+    html.find("[data-control='scene-district'], [data-control='scene-gate']").on("change", async () => {
+      const scene = game.scenes?.active ?? canvas?.scene;
+      if (!scene) { ui.notifications?.warn("There's no active scene to tag."); return; }
+      const district = html.find("[data-control='scene-district']").val() || null;
+      const gate = html.find("[data-control='scene-gate']").val() || null;
+      await setSceneStyle(scene, { district, gate });
+      this.gateKey = gate ?? this.gateKey; this.districtKey = district ?? this.districtKey;
+      this.render(false);
+    });
+    html.find("[data-scene-view]").on("click", (e) => { this.sceneView = e.currentTarget.dataset.sceneView; this.render(false); });
+    html.find("[data-action='toggle-pin']").on("click", (e) => {
+      const k = e.currentTarget.dataset.actor; this._pinOpen ??= new Set();
+      if (this._pinOpen.has(k)) this._pinOpen.delete(k); else this._pinOpen.add(k);
+      this.render(false);
+    });
     html.find("[data-action='run-gate']").on("click", () => this._runGate());
     html.find("[data-tab]").on("click", (e) => { this.currentTab = e.currentTarget.dataset.tab; this.render(false); });
     html.find("[data-control='gate']").on("change", (e) => { this.gateKey = e.currentTarget.value; this.render(false); });

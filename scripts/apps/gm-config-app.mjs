@@ -311,7 +311,7 @@ export class GMConfigApp extends FormApplication {
             : status === "hidden" ? { word: "HIDDEN", kind: "even", sm: true } : { word: "CHANGED", kind: "amber", sm: true },
         label: v?.label || builtIns[key]?.label || key,
         isHomebrew: status === "homebrew", isEdited: status === "edited", isHidden: status === "hidden",
-        changed: status === "edited" ? Object.keys(v).map((k) => FIELD_WORDS[k] ?? humanize(k)).join(", ") : null,
+        changed: status === "edited" ? Object.keys(v).filter((k) => !k.startsWith("_")).map((k) => FIELD_WORDS[k] ?? humanize(k)).join(", ") : null, // _src / _pack are bookkeeping
         archetype: status !== "hidden" ? (archDefs[live[key]?.archetype]?.label ?? null) : null,
         pack: v?._pack ? (getCustomContent()._packs?.[v._pack]?.name ?? v._pack) : null,
       };

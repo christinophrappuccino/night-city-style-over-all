@@ -294,8 +294,7 @@ class ItemStyleTabController {
     nav.append(
       `<div class="tab-pink-underlay ncsoa-tab-underlay"><a class="tab-label text-small tab-indent ncsoa-tab-link" data-tab="${TAB_KEY}" title="Style Over All">Style</a></div>`
     );
-    const cprLook = setting(SETTINGS.ITEM_TAB_LOOK, "cpr") !== "nightCity";
-    this.$section = $(`<div class="tab ncsoa ncsoa-style-tab${cprLook ? " soa-cpr-look" : ""}" data-tab="${TAB_KEY}" data-group="primary"></div>`);
+    this.$section = $(`<div class="tab ncsoa ncsoa-style-tab" data-tab="${TAB_KEY}" data-group="primary"></div>`); // look: body.ncsoa-cpr-look
     body.append(this.$section);
     this.$link = nav.find(`a.ncsoa-tab-link[data-tab="${TAB_KEY}"]`);
 

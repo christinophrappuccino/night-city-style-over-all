@@ -42,7 +42,6 @@ export async function openTailorDialog(item, { onApplied } = {}) {
   const have = new Set(current.modifications ?? []);
   const brands = Object.entries(getEngineConfig().brands?.BRANDS ?? {})
     .map(([k, v]) => ({ k, label: v?.label || humanize(k) })).sort((a, b) => a.label.localeCompare(b.label));
-  const cprLook = (() => { try { return game.settings.get(MODULE_ID, SETTINGS.ITEM_TAB_LOOK) !== "nightCity"; } catch { return true; } })();
   // GM decision 2026-11-11: players' work goes to the GM as a request (setting "The GM approves Tailor work").
   const needsApproval = !isGM && (() => { try { return game.settings.get(MODULE_ID, SETTINGS.TAILOR_APPROVAL) !== false; } catch { return true; } })();
   const c1 = current.colors?.primary ?? "#141414";
@@ -98,7 +97,7 @@ export async function openTailorDialog(item, { onApplied } = {}) {
   };
 
   const form = await Dialog.prompt({
-    options: { classes: ["dialog", "ncsoa", ...(cprLook ? ["soa-cpr-look"] : [])], width: 520 },
+    options: { classes: ["dialog", "ncsoa"], width: 520 },
     title: `Tailor: ${item.name}`,
     content,
     label: needsApproval ? "Send to the GM" : "Do the work",

@@ -6,6 +6,15 @@ Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Fou
 GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). Licensed MIT (`LICENSE`, shipped in the release zip). **Still owed before tagging:** a player-to-GM Tailor request tried with a real
 player login.
 
+### Design pass 3
+- **Matches Cyberpunk RED everywhere.** The "Look" setting (per player, default on) now covers every window, dialog,
+  the item Style tab and every chat card, old ones included: CPR's light theme or its dark mode, whichever is set,
+  with CPR's header bars and red accents. Night City look stays one click away.
+- **GM Dashboard reorganised:** one job per tab (Scene, Door, Disguise, Tension); Tuning and Help in the header; the
+  district and venue are picked on the Scene card (saved on the scene); People / Heat map switch; pins open under each
+  person instead of one long list (which also fixes the overlapping "Reads as" box).
+- Faction rows no longer list the pack's bookkeeping fields as changes.
+
 ### Design pass 2
 - **One look everywhere.** Wardrobe, GM Dashboard, GM Config, every chat card, the item Style tab and the token HUD
   share one set of pieces (`styles/soa-design.css`): cut-corner boxes with the diagonal edge drawn, tiles for people,

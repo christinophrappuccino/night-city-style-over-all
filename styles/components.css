@@ -17,7 +17,7 @@
   text-align: center;
 }
 .ncsoa-wb-card-label { font-family: var(--ncsoa-font-display); font-size: 0.62em; letter-spacing: 1.5px; color: var(--ncsoa-muted); }
-.ncsoa-wb-card-value { font-family: var(--ncsoa-font-display); font-size: 1.7em; font-weight: 800; line-height: 1.1; color: #fff; text-shadow: 0 0 8px color-mix(in srgb, var(--ncsoa-text) 22%, transparent); }
+.ncsoa-wb-card-value { font-family: var(--ncsoa-font-display); font-size: 1.7em; font-weight: 800; line-height: 1.1; color: var(--ncsoa-text); text-shadow: 0 0 8px color-mix(in srgb, var(--ncsoa-text) 22%, transparent); }
 .ncsoa-wb-card-tag { font-size: 0.68em; color: var(--ncsoa-dim); margin-top: 2px; }
 .ncsoa-wb-card-tag .grade { font-weight: 700; color: var(--ncsoa-cyan); }
 .ncsoa-wb-card.style .ncsoa-wb-card-value { color: var(--ncsoa-cyan); }
@@ -83,7 +83,7 @@
   border-radius: var(--ncsoa-r-btn);
   transition: background var(--ncsoa-fast);
 }
-.ncsoa-wb-bd-row:nth-child(odd) { background: rgba(255, 255, 255, 0.02); }
+.ncsoa-wb-bd-row:nth-child(odd) { background: color-mix(in srgb, var(--ncsoa-text) 3%, transparent); }
 .ncsoa-wb-bd-row:hover { background: color-mix(in srgb, var(--ncsoa-cyan) 6%, transparent); }
 .ncsoa-wb-bd-row .bd-label { color: var(--ncsoa-text); }
 .ncsoa-wb-bd-row .bd-raw { color: var(--ncsoa-muted); font-size: 0.9em; text-align: right; }
