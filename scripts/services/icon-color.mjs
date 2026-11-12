@@ -20,7 +20,7 @@
 
 import { hexToHsl } from "../engine/colors.mjs";
 import { dualReadStyleData } from "../data/sc-keys.mjs";
-import { updateStyleData } from "../data/flags.mjs";
+import { patchStyleData } from "../data/flags.mjs";
 import * as cpr from "../data/cpr-adapter.mjs";
 import { MODULE_ID } from "../constants.mjs";
 import { getTunables } from "../config/tunables.mjs";
@@ -174,7 +174,7 @@ export async function bakeRecoloredIcon(item, { setItemImg = true } = {}) {
   const up = await filePicker().upload("data", dir, file, {});
   const path = up?.path;
   if (!path) return null;
-  await updateStyleData(item, { colors: { ...colors, recoloredImgPath: path } });
+  await patchStyleData(item, { colors: { ...colors, recoloredImgPath: path } });
   if (setItemImg) await item.update({ img: path });
   return path;
 }

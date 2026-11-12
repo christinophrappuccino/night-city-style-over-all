@@ -24,7 +24,7 @@
 import { MODULE_ID, SETTINGS, WEAR_MODE_TOGGLE, VERDICTS } from "../constants.mjs";
 import * as cpr from "../data/cpr-adapter.mjs";
 import { dualReadStyleData } from "../data/sc-keys.mjs";
-import { updateStyleData, getStyleData, activeSceneStyle } from "../data/flags.mjs";
+import { patchStyleData, getStyleData, activeSceneStyle } from "../data/flags.mjs";
 import { getTunables } from "../config/tunables.mjs";
 import { composeHeadline } from "../engine/headline.mjs";
 import { observerOptions, resolveObserver, applyObserverLens } from "../services/observers.mjs";
@@ -760,7 +760,7 @@ export class WardrobeApp extends Application {
   async _toggleWear(itemId, next) {
     const item = this.actor.items?.get?.(itemId);
     if (!item || !next) return;
-    await updateStyleData(item, { wearMode: next });
+    await patchStyleData(item, { wearMode: next });
     this.render(false);
   }
 
@@ -1063,7 +1063,7 @@ export class WardrobeApp extends Application {
       const item = this.actor.items?.get?.(e.currentTarget.dataset.item);
       if (!item) return;
       const sd = dualReadStyleData(item).styleData ?? {};
-      await updateStyleData(item, { condition: sd.conditionBeforeBlood || "worn", conditionBeforeBlood: null });
+      await patchStyleData(item, { condition: sd.conditionBeforeBlood || "worn", conditionBeforeBlood: null });
       ui.notifications?.info(`${item.name}: washed.`);
       this.render(false);
     });

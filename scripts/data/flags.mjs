@@ -68,6 +68,19 @@ export function updateStyleData(item, next, { render = false } = {}) {
   return item.update({ [`flags.${MODULE_ID}.${FLAGS.STYLE_DATA}`]: payload }, { render });
 }
 
+/**
+ * Change only some fields of an item's styleData (2026-11-13). updateStyleData takes the WHOLE next blob and deletes
+ * whatever it doesn't hold; this keeps everything else. A field set to null or undefined is removed.
+ */
+export function patchStyleData(item, changes, opts = {}) {
+  const next = { ...(getStyleData(item) ?? {}) };
+  for (const [k, v] of Object.entries(changes ?? {})) {
+    if (v === null || v === undefined) delete next[k];
+    else next[k] = v;
+  }
+  return updateStyleData(item, next, opts);
+}
+
 // ---- actor data ------------------------------------------------------------
 
 /** Saved outfit presets on an actor (array; §7.4). */

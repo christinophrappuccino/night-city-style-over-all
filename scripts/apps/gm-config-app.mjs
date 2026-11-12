@@ -51,7 +51,7 @@ import { glossary } from "../engine/metrics.mjs";
 import { bakeAll, unbakeAll } from "../services/icon-bake.mjs";
 import { nameSlot } from "../engine/slot-defaults.mjs";
 import { dualReadStyleData } from "../data/sc-keys.mjs";
-import { updateStyleData } from "../data/flags.mjs";
+import { patchStyleData } from "../data/flags.mjs";
 import { renderTpl, saveFile } from "../compat.mjs";
 import { CSV_SETS, csvSetList, exportCsv, planCsv, applyCsv } from "../services/csv-io.mjs";
 import { cleanSignature, signatureSummary, SIGNATURE_CHROME } from "../engine/signature.mjs";
@@ -933,7 +933,7 @@ export class GMConfigApp extends FormApplication {
         const item = await fromUuid(r.uuid);
         if (!item) continue;
         const def = (getTunables().slots?.slotDefaults ?? {})[r.to] ?? {};
-        await updateStyleData(item, { scSlot: r.to, regions: def.regions ?? [], layer: def.layer ?? 1, coverage: def.coverage ?? "major" });
+        await patchStyleData(item, { scSlot: r.to, regions: def.regions ?? [], layer: def.layer ?? 1, coverage: def.coverage ?? "major" });
         n++;
       }
       this.garmentCheck = this._garmentMismatches();

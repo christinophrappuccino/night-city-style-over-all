@@ -28,6 +28,12 @@ player login.
   import (new spreadsheets: clothing items, types); pack entries without a built-in say "Remove", not "Undo".
 - Migration is no longer in the window; `api.migration.migrateScItems` still runs it. GM Config opens wider (760).
 
+### Fix: changing one thing on an item no longer wipes its other style data (2026-11-13)
+- The Wardrobe's wear toggle (zip a coat, raise a hood), Wash, the Garment check's fix and the icon recolour wrote
+  only the field they changed through the whole-blob write, so everything else on the item (brand, colours, tones…)
+  was removed. They now use `patchStyleData` (data/flags.mjs), which changes just those fields. Found before the
+  Garment check fix was used; in the GM's world only one jacket looked affected, and it had nothing else set.
+
 ### Small fixes (GM 2026-11-12)
 - **Item sheets stay put**: changing a colour, material or anything else on an item's Style tab no longer jumps back
   to the Description tab and the top; the tab, open sections and scroll position survive the save.
