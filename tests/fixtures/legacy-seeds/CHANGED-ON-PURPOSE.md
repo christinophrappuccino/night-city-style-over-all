@@ -20,3 +20,9 @@
   instead of Iron Sights), Pacifica (+Tanson, Jodes, Protective Lightning), Reclamation Zone (+Dorado Clan), Heywood
   Docks (+Snake Nation), Hot Zone (Reckoners no longer friendly).
 - Effect seen in the golden data: a character reading as Eastern Tigers is now unwelcome in Downtown (was friendly).
+
+## Card words (2026-11-12)
+- Price bands (`ratings.dripTiers`) renamed, no emoji (GM: "fun but not corny"): Rags, Thrift bin, Street standard,
+  Sharp, Money on show, Corp-floor money, Penthouse, Old money, Priceless. Same cut-offs, tiers and grades. The crew
+  parity check compares the band, not its name. The GM can rename them in GM Config → Tuning → Words on the cards.
+- New `ratings.cohesionWords` (the style-mix words on the Share look card); the cohesion LABELS are unchanged.

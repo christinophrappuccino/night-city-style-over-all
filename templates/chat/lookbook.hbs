@@ -20,10 +20,10 @@
   {{else}}
     <p class="soa-cc-note">Nothing on. Bold choice.</p>
   {{/if}}
-  <div class="soa-cc-chips">
-    {{#if vibe}}<span>{{vibe}}</span>{{/if}}
-    <span>{{drip}}</span>
-    <span>{{cohesion}}</span>
+  <div class="soa-cc-chips labelled">
+    {{#if vibe}}<span title="What the outfit gives off to people who see it, strongest first."><small>Gives off</small>{{vibe}}</span>{{/if}}
+    <span title="What everything they're wearing adds up to{{#if worth}} ({{worth}}eb){{/if}}, by name. The names are yours to change in GM Config → Tuning → Words on the cards."><small>Worth</small>{{drip}}</span>
+    <span title="How much the outfit sticks to one style; Wardrobe & Style helps it hang together."><small>Style mix</small>{{cohesion}}</span>
   </div>
   <div class="soa-cc-foot">
     <button type="button" class="soa-cut soa-btn primary" data-action="ncsoa-quick-read" data-actor="{{actorId}}"

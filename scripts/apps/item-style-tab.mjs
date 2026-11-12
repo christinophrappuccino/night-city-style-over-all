@@ -243,6 +243,8 @@ function buildContext(state) {
       conditions: seg("condition", working.condition, CONDITIONS.map((c) => [humanize(c), c])),
       auth: seg("authenticity", working.authenticity, AUTHENTICITY.map((a) => [a === "counterfeit" ? "Counterfeit" : "Genuine", a])),
       mods: modChips,
+      pattern: selectOpts("pattern", working.pattern, { blank: "From the name" }),
+      material: selectOpts("material", working.material, { blank: "From the name" }),
       colors: { primary: working.colors?.primary ?? "#141414", accent: working.colors?.accent ?? "#b90202", hasPrimary: !!working.colors?.primary, hasAccent: !!working.colors?.accent, tint: !!working.colors?.recolorIcon },
     },
     tune: {

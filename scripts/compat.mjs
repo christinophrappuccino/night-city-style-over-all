@@ -19,7 +19,9 @@ export const renderTpl = (path, data) => (ns("foundry.applications.handlebars.re
 /** loadTemplates (v13: foundry.applications.handlebars.loadTemplates). */
 export const loadTpls = (paths) => (ns("foundry.applications.handlebars.loadTemplates") ?? globalThis.loadTemplates)(paths);
 /** The FilePicker class (v13: foundry.applications.apps.FilePicker.implementation). */
-export const filePicker = () => ns("foundry.applications.apps.FilePicker.implementation") ?? globalThis.FilePicker;
+// v12 declares FilePicker as a top-level class, which isn't a property of globalThis: reach it by name (2026-11-12).
+// eslint-disable-next-line no-undef
+export const filePicker = () => ns("foundry.applications.apps.FilePicker.implementation") ?? globalThis.FilePicker ?? (typeof FilePicker !== "undefined" ? FilePicker : undefined);
 /** The TextEditor class (v13: foundry.applications.ux.TextEditor.implementation). */
 export const textEditor = () => ns("foundry.applications.ux.TextEditor.implementation") ?? globalThis.TextEditor;
 /** saveDataToFile (v13: foundry.utils.saveDataToFile). */

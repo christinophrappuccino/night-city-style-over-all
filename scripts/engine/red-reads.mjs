@@ -163,6 +163,7 @@ export function fitVerdict({ district = null, gate = null, observer = null } = {
       if (district.styleScore >= F.styleFitsAt) { v = 1; why = "your style suits the street"; }
       else if (district.styleScore <= F.styleOutAt) { v = -1; why = "your style clashes with the street"; }
       else why = "your style passes";
+      if (district.toneNotes?.length) why += ` (${district.toneNotes.join(", ")})`;
     }
     votes.push({ part: "district", name: district.name ?? "district", vote: v, why });
   }

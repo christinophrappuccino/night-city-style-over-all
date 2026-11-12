@@ -31,6 +31,9 @@ function doorRules(c = {}) {
   if (c.minGrooming) out.push({ text: `Grooming ${c.minGrooming}+` });
   if (c.minWS) out.push({ text: `Wardrobe & Style ${c.minWS}+` });
   if (c.dressCode) out.push({ text: `Dress: ${c.dressCode}` });
+  if (c.formality != null) out.push({ text: `Dress ${["Intimate", "Casual", "Street", "Formal", "Ceremonial"][c.formality] ?? c.formality}` });
+  if (c.likesVibe?.length) out.push({ text: `Likes ${c.likesVibe.join(", ")}`, kind: "yes" });
+  if (c.dislikesVibe?.length) out.push({ text: `Notices ${c.dislikesVibe.join(", ")}`, kind: "amb" });
   for (const st of c.requiredStyles ?? []) out.push({ text: `Wear ${formatStyleName(st)}`, kind: "yes" });
   for (const st of c.bannedStyles ?? []) out.push({ text: `No ${formatStyleName(st)}`, kind: "no" });
   const pol = { banned: ["no", "No"], tolerated: [null, null], allowed: [null, null], preferred: ["yes", "welcome"], required: ["yes", "required"] };
@@ -46,7 +49,7 @@ function doorRules(c = {}) {
 import { evaluateGate } from "../engine/scene-gate.mjs";
 import { venueOptions } from "./components/venue-options.mjs";
 import { scanFactionTensions } from "../engine/faction-tension.mjs";
-import { confidence as disguiseConfidence, dc as disguiseDC, disguiseDetection, applyScModsToDisguise, applyUniformToDisguise } from "../engine/disguise.mjs";
+import { confidence as disguiseConfidence, dc as disguiseDC, disguiseDetection, applyScModsToDisguise, applyUniformToDisguise, registerForFaction } from "../engine/disguise.mjs";
 import { matchSoftUniform } from "../engine/uniforms.mjs";
 import { getUniforms, uniformForGroup } from "../services/uniforms.mjs";
 import { computeSceneTokens } from "../services/style-reads.mjs";
@@ -288,11 +291,14 @@ export class GMDashboardApp extends Application {
     const gate = gates[selected];
     const factions = config.factions.FACTIONS;
     const results = tokens.map((t) => {
-      const { status, issues } = evaluateGate({ tokenData: t, criteria: gate.criteria, factions });
+      const { status, issues, checks } = evaluateGate({ tokenData: t, criteria: gate.criteria, factions });
+      const MARK = { red: { icon: "fa-xmark", cls: "no" }, yellow: { icon: "fa-triangle-exclamation", cls: "amb" }, green: { icon: "fa-check", cls: "yes" } };
       return {
         name: t.name, img: t.img, isPC: t.isPC, initial: initial(t.name), status,
         stamp: { ...DOOR_STAMP[status], sm: true },
         issues: issues.filter((i) => i.severity !== "green").map((i) => ({ ...i, amb: i.severity === "yellow" })), // the engine's "all clear" line is not an issue
+        checks: (checks ?? []).map((c) => ({ ...c, ...MARK[c.severity] })),
+        why: status === "green" ? "Meets every rule." : status === "yellow" ? "Gets in. The door notices what's marked ⚠ and remembers them." : "Turned away for what's marked ✗.",
       };
     });
     return {
@@ -329,7 +335,7 @@ export class GMDashboardApp extends Application {
       const uniformMatch = targetUniform?.soft
         ? matchSoftUniform({ collected: t.collected, cyberwareData: t.cyberwareData, scMods: t.scMods, signature: targetUniform.soft })
         : null;
-      const uni = applyUniformToDisguise({ confidence: inj.confidence, label: inj.label, uniformMatch });
+      const uni = registerForFaction(applyUniformToDisguise({ confidence: inj.confidence, label: inj.label, uniformMatch }), t.formality, target, archetypes);
       const familiar = target?.archetype === t.topArch.key;
       const det = disguiseDetection({ dcTarget: inj.dcTarget, viewerPerception: perception, isFamiliarFaction: familiar });
       // §14.3 GM pin: the verdict is the GM's call regardless of the math.

@@ -10,6 +10,7 @@
  */
 
 import { getTunables } from "../config/tunables.mjs";
+import { toneTaste } from "./auto-tone.mjs";
 import { readFactionKeys } from "./affiliation.mjs";
 import { formatStyleName } from "./recommendations.mjs";
 import { FORMALITY_LABELS } from "../constants.mjs";
@@ -114,6 +115,12 @@ export function evaluateGate({ tokenData, criteria, factions = null, tunables = 
   if (criteria.minFormality != null && register < criteria.minFormality)
     flagRed("formality", `Reads ${regLabel} — requires at least ${FORMALITY_LABELS[criteria.minFormality] ?? criteria.minFormality}`);
 
+  // The crowd's taste (2026-11-12): a tone the place dislikes gets noticed (⚠, never refused); one it likes is a
+  // pass. Reads the tones the look leads with (engine/auto-tone.mjs leadingTones).
+  const tones = tokenData.vibes?.leading ?? tokenData.vibes?.dominant ?? [];
+  const taste = toneTaste(tones, { likes: criteria.likesVibe, dislikes: criteria.dislikesVibe });
+  if (taste.disliked.length) flagYellow("vibe", `Reads ${taste.disliked.join(" and ")}: the crowd here doesn't care for that`);
+
   // Social-stat gates.
   const ss = tokenData.socialStats || { cool: 0, personalGrooming: 0, wardrobeAndStyle: 0, reputation: 0 };
   if (criteria.minCool && ss.cool < criteria.minCool) flagYellow("stat", `COOL ${ss.cool} below minimum ${criteria.minCool} — lacks composure`);
@@ -122,6 +129,32 @@ export function evaluateGate({ tokenData, criteria, factions = null, tunables = 
   if (criteria.minGrooming && ss.personalGrooming < criteria.minGrooming) flagYellow("stat", `Grooming ${ss.personalGrooming} below minimum ${criteria.minGrooming} — presentation too rough`);
   if (criteria.minWS && ss.wardrobeAndStyle < criteria.minWS) flagYellow("stat", `W&S ${ss.wardrobeAndStyle} below minimum ${criteria.minWS} — doesn't know the dress code`);
 
+  // Every rule this door has, passed or not (2026-11-12), so the GM sees why someone got in: broken rules (red),
+  // things the door notices (yellow), then what they meet (green). `issues` stays as it was for older callers.
+  const has = (t) => issues.some((i) => i.type === t);
+  const passes = [];
+  const pass = (type, msg) => { if (!has(type)) passes.push({ type, msg, severity: "green" }); };
+  if (criteria.minStyleScore || criteria.maxStyleScore) pass("score", `Style ${tokenData.styleScore}${criteria.minStyleScore ? `, at least ${criteria.minStyleScore}` : ""}${criteria.maxStyleScore ? `, not over ${criteria.maxStyleScore}` : ""}`);
+  if (criteria.minTier) pass("tier", `Grade ${tokenData.tier.grade || "F"}, ${TIER_TO_GRADE[criteria.minTier] || "F"} or better`);
+  const styleRules = [...(criteria.requiredStyles ?? []).map((s) => `wears ${formatStyleName(s)}`), ...(criteria.bannedStyles ?? []).map((s) => `no ${formatStyleName(s)}`)];
+  if (styleRules.length) pass("style", `Styles: ${styleRules.join(", ")}`);
+  if (criteria.visibleWeaponsPolicy === "banned" || criteria.concealedWeaponsPolicy === "banned") pass("weapon", "No weapons the door won't take");
+  if (criteria.visibleChromePolicy === "banned" || criteria.visibleChromePolicy === "required" || criteria.maxVisibleChrome != null || criteria.minVisibleChrome) pass("chrome", `${vc} visible chrome is fine here`);
+  if (criteria.hostileFactions?.length && factions) pass("faction", `Doesn't read as anyone unwelcome (${criteria.hostileFactions.slice(0, 3).map((k) => factions[k]?.label || k).join(", ")}${criteria.hostileFactions.length > 3 ? "…" : ""})`);
+  if (criteria.factionCheck && factions && !issues.some((i) => i.type === "faction" && /Doesn't read as/.test(i.msg))) passes.push({ type: "faction", msg: `Reads as ${factions[criteria.factionCheck]?.label || criteria.factionCheck}`, severity: "green" });
+  if (criteria.hostileTypes?.length) pass("type", "Not a type they turn away");
+  if (criteria.formality != null || criteria.minFormality != null) pass("formality", `Reads ${regLabel}, right for the dress code`);
+  if (taste.liked.length) passes.push({ type: "vibe", msg: `Reads ${taste.liked.join(" and ")}: the crowd here likes that`, severity: "green" });
+  else if (criteria.dislikesVibe?.length && !taste.disliked.length) pass("vibe", "Nothing about the look's tone bothers them");
+  const statOk = (cond, msg) => { if (cond) passes.push({ type: "stat", msg, severity: "green" }); };
+  if (criteria.minCool) statOk(ss.cool >= criteria.minCool, `COOL ${ss.cool}, at least ${criteria.minCool}`);
+  if (criteria.minRep) statOk(ss.reputation >= criteria.minRep, `Rep ${ss.reputation}, at least ${criteria.minRep}`);
+  if (criteria.maxRep) statOk(ss.reputation <= criteria.maxRep, `Rep ${ss.reputation}, low enough to go unrecognized`);
+  if (criteria.minGrooming) statOk(ss.personalGrooming >= criteria.minGrooming, `Grooming ${ss.personalGrooming}, at least ${criteria.minGrooming}`);
+  if (criteria.minWS) statOk(ss.wardrobeAndStyle >= criteria.minWS, `Wardrobe & Style ${ss.wardrobeAndStyle}, at least ${criteria.minWS}`);
+  const order = { red: 0, yellow: 1, green: 2 };
+  const checks = [...issues, ...passes].sort((a, b) => order[a.severity] - order[b.severity]);
+
   if (issues.length === 0) issues.push({ type: "pass", msg: "All clear — fits the scene perfectly", severity: "green" });
-  return { status, issues };
+  return { status, issues, checks };
 }

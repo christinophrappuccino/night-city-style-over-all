@@ -25,7 +25,7 @@ import { effectiveStats } from "../engine/collect.mjs";
 import { scanThresholds, scanTier } from "../engine/perception.mjs";
 import {
   confidence as disguiseConfidence, dc as disguiseDC,
-  applyScModsToDisguise, applyUniformToDisguise, disguiseDetection,
+  applyScModsToDisguise, applyUniformToDisguise, disguiseDetection, registerForFaction,
 } from "../engine/disguise.mjs";
 import { matchSoftUniform } from "../engine/uniforms.mjs";
 import { getUniforms, uniformForGroup } from "./uniforms.mjs";
@@ -147,7 +147,9 @@ export function applyObserverLens({ reads, observer, config, tunables = getTunab
     const uniformMatch = targetUniform?.soft
       ? matchSoftUniform({ collected: reads.collected, cyberwareData: cw, scMods: reads.scMods, signature: targetUniform.soft })
       : null;
-    const uni = applyUniformToDisguise({ confidence: inj.confidence, label: inj.label, uniformMatch, tunables });
+    const uni0 = applyUniformToDisguise({ confidence: inj.confidence, label: inj.label, uniformMatch, tunables });
+    const reg = registerForFaction({ confidence: uni0.confidence, label: uni0.label }, reads.formality, factions[observer.factionKey], archetypes, tunables);
+    const uni = { ...uni0, confidence: reg.confidence, label: reg.label };
     const familiar = factions[observer.factionKey]?.archetype === reads.archetypes[0]?.key;
     const det = disguiseDetection({
       dcTarget: inj.dcTarget, viewerPerception: observer.perception,
@@ -158,6 +160,7 @@ export function applyObserverLens({ reads, observer, config, tunables = getTunab
       dc: inj.dcTarget, detected: det.detected, margin: det.margin, familiar,
       gearDisguise: inj.applied,
       uniform: uni.applied ? { grade: uni.grade, bonus: uni.uniformBonus, name: targetUniform.name } : null,
+      registerPenalty: reg.applied ? reg.formalityPenalty : 0,
     };
     // §14.3 GM pin: the outcome is the GM's call regardless of the math —
     // flagged `forced` so the UI badges the manual hand.

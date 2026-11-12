@@ -18,6 +18,9 @@
 
 import { getTunables } from "../config/tunables.mjs";
 import { TELLING_GARMENTS } from "../config/telling-garments.mjs";
+import { typeRegister } from "./auto-tone.mjs";
+
+const REGISTER_WORDS = ["intimate", "casual", "street", "formal", "ceremonial"];
 
 const CHROME = ["visible_chrome", "hidden_chrome", "fashionware", "bioware", "borgware", "display_chrome", "combat_chrome"];
 const SHOWN = new Set(["visible_chrome", "fashionware", "borgware", "display_chrome", "combat_chrome"]);
@@ -36,7 +39,7 @@ const nice = (k) => String(k).replace(/([a-z])([A-Z])/g, "$1 $2").replace(/_/g, 
  * @param {object} [p.scMods]       gear injections (virtual styles, archetype nudges) as in the classic read
  * @param {object} [p.telling]      archetype → telling garments (default config/telling-garments.mjs)
  */
-export function detectTypes({ collected, cyberwareData, archetypes, pieces = [], socialStats = null, roleData = null, roleProfiles = null, scMods = null, telling = TELLING_GARMENTS, tunables = getTunables() }) {
+export function detectTypes({ collected, cyberwareData, archetypes, pieces = [], socialStats = null, roleData = null, roleProfiles = null, scMods = null, telling = TELLING_GARMENTS, register = null, tunables = getTunables() }) {
   if (!archetypes) return [];
   const T = tunables.types;
   const P = tunables.archetypes.postProcess;
@@ -109,6 +112,14 @@ export function detectTypes({ collected, cyberwareData, archetypes, pieces = [],
     let kit = tol > 0 ? (armour ? 1 : 0.5) : tol < 0 ? (armour ? Math.max(0, 1 - armour * 0.4) : 1) : 0.8;
     if (weapons && T.unarmedFamilies.includes(a.parent)) kit *= 0.5;
     add("kit", kit, armour ? `${armour} piece${armour > 1 ? "s" : ""} of armour on show` : weapons ? `${weapons} visible weapon${weapons > 1 ? "s" : ""}` : "no armour or weapons on show");
+    // register (2026-11-12): how dressed up the outfit is against how this type dresses. Left out with no read.
+    if (register != null && (T.weights.register ?? 0) > 0) {
+      const R = tunables.tone?.typeRead ?? {};
+      const want = typeRegister(key, a.parent, tunables.tone ?? {});
+      const steps = Math.max(0, Math.abs(register - want) - (R.tolerance ?? 0));
+      const reg = Math.round(register);
+      add("register", 1 - steps * (R.perStep ?? 0.4), steps < 0.5 ? `dressed ${REGISTER_WORDS[reg]}, as this type does` : `dressed ${REGISTER_WORDS[reg]}; this type dresses ${REGISTER_WORDS[want]}`);
+    }
     // role
     if (rolePrimary?.archetypeAffinity) {
       const aff = rolePrimary.archetypeAffinity;

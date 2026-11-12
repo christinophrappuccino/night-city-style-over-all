@@ -23,6 +23,8 @@ export const SCENE_GATES = {
           icon: "fa-skull-crossbones",
           description: "Legendary fixer bar. Only edgerunners with rep get in.",
           criteria: {
+            likesVibe: ["cool", "menacing"],
+            dislikesVibe: ["cute", "sharp"],
             minStyleScore: 300,
             maxStyleScore: null,
             requiredStyles: [],
@@ -49,6 +51,8 @@ export const SCENE_GATES = {
           icon: "fa-utensils",
           description: "High-end executive dining. Formal only.",
           criteria: {
+            likesVibe: ["sharp", "elegant"],
+            dislikesVibe: ["scrappy", "sleazy", "menacing"],
             minStyleScore: 500,
             maxStyleScore: null,
             requiredStyles: ["highFashion", "businesswear"],
@@ -75,6 +79,8 @@ export const SCENE_GATES = {
           icon: "fa-fire-alt",
           description: "Maelstrom territory. Chrome is king.",
           criteria: {
+            likesVibe: ["menacing", "eerie"],
+            dislikesVibe: ["elegant", "cute", "sharp"],
             minStyleScore: null,
             maxStyleScore: 2000,
             requiredStyles: [],
@@ -101,6 +107,8 @@ export const SCENE_GATES = {
           icon: "fa-torii-gate",
           description: "Tyger Claw territory. Wrong colors mean confrontation.",
           criteria: {
+            likesVibe: ["menacing", "sharp"],
+            dislikesVibe: ["sleazy", "scrappy"],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: ["asiaPop"],
@@ -128,6 +136,8 @@ export const SCENE_GATES = {
           icon: "fa-beer",
           description: "Sticky floors, cheap synthahol, nobody asks.",
           criteria: {
+            likesVibe: ["rugged", "scrappy"],
+            dislikesVibe: ["elegant"],
             minStyleScore: null,
             maxStyleScore: 1500,
             requiredStyles: [],
@@ -155,6 +165,8 @@ export const SCENE_GATES = {
           icon: "fa-utensils",
           description: "A noodle cart or taco window with a crowd around it.",
           criteria: {
+            likesVibe: [],
+            dislikesVibe: [],
             minStyleScore: null,
             maxStyleScore: 1200,
             requiredStyles: [],
@@ -182,6 +194,8 @@ export const SCENE_GATES = {
           icon: "fa-store",
           description: "Stalls, haggling and lights strung between buildings.",
           criteria: {
+            likesVibe: ["cool", "flashy"],
+            dislikesVibe: [],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],
@@ -209,6 +223,8 @@ export const SCENE_GATES = {
           icon: "fa-shopping-bag",
           description: "Clean floors, piped music, rent-a-cops.",
           criteria: {
+            likesVibe: ["cute", "cool"],
+            dislikesVibe: ["menacing", "scrappy"],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],
@@ -238,6 +254,8 @@ export const SCENE_GATES = {
           icon: "fa-music",
           description: "A mainstream club with a line outside.",
           criteria: {
+            likesVibe: ["flashy", "sexy", "cool"],
+            dislikesVibe: ["scrappy"],
             minStyleScore: 200,
             maxStyleScore: null,
             requiredStyles: [],
@@ -267,6 +285,8 @@ export const SCENE_GATES = {
           icon: "fa-gem",
           description: "Velvet rope, a list, and a bouncer who knows everyone.",
           criteria: {
+            likesVibe: ["elegant", "sexy", "flashy"],
+            dislikesVibe: ["scrappy", "rugged"],
             minStyleScore: 600,
             maxStyleScore: null,
             requiredStyles: [],
@@ -298,6 +318,8 @@ export const SCENE_GATES = {
           icon: "fa-headphones",
           description: "A warehouse, a sound system, an address that changes weekly.",
           criteria: {
+            likesVibe: ["flashy", "eerie", "cool"],
+            dislikesVibe: ["sharp", "elegant"],
             minStyleScore: null,
             maxStyleScore: 1500,
             requiredStyles: [],
@@ -327,6 +349,8 @@ export const SCENE_GATES = {
           icon: "fa-glass-whiskey",
           description: "Where deals get made in the back booth.",
           criteria: {
+            likesVibe: ["cool", "sharp"],
+            dislikesVibe: ["flashy"],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],
@@ -354,6 +378,8 @@ export const SCENE_GATES = {
           icon: "fa-skull",
           description: "A gang's bar or corner: members and friends only.",
           criteria: {
+            likesVibe: ["menacing", "rugged"],
+            dislikesVibe: ["sharp", "elegant"],
             minStyleScore: null,
             maxStyleScore: 1500,
             requiredStyles: [],
@@ -387,6 +413,8 @@ export const SCENE_GATES = {
           icon: "fa-building",
           description: "Marble, glass and a security desk.",
           criteria: {
+            likesVibe: ["sharp"],
+            dislikesVibe: ["scrappy", "sleazy", "menacing"],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],
@@ -417,6 +445,8 @@ export const SCENE_GATES = {
           icon: "fa-hotel",
           description: "A doorman, a quiet lobby and a bar with a view.",
           criteria: {
+            likesVibe: ["elegant", "sharp"],
+            dislikesVibe: ["scrappy", "sleazy"],
             minStyleScore: 400,
             maxStyleScore: null,
             requiredStyles: [],
@@ -447,6 +477,8 @@ export const SCENE_GATES = {
           icon: "fa-bed",
           description: "Stacked pods by the hour.",
           criteria: {
+            likesVibe: [],
+            dislikesVibe: [],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],
@@ -474,6 +506,8 @@ export const SCENE_GATES = {
           icon: "fa-palette",
           description: "Wine, art and people who talk about it.",
           criteria: {
+            likesVibe: ["elegant", "cool", "eerie"],
+            dislikesVibe: ["rugged"],
             minStyleScore: 400,
             maxStyleScore: null,
             requiredStyles: [],
@@ -503,6 +537,8 @@ export const SCENE_GATES = {
           icon: "fa-glass-cheers",
           description: "Black tie, a charity, and every exec in the district.",
           criteria: {
+            likesVibe: ["elegant", "sharp"],
+            dislikesVibe: ["scrappy", "sleazy", "rugged", "menacing"],
             minStyleScore: 800,
             maxStyleScore: null,
             requiredStyles: [
@@ -537,6 +573,8 @@ export const SCENE_GATES = {
           icon: "fa-clinic-medical",
           description: "A chair, a lamp and a doc who doesn't ask questions.",
           criteria: {
+            likesVibe: [],
+            dislikesVibe: [],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],
@@ -564,6 +602,8 @@ export const SCENE_GATES = {
           icon: "fa-vr-cardboard",
           description: "Rented booths and a menu of other people's lives.",
           criteria: {
+            likesVibe: ["sleazy", "eerie"],
+            dislikesVibe: [],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],
@@ -591,6 +631,8 @@ export const SCENE_GATES = {
           icon: "fa-dumbbell",
           description: "Mats, weights and regulars who notice newcomers.",
           criteria: {
+            likesVibe: ["rugged"],
+            dislikesVibe: ["elegant"],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],
@@ -618,6 +660,8 @@ export const SCENE_GATES = {
           icon: "fa-church",
           description: "A place of worship that still opens its doors.",
           criteria: {
+            likesVibe: ["elegant"],
+            dislikesVibe: ["sexy", "sleazy", "menacing"],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],
@@ -645,6 +689,8 @@ export const SCENE_GATES = {
           icon: "fa-user-shield",
           description: "Front desk, metal detectors, a long wait.",
           criteria: {
+            likesVibe: ["sharp"],
+            dislikesVibe: ["menacing"],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],
@@ -672,6 +718,8 @@ export const SCENE_GATES = {
           icon: "fa-road-barrier",
           description: "A corp, gang or police checkpoint between zones.",
           criteria: {
+            likesVibe: [],
+            dislikesVibe: ["menacing"],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],

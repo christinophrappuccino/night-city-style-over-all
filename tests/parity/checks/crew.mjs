@@ -64,8 +64,11 @@ export default function crewChecks(data) {
     "crewFactionProfile", "crewBudget", "chromeDisparity", "internalClashes",
     "crewReputation", "districtReadiness",
   ];
+  // The price-band NAMES were renamed on purpose (2026-11-12, CHANGED-ON-PURPOSE.md): compare the band (tier,
+  // grade), not the words, wherever a drip rating rides along.
+  const unname = (v) => JSON.parse(JSON.stringify(v ?? null, (k, x) => (k === "rating" && typeof x === "string" ? undefined : x)));
   for (const key of aggregations) {
-    checks.push({ name: `crew.${key}`, actual: got[key], expected: expected[key] });
+    checks.push({ name: `crew.${key}`, actual: unname(got[key]), expected: unname(expected[key]) });
   }
 
   // Members: compare the derived scalars crew.mjs owns (the nested per-member

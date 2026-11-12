@@ -106,6 +106,8 @@ export function postGateVerdict({ actor, gateName, gateNotes, verdict }) {
   const status = verdict.status;
   const label = (DOOR_STAMP[status] ?? VERDICTS.flagged).word;
   const issues = (verdict.issues ?? []).filter((i) => i.severity !== "green"); // drop the engine's "all clear" line
+  const MARK = { red: { icon: "fa-xmark", cls: "no" }, yellow: { icon: "fa-triangle-exclamation", cls: "amb" }, green: { icon: "fa-check", cls: "yes" } };
+  const checks = (verdict.checks ?? []).map((c) => ({ ...c, ...MARK[c.severity] }));
   const reds = issues.filter((i) => i.severity === "red").length;
   fireApiHook(API_HOOKS.GATE_VERDICT, { actor, gateName, verdict });
   return postCard(TPL("gate-verdict"), {
@@ -117,8 +119,10 @@ export function postGateVerdict({ actor, gateName, gateNotes, verdict }) {
     label,
     stamp: { ...(DOOR_STAMP[status] ?? VERDICTS.flagged), sm: true },
     issues,
+    checks,
+    hasChecks: checks.length > 0,
     hasIssues: issues.length > 0,
-    issueLine: reds ? `${reds} thing${reds === 1 ? "" : "s"} the door won't take` : `${issues.length} thing${issues.length === 1 ? "" : "s"} the door notices`,
+    issueLine: reds ? `Turned away: ${reds} thing${reds === 1 ? "" : "s"} the door won't take` : `Gets in, but the door notices ${issues.length} thing${issues.length === 1 ? "" : "s"}`,
   }, { actor });
 }
 
@@ -173,7 +177,8 @@ export async function postLookbook(actor, { config = getEngineConfig() } = {}) {
     vibe: reads.vibes.descriptor || null,
     tier: `${reads.styleRating.tier?.name ?? ""} ${reads.styleRating.tier?.grade ?? ""}`.trim(),
     drip: reads.dripRating.rating,
-    cohesion: reads.cohesion.label,
+    cohesion: reads.cohesion.word ?? reads.cohesion.label,
+    worth: Number(reads.collected?.totalCost ?? 0).toLocaleString(),
     slots,
     hasSlots: slots.length > 0,
   }, { actor, whisper: [] }); // [] = public — the whole table sees the fit

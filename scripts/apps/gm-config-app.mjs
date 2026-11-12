@@ -49,6 +49,10 @@ const FIELD_WORDS = {
 };
 const esc = (v) => foundry.utils.escapeHTML?.(String(v)) ?? String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 import { glossary } from "../engine/metrics.mjs";
+import { bakeAll, unbakeAll } from "../services/icon-bake.mjs";
+import { nameSlot } from "../engine/slot-defaults.mjs";
+import { dualReadStyleData } from "../data/sc-keys.mjs";
+import { updateStyleData } from "../data/flags.mjs";
 import { renderTpl, saveFile } from "../compat.mjs";
 import { CSV_SETS, csvSetList, exportCsv, planCsv, applyCsv } from "../services/csv-io.mjs";
 import { cleanSignature, signatureSummary, SIGNATURE_CHROME } from "../engine/signature.mjs";
@@ -171,12 +175,17 @@ export class GMConfigApp extends FormApplication {
       hasOverrides: Object.keys(overlay).length > 0,
       overrideCount: this._countLeaves(overlay),
       tuning: this.currentTab === "tuning" ? this._tuningContext(overlay) : null,
+      words: this.currentTab === "tuning" ? this._wordsContext() : null,
       configs,
       migration: this._migrationContext(),
       matrix: this.currentTab === "factions" ? this._matrixData() : null,
       yours: this.currentTab === "factions" ? this._yourFactionsData() : null,
       packs: this.currentTab === "data" ? importedPacks().map((p) => ({ ...p, summary: Object.entries(p.counts ?? {}).filter(([, n]) => n).map(([k, n]) => `${n} ${k}`).join(" · ") })) : null,
       keepMine: this.packKeepMine !== false,
+      iconCheck: this.iconCheck ?? "",
+      garmentCheck: this.garmentCheck ?? null,
+      badges: (() => { let on = {}; try { on = game.settings.get(MODULE_ID, SETTINGS.GARMENT_BADGES) ?? {}; } catch { on = {}; } const L = { condition: "Worn, damaged, bloodied", tailored: "Tailored", brand: "Brand piece", faction: "Faction gear", armor: "Armour" }; return Object.keys(L).map((k) => ({ key: k, label: L[k], on: on[k] !== false })); })(),
+      iconLook: (() => { try { return game.settings.get(MODULE_ID, SETTINGS.GARMENT_ICON_STYLE) === "flat" ? "Flat" : "Detailed"; } catch { return "Detailed"; } })(),
       csvSets: this.currentTab === "data" ? csvSetList().map((s) => ({ ...s, selected: s.key === (this.csvSet ?? "gates") })) : null,
       glossary: this.currentTab === "help" ? { entries: glossary(getTunables(), getEngineConfig()) } : null,
     };
@@ -602,6 +611,68 @@ export class GMConfigApp extends FormApplication {
     this.render(false);
   }
 
+  /** The words the cards use (2026-11-12): price bands and style-mix words, as they stand now. */
+  _wordsContext() {
+    const T = getTunables();
+    const bands = (T.ratings?.dripTiers ?? []).map((b, i) => ({ i, minCost: b.minCost, rating: b.rating, grade: b.grade, changed: JSON.stringify(b) !== JSON.stringify(TUNABLES_DEFAULTS.ratings.dripTiers[i] ?? null) }));
+    const words = T.ratings?.cohesionWords ?? {};
+    const LABEL = { SIGNATURE: "Sticks to one style", COORDINATED: "Mostly one style", MIXED: "A mix", CHAOTIC: "No through-line", "NO OUTFIT": "Wearing nothing" };
+    return {
+      bands,
+      cohesion: Object.keys(TUNABLES_DEFAULTS.ratings.cohesionWords).map((k) => ({ key: k, label: LABEL[k] ?? k, word: words[k] ?? "", def: TUNABLES_DEFAULTS.ratings.cohesionWords[k] })),
+    };
+  }
+
+  async _saveWords(html) {
+    const bands = [];
+    html.find("[data-band]").each((_, row) => {
+      const i = Number(row.dataset.band);
+      const base = TUNABLES_DEFAULTS.ratings.dripTiers[i] ?? { tier: i + 1, grade: "" };
+      const minCost = Math.max(0, Number(row.querySelector("[data-band-min]")?.value) || 0);
+      const rating = String(row.querySelector("[data-band-name]")?.value ?? "").trim() || base.rating;
+      bands.push({ ...base, minCost, rating });
+    });
+    bands.sort((a, b) => b.minCost - a.minCost);
+    if (bands.length) bands[bands.length - 1].minCost = 0; // the cheapest band catches everything
+    const cohesionWords = {};
+    html.find("[data-coh]").each((_, el) => { const v = String(el.value ?? "").trim(); if (v) cohesionWords[el.dataset.coh] = v; });
+    const overlay = foundry.utils.deepClone(this._overlay());
+    overlay.ratings = { ...(overlay.ratings ?? {}) };
+    if (JSON.stringify(bands) === JSON.stringify(TUNABLES_DEFAULTS.ratings.dripTiers)) delete overlay.ratings.dripTiers; else overlay.ratings.dripTiers = bands;
+    const cw = Object.fromEntries(Object.entries(cohesionWords).filter(([k, v]) => v !== TUNABLES_DEFAULTS.ratings.cohesionWords[k]));
+    if (Object.keys(cw).length) overlay.ratings.cohesionWords = cw; else delete overlay.ratings.cohesionWords;
+    if (!Object.keys(overlay.ratings).length) delete overlay.ratings;
+    await DataStore.set(SETTINGS.TUNABLES, overlay);
+    ui.notifications?.info("Card words saved.");
+    this.render(false);
+  }
+
+  async _resetWords() {
+    const overlay = foundry.utils.deepClone(this._overlay());
+    if (overlay.ratings) { delete overlay.ratings.dripTiers; delete overlay.ratings.cohesionWords; if (!Object.keys(overlay.ratings).length) delete overlay.ratings; }
+    await DataStore.set(SETTINGS.TUNABLES, overlay);
+    ui.notifications?.info("Card words back to the defaults.");
+    this.render(false);
+  }
+
+  /** Clothing whose saved garment differs from the one its name gives (only where the name clearly says one). */
+  _garmentMismatches() {
+    const all = [...(game.items ?? [])].map((i) => [i, null]);
+    for (const a of game.actors ?? []) for (const i of a.items ?? []) all.push([i, a]);
+    const rows = [];
+    for (const [item, actor] of all) {
+      if (item.type !== "clothing") continue;
+      const saved = dualReadStyleData(item).styleData?.scSlot;
+      const said = nameSlot(item.name);
+      if (!saved || !said || saved === said) continue;
+      // Close enough to leave alone: a bandanna worn as a scarf, a jacket saved as a coat, a choker as a necklace.
+      const SAME = [["scarf", "hat"], ["jacket", "coat"], ["cloak", "cape"], ["necklace", "choker"], ["necklace", "chain"], ["shirt", "undershirt"], ["shirt", "overshirt"], ["shoes", "boots"], ["pants", "leggings"]];
+      if (SAME.some(([a, b]) => (saved === a && said === b) || (saved === b && said === a))) continue;
+      rows.push({ uuid: item.uuid, name: item.name, owner: actor?.name ?? "World item", from: humanize(saved), to: said, toLabel: humanize(said) });
+    }
+    return rows.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
   async _resetTuning() {
     // Design pass 2: this used to reset on one click.
     const ok = await Dialog.confirm({
@@ -718,6 +789,53 @@ export class GMConfigApp extends FormApplication {
     super.activateListeners(html);
     html.find("[data-tab]").on("click", (e) => { this.currentTab = e.currentTarget.dataset.tab; this.render(false); });
     html.find("[data-action='save-tuning']").on("click", () => this._saveTuning(html));
+    html.find("[data-action='save-words']").on("click", () => this._saveWords(html));
+    // Garment icons on the items themselves (2026-11-12).
+    html.find("[data-badge]").on("click", async (e) => {
+      let on = {}; try { on = { ...(game.settings.get(MODULE_ID, SETTINGS.GARMENT_BADGES) ?? {}) }; } catch { on = {}; }
+      const k = e.currentTarget.dataset.badge;
+      on[k] = on[k] === false;
+      await game.settings.set(MODULE_ID, SETTINGS.GARMENT_BADGES, on);
+      this.iconCheck = "Badges changed. Put icons on every clothing item to update the items' own images.";
+      this.render(false);
+    });
+    // Garment check (2026-11-12): pieces whose saved garment the name disagrees with ("Preview Dress" saved as a shirt).
+    html.find("[data-action='garment-check']").on("click", () => { this.garmentCheck = this._garmentMismatches(); this.render(false); });
+    html.find("[data-action='garment-fix']").on("click", async (e) => {
+      const rows = this._garmentMismatches();
+      const only = e.currentTarget.dataset.uuid;
+      let n = 0;
+      for (const r of rows) {
+        if (only && r.uuid !== only) continue;
+        const item = await fromUuid(r.uuid);
+        if (!item) continue;
+        const def = (getTunables().slots?.slotDefaults ?? {})[r.to] ?? {};
+        await updateStyleData(item, { scSlot: r.to, regions: def.regions ?? [], layer: def.layer ?? 1, coverage: def.coverage ?? "major" });
+        n++;
+      }
+      this.garmentCheck = this._garmentMismatches();
+      ui.notifications?.info(`${n} piece(s) now use the garment their name says.`);
+      this.render(false);
+    });
+    html.find("[data-action='icons-check']").on("click", async () => {
+      const t = await bakeAll({ dryRun: true });
+      this.iconCheck = `${t.baked} clothing item(s) would get their icon; ${t.same} already have it; ${t.skipped} keep their own art.`;
+      this.render(false);
+    });
+    html.find("[data-action='icons-bake']").on("click", async () => {
+      ui.notifications?.info("Putting the garment icons on every clothing item…");
+      const t = await bakeAll();
+      this.iconCheck = `Done: ${t.baked} item(s) got their icon; ${t.same} already had it; ${t.skipped} keep their own art.`;
+      this.render(false);
+    });
+    html.find("[data-action='icons-unbake']").on("click", async () => {
+      const ok = await Dialog.confirm({ options: NCSOA_DIALOG, title: "Put the original icons back?", content: "<p>Every clothing item the module gave an icon goes back to the icon it had before. The saved icon files stay in ncsoa-icons.</p>" });
+      if (!ok) return;
+      const n = await unbakeAll();
+      this.iconCheck = `${n} item(s) back to their original icon.`;
+      this.render(false);
+    });
+    html.find("[data-action='reset-words']").on("click", () => this._resetWords());
     html.find("[data-action='reset-tuning']").on("click", () => this._resetTuning());
 
     // M9.4a — preset bar + the Common/Full view switch + the full-view filter.

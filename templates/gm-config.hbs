@@ -56,6 +56,34 @@
       </section>
     {{/each}}
 
+    {{!-- Words on the cards (2026-11-12): what the Share look card and the reads call things. --}}
+    <details class="soa-cut soa-fold" data-fold="words">
+      <summary><i class="fas fa-quote-left"></i>Words on the cards <span class="meta">price bands and style-mix words</span></summary>
+      <div class="fb soa-words">
+        <p class="soa-note">The <b>Worth</b> tag names what everything worn adds up to. Each band starts at its eurobucks; the cheapest catches the rest.</p>
+        <div class="soa-words-grid">
+          <span class="h">From (eb)</span><span class="h">Name</span><span class="h">Grade</span>
+          {{#each words.bands}}
+            <span data-band="{{this.i}}" class="soa-words-row {{#if this.changed}}changed{{/if}}">
+              <input type="number" min="0" step="50" data-band-min value="{{this.minCost}}" aria-label="Band starts at" />
+              <input type="text" data-band-name value="{{this.rating}}" aria-label="Band name" />
+              <em>{{this.grade}}</em>
+            </span>
+          {{/each}}
+        </div>
+        <p class="soa-note">The <b>Style mix</b> tag says how much the outfit sticks to one style.</p>
+        <div class="soa-dials">
+          {{#each words.cohesion}}
+            <div class="soa-cut soa-dial"><span><b>{{this.label}}</b><small>default: {{this.def}}</small></span><span><input type="text" data-coh="{{this.key}}" value="{{this.word}}" /></span></div>
+          {{/each}}
+        </div>
+        <div class="soa-fold-tools">
+          <button type="button" class="soa-cut soa-btn ghost" data-action="reset-words"><i class="fas fa-rotate-left"></i> Default words</button>
+          <button type="button" class="soa-cut soa-btn primary" data-action="save-words"><i class="fas fa-floppy-disk"></i> Save words</button>
+        </div>
+      </div>
+    </details>
+
     <footer class="ncsoa-cfg-footer">
       <button type="button" class="soa-cut soa-btn ghost danger" data-action="reset-tuning"><i class="fas fa-rotate-left"></i> Reset all to defaults</button>
       <button type="button" class="soa-cut soa-btn primary" data-action="save-tuning"><i class="fas fa-floppy-disk"></i> Save tuning</button>
@@ -67,6 +95,33 @@
     <div class="ncsoa-cfg-intro">
       Your settings live in this world (journal entries keep backups). Download one to share or edit it, or reset it to the bundled default.
     </div>
+    <section class="soa-cut soa-venue">
+      <div class="soa-strip"><b><i class="fas fa-shirt"></i> Garment icons</b><span class="meta">{{iconLook}} look · change it in Module Settings</span></div>
+      <div class="soa-pad">
+        <p class="soa-note">Clothing with CPR's generic icon gets its garment icon, in its own colours, as its real image: inventories, shops and chat show it. Art you chose is never replaced, and the original can go back.</p>
+        <div class="soa-fold-tools">
+          <button type="button" class="soa-cut soa-btn" data-action="icons-check"><i class="fas fa-magnifying-glass"></i> Check</button>
+          <button type="button" class="soa-cut soa-btn primary" data-action="icons-bake"><i class="fas fa-paintbrush"></i> Put icons on every clothing item</button>
+          <button type="button" class="soa-cut soa-btn ghost danger" data-action="icons-unbake"><i class="fas fa-rotate-left"></i> Put the originals back</button>
+        </div>
+        <div class="soa-fx-chips" role="group" aria-label="Corner badges"><span class="soa-note">Corner badges:</span>
+          {{#each badges}}<button type="button" class="soa-cut soa-chip" data-badge="{{this.key}}" aria-pressed="{{#if this.on}}true{{else}}false{{/if}}" title="Click to turn {{#if this.on}}off{{else}}on{{/if}}">{{#if this.on}}<i class="fas fa-check"></i>{{else}}<i class="fas fa-xmark"></i>{{/if}} {{this.label}}</button>{{/each}}
+        </div>
+        {{#if iconCheck}}<p class="soa-note" role="status">{{iconCheck}}</p>{{/if}}
+        <div class="soa-fold-tools">
+          <button type="button" class="soa-cut soa-btn" data-action="garment-check" title="Pieces whose saved garment their name disagrees with"><i class="fas fa-shirt"></i> Garment check</button>
+          {{#if garmentCheck.length}}<button type="button" class="soa-cut soa-btn primary" data-action="garment-fix"><i class="fas fa-check-double"></i> Use the name's garment for all {{garmentCheck.length}}</button>{{/if}}
+        </div>
+        {{#if garmentCheck}}
+          {{#if garmentCheck.length}}
+            <div class="soa-list">{{#each garmentCheck}}
+              <div class="soa-cut soa-tile"><div class="soa-cut soa-av"><i class="fas fa-shirt"></i></div><div class="soa-who"><b>{{this.name}}</b><small>{{this.owner}} · saved as {{this.from}}; the name says {{this.toLabel}}</small></div>
+                <div class="soa-right"><button type="button" class="soa-cut soa-btn" data-action="garment-fix" data-uuid="{{this.uuid}}">Use {{this.toLabel}}</button></div></div>
+            {{/each}}</div>
+          {{else}}<p class="soa-note">Every saved garment agrees with its name.</p>{{/if}}
+        {{/if}}
+      </div>
+    </section>
     <section class="ncsoa-wb-section">
       <div class="ncsoa-wb-section-title">Content packs <span class="ncsoa-wb-section-meta">factions, districts, venues, brands, shops, trends, uniforms and clothing in one file</span></div>
       <div class="ncsoa-cfg-fxbar">

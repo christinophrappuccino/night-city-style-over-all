@@ -25,7 +25,7 @@
 import {
   STYLE_KEYS, CHROME_READ_KEYS, VIBE_TAGS, REGIONS, SC_SLOTS, COVERAGE,
   WEAR_MODES, SIDES, CONDITIONS, READ_PRIORITY_LABELS, FORMALITY_LABELS,
-  FITS, AUTHENTICITY, GARMENT_MODIFICATIONS,
+  FITS, AUTHENTICITY, GARMENT_MODIFICATIONS, GARMENT_PATTERNS, GARMENT_MATERIALS,
 } from "../constants.mjs";
 
 /** key/camelCase/snake_case → "Title Case" display label. */
@@ -113,6 +113,9 @@ const SECTIONS = [
       { key: "colorPrimary", path: "colors.primary",     control: "color", label: "Primary" },
       { key: "colorAccent",  path: "colors.accent",      control: "color", label: "Accent" },
       { key: "recolorIcon",  path: "colors.recolorIcon", control: "checkbox", label: "Recolor icon", hint: "Tint this item's icon to its colorway." },
+      // 2026-11-12: what the icon shows, set here instead of in the name. Blank = from the name and description.
+      { key: "pattern",  path: "pattern",  control: "select", options: [{ value: "none", label: "Plain (no pattern)" }, ...opts(GARMENT_PATTERNS)], allowBlank: true, label: "Pattern", hint: "Blank: read from the name (camo, plaid, leopard…)." },
+      { key: "material", path: "material", control: "select", options: [{ value: "none", label: "Plain (no material)" }, ...opts(GARMENT_MATERIALS)], allowBlank: true, label: "Material", hint: "Blank: read from the name (leather, latex, mesh…)." },
     ],
   },
 ];

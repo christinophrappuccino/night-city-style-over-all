@@ -183,3 +183,13 @@
 .ncsoa .soa-fx-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
 .ncsoa .window-content .soa-fx-chips .soa-chip[aria-pressed="true"] { --soa-edge: var(--ncsoa-text); --soa-fill: var(--ncsoa-text); color: var(--ncsoa-panel); }
 .ncsoa .soa-fx-list > [hidden] { display: none !important; }
+
+/* Words on the cards (2026-11-12) */
+.ncsoa .soa-words { display: flex; flex-direction: column; gap: 8px; }
+.ncsoa .soa-words-grid { display: grid; grid-template-columns: 110px 1fr 48px; gap: 4px 8px; align-items: center; }
+.ncsoa .soa-words-grid .h { font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: var(--ncsoa-muted); }
+.ncsoa .soa-words-row { display: contents; }
+.ncsoa .soa-words-row em { font-style: normal; color: var(--ncsoa-muted); }
+.ncsoa .soa-words-row.changed input { border-color: var(--ncsoa-amber, #f3c13a); }
+.ncsoa .window-content .soa-words .soa-dial input[type="text"] { width: 190px; font: 500 14px var(--ncsoa-font-body); text-align: left; letter-spacing: 0; }
+.ncsoa .soa-words .soa-dials { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }

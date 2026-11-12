@@ -125,6 +125,7 @@
               {{else}}<span></span>{{/if}}
               {{> ncsoa-stamp this.stamp}}
               <span class="btns">
+                {{#if this.bloodied}}<button type="button" class="soa-cut soa-btn icon ghost" data-action="wash" data-item="{{this.id}}" title="Wash the blood out"><i class="fas fa-soap"></i></button>{{/if}}
                 <button type="button" class="soa-cut soa-btn icon ghost" data-action="tailor" data-item="{{this.id}}" title="Tailor this piece"><i class="fas fa-scissors"></i></button>
                 <button type="button" class="soa-cut soa-btn icon ghost" data-action="take-off" data-item="{{this.id}}" title="Take it off (try-on until you Apply)"><i class="fas fa-xmark"></i></button>
               </span>
@@ -190,19 +191,56 @@
     <div class="fb">
       <div class="soa-fold-tools"><button type="button" class="soa-cut soa-btn" data-action="save-outfit"><i class="fas fa-floppy-disk"></i> Save this look</button></div>
       {{#if hasOutfits}}
-        <div class="soa-list">
+       <div class="soa-of">
+        <div class="soa-list soa-of-list">
           {{#each outfits}}
-            <div class="soa-cut soa-tile {{#if this.isWorn}}sel{{/if}}" data-action="tryon-outfit" data-outfit="{{this.id}}" title="Try it on (Apply to wear)">
+            <div class="soa-cut soa-tile {{#if this.sel}}sel{{/if}}" data-action="select-outfit" data-outfit="{{this.id}}" title="Show its pieces">
               <div class="soa-cut soa-av"><i class="fas fa-shirt"></i></div>
               <div class="soa-who"><b>{{this.name}}</b><small>{{this.count}} piece(s){{#if this.hasMissing}} · <em>{{this.missing}} missing</em>{{/if}}{{#if this.note}} · {{this.note}}{{/if}}</small></div>
               <div class="soa-right">
                 {{#if this.isWorn}}<span class="soa-cut soa-stamp sm ok">WEARING</span>{{/if}}
-                <button type="button" class="soa-cut soa-btn icon ghost" data-action="rename-outfit" data-outfit="{{this.id}}" title="Rename"><i class="fas fa-pen"></i></button>
-                <button type="button" class="soa-cut soa-btn icon ghost danger" data-action="delete-outfit" data-outfit="{{this.id}}" title="Delete"><i class="fas fa-trash"></i></button>
               </div>
             </div>
           {{/each}}
         </div>
+        {{#with outfitView}}
+          <div class="soa-cut soa-of-view">
+            <div class="soa-of-h"><b>{{this.name}}</b>{{#if this.isWorn}}<span class="soa-cut soa-stamp sm ok">WEARING</span>{{/if}}
+              <span class="btns">
+                <button type="button" class="soa-cut soa-btn icon ghost" data-action="rename-outfit" data-outfit="{{this.id}}" title="Rename"><i class="fas fa-pen"></i></button>
+                <button type="button" class="soa-cut soa-btn icon ghost danger" data-action="delete-outfit" data-outfit="{{this.id}}" title="Delete"><i class="fas fa-trash"></i></button>
+              </span>
+            </div>
+            {{#with this.read}}
+              <div class="soa-of-read">
+                {{#if this.type}}<span><small>Reads as</small><b>{{this.type}}</b></span>{{/if}}
+                {{#if this.whose}}<span><small>Whose</small><b>{{this.whose}}</b></span>{{/if}}
+                {{#if this.style}}<span><small>Style</small><b>{{this.style}}{{#if this.grade}} · {{this.grade}}{{/if}}</b></span>{{/if}}
+                {{#if this.worth}}<span><small>Worth</small><b>{{this.worth}}</b></span>{{/if}}
+                {{#if this.mix}}<span><small>Style mix</small><b>{{this.mix}}</b></span>{{/if}}
+              </div>
+            {{/with}}
+            <div class="soa-list">
+              {{#each this.pieces}}
+                <div class="soa-cut soa-of-piece {{this.state}}">
+                  <img src="{{this.img}}" alt="" {{#if this.id}}data-recolor="{{this.id}}"{{/if}} />
+                  <span class="t"><b>{{this.name}}</b><small>{{this.slot}}{{#if this.style}} · {{this.style}}{{/if}}</small></span>
+                  <span class="soa-of-state {{this.state}}">{{this.stateLabel}}</span>
+                </div>
+              {{/each}}
+            </div>
+            {{#if this.missing}}<p class="soa-note"><i class="fas fa-circle-minus"></i> {{this.missing}} piece(s) aren't in your wardrobe any more; the rest still go on.</p>{{/if}}
+            <div class="soa-fold-tools soa-of-actions">
+              {{#if this.canWear}}
+                <button type="button" class="soa-cut soa-btn" data-action="tryon-outfit" data-outfit="{{this.id}}" title="Put it on to preview; Apply to wear"><i class="fas fa-shirt"></i> Try it on</button>
+                <button type="button" class="soa-cut soa-btn primary" data-action="wear-outfit" data-outfit="{{this.id}}" title="Change into it now"><i class="fas fa-check"></i> Wear it now</button>
+              {{/if}}
+              <button type="button" class="soa-cut soa-btn" data-action="update-outfit" data-outfit="{{this.id}}" title="Make this outfit what you're wearing now"><i class="fas fa-rotate"></i> Update to what I'm wearing</button>
+              <button type="button" class="soa-cut soa-btn" data-action="duplicate-outfit" data-outfit="{{this.id}}" title="A copy to use as a template"><i class="fas fa-copy"></i> Duplicate</button>
+            </div>
+          </div>
+        {{/with}}
+       </div>
       {{else}}
         <p class="ncsoa-wb-empty">No saved outfits yet. Dress up, then Save this look.</p>
       {{/if}}
@@ -240,23 +278,39 @@
   {{!-- ───── the full read: every number with its reasons (2026-11-12) ───── --}}
   <section class="soa-wtab-panel" data-wtab="full" {{#unless (eq v22.tab "full")}}hidden{{/unless}}>
     <div class="fb soa-fr">
-      <h4 class="soa-fr-h"><i class="fas fa-id-badge"></i> Type <span class="meta">what the street reads you as</span></h4>
+      {{#with v22.full.summary}}
+        <div class="soa-cut soa-fr-sum">
+          <div><small>Reads as</small><b>{{#if this.type}}{{this.type}}{{else}}Nobody in particular{{/if}}{{#if this.confidence}} <em class="soa-num-chip">{{this.confidence}}</em>{{/if}}</b></div>
+          <div><small>Whose</small><b>{{#if this.whose}}{{this.whose}}{{else}}{{#if this.whoseLabel}}{{this.whoseState}}: {{this.whoseLabel}}{{else}}Nobody's{{/if}}{{/if}}</b></div>
+          {{#if this.fit}}<div><small>Here</small><b>{{this.fit}}</b></div>{{/if}}
+        </div>
+      {{/with}}
+      <div class="soa-trio soa-fr-trio">
+        <div class="soa-cut soa-num-card grade-{{style.gradeCls}}"><span class="l">Style</span><b>{{style.total}}</b><small><i class="soa-grade">{{style.tierGrade}}</i> {{style.tierName}}{{#with style.delta}} · <span class="{{this.cls}}">{{this.text}}</span>{{/with}}</small></div>
+        <div class="soa-cut soa-num-card heat-{{heat.cls}}"><span class="l">Heat</span><b>{{heat.value}}</b><small>{{heat.level}}{{#with heat.delta}} · <span class="{{this.cls}}">{{this.text}}</span>{{/with}}</small></div>
+        <div class="soa-cut soa-num-card danger" style="--num: {{danger.color}}"><span class="l">Danger</span><b>{{danger.value}}</b><small>{{danger.tier}}{{#with danger.delta}} · <span class="{{this.cls}}">{{this.text}}</span>{{/with}}</small></div>
+      </div>
+
+      <h4 class="soa-fr-h" data-sec="type"><i class="fas fa-id-badge"></i> Type <span class="meta">what the street reads you as</span></h4>
       {{#if v22.full.unaffiliated}}<p class="soa-note">No clear type reads off this look ({{v22.full.unaffiliated}}). In Night City that can be the smartest play.</p>{{/if}}
       {{#each v22.full.types}}
-        <div class="soa-cut soa-fr-type {{#if @first}}top{{/if}}">
-          <div class="soa-fr-row"><b>{{this.label}}</b><span class="soa-fr-num">{{this.confidence}}</span></div>
+        <div class="soa-cut soa-fr-type {{#if this.top}}top{{else}}alt{{/if}}">
+          <div class="soa-fr-row"><b>{{this.label}}</b>{{#if this.family}}<span class="soa-fr-fam">{{this.family}}</span>{{/if}}<span class="soa-fr-num lvl-{{this.lvl}}" title="How strongly the look reads as this, out of 100">{{this.confidence}}</span></div>
+          {{#if this.description}}<p class="soa-fr-desc">{{this.description}}</p>{{/if}}
           {{#if this.parts.length}}
-            <div class="soa-fr-parts">{{#each this.parts}}<div class="soa-fr-part"><span class="n">{{this.name}}</span><span class="bar"><i style="width:{{this.pct}}%"></i></span><small>{{this.why}}</small></div>{{/each}}</div>
+            <div class="soa-fr-parts">{{#each this.parts}}<div class="soa-fr-part"><span class="n">{{this.name}}</span><span class="bar {{this.lvl}}"><i style="width:{{this.pct}}%"></i></span><em class="pct lvl-{{this.lvl}}">{{this.pct}}</em><small>{{this.why}}</small></div>{{/each}}</div>
           {{/if}}
         </div>
       {{/each}}
       {{#if v22.full.tip}}<p class="soa-note"><i class="fas fa-arrow-right-arrow-left"></i> {{v22.full.tip}}</p>{{/if}}
       {{#if v22.full.classic}}<p class="soa-note">The Classic read is on (module settings), so types come from the classic engine and have no parts to show.</p>{{/if}}
 
-      <h4 class="soa-fr-h"><i class="fas fa-fingerprint"></i> Faction <span class="meta">whose you look like, and why</span></h4>
+      <h4 class="soa-fr-h" data-sec="faction"><i class="fas fa-fingerprint"></i> Faction <span class="meta">whose you look like, and why</span></h4>
       {{#each v22.full.factions}}
         <div class="soa-cut soa-fr-fx {{this.cls}}">
           <div class="soa-fr-row"><b>{{this.label}}</b>{{#if this.palette.length}}<span class="soa-swatches">{{#each this.palette}}<i style="background:{{this}}"></i>{{/each}}</span>{{/if}}<span class="soa-fr-state">{{this.state}}</span></div>
+          {{#if this.description}}<p class="soa-fr-desc">{{this.description}}</p>{{/if}}
+          {{#if this.identifiers}}<p class="soa-fr-desc id"><i class="fas fa-eye"></i> {{this.identifiers}}</p>{{/if}}
           {{#if this.signs.length}}<ul class="soa-fr-list">{{#each this.signs}}<li><i class="fas fa-check"></i> {{this}}</li>{{/each}}</ul>{{/if}}
           {{#if this.missing}}<p class="soa-fr-miss"><i class="fas fa-circle-minus"></i> Missing: {{this.missing}}</p>{{/if}}
         </div>
@@ -265,19 +319,14 @@
       {{/each}}
 
       {{#each v22.full.explain}}
-        <h4 class="soa-fr-h"><i class="fas {{this.icon}}"></i> {{this.title}} <span class="meta">{{this.label}}</span></h4>
+        <h4 class="soa-fr-h" data-sec="detail"><i class="fas {{this.icon}}"></i> {{this.title}} <span class="meta">{{this.label}}</span></h4>
+        {{#if this.hint}}<p class="soa-fr-desc">{{this.hint}}</p>{{/if}}
         {{#if this.blurb}}<p class="soa-fr-blurb">{{this.blurb}}</p>{{/if}}
-        {{#if this.comps.length}}<ul class="soa-fr-list comps">{{#each this.comps}}<li><span>{{this.term}}</span>{{#if this.source}}<small>{{this.source}}</small>{{/if}}<b>{{this.value}}</b></li>{{/each}}</ul>{{/if}}
+        {{#if this.comps.length}}<ul class="soa-fr-list comps">{{#each this.comps}}<li><span>{{this.term}}</span>{{#if this.source}}<small>{{this.source}}</small>{{/if}}<b class="soa-num-chip {{this.cls}}">{{this.value}}</b></li>{{/each}}</ul>{{/if}}
       {{/each}}
 
-      <h4 class="soa-fr-h"><i class="fas fa-gauge"></i> The numbers <span class="meta">style · heat · danger</span></h4>
-      <div class="soa-trio">
-        <div class="soa-cut soa-num-card"><span class="l">Style</span><b>{{style.total}}</b><small>{{style.tierName}} {{style.tierGrade}}{{#with style.delta}} · <span class="{{this.cls}}">{{this.text}}</span>{{/with}}</small></div>
-        <div class="soa-cut soa-num-card"><span class="l">Heat</span><b>{{heat.value}}</b><small>{{heat.level}}{{#with heat.delta}} · <span class="{{this.cls}}">{{this.text}}</span>{{/with}}</small></div>
-        <div class="soa-cut soa-num-card"><span class="l">Danger</span><b>{{danger.value}}</b><small>{{danger.tier}}{{#with danger.delta}} · <span class="{{this.cls}}">{{this.text}}</span>{{/with}}</small></div>
-      </div>
       {{#with uniformRead}}<div class="soa-rules"><span class="soa-cut soa-rule yes"><i class="fas fa-user-tie"></i> Reads as the uniform {{this.name}} <b>{{this.value}}%</b></span></div>{{/with}}
-      <h4 class="soa-fr-h"><i class="fas fa-microchip"></i> Chrome</h4>
+      <h4 class="soa-fr-h" data-sec="chrome"><i class="fas fa-microchip"></i> Chrome</h4>
       <p class="soa-sub">Chrome <span class="meta">{{chrome.totalCount}} installed · {{chrome.humanityPercent}}% Humanity</span></p>
       {{#if chrome.items.length}}
         <div class="soa-rules">{{#each chrome.items}}<span class="soa-cut soa-rule">{{this.name}} <small>{{this.category}}</small></span>{{/each}}</div>

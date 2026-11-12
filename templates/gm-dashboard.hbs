@@ -130,6 +130,7 @@
           {{#if gate.rules.length}}<div class="soa-rules">{{#each gate.rules}}<span class="soa-cut soa-rule {{this.kind}}">{{this.text}}</span>{{/each}}</div>{{/if}}
         </div>
         <button type="button" class="soa-cut soa-btn primary" data-action="run-gate" title="Whisper each player their result and ping them"><i class="fas fa-door-open"></i> Run the door</button>
+        <p class="soa-note soa-door-legend"><b class="yes">GETS IN</b> meets every rule · <b class="amb">IN, BUT NOTICED</b> gets in, but something's off (⚠): the door remembers them · <b class="no">TURNED AWAY</b> broke a rule (✗)</p>
       </div>
     </div>
     <div class="soa-list">
@@ -137,7 +138,8 @@
         <div class="soa-cut soa-tile">
           <div class="soa-cut soa-av {{#if this.isPC}}pc{{/if}}">{{#if this.img}}<img src="{{this.img}}" alt="" />{{else}}{{this.initial}}{{/if}}<span class="tag {{#unless this.isPC}}npc{{/unless}}">{{#if this.isPC}}PC{{else}}NPC{{/if}}</span></div>
           <div class="soa-who"><b>{{this.name}}</b>
-            {{#if this.issues.length}}<ul class="soa-issues">{{#each this.issues}}<li class="{{#if this.amb}}amb{{/if}}">{{this.msg}}</li>{{/each}}</ul>{{else}}<small>The look passes.</small>{{/if}}
+            <small class="soa-door-why">{{this.why}}</small>
+            {{#if this.checks.length}}<ul class="soa-door-checks">{{#each this.checks}}<li class="{{this.cls}}"><i class="fas {{this.icon}}"></i> {{this.msg}}</li>{{/each}}</ul>{{else}}<small>This door has no rules: anyone gets in.</small>{{/if}}
           </div>
           <div class="soa-right">{{> ncsoa-stamp this.stamp}}</div>
         </div>

@@ -125,6 +125,12 @@
           <label class="ist-check"><input type="checkbox" data-path="colors.recolorIcon" data-control="checkbox" {{#if make.colors.tint}}checked{{/if}} {{#unless canEdit}}disabled{{/unless}} /> Tint the icon</label>
         </div>
       </div>
+      <div class="ist-row"><span class="ist-l">Pattern<small>shown on its icon</small></span>
+        <select data-path="pattern" data-control="select" data-search="Find a pattern…" data-icon="fa-shapes" {{#unless canEdit}}disabled{{/unless}}>{{#each make.pattern}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}</select>
+      </div>
+      <div class="ist-row"><span class="ist-l">Material<small>shown on its icon</small></span>
+        <select data-path="material" data-control="select" data-search="Find a material…" data-icon="fa-layer-group" {{#unless canEdit}}disabled{{/unless}}>{{#each make.material}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}</select>
+      </div>
       <div class="ist-row"><span class="ist-l">Label is</span>{{> ist-seg make.auth}}</div>
       <p class="ist-hint">{{#if canEdit}}Set these directly, or use the Tailor to do them as a job in the story: a player bringing it in, or you making a modified copy.{{else}}Want it changed? Take it to the Tailor.{{/if}}</p>
     </div>

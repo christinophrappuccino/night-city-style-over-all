@@ -275,3 +275,20 @@
 .ncsoa .soa-aff.hint { color: var(--ncsoa-muted); font-weight: 500; font-style: italic; }
 .ncsoa .soa-affwarn { margin: 0 0 8px; padding: 6px 10px; border-left: 3px solid var(--ncsoa-hot); background: color-mix(in srgb, var(--ncsoa-hot) 10%, transparent); color: var(--ncsoa-text); font-size: 13px; }
 .ncsoa .soa-affwarn i { color: var(--ncsoa-hot); }
+
+/* Lookbook card tags say what they are (2026-11-12). */
+.ncsoa-chat-card .soa-cc-chips.labelled span { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.15; }
+.ncsoa-chat-card .soa-cc-chips.labelled span small { font-size: 9px; letter-spacing: .8px; text-transform: uppercase; opacity: .75; }
+
+/* The door explains itself (2026-11-12): ✗ broke a rule, ⚠ noticed, ✓ met. */
+.ncsoa .soa-door-legend { margin: 6px 0 0; font-size: 12px; }
+.ncsoa .soa-door-legend b { font-weight: 800; letter-spacing: .5px; }
+.ncsoa .soa-door-legend b.yes, .soa-door-checks li.yes i { color: var(--ncsoa-green, #59d68b); }
+.ncsoa .soa-door-legend b.amb, .soa-door-checks li.amb i { color: var(--ncsoa-amber, #f3c13a); }
+.ncsoa .soa-door-legend b.no, .soa-door-checks li.no i { color: var(--ncsoa-hot, #ff4f5e); }
+.soa-door-checks { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.soa-door-checks li { font-size: 12.5px; line-height: 1.3; }
+.soa-door-checks li.yes { opacity: .8; }
+.soa-door-checks li.no { font-weight: 700; }
+.soa-door-checks li i { width: 14px; text-align: center; }
+.ncsoa .soa-door-why { display: block; color: var(--ncsoa-muted); }

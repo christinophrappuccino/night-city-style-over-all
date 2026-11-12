@@ -49,7 +49,9 @@ export function registerConditionDynamics() {
 
     try {
       for (const { item, styleData, to } of plan) {
-        await updateStyleData(item, { ...styleData, condition: to });
+        // Remember what it was before the blood, so washing it puts it back (2026-11-12).
+        const before = to === "bloodied" && styleData?.condition !== "bloodied" ? { conditionBeforeBlood: styleData?.condition || "pristine" } : {};
+        await updateStyleData(item, { ...styleData, condition: to, ...before });
       }
       const worst = plan.some((p) => p.to === "bloodied") ? "bloodied" : "worn";
       const names = plan.map((p) => p.item.name).join(", ");

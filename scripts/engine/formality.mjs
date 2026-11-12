@@ -26,6 +26,10 @@ import { getStyleData } from "../data/flags.mjs";
 import { FORMALITY_LABELS } from "../constants.mjs";
 import { result, component } from "./explain.mjs";
 
+// The garments that make an outfit (tops, bottoms, one-pieces, outerwear): while one is on, guessed underthings
+// barely count toward the register.
+const MAIN_GARMENTS = new Set(["shirt", "undershirt", "overshirt", "jacket", "coat", "cloak", "cape", "vest", "dress", "robe", "bodysuit", "pants", "skirt", "shorts", "leggings", "sari", "hakama", "apron"]);
+
 const clampRegister = (n) => Math.min(FORMALITY_LABELS.length - 1, Math.max(0, n));
 
 /**
@@ -42,7 +46,7 @@ const clampRegister = (n) => Math.min(FORMALITY_LABELS.length - 1, Math.max(0, n
  *   labelKey — FORMALITY_LABELS[register]
  *   counted / authoredCount — how many pieces weighed in / carried the field
  */
-export function dressRegister({ items = [], factors } = {}, formalityTunables = {}) {
+export function dressRegister({ items = [], factors, guess = null, guessTunables = {} } = {}, formalityTunables = {}) {
   const T = formalityTunables;
   const fallback = T.defaultRegister ?? 2;
 
@@ -52,22 +56,54 @@ export function dressRegister({ items = [], factors } = {}, formalityTunables = 
   let counted = 0;
   let authoredCount = 0;
 
+  // With a guesser (2026-11-12, engine/auto-tone.mjs): pieces without an authored register get a guess; pieces
+  // with no opinion (shoes, a plain tee, jewellery) follow the rest of the outfit instead of pulling it to Street;
+  // guessed underthings barely count while a main garment is on. Without one: the original §28 behaviour.
+  // guess(item, styleData) → { register, why, slot } | { register: null, slot } | null
+  const G = guessTunables.register ?? {};
+  const pieces = [];
   for (const item of items) {
     if (item.type !== cpr.ITEM_TYPE.CLOTHING || !cpr.isEquipped(item)) continue;
     const weight = factors && factors[item.id] !== undefined ? factors[item.id] : 1;
     if (weight === 0) continue; // fully covered — doesn't set the register
     const sd = getStyleData(item) ?? {};
     const authored = Number.isFinite(sd.formality);
-    const reg = authored ? clampRegister(sd.formality) : fallback;
+    const g = guess ? guess(item, sd) : null;
+    pieces.push({ item, sd, weight, authored, g: !authored && g?.register != null ? g : null, slot: g?.slot ?? sd.scSlot ?? null });
+  }
+  for (const p of pieces) {
+    p.reg = p.authored ? clampRegister(p.sd.formality) : p.g ? clampRegister(p.g.register) : fallback;
+    p.main = MAIN_GARMENTS.has(p.slot ?? "");
+  }
+  // With a guesser the main garments lead (tops, bottoms, one-pieces, outerwear): they always count, as Street when
+  // they say nothing, so a blazer over jeans and a tee reads Street and loafers under a tee don't make it Formal.
+  // Shoes and accessories only count when they clash with the main garments by accessoryPull steps or more
+  // (flip-flops with a gown), at accessoryWeight. With no main garment on, whatever has an opinion sets it.
+  let opinionated = guess ? pieces.filter((p) => p.authored || p.g || p.main) : pieces;
+  const mainOn = guess ? pieces.some((p) => p.main && p.reg > 0) : opinionated.some((p) => p.main && p.reg > 0);
+  let mainMean = null;
+  const main = guess ? opinionated.filter((p) => p.main) : [];
+  if (main.length) {
+    const mw = (p) => p.weight * (p.authored ? 1 : G.guessWeight ?? 0.8);
+    mainMean = main.reduce((n, p) => n + p.reg * mw(p), 0) / Math.max(1e-9, main.reduce((n, p) => n + mw(p), 0));
+    opinionated = opinionated.filter((p) => p.main || Math.abs(p.reg - mainMean) >= (G.accessoryPull ?? 2));
+  }
+  for (const p of opinionated) {
+    const { item, authored, g, reg } = p;
+    let weight = p.weight;
+    if (g || (guess && !authored)) weight *= G.guessWeight ?? 0.8;
+    if (g && reg === 0 && mainOn) weight *= G.intimateUnderWeight ?? 0.1;
+    if (mainMean != null && !p.main) weight *= G.accessoryWeight ?? 0.5;
     weighted += reg * weight;
     totalWeight += weight;
     counted += 1;
     if (authored) authoredCount += 1;
     components.push(component(
       `${item.name} · ${FORMALITY_LABELS[reg]}`, reg,
-      `${authored ? "authored" : "default"}${weight !== 1 ? ` · weight ${Math.round(weight * 100) / 100}` : ""}`
+      `${authored ? "authored" : g ? `guessed from ${g.why}` : guess ? "nothing to go on, so Street" : "default"}${weight !== 1 ? ` · weight ${Math.round(weight * 100) / 100}` : ""}`
     ));
   }
+  const guessedCount = opinionated.filter((p) => p.g).length;
 
   const value = totalWeight > 0 ? weighted / totalWeight : fallback;
   const register = clampRegister(Math.round(value));
@@ -75,13 +111,15 @@ export function dressRegister({ items = [], factors } = {}, formalityTunables = 
 
   const blurb = counted === 0
     ? `Nothing worn sets a register — reads ${FORMALITY_LABELS[fallback]} by default.`
+    : guessedCount
+      ? `The outfit registers as ${labelKey} (${Math.round(value * 100) / 100}), ${authoredCount ? "partly " : ""}guessed from what the pieces are.`
     : authoredCount === 0
       ? `No piece authors a register — the outfit defaults to ${labelKey}.`
       : `The outfit registers as ${labelKey} (${Math.round(value * 100) / 100}).`;
 
   return {
     ...result({ value, label: labelKey, blurb, components, tunablesApplied: { "formality.*": T } }),
-    register, labelKey, counted, authoredCount,
+    register, labelKey, counted, authoredCount, guessedCount,
   };
 }
 

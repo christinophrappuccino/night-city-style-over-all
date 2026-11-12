@@ -133,6 +133,31 @@ export const DataStore = {
         scope: "world", config: true, type: Boolean, default: def, requiresReload: req,
       });
     }
+    // Garment icons, two looks (2026-11-12): detailed (shadow side, seams, stitching) or flat (the original).
+    game.settings.register(MODULE_ID, SETTINGS.GARMENT_ICON_STYLE, {
+      name: "NCSOA.Settings.GarmentIconStyle.Name", hint: "NCSOA.Settings.GarmentIconStyle.Hint",
+      scope: "world", config: true, type: String, default: "detailed",
+      choices: { detailed: "NCSOA.Settings.GarmentIconStyle.Detailed", flat: "NCSOA.Settings.GarmentIconStyle.Flat" },
+      onChange: () => {
+        for (const app of Object.values(ui.windows ?? {})) if (app?.options?.classes?.includes?.("ncsoa")) app.render(false);
+        // The items' own icons follow the new look (primary GM only; the others just re-render).
+        import("../services/icon-bake.mjs").then(async (m) => {
+          const { isPrimaryGM } = await import("../services/sockets.mjs");
+          if (!isPrimaryGM() || !game.settings.get(MODULE_ID, SETTINGS.GARMENT_ICONS_ON_ITEMS)) return;
+          ui.notifications?.info("Redrawing the clothing icons in the new look…");
+          const t = await m.bakeAll();
+          ui.notifications?.info(`Clothing icons: ${t.baked} redrawn, ${t.same} already right.`);
+        });
+      },
+    });
+    game.settings.register(MODULE_ID, SETTINGS.GARMENT_BADGES, {
+      scope: "world", config: false, type: Object,
+      default: { condition: true, tailored: true, brand: true, faction: true, armor: true },
+    });
+    game.settings.register(MODULE_ID, SETTINGS.GARMENT_ICONS_ON_ITEMS, {
+      name: "NCSOA.Settings.GarmentIconsOnItems.Name", hint: "NCSOA.Settings.GarmentIconsOnItems.Hint",
+      scope: "world", config: true, type: Boolean, default: true,
+    });
     game.settings.register(MODULE_ID, SETTINGS.CONDITION_DYNAMICS, {
       name: "NCSOA.Settings.ConditionDynamics.Name",
       hint: "NCSOA.Settings.ConditionDynamics.Hint",

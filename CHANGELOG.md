@@ -6,6 +6,144 @@ Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Fou
 GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). Licensed MIT (`LICENSE`, shipped in the release zip). **Still owed before tagging:** a player-to-GM Tailor request tried with a real
 player login.
 
+### Tone and dress register, guessed and used (GM 2026-11-12: "Build all of it")
+- **Tones are guessed** for pieces without their own vibe: from the CPR style (Gang Colors → menacing, High Fashion →
+  elegant, Bag Lady Chic → scrappy…), material and pattern (latex → sexy, sequins → flashy, distressed → scrappy,
+  camo → rugged…), the garment (lingerie → sexy, pauldron → menacing), words in the name ("tactical", "spiked",
+  "kawaii"…), condition (bloodied → menacing) and chrome on show (menacing; full borg → eerie). Small points, capped
+  per piece and per outfit; covered pieces don't read. Authored and brand tones work as before, on top.
+- **Two new tones**: sharp (professional, corporate) and eerie (netrunners, heavy chrome, the uncanny). Eleven spokes.
+- **The register is guessed** for pieces without one: the name first (gown, tuxedo → Ceremonial; suit, blazer,
+  oxfords → Formal; sweats, swimwear, pajamas → Casual; negligee, house robe → Intimate), then the garment (bra and
+  underwear → Intimate, robe → Casual), then the style (Business Wear and High Fashion → Formal, Leisurewear →
+  Casual). Pieces with nothing to say (a plain tee, sneakers, a necklace) follow the outfit instead of pulling it to
+  Street. Main garments lead: formal heels don't drag a gown down, flip-flops do; underthings barely count under
+  clothes and set the register on their own.
+- **Doors have tastes**: every seed venue likes and dislikes some tones (the Afterlife likes cool and menacing, a
+  corporate gala dislikes scrappy and sleazy…). A disliked tone is noticed (⚠, still gets in); a liked one shows as a
+  pass. The GM dashboard's door chips show the dress code, likes and what gets noticed.
+- **Districts react**: each district type has a usual register and tones it likes and dislikes (a district's own
+  `register` or `tone` fields win). They nudge the district fit, and the fit line says why ("flashy suits it").
+- **Factions**: a look that leads with a faction's tones adds a weak sign to the affiliation read (it never makes a
+  read on its own).
+- **Types expect a register**: a new "Dress register" part in the type read (a corp suit in sweats reads less like
+  one). **Disguise now checks register**: passing as a faction dressed two steps off its type costs confidence,
+  in the Wardrobe's Pass as, the GM dashboard and observer reads.
+- **Full read**: new Tone and Dress register sections list each piece and what it adds; register levels have their
+  own colours.
+- Tables live in tunables `tone` (GM Config can override). GM Tool: no longer writes a guessed register onto items
+  (Foundry guesses better now); its door check uses the same name rules. Parity 409/409.
+- After the live check (2026-11-12): main garments always count toward the register (as Street when they say
+  nothing), so loafers under a tee no longer make an outfit Formal and a blazer over jeans reads Street; venues
+  without their own taste borrow the built-in venue's (pack copies of the Afterlife, Totentanz) or their district's
+  (all 411 book venues), and CSV export leaves borrowed tastes out; the Full read's Tone lists one row per tone with
+  the pieces behind it.
+
+### Full read numbers (GM 2026-11-12: "needs some more color love, especially numbers")
+- Every number in the Full read is a chip: plus green, minus red; type confidence and part scores by strength; Style
+  by grade, Heat and Danger by level.
+
+### Netrunner cuts, cyberpunk cuts and fabrics, Style tab pattern and material, badge toggles, washing (GM 2026-11-12)
+- **Netrunner suit cuts**: the full suit, a leotard cut ("netrunner leotard"), a shorts cut and a sleeveless cut; a
+  plain leotard; a wrestling singlet (a plain "singlet" stays a vest top). "Netrunner suit" alone now reads as a bodysuit.
+- **Cyberpunk cuts**: cropped jacket, high-collar jacket, techwear jacket and pants, one-sleeve top (shows a cyberarm),
+  backless top (shows spinal chrome), cyber gauntlet, neck guard with ports, neural headband with cables; a new
+  garment, the **pauldron** (one armoured shoulder, layer 3).
+- **New patterns**: optical camo, colour-shift (chameleon), glitch, hazard stripes, kanji or graphic print. **New
+  materials**: smart fabric, reflective, carbon fibre, ripstop or tech nylon.
+- **Descriptions don't misfire**: description text uses stricter words than names ("easily spotted", "a quick check",
+  "torn between", "shows off his chrome", "pairs with jeans", "lace-up" no longer pick a pattern or material).
+- **Pattern and Material on the item's Style tab** (Colors section): pick one, or "Plain" for none; blank reads the
+  name and description.
+- **Badge toggles**: GM Config → Config Data → Garment icons has a chip per badge (condition, tailored, brand,
+  faction, armour). Re-run "Put icons on every clothing item" to update the items' own images.
+- **Washing**: a bloodied piece has a **Wash** button in the Wardrobe; it goes back to its condition before the blood
+  (combat damage now remembers it), or worn.
+- **Garment check** (GM Config → Config Data → Garment icons): lists clothing whose saved garment the name disagrees
+  with (a "Preview Dress" saved as a shirt, a "House Robe" as a coat), each with a "Use …" button and one for all;
+  close pairs (a bandanna worn as a scarf, a jacket saved as a coat) are left alone.
+- Plurals: wristbands, bracelets, bangles, cuffs and anklets read as wrist pieces.
+- The Style tab's Pattern and Material pickers sit in "Make and condition", beside the colours.
+- 218 icons in all. Parity 400/400. **Checked live 2026-11-12**: the module loads, every world item gets a sensible
+  icon spec (59 items checked), armour picks hoodie/mask/helmet by name, the Garment check finds 5 stale pieces, badge
+  chips work. The Style tab pickers and the Garment check's row layout show after the next reload.
+
+### Patterns and materials, corner badges, how it's worn, armour, and more garments (GM 2026-11-12: "All of the above")
+- **Patterns and materials on every icon** (`engine/garment-texture.mjs`): the name, then the description, gives a
+  pattern (tie-dye, holographic, camo, animal print, plaid/flannel/tartan, stripes, floral/Hawaiian, polka dots,
+  circuit/LED, distressed/ripped) and a material (latex/PVC, chrome/metallic, sequins, mesh/fishnet, lace, fur,
+  leather, denim, knit, tweed, silk/satin/velvet), drawn inside the garment's main shape in its own colours, both looks.
+  Icons now carry an `<!--ncsoa-pattern-->` slot and a main-shape clip.
+- **Corner badges**: worn, damaged or bloodied; tailored; a brand piece; a faction's gear (a dot in their colour);
+  armour (a shield).
+- **How it's worn**: jackets, coats, robes, shirts and cardigans worn closed get a closed-front icon (`--closed`);
+  hoodies, parkas and raincoats with the hood lowered get a hood-down icon (`--down`) (`GARMENT_STATES`, `stateKind`).
+- **Armour** gets icons too: CPR's stock armour icons count as replaceable; the name picks a look (a hoodie, a coat, a
+  mask, a helmet) or the CPR type does (kevlar, light/medium/heavy armorjack, flak, metalgear, bodyweight suit, leathers,
+  helmet, shield), with the armour badge. Baking covers armour.
+- **Eight more garments**: eyepatch, piercing, arm warmers, leg warmers, suspenders, apron, sari, hakama.
+- **50 more variants** (`tools/garment-icon-more.mjs`): Hawaiian shirt, jersey, halter, tube top, cardigan, pajamas;
+  varsity, military, bolero; tactical, hi-vis, puffer and suit vests; baggy pants, overalls, bike and cargo shorts;
+  jumpsuit, catsuit, wetsuit, hazmat, flight suit, netrunner suit, swimsuit, onesie; beret, cowboy hat, top hat, hard
+  hat, tiara, turban, hijab, hair clips; cowboy boots, platform sneakers, slippers, skates; poncho, raincoat, shawl,
+  stole; maxi and tutu skirts; ao dai, hanbok; bikini top; messenger, duffel and cyberdeck bags. 203 icons in all
+  (with the worn states), each flat and detailed.
+- One shared `garmentIconSpec` / `renderGarmentSvg` (services/icon-color.mjs) for the Wardrobe and the baked images.
+- Parity 398/398 (new `checks/garment-texture.mjs`).
+
+### Dresses, robes, underthings, and an icon for every variant (GM 2026-11-12)
+- **Four new garments**: `dress` (torso and legs, layer 1: fills the legs on its own; a jacket or coat still goes over
+  it), `robe` (kimono, yukata, haori, dressing gown: torso, arms and legs, layer 2, opens and closes, closed by
+  default), `bra` and `underwear` (layer 0, covered by anything over them). Names find them: "Column Gown", "Coat
+  Dress", "T-shirt dress" are dresses; "Dress shirt", "Dress shoes", "Dress coat" and "Kimono-Sleeve Wrap Top" aren't.
+  Stockings, fishnets and tights read as leggings; thigh-highs as socks; garters as a belt; clutch, tote and briefcase
+  as a bag; bracelets and cuffs as a wristband; bow ties and neckties as a tie.
+- **72 name-picked icon variants** (`GARMENT_VARIANTS` in engine/garment-color.mjs; drawn in
+  `tools/garment-icon-variants.mjs`), 120 icons in all, each flat and detailed: 11 dresses (bodycon, slip, cocktail,
+  gown, qipao, sundress, shirt dress, wrap, sweater, cut-out, track), robe and kimono; bra, bralette, sports bra,
+  bustier; briefs, boxers, panties, thong; stockings, thigh-highs; studded, utility and garter belts; bomber, blazer,
+  biker, denim, puffer and track jackets; duster, lab coat, parka; zip hoodie, crop top, turtleneck, sweater, corset,
+  blouse; cargo pants, slacks, joggers; mini and pencil skirts; heels, dress shoes, sandals, heeled boots; beanie, cap,
+  bandana, helmet; visor, goggles; oni mask; clutch, tote, briefcase, belt bag; bracelet, cuff, smartwatch; fingerless
+  and long gloves; bow tie; shemagh; earrings, headphones, dog tags.
+
+### Icons in two looks, on the items themselves; outfits like Dress; a door that explains itself (GM 2026-11-12)
+- **48 garment icons, two looks.** Every garment kind has its own icon now (tank, shirt, bodysuit, harness, hood,
+  cloak, cape, leggings, kilt, socks, contacts, veil, makeup, wristband, watch, ring, nails, choker, chain, tie, pin,
+  badge, patch, charm, sash, holster, implant cover and the rest), drawn once in `tools/make-garment-icons.mjs` and
+  written as **Detailed** (`icons/garments-detailed/`: a shadow side, seams, stitching, zips, laces, a light edge) and
+  **Flat** (`icons/garments/`: the original style). Module Settings → *Garment icon look* picks one (default
+  Detailed). The shadow and light tones come from each piece's own colour. Shirts and undershirts the name calls a
+  tee get the tee.
+- **The icons are the items' real images** (setting *Garment icons on the items themselves*, on): the primary GM's
+  client saves each coloured icon once (`ncsoa-icons/<look>-<kind>-<main>-<trim>.svg`, on The Forge in the asset
+  library) and points the item at it, so inventories, shops, the lookbook and chat show it. Only CPR's generic icons
+  are replaced; the original is kept on the item. New or restyled clothing is done as it changes; GM Config → Config
+  Data → **Garment icons** checks, does every item at once, or puts the originals back. Changing the look redraws them.
+- **Share look tags say what they are**: *Gives off* (the vibe), *Worth* (what everything worn adds up to, by name)
+  and *Style mix* (how much the outfit sticks to one style), each with a hover explanation. The price bands are
+  renamed (Rags, Thrift bin, Street standard, Sharp, Money on show, Corp-floor money, Penthouse, Old money,
+  Priceless) and, with the style-mix words, editable in GM Config → Tuning → **Words on the cards**.
+- **The door explains itself**: verdicts read GETS IN, IN, BUT NOTICED and TURNED AWAY, with a one-line legend under
+  Run the door; each person shows every rule the door has, broken (✗), noticed (⚠) or met (✓), on the Dashboard and
+  on their chat card. `evaluateGate` returns `checks` beside the unchanged `issues`.
+- **Outfits like Dress**: pick an outfit on the left; the right shows its pieces (wearing, in your wardrobe, missing)
+  and how it would read (type, whose, style, worth, style mix). Try it on, Wear it now, Update to what I'm wearing,
+  Duplicate (a template), Rename, Delete.
+- **Full read, second pass**: a summary on top (reads as, whose, here) with the style, heat and danger numbers;
+  each type and faction with its description (and the faction's street look); a line on what each section means;
+  red bars, brighter the stronger; a colour per section (type red, faction cyan, details amber, chrome violet).
+- **Wardrobe spacing**: room between "Where you are" and the zone list.
+- **Colours read the description too**: after the name, the first colour word in the description is the main colour
+  and the next the trim ("sleek black boots with glowing red soles").
+- **Fixed:** `compat.filePicker()` found nothing in v12 (FilePicker is a top-level class, not on globalThis), so no
+  upload could work, the old "bake" included. Silver chains and white laces get a thin dark edge so they show on light
+  panels. Section stripes use fixed colours (CPR's look remapped cyan and amber to red and brown).
+- Parity gate 391/391 (new: `checks/card-words-door.mjs`, more garment-icon checks; the crew check compares price
+  bands, not their names, see CHANGED-ON-PURPOSE.md). **Checked live 2026-11-12** in the GM's v12 world: Outfits,
+  Full read, Dress spacing, the door, Words on the cards, Garment icons (R3gen's 7 pieces baked; the other 33 left for
+  the GM's button), the lookbook card rendered (not posted).
+
 ### Wardrobe tabs, a full read that explains itself, searchable factions (GM 2026-11-12)
 - **Wardrobe tabs** under the readouts: Dress (where you are, body zones, closet), Pass as, Outfits, Full read, and
   GM (templates and uniforms, GM only), with badges ("Pass as · Militech", "Outfits 1"). Tabs switch in place and

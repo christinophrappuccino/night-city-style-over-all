@@ -278,3 +278,103 @@
 .ncsoa .soa-fr-miss { margin: 4px 0 0; font-size: 13px; color: var(--ncsoa-text); }
 .ncsoa .soa-fr-miss i { color: var(--ncsoa-amber); }
 .ncsoa .soa-fr-blurb { margin: 0; font-size: 13px; }
+
+/* Breathing room under the "Where you are" fold (GM 2026-11-12: "Legs, 1 worn" sat flush against it). */
+.ncsoa .soa-wtab-panel[data-wtab="dress"] > .soa-fold { margin-bottom: 12px; }
+.ncsoa .ncsoa-wd-pane { padding-top: 4px; }
+.ncsoa .ncsoa-wd-pane > .soa-pane-h { padding: 2px 0 4px; }
+
+/* Full read, second pass (2026-11-12): a summary on top, red bars by strength, a colour per section, descriptions. */
+.ncsoa .soa-fr-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2px; padding: 0; --soa-edge: var(--ncsoa-hot); --soa-bw: 2px; }
+.ncsoa .soa-fr-sum > div { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; background: color-mix(in srgb, var(--ncsoa-hot) 10%, transparent); }
+.ncsoa .soa-fr-sum small { font: 700 10px var(--ncsoa-font-ui); letter-spacing: 1px; text-transform: uppercase; color: var(--ncsoa-hot); }
+.ncsoa .soa-fr-sum b { font: 800 17px var(--ncsoa-font-ui); line-height: 1.15; }
+.ncsoa .soa-fr-sum em { font: 800 13px var(--ncsoa-font-num); font-style: normal; color: var(--ncsoa-hot); }
+.ncsoa .soa-fr-h[data-sec] { border-left: 4px solid var(--sec, var(--ncsoa-hot)) !important; }
+.ncsoa .soa-fr-h[data-sec="type"] { --sec: var(--ncsoa-hot); }
+.ncsoa .soa-fr-h[data-sec="faction"] { --sec: var(--ncsoa-cyan); }
+.ncsoa .soa-fr-h[data-sec="detail"] { --sec: var(--ncsoa-amber); margin-top: 6px; }
+.ncsoa .soa-fr-h[data-sec="chrome"] { --sec: #b07cff; }
+.ncsoa .soa-fr-type.top { --soa-edge: var(--ncsoa-hot); --soa-bw: 2px; }
+.ncsoa .soa-fr-type.top .soa-fr-row b { font-size: 18px; }
+.ncsoa .soa-fr-type.top .soa-fr-num { color: var(--ncsoa-hot); font-size: 26px; }
+.ncsoa .soa-fr-type.alt { opacity: .9; }
+.ncsoa .soa-fr-type.alt .soa-fr-num { font-size: 18px; }
+.ncsoa .soa-fr-fam { font: 600 11px var(--ncsoa-font-ui); letter-spacing: .6px; text-transform: uppercase; color: var(--ncsoa-muted); }
+.ncsoa .soa-fr-desc { margin: 4px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--ncsoa-text); opacity: .82; }
+.ncsoa .soa-fr-desc.id { opacity: .95; }
+.ncsoa .soa-fr-desc.id i { color: var(--ncsoa-cyan); }
+.ncsoa .soa-fr-fx.read { --soa-edge: var(--ncsoa-cyan); --soa-bw: 2px; }
+.ncsoa .soa-fr-part .bar { height: 9px; background: color-mix(in srgb, var(--ncsoa-hot) 16%, transparent); }
+.ncsoa .soa-fr-part .bar i { background: var(--ncsoa-hot); }
+.ncsoa .soa-fr-part .bar.mid i { background: color-mix(in srgb, var(--ncsoa-hot) 72%, var(--ncsoa-panel)); }
+.ncsoa .soa-fr-part .bar.lo i { background: color-mix(in srgb, var(--ncsoa-hot) 45%, var(--ncsoa-panel)); }
+
+/* Outfits like Dress (2026-11-12): the list on the left, the picked outfit's pieces and read on the right. */
+.ncsoa .soa-of { display: grid; grid-template-columns: minmax(200px, 260px) 1fr; gap: 12px; align-items: start; margin-top: 10px; }
+@media (max-width: 760px) { .ncsoa .soa-of { grid-template-columns: 1fr; } }
+.ncsoa .soa-of-list .soa-tile { cursor: pointer; }
+.ncsoa .soa-of-view { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; }
+.ncsoa .soa-of-h { display: flex; align-items: center; gap: 8px; }
+.ncsoa .soa-of-h b { font: 800 18px var(--ncsoa-font-ui); }
+.ncsoa .soa-of-h .btns { margin-left: auto; display: flex; gap: 4px; }
+.ncsoa .soa-of-read { display: flex; flex-wrap: wrap; gap: 2px; }
+.ncsoa .soa-of-read span { display: flex; flex-direction: column; padding: 6px 10px; background: color-mix(in srgb, var(--ncsoa-hot) 10%, transparent); min-width: 110px; }
+.ncsoa .soa-of-read small { font: 700 10px var(--ncsoa-font-ui); letter-spacing: 1px; text-transform: uppercase; color: var(--ncsoa-hot); }
+.ncsoa .soa-of-read b { font-size: 14px; }
+.ncsoa .soa-of-piece { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; padding: 5px 8px; }
+.ncsoa .soa-of-piece img { width: 36px; height: 36px; border: 0; object-fit: contain; }
+.ncsoa .soa-of-piece .t { display: flex; flex-direction: column; min-width: 0; }
+.ncsoa .soa-of-piece .t small { color: var(--ncsoa-muted); }
+.ncsoa .soa-of-piece.missing { opacity: .6; }
+.ncsoa .soa-of-state { font: 700 11px var(--ncsoa-font-ui); letter-spacing: .6px; text-transform: uppercase; }
+.ncsoa .soa-of-state.wearing { color: var(--ncsoa-ok); }
+.ncsoa .soa-of-state.owned { color: var(--ncsoa-cyan); }
+.ncsoa .soa-of-state.missing { color: var(--ncsoa-hot); }
+.ncsoa .soa-of-actions { flex-wrap: wrap; gap: 6px; }
+/* Section stripes in fixed colours: CPR's look remaps the theme's cyan and amber, which made them all red (2026-11-12). */
+.ncsoa .soa-fr-h[data-sec="type"] { --sec: #e0262f; }
+.ncsoa .soa-fr-h[data-sec="faction"] { --sec: #18a8bf; }
+.ncsoa .soa-fr-h[data-sec="detail"] { --sec: #e0a21a; }
+.ncsoa .soa-fr-h[data-sec="chrome"] { --sec: #9b6cff; }
+
+/* Full read numbers (2026-11-12): every number a chip you can read at a glance. Fixed colours (CPR's look remaps the
+   theme's). Plus green, minus red; confidence and part scores by strength; style by grade; heat and danger by level. */
+.ncsoa .soa-num-chip, .ncsoa .soa-fr-num, .ncsoa .soa-fr-part .pct { display: inline-block; min-width: 30px; padding: 2px 7px; text-align: center; font: 800 14px var(--ncsoa-font-num); font-style: normal; color: #ffffff; background: #4b5563; letter-spacing: .3px; }
+.ncsoa .soa-num-chip.pos { background: #17803d; }
+.ncsoa .soa-num-chip.neg { background: #c81e3a; }
+.ncsoa .soa-num-chip.zero { background: #6b7280; }
+.ncsoa .soa-num-chip.val { background: #1d4ed8; }
+.ncsoa .soa-num-chip.txt { background: transparent; color: var(--ncsoa-text); padding: 0; min-width: 0; }
+.ncsoa .soa-fr-num { margin-left: auto; font-size: 18px; padding: 3px 9px; }
+.ncsoa .soa-fr-type.top .soa-fr-num { font-size: 24px; padding: 4px 12px; color: #ffffff !important; }
+.ncsoa .lvl-hi { background: #e0262f !important; }
+.ncsoa .lvl-mid { background: #c27c0e !important; }
+.ncsoa .lvl-lo { background: #6b7280 !important; }
+.ncsoa .soa-fr-part { grid-template-columns: 120px 110px 38px 1fr; }
+.ncsoa .soa-fr-part .pct { font-size: 12px; padding: 1px 4px; min-width: 32px; }
+.ncsoa .soa-fr-sum em.soa-num-chip { background: #e0262f; color: #fff; font-size: 13px; vertical-align: middle; }
+.ncsoa .soa-fr-list.comps li b.soa-num-chip { margin-left: auto; font-size: 15px; }
+.ncsoa .soa-fr-trio .soa-num-card b { font-size: 34px; line-height: 1; }
+.ncsoa .soa-fr-trio .soa-num-card .l { font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+.ncsoa .soa-fr-trio .grade-s b, .ncsoa .soa-fr-trio .grade-s .soa-grade { color: #c9a227; }
+.ncsoa .soa-fr-trio .grade-a b, .ncsoa .soa-fr-trio .grade-a .soa-grade { color: #17803d; }
+.ncsoa .soa-fr-trio .grade-b b, .ncsoa .soa-fr-trio .grade-b .soa-grade { color: #1d4ed8; }
+.ncsoa .soa-fr-trio .grade-c b, .ncsoa .soa-fr-trio .grade-c .soa-grade { color: #c27c0e; }
+.ncsoa .soa-fr-trio .grade-d b, .ncsoa .soa-fr-trio .grade-d .soa-grade { color: #c81e3a; }
+.ncsoa .soa-fr-trio .soa-grade { font-style: normal; font-weight: 900; font-size: 15px; }
+.ncsoa .soa-fr-trio .heat-blazing b { color: #e0262f; }
+.ncsoa .soa-fr-trio .heat-hot b { color: #e8590c; }
+.ncsoa .soa-fr-trio .heat-warm b { color: #c27c0e; }
+.ncsoa .soa-fr-trio .heat-cold b, .ncsoa .soa-fr-trio .heat-cool b { color: #1d4ed8; }
+.ncsoa .soa-fr-trio .danger b { color: var(--num, #e0262f); }
+
+/* Full read, Tone and Dress register (2026-11-12). Tone points are a lean, not a plus: violet. Register levels in a
+   ramp from bare to black tie. */
+.ncsoa .soa-num-chip.tone { background: #7c3aed; }
+.ncsoa .soa-num-chip.reg { min-width: 84px; font-size: 13px; }
+.ncsoa .soa-num-chip.reg-0 { background: #be185d; }
+.ncsoa .soa-num-chip.reg-1 { background: #0f766e; }
+.ncsoa .soa-num-chip.reg-2 { background: #4b5563; }
+.ncsoa .soa-num-chip.reg-3 { background: #1d4ed8; }
+.ncsoa .soa-num-chip.reg-4 { background: #a16207; }

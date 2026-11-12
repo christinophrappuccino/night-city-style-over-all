@@ -50,7 +50,7 @@ import { getEngineConfig } from "../services/engine-config.mjs";
 import { normalizeStaged, buildStagedItems, buildCommitUpdates, stagingKey } from "../services/wardrobe-staging.mjs";
 import { fireApiHook, API_HOOKS } from "../api-hooks.mjs";
 import { iconFor, garmentIconFor } from "../services/icon-color.mjs";
-import { snapshotOutfit, makePreset, outfitToStaged, addOutfit, removeOutfit, renameOutfit } from "../services/outfits.mjs";
+import { snapshotOutfit, makePreset, outfitToStaged, addOutfit, removeOutfit, renameOutfit, updateOutfitItems, duplicateOutfit } from "../services/outfits.mjs";
 import { getStyleTemplates, setStyleTemplates, snapshotTemplateEntries, applyQuickDress } from "../services/quick-dress.mjs";
 import { getUniforms, setUniforms, buildUniformFromReads, wearUniform } from "../services/uniforms.mjs";
 import { bestUniformMatch } from "../engine/uniforms.mjs";
@@ -283,7 +283,8 @@ export class WardrobeApp extends Application {
 
     // ── Outfit presets (§7.4) ─────────────────────────────────────────────────
     const wornNow = new Set(snapshotOutfit(buildStagedItems(realItems, this.staged)).map((e) => e.itemId));
-    const outfits = getOutfits(this.actor).map((o) => {
+    const savedOutfits = getOutfits(this.actor);
+    const outfits = savedOutfits.map((o) => {
       const entries = o.items ?? [];
       const missing = entries.filter((e) => !itemById.has(e.itemId)).length;
       const isWorn = entries.length > 0 && entries.length === wornNow.size && entries.every((e) => wornNow.has(e.itemId));
@@ -292,6 +293,36 @@ export class WardrobeApp extends Application {
         count: entries.length, missing, hasMissing: missing > 0, isWorn,
       };
     });
+    // The picked outfit, shown like Dress (2026-11-12): its pieces and how it would read.
+    if (!savedOutfits.some((o) => o.id === this.outfitSel)) this.outfitSel = (outfits.find((o) => o.isWorn) ?? outfits[0])?.id ?? null;
+    for (const o of outfits) o.sel = o.id === this.outfitSel;
+    const outfitView = (() => {
+      const o = savedOutfits.find((x) => x.id === this.outfitSel);
+      if (!o) return null;
+      const SLOT_NAME = { top: "Top", jacket: "Jacket", bottoms: "Bottoms", footwear: "Footwear", jewelry: "Accessory", mirrorshades: "Mirrorshades", glasses: "Glasses", contactLenses: "Contacts", hats: "Hat" };
+      const pieces = (o.items ?? []).map((e) => {
+        const it = itemById.get(e.itemId);
+        const state = !it ? "missing" : wornNow.has(e.itemId) ? "wearing" : "owned";
+        return {
+          id: it?.id ?? null, name: it?.name ?? e.name ?? "A missing piece", img: it?.img ?? "icons/svg/item-bag.svg",
+          slot: SLOT_NAME[e.slot] ?? e.slot, state, stateLabel: state === "missing" ? "Missing" : state === "wearing" ? "Wearing" : "In your wardrobe",
+          style: it ? formatStyleName(cpr.getClothingStyle?.(it) ?? it.system?.style ?? "") : "",
+        };
+      });
+      let read = null;
+      try {
+        const { stagedBySlot } = outfitToStaged(o, realItems);
+        const r = computeActorReads(this.actor, { config, items: buildStagedItems(realItems, stagedBySlot), sceneActors: room });
+        const top = (r.archetypes ?? []).find((a) => !a.isUnaffiliated) ?? r.archetypes?.[0];
+        read = {
+          type: top?.label ?? null, style: r.styleRating?.total ?? null, grade: r.styleRating?.tier?.grade ?? null,
+          worth: r.dripRating?.rating ?? null, mix: r.cohesion?.word ?? r.cohesion?.label ?? null, heat: r.heat?.level ?? null,
+          whose: r.affiliation?.top?.label ?? null,
+        };
+      } catch (err) { console.warn("Night City: Style Over All | outfit preview failed:", err); }
+      const missing = pieces.filter((p) => p.state === "missing").length;
+      return { id: o.id, name: o.name, note: o.note, pieces, read, missing, isWorn: outfits.find((x) => x.id === o.id)?.isWorn, canWear: pieces.some((p) => p.state !== "missing") };
+    })();
 
     // ── GM quick-dress templates (§14.5; GM only) ─────────────────────────────
     const isGM = !!game.user?.isGM;
@@ -327,6 +358,7 @@ export class WardrobeApp extends Application {
       // §25.2 headline strip + the §24 lens.
       headline: composeHeadline({ vibes: reads.vibes, archetypes, heat }),
       outfits,
+      outfitView,
       hasOutfits: outfits.length > 0,
       isGM,
       templates,
@@ -342,6 +374,7 @@ export class WardrobeApp extends Application {
         total: styleRating.total,
         tierName: styleRating.tier?.name ?? "—",
         tierGrade: styleRating.tier?.grade ?? "",
+        gradeCls: (() => { const g = String(styleRating.tier?.grade ?? ""); return /^S/.test(g) ? "s" : g === "A" ? "a" : g === "B" ? "b" : g === "C" ? "c" : "d"; })(),
         tierIcon: styleRating.tier?.icon ?? "",
         delta: baseline && delta(styleRating.total, baseline.styleRating.total),
         breakdown,
@@ -465,6 +498,7 @@ export class WardrobeApp extends Application {
         staged: item ? stagingKey(item) in this.staged : false,
         chip: item ? headlineChip(item, config.factions) : null,
         defaulted: (w.defaulted ?? []).length > 0,
+        bloodied: item ? dualReadStyleData(item).styleData?.condition === "bloodied" : false,
       };
     });
 
@@ -568,7 +602,7 @@ export class WardrobeApp extends Application {
 
   /** The full read: every number the Wardrobe shows, with the parts it's made of (2026-11-12). */
   _fullRead({ obs, fit, config }) {
-    const PART = { style: "Style mix", garments: "Telling pieces", chrome: "Chrome", cost: "Cost", kit: "Kit (armour, weapons)", role: "Role" };
+    const PART = { style: "Style mix", garments: "Telling pieces", chrome: "Chrome", cost: "Cost", kit: "Kit (armour, weapons)", role: "Role", register: "Dress register" };
     const archDefs = config.factions?.FACTION_ARCHETYPES ?? {};
     const factions = config.factions?.FACTIONS ?? {};
     const all = obs.archetypes ?? [];
@@ -590,25 +624,83 @@ export class WardrobeApp extends Application {
         : !has.has("colours") ? "their colours on two or more visible pieces"
         : `one more sign${example ? `, like ${example}` : ""}`;
       return {
+        description: f.description ?? "", identifiers: f.identifiers ?? "",
         label: e.label, cls: e.read ? "read" : e.offType ? "off" : e.hint ? "hint" : "",
         state: e.read ? "Reads as them" : e.offType ? "Wearing their signs" : e.hint ? "Might be with them" : "Some of their signs",
         signs: e.signs.map((x) => x.detail + (x.weak ? " (not enough on its own)" : "")), missing, palette: (f.palette ?? []).slice(0, 3),
       };
     });
+    // What each section means, in a line (2026-11-12).
+    const HINT = {
+      "Fit here": "How well this look suits where you are and who's around.",
+      Spotted: "How much the look draws eyes: how easily people notice you.",
+      Threat: "How dangerous you look to someone sizing you up.",
+      Recognised: "How likely people here know who you are.",
+      Style: "Your overall style score and its grade.",
+      Drip: "What everything you're wearing adds up to.",
+      Concealment: "How well you hide what you're carrying.",
+      Tone: "The feel of the look. Doors and streets have tastes: some tones get noticed, some fit right in.",
+      "Dress register": "How dressed up you are, from Intimate to Ceremonial. Doors, districts and disguises expect a level.",
+    };
+    const REG = ["Intimate", "Casual", "Street", "Formal", "Ceremonial"];
+    // Tone: what each piece adds (guessed), then what the GM or a brand set on purpose.
+    const v = obs.vibes;
+    const setTones = Object.entries(obs.scMods?.vibe ?? {}).filter(([, n]) => n);
+    // One row per tone (strongest first): its total, then the pieces that give it.
+    const byTone = new Map();
+    const addTone = (tag, item, pts) => {
+      const e = byTone.get(tag) ?? { tag, total: 0, from: new Map() };
+      e.total += pts;
+      e.from.set(item, (e.from.get(item) ?? 0) + pts);
+      byTone.set(tag, e);
+    };
+    for (const s of v?.guessed ?? []) addTone(s.tag, s.item, s.pts);
+    for (const [t, n] of setTones) addTone(t, "set on purpose (GM or brand)", n);
+    const r1 = (n) => Math.round(n * 10) / 10;
+    const toneX = v ? {
+      label: v.descriptor ? v.descriptor.replace(/^./, (c) => c.toUpperCase()) : v.label,
+      blurb: v.leading?.length
+        ? `Leads with ${v.leading.join(" and ")}: the tones doors and streets react to.`
+        : v.descriptor ? "No tone strong enough to lead yet." : v.blurb,
+      components: [...byTone.values()].sort((x, y) => (v.value?.[y.tag] ?? y.total) - (v.value?.[x.tag] ?? x.total)).map((e) => ({
+        term: e.tag.replace(/^./, (c) => c.toUpperCase()),
+        source: [...e.from.entries()].sort((x, y) => y[1] - x[1]).map(([item, n]) => `${item} ${r1(n)}`).join(" · "),
+        value: r1(v.value?.[e.tag] ?? e.total),
+      })),
+    } : null;
+    const f = obs.formality;
+    const regX = f ? { label: f.labelKey, blurb: f.blurb, components: f.components ?? [] } : null;
     const ex = (title, icon, x) => x ? {
-      title, icon, label: x.label || (x.value != null && typeof x.value !== "object" ? String(x.value) : ""), blurb: x.blurb ?? "",
-      comps: (x.components ?? []).slice(0, 8).map((c) => ({ term: c.term ?? c.label ?? "", source: c.source ?? c.note ?? "", value: typeof c.value === "number" && title === "Fit here" && c.value > 0 ? `+${c.value}` : c.value })),
+      title, icon, hint: HINT[title] ?? "", label: x.label || (x.value != null && typeof x.value !== "object" ? String(x.value) : ""), blurb: x.blurb ?? "",
+      comps: (x.components ?? []).slice(0, 10).map((c) => title === "Dress register" ? {
+        // The register is a level, not a plus or minus: its name in its own colour.
+        term: String(c.term ?? "").replace(/ · [A-Za-z]+$/, ""), source: c.source ?? "", value: REG[c.value] ?? c.value, cls: `reg reg-${c.value}`,
+      } : {
+        term: c.term ?? c.label ?? "", source: c.source ?? c.note ?? "",
+        value: typeof c.value === "number" ? (c.value > 0 && title !== "Drip" ? `+${c.value}` : c.value < 0 ? `−${Math.abs(c.value)}` : String(c.value)) : c.value,
+        cls: typeof c.value !== "number" ? "txt" : title === "Drip" ? "val" : title === "Tone" ? "tone" : c.value > 0 ? "pos" : c.value < 0 ? "neg" : "zero",
+      }),
     } : null;
     return {
       classic: readModel() !== "affiliation",
       unaffiliated: all[0]?.isUnaffiliated ? (all[0].reasons?.[0] ?? null) : null,
-      types: types.map((a) => ({ label: a.label, confidence: a.confidence, parts: (a.parts ?? []).map((p) => ({ name: PART[p.name] ?? p.name, pct: Math.round(p.score * 100), why: p.why })) })),
+      types: types.map((a, i) => ({
+        label: a.label, confidence: a.confidence, top: i === 0, lvl: a.confidence >= 60 ? "hi" : a.confidence >= 40 ? "mid" : "lo",
+        family: humanize(a.parent ?? archDefs[a.key]?.parent ?? ""), description: a.description ?? archDefs[a.key]?.description ?? "",
+        parts: (a.parts ?? []).map((p) => { const pct = Math.round(p.score * 100); return { name: PART[p.name] ?? p.name, pct, lvl: pct >= 70 ? "hi" : pct >= 40 ? "mid" : "lo", why: p.why }; }),
+      })),
+      // The one-line summary at the top: what you read as, whose, and how you fit here.
+      summary: {
+        type: types[0]?.label ?? null, confidence: types[0]?.confidence ?? null,
+        whose: fx.find((f) => f.cls === "read")?.label ?? null, whoseState: fx[0]?.state ?? null, whoseLabel: fx[0]?.label ?? null,
+        fit: fit?.label || null,
+      },
       tip,
       factions: fx,
       explain: [
         ex("Fit here", "fa-scale-balanced", fit), ex("Spotted", "fa-eye", obs.red?.spot), ex("Threat", "fa-hand-fist", obs.red?.threat),
         ex("Recognised", "fa-user-check", obs.red?.recognised), ex("Style", "fa-star", obs.styleRating), ex("Drip", "fa-coins", obs.red?.drip),
-        ex("Concealment", "fa-user-ninja", obs.red?.conceal),
+        ex("Concealment", "fa-user-ninja", obs.red?.conceal), ex("Tone", "fa-masks-theater", toneX), ex("Dress register", "fa-user-tie", regX),
       ].filter(Boolean),
     };
   }
@@ -709,6 +801,39 @@ export class WardrobeApp extends Application {
       );
     }
     this.staged = stagedBySlot;
+    this.render(false);
+  }
+
+  /** Pick an outfit to look at (no staging). */
+  _selectOutfit(id) { this.outfitSel = id; this.render(false); }
+
+  /** Try it on, then Apply straight away. */
+  async _wearOutfit(id) {
+    this._tryOnOutfit(id);
+    await this._apply();
+  }
+
+  /** The outfit becomes what you're wearing now (the staged view). */
+  async _updateOutfit(id) {
+    const preset = getOutfits(this.actor).find((o) => o.id === id);
+    if (!preset) return;
+    const items = snapshotOutfit(buildStagedItems(cpr.getItems(this.actor), this.staged));
+    if (!items.length) { ui.notifications?.warn("You're not wearing anything to save into it."); return; }
+    const ok = await Dialog.confirm({ options: NCSOA_DIALOG, title: "Update outfit?", content: `<p>Make <strong>${esc(preset.name)}</strong> what you're wearing now (${items.length} piece${items.length === 1 ? "" : "s"})?</p>` });
+    if (!ok) return;
+    await setOutfits(this.actor, updateOutfitItems(getOutfits(this.actor), id, items));
+    this.render(false);
+  }
+
+  /** A copy to use as a template. */
+  async _duplicateOutfit(id) {
+    const preset = getOutfits(this.actor).find((o) => o.id === id);
+    if (!preset) return;
+    const name = await this._promptName("Duplicate outfit", `${preset.name} (copy)`);
+    if (!name) return;
+    const newId = foundry.utils.randomID();
+    await setOutfits(this.actor, duplicateOutfit(getOutfits(this.actor), id, newId, name));
+    this.outfitSel = newId;
     this.render(false);
   }
 
@@ -933,6 +1058,15 @@ export class WardrobeApp extends Application {
     // R3 (v22)
     html.find("[data-action='zone']").on("click", (e) => this._setZone(e.currentTarget.dataset.zone));
     html.find("[data-action='take-off']").on("click", (e) => this._takeOff(e.currentTarget.dataset.item));
+    // Wash the blood out (2026-11-12): back to what it was before, or worn.
+    html.find("[data-action='wash']").on("click", async (e) => {
+      const item = this.actor.items?.get?.(e.currentTarget.dataset.item);
+      if (!item) return;
+      const sd = dualReadStyleData(item).styleData ?? {};
+      await updateStyleData(item, { condition: sd.conditionBeforeBlood || "worn", conditionBeforeBlood: null });
+      ui.notifications?.info(`${item.name}: washed.`);
+      this.render(false);
+    });
     html.find("[data-control='pass-as']").on("change", (e) => { this.passAs = e.currentTarget.value; this.render(false); });
     html.find("[data-action='roll-disguise']").on("click", () => this._rollDisguise());
     html.find("[data-action='toggle-wear']").on("click", (e) => {
@@ -951,7 +1085,11 @@ export class WardrobeApp extends Application {
     html.find("[data-action='apply']").on("click", () => this._apply());
     html.find("[data-action='revert']").on("click", () => this._revert());
     html.find("[data-action='save-outfit']").on("click", () => this._saveOutfit());
-    html.find("[data-action='tryon-outfit']").on("click", (e) => this._tryOnOutfit(e.currentTarget.dataset.outfit));
+    html.find("[data-action='select-outfit']").on("click", (e) => this._selectOutfit(e.currentTarget.dataset.outfit));
+    html.find("[data-action='tryon-outfit']").on("click", (e) => { e.stopPropagation(); this._tryOnOutfit(e.currentTarget.dataset.outfit); });
+    html.find("[data-action='wear-outfit']").on("click", (e) => { e.stopPropagation(); this._wearOutfit(e.currentTarget.dataset.outfit); });
+    html.find("[data-action='update-outfit']").on("click", (e) => { e.stopPropagation(); this._updateOutfit(e.currentTarget.dataset.outfit); });
+    html.find("[data-action='duplicate-outfit']").on("click", (e) => { e.stopPropagation(); this._duplicateOutfit(e.currentTarget.dataset.outfit); });
     html.find("[data-action='rename-outfit']").on("click", (e) => { e.stopPropagation(); this._renameOutfit(e.currentTarget.dataset.outfit); });
     html.find("[data-action='delete-outfit']").on("click", (e) => { e.stopPropagation(); this._deleteOutfit(e.currentTarget.dataset.outfit); });
     html.find("[data-action='save-template']").on("click", () => this._saveTemplate());

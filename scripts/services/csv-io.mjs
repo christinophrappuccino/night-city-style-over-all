@@ -13,7 +13,14 @@ import { toRows, toCsv, parseCsv, planImport } from "./csv.mjs";
 
 /** What can go to a spreadsheet, in the order the picker shows them. */
 export const CSV_SETS = {
-  gates: { label: "Venues", map: () => getEngineConfig().sceneGates?.gates ?? {} },
+  // Borrowed tone tastes (from the built-in venue or the district, engine-config withVenueTastes) are left out, so a
+  // round trip doesn't save them as the GM's own.
+  gates: { label: "Venues", map: () => Object.fromEntries(Object.entries(getEngineConfig().sceneGates?.gates ?? {}).map(([k, g]) => {
+    if (!g?.criteria?.tasteFrom) return [k, g];
+    const { likesVibe, dislikesVibe, tasteFrom, ...criteria } = g.criteria;
+    void likesVibe; void dislikesVibe; void tasteFrom;
+    return [k, { ...g, criteria }];
+  })) },
   districts: { label: "Districts", map: () => getEngineConfig().districts ?? {} },
   factions: { label: "Factions", map: () => getEngineConfig().factions?.FACTIONS ?? {} },
   brands: { label: "Brands", map: () => getEngineConfig().brands?.BRANDS ?? {} },

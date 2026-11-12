@@ -10,6 +10,7 @@
  * Pure: consumes pieces the service already extracted (no Foundry, no items). Explainable, tunable (affiliation.*).
  */
 
+import { factionTones } from "./auto-tone.mjs";
 import { getTunables } from "../config/tunables.mjs";
 import { colorMatchesPalette } from "./colors.mjs";
 import { result, component } from "./explain.mjs";
@@ -34,7 +35,7 @@ const hasWord = (text, motif) => {
  * @param {object} [p.colorTunables]      tunables.color (palette matching)
  * @returns explainable result + { entries, read, hints, top }
  */
-export function affiliationRead({ pieces = [], chromeShown = [], uniformGrades = {}, types = [], factions = {}, archetypeDefs = {}, knowing = true, colorTunables = {} }, tunables = getTunables()) {
+export function affiliationRead({ pieces = [], chromeShown = [], uniformGrades = {}, types = [], factions = {}, archetypeDefs = {}, knowing = true, colorTunables = {}, tones = [] }, tunables = getTunables()) {
   const T = tunables.affiliation;
   const shown = new Set(chromeShown.filter((c) => VISIBLE_CHROME.has(c)));
   const colored = pieces.filter((p) => p.colors?.length);
@@ -74,6 +75,11 @@ export function affiliationRead({ pieces = [], chromeShown = [], uniformGrades =
     else if (grade === "partial") signs.push({ kind: "uniform", detail: "part of their uniform", pts: T.weights.uniformPartial, weak: true });
 
     if (!signs.length) continue;
+    // Tone (2026-11-12): the look leads with the tones this faction wears. Weak: it adds to the score but never
+    // makes a read by itself, and only counts beside a real sign.
+    const theirTones = factionTones(f, archetypeDefs, tunables.tone ?? {});
+    const toneHit = tones.find((t) => theirTones.includes(t));
+    if (toneHit) signs.push({ kind: "tone", detail: `reads ${toneHit}, as they do`, pts: T.weights.tone ?? 10, weak: true });
     const others = signs.filter((s) => s.kind !== "colours" && !s.weak).length;
     // A full uniform carries the colours with it.
     const hasColours = colours || grade === "full";

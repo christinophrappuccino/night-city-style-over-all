@@ -41,6 +41,32 @@ import { getStyleData } from "../data/flags.mjs";
 import { MODULE_ID, SETTINGS } from "../constants.mjs";
 import { matchSoftUniform } from "../engine/uniforms.mjs";
 import { getUniforms, uniformForGroup } from "./uniforms.mjs";
+import { outfitAutoVibe, mergeVibe, guessRegister, leadingTones } from "../engine/auto-tone.mjs";
+import { guessScSlot } from "../engine/slot-defaults.mjs";
+
+/** Worn clothing as the tone guesser needs it. */
+function tonePieces(itemList) {
+  return itemList
+    .filter((i) => cpr.isType(i, cpr.ITEM_TYPE.CLOTHING) && cpr.isEquipped(i))
+    .map((i) => {
+      const sd = getStyleData(i) ?? {};
+      return {
+        id: i.id, name: i.name ?? "", description: cpr.getDescriptionText(i) ?? "", cprStyle: cpr.getClothingStyle(i),
+        scSlot: guessScSlot({ name: i.name ?? "", cprType: cpr.getClothingSlot(i), authored: sd.scSlot }),
+        condition: sd.condition ?? null, authored: sd,
+      };
+    });
+}
+
+/** The register guesser dressRegister uses: the piece's guess, or no opinion. */
+function registerGuesser(T) {
+  if (T?.auto === false) return null;
+  return (item, sd) => {
+    const slot = guessScSlot({ name: item.name ?? "", cprType: cpr.getClothingSlot(item), authored: sd.scSlot });
+    const g = guessRegister({ name: item.name ?? "", cprStyle: cpr.getClothingStyle(item), scSlot: slot }, T);
+    return { register: g?.register ?? null, why: g?.why ?? "", slot };
+  };
+}
 
 /** Actor → aggregated sc-key / styleData read-modifiers (dual-read, cascade applied). */
 function actorScMods(actor, config, items, tunables = getTunables(), factors = undefined) {
@@ -139,10 +165,28 @@ export function computeActorReads(actor, { sceneActors, config = getEngineConfig
     formula: config.ratings.RATING_FORMULA, roleProfiles, tiers: config.ratings.TIERS,
   });
   const coh = cohesion(collected, socialStats);
+  // Vibe profile (§22.3, M9.1) — parallel, additive tone pass over the aggregated vibe map (items + brand
+  // identities), plus guessed tones for pieces that don't set their own (2026-11-12, engine/auto-tone.mjs).
+  const toneT = tunables.tone ?? {};
+  const pc = cyberwareData?.profileCounts ?? {};
+  const autoVibe = toneT.auto === false
+    ? { vibe: {}, sources: [] }
+    : outfitAutoVibe(tonePieces(itemList), factors, { shown: (pc.visible_chrome ?? 0) + (pc.combat_chrome ?? 0), borg: pc.borgware ?? 0 }, toneT);
+  const vibes = {
+    ...vibeProfile({ vibe: mergeVibe(scMods.vibe ?? {}, autoVibe.vibe) }, tunables.vibe ?? {}),
+    guessed: autoVibe.sources,
+  };
+  vibes.leading = leadingTones(vibes);
+
+  // Dress register (§28, M9.1) — same read factors, so a covered gown doesn't set the observed register. Pieces
+  // without an authored register get a guess (2026-11-12). Consumed by scene gates, the type read, district fit
+  // and disguise.
+  const formality = dressRegister({ items: itemList, factors, guess: registerGuesser(toneT), guessTunables: toneT }, tunables.formality ?? {});
+
   // A4: the new type read (named parts, telling garments, reasons) with the new read model; classic otherwise.
   const shownPieces = visiblePieces(itemList, factors);
   const archetypes = readModel() === "affiliation"
-    ? detectTypes({ collected, cyberwareData, archetypes: archetypeDefs, pieces: shownPieces, socialStats, roleData, roleProfiles, scMods: scMods.hasModifiers ? scMods : null, tunables })
+    ? detectTypes({ collected, cyberwareData, archetypes: archetypeDefs, pieces: shownPieces, socialStats, roleData, roleProfiles, scMods: scMods.hasModifiers ? scMods : null, register: formality.counted ? formality.value : null, tunables })
     : detectAllArchetypes({
       collected, cyberwareData, archetypes: archetypeDefs, socialStats, roleData, roleProfiles,
       scMods: scMods.hasModifiers ? scMods : null,
@@ -165,7 +209,7 @@ export function computeActorReads(actor, { sceneActors, config = getEngineConfig
     }
     const r = affiliationRead({
       pieces: shownPieces, chromeShown: Object.keys(counts).filter((k) => counts[k] > 0), uniformGrades,
-      types: archetypes, factions: factionsAll, archetypeDefs, knowing: true, colorTunables: tunables.color ?? {},
+      types: archetypes, factions: factionsAll, archetypeDefs, knowing: true, colorTunables: tunables.color ?? {}, tones: vibes.leading,
     }, tunables);
     return { ...r, active: readModel() === "affiliation" };
   })();
@@ -210,14 +254,6 @@ export function computeActorReads(actor, { sceneActors, config = getEngineConfig
     armorCount: collected.armor.equipped.length, cyberwareData, socialStats, roleData, roleProfiles,
     ammoHeat: aHeat,
   });
-
-  // Vibe profile (§22.3, M9.1) — parallel, additive tone pass over the aggregated
-  // vibe map (items + brand identities). Never feeds archetype detection.
-  const vibes = vibeProfile(scMods, tunables.vibe ?? {});
-
-  // Dress register (§28, M9.1) — same read factors, so a covered gown doesn't
-  // set the observed register. Consumed by scene gates + the disguise hook.
-  const formality = dressRegister({ items: itemList, factors }, tunables.formality ?? {});
 
   // §14.3 GM overrides (M9.3c) — pinned reads ride the spine ONCE, here, so
   // every surface (apps, scans, gates, the Garden) agrees on the manual hand.

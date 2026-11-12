@@ -77,6 +77,14 @@ export function outfitToStaged(preset, items) {
   return { stagedBySlot, missing };
 }
 
+/** Replace a preset's pieces (keeps its id, name, icon and note). */
+export const updateOutfitItems = (outfits, id, items) => (outfits ?? []).map((o) => (o.id === id ? { ...o, items } : o));
+/** A copy of a preset under a new id and name, to use as a template. */
+export const duplicateOutfit = (outfits, id, newId, name) => {
+  const o = (outfits ?? []).find((x) => x.id === id);
+  return o ? [...outfits, { ...o, id: newId, name: name ?? `${o.name} (copy)`, items: (o.items ?? []).map((e) => ({ ...e })) }] : outfits ?? [];
+};
+
 /** List helpers — pure array ops the app persists via setOutfits. */
 export const addOutfit = (outfits, preset) => [...(outfits ?? []), preset];
 export const removeOutfit = (outfits, id) => (outfits ?? []).filter((o) => o.id !== id);

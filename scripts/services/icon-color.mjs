@@ -25,13 +25,23 @@ import * as cpr from "../data/cpr-adapter.mjs";
 import { MODULE_ID } from "../constants.mjs";
 import { getTunables } from "../config/tunables.mjs";
 import { withSlotDefaults } from "../engine/slot-defaults.mjs";
-import { garmentKind, garmentColors, isGenericIcon } from "../engine/garment-color.mjs";
+import { garmentKind, garmentColors, isGenericIcon, shade, GARMENT_ICON_LOOKS, stateKind, armorKind } from "../engine/garment-color.mjs";
+import { textureFor, composeIcon, iconTag } from "../engine/garment-texture.mjs";
+import { SETTINGS } from "../constants.mjs";
+
+/** The look the GM picked for garment icons: "detailed" (default) or "flat". */
+export function garmentIconLook() {
+  try { return game.settings.get(MODULE_ID, SETTINGS.GARMENT_ICON_STYLE) === "flat" ? "flat" : "detailed"; } catch { return "detailed"; }
+}
 import { filePicker } from "../compat.mjs";
 
 // ── pure core ────────────────────────────────────────────────────────────────
 
 const SENTINEL_PRIMARY = /#ff00ff\b|#f0f\b/gi;
 const SENTINEL_ACCENT = /#00ffff\b|#0ff\b/gi;
+// The detailed garment icons (2026-11-12) also carry a shadow tone and a light edge, made from the main colour.
+const SENTINEL_SHADE = /#ffff00\b/gi;
+const SENTINEL_LIGHT = /#00ff00\b/gi;
 
 /** Fills we never treat as "dominant" — structural, not identity. */
 const STRUCTURAL_FILLS = new Set(["none", "transparent", "#000", "#000000", "#fff", "#ffffff", "currentcolor"]);
@@ -54,6 +64,7 @@ export function recolorSvgText(svgText, colors = {}) {
   let out = svgText;
   if (primary) out = out.replace(SENTINEL_PRIMARY, () => (swapped++, primary));
   if (accent) out = out.replace(SENTINEL_ACCENT, () => (swapped++, accent));
+  if (primary) out = out.replace(SENTINEL_SHADE, () => (swapped++, shade(primary, -0.38))).replace(SENTINEL_LIGHT, () => (swapped++, shade(primary, 0.4)));
   if (swapped > 0) return { svg: out, mode: "sentinel", swapped };
 
   // 2 — dominant-fill fallback (stock icons, arbitrary palettes).
@@ -182,31 +193,64 @@ const _garmentCache = new Map(); // item key → resolved icon
  * @param {object} [opts.factions] FACTIONS registry (for the item's faction palette)
  * @returns {Promise<{src: string, filter: string|null, mode: string}>}
  */
-export async function garmentIconFor(item, { factions = {} } = {}) {
-  if (!item) return { src: "", filter: null, mode: "plain" };
-  if (!isGenericIcon(item.img)) return iconFor(item, { always: true });
+/**
+ * Everything a garment's icon depends on (2026-11-12): its kind (and worn state), the look, colours, pattern and
+ * material, and corner badges. Clothing and CPR armour; null when there's no icon for it.
+ */
+export function garmentIconSpec(item, { factions = {} } = {}) {
+  if (!item) return null;
+  const isArmor = item.type === "armor";
+  if (!isArmor && item.type !== cpr.ITEM_TYPE.CLOTHING) return null;
   const sd0 = dualReadStyleData(item).styleData ?? {};
-  const sd = withSlotDefaults(sd0, { name: item.name, cprType: cpr.getClothingSlot(item) }, getTunables().slots ?? {});
-  const kind = garmentKind(sd.scSlot);
-  if (!kind) return iconFor(item, { always: true });
+  const T = getTunables().slots ?? {};
+  const sd = isArmor ? sd0 : withSlotDefaults(sd0, { name: item.name, cprType: cpr.getClothingSlot(item) }, T);
+  const base = isArmor ? armorKind({ name: item.name, img: item.getFlag?.(MODULE_ID, "bakedIcon")?.original ?? item.img, location: item.system?.location ?? "" }) : garmentKind(sd.scSlot, item.name);
+  if (!base) return null;
+  const wear = sd.wearMode ?? (T.defaultWearMode ?? {})[sd.scSlot] ?? null;
+  const kind = stateKind(base, wear);
   // The faction it leans toward most (styleData.faction is a weighted map), if that faction has a palette.
   const topFaction = Object.entries(sd.faction ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0];
   const palette = topFaction ? factions[topFaction]?.palette ?? null : null;
-  const colors = garmentColors({ id: item.id, name: item.name, cprStyle: cpr.getClothingStyle(item), authored: sd.colors ?? {}, palette });
-  const key = `${item.id}|${kind}|${colors.primary}|${colors.accent}`;
-  if (_garmentCache.has(key)) return _garmentCache.get(key);
-  let text = _garmentSvg.get(kind);
+  const description = cpr.getDescriptionText(item);
+  const colors = garmentColors({ id: item.id, name: item.name, description, cprStyle: isArmor ? null : cpr.getClothingStyle(item), authored: sd.colors ?? {}, palette });
+  if (isArmor && colors.source === "default") Object.assign(colors, { primary: shade("#3d4450", 0), accent: "#c0c7d0" });
+  const texture = textureFor({ name: item.name, description, authored: { pattern: sd.pattern, material: sd.material } });
+  // Which corner badges show is the GM's call (setting garmentBadges; all on by default).
+  let on = {};
+  try { on = game.settings.get(MODULE_ID, SETTINGS.GARMENT_BADGES) ?? {}; } catch { on = {}; }
+  const show = (k) => on[k] !== false;
+  const badges = {
+    condition: show("condition") && ["worn", "damaged", "bloodied"].includes(sd.condition) ? sd.condition : null,
+    tailored: show("tailored") && sd.fit === "tailored", brand: show("brand") && Boolean(sd.brand), armor: show("armor") && isArmor,
+    faction: show("faction") ? palette?.[0] ?? null : null,
+  };
+  return { kind, look: garmentIconLook(), colors, texture, badges };
+}
+
+/** The finished SVG text for a spec (fetched once per look and kind). */
+export async function renderGarmentSvg(spec) {
+  const fileKey = `${spec.look}/${spec.kind}`;
+  let text = _garmentSvg.get(fileKey);
   if (!text) {
-    try {
-      text = await (await fetch(`modules/${MODULE_ID}/icons/garments/${kind}.svg`)).text();
-      _garmentSvg.set(kind, text);
-    } catch (e) {
-      console.warn("Night City: Style Over All | garment icon fetch failed:", kind, e);
-      return iconFor(item, { always: true });
-    }
+    text = await (await fetch(`modules/${MODULE_ID}/${GARMENT_ICON_LOOKS[spec.look]}/${spec.kind}.svg`)).text();
+    _garmentSvg.set(fileKey, text);
   }
-  const { svg } = recolorSvgText(text, colors);
-  const resolved = { src: svgToDataUri(svg), filter: null, mode: "garment", source: colors.source };
+  return composeIcon(recolorSvgText(text, spec.colors).svg, { texture: spec.texture, colors: spec.colors, badges: spec.badges });
+}
+
+export async function garmentIconFor(item, { factions = {} } = {}) {
+  if (!item) return { src: "", filter: null, mode: "plain" };
+  if (!isGenericIcon(item.img)) return iconFor(item, { always: true });
+  const spec = garmentIconSpec(item, { factions });
+  if (!spec) return iconFor(item, { always: true });
+  const key = `${item.id}|${spec.look}|${spec.kind}|${spec.colors.primary}|${spec.colors.accent}|${iconTag(spec)}`;
+  if (_garmentCache.has(key)) return _garmentCache.get(key);
+  let svg;
+  try { svg = await renderGarmentSvg(spec); } catch (e) {
+    console.warn("Night City: Style Over All | garment icon fetch failed:", spec.kind, e);
+    return iconFor(item, { always: true });
+  }
+  const resolved = { src: svgToDataUri(svg), filter: null, mode: "garment", source: spec.colors.source };
   _garmentCache.set(key, resolved);
   return resolved;
 }

@@ -231,7 +231,7 @@ export function cohesion(collected, socialStats = null, tunables = getTunables()
   const totalEquipped = collected.equippedClothing.length;
 
   if (totalEquipped === 0) {
-    return { percent: 0, dominantStyle: "None", uniqueStyles: 0, label: "NO OUTFIT", wsBoost: 0, value: 0, blurb: "No outfit.", components: [], tunablesApplied: {} };
+    return { percent: 0, dominantStyle: "None", uniqueStyles: 0, label: "NO OUTFIT", word: tunables.ratings?.cohesionWords?.["NO OUTFIT"] ?? "nothing on", wsBoost: 0, value: 0, blurb: "No outfit.", components: [], tunablesApplied: {} };
   }
 
   const maxCount = maxStyleCount(styles);
@@ -254,6 +254,7 @@ export function cohesion(collected, socialStats = null, tunables = getTunables()
     dominantStyle: dominant ? dominant[0] : "None",
     uniqueStyles,
     label,
+    word: tunables.ratings?.cohesionWords?.[label] ?? label.toLowerCase(),
     wsBoost,
     value: percent,
     blurb: `${percent}% ${label} — ${dominant ? dominant[0] : "none"} dominant.`,

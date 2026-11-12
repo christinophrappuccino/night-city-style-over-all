@@ -30,6 +30,7 @@ import { registerChartPartials } from "./apps/components/register.mjs";
 import { addTokenTool } from "./compat.mjs";
 import { registerDialogPickers } from "./apps/components/picker.mjs";
 import { computeActorReads } from "./services/style-reads.mjs";
+import { registerIconBaking } from "./services/icon-bake.mjs";
 
 /** Namespaced console logging so module output is easy to filter. */
 const LOG_PREFIX = "Night City: Style Over All |";
@@ -153,10 +154,11 @@ Hooks.once("setup", () => {
 Hooks.once("ready", async () => {
   // Socket layer (M7): typed GM→player pushes ride module.<id>.
   registerSocket();
+  registerIconBaking(); // garment icons as the items' own images (2026-11-12; primary GM only)
   onSocket(MESSAGE.GATE_VERDICT, ({ actorName, gateName, status }) => {
     // The whispered chat card is the durable record; this is the live ping.
     const notify = status === "green" ? "info" : status === "yellow" ? "warn" : "error";
-    const text = status === "green" ? "cleared" : status === "yellow" ? "flagged" : "TURNED AWAY";
+    const text = status === "green" ? "gets in" : status === "yellow" ? "gets in, but is noticed" : "is TURNED AWAY";
     ui.notifications?.[notify](`${gateName}: ${actorName} ${text} — verdict card in chat.`);
   });
   // Players can't write Known For tallies on actors they don't own — the

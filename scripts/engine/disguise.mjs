@@ -12,6 +12,7 @@
  */
 
 import { getTunables } from "../config/tunables.mjs";
+import { typeRegister } from "./auto-tone.mjs";
 
 const CHROME_CATEGORIES = ["visible_chrome", "hidden_chrome", "fashionware", "bioware", "borgware", "display_chrome", "combat_chrome"];
 const human = (cat) => cat.replace(/_/g, " ");
@@ -439,6 +440,21 @@ export function applyCounterfeitToDisguise({ confidence: conf, label, revealedCo
   const counterfeitPenalty = revealedCount * per;
   const confidence = Math.max(0, Math.min(100, conf - counterfeitPenalty));
   return { confidence, label: confidenceBand(confidence, tunables), counterfeitPenalty, applied: true };
+}
+
+/**
+ * The register penalty for passing as a faction (2026-11-12): the outfit's register against how the faction's type
+ * dresses (tunables.tone.typeRegister). No read register (nothing worn) → no change.
+ * @param {{ confidence, label }} prev   the chain so far
+ * @param {{ register?: number, counted?: number }} formality  dressRegister result
+ * @param {object} faction               FACTIONS[key]
+ * @param {object} archetypes            FACTION_ARCHETYPES
+ */
+export function registerForFaction(prev, formality, faction, archetypes = {}, tunables = getTunables()) {
+  if (!formality?.counted || !faction?.archetype) return { ...prev, applied: false, formalityPenalty: 0 };
+  const want = typeRegister(faction.archetype, archetypes[faction.archetype]?.parent, tunables.tone ?? {});
+  const r = applyFormalityToDisguise({ confidence: prev.confidence, label: prev.label, register: formality.register, expectedRegister: want, tunables });
+  return r.applied ? { ...prev, ...r, expectedRegister: want } : { ...prev, applied: false, formalityPenalty: 0, expectedRegister: want };
 }
 
 export function applyFormalityToDisguise({ confidence: conf, label, register, expectedRegister = null, tunables = getTunables() }) {

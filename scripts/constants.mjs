@@ -51,6 +51,9 @@ export const SETTINGS = {
   CLASSIC_STYLE_CHECKER: "classicStyleChecker", // R3: the old 6-tab Style Checker (Garden, Crew) — parked, off
   SHOPS_ENABLED:        "shopsEnabled",      // R3: the shop browser button — parked, off
   TENSION_ENABLED:      "tensionEnabled",    // R3: faction tension on the GM Dashboard — on
+  GARMENT_ICON_STYLE:   "garmentIconStyle",
+  GARMENT_ICONS_ON_ITEMS: "garmentIconsOnItems",
+  GARMENT_BADGES: "garmentBadges",       // 2026-11-12: which corner badges show (condition, tailored, brand, faction, armour) // 2026-11-12: the icon becomes the item's own image (GM's client saves it)  // 2026-11-12: "detailed" (default) or "flat" garment icons
   GARMENT_ICONS:        "garmentIcons",      // R3 / plan §13: coloured garment icons for generic CPR clothing — on
 };
 
@@ -98,6 +101,8 @@ export const CHROME_READ_KEYS = [
 export const VIBE_TAGS = [
   "cool", "cute", "sexy", "sleazy", "menacing",
   "flashy", "elegant", "rugged", "scrappy",
+  // 2026-11-12: "sharp" (professional, corporate) and "eerie" (netrunners, heavy chrome, the uncanny).
+  "sharp", "eerie",
 ];
 
 /** Body regions for the slot model (§27.1). */
@@ -109,11 +114,11 @@ export const REGIONS = [
 /** Suggested `scSlot` vocabulary (§27.6) — open list; GMs add their own.
  *  Specific styles (beret, fedora) are item NAMES with scSlot: hat, not slots. */
 export const SC_SLOTS = [
-  "hat", "hood", "veil", "glasses", "mirrorshades", "contacts", "mask", "respirator",
+  "hat", "hood", "veil", "glasses", "mirrorshades", "contacts", "eyepatch", "mask", "respirator", "piercing",
   "makeup", "necklace", "choker", "scarf", "tie", "undershirt", "shirt", "overshirt",
-  "vest", "jacket", "coat", "cloak", "cape", "harness", "gloves", "wristband", "watch",
+  "vest", "jacket", "coat", "cloak", "cape", "harness", "suspenders", "apron", "bra", "underwear", "armwarmers", "pauldron", "gloves", "wristband", "watch",
   "ring", "nails", "belt", "sash", "chain", "holster", "pants", "skirt", "kilt",
-  "shorts", "leggings", "bodysuit", "socks", "shoes", "boots", "bag", "backpack",
+  "shorts", "leggings", "legwarmers", "hakama", "bodysuit", "dress", "robe", "sari", "socks", "shoes", "boots", "bag", "backpack",
   "pin", "badge", "patch", "charm", "implantCover",
 ];
 
@@ -130,8 +135,8 @@ export const VERDICTS = Object.freeze({
   out: { word: "STANDS OUT", kind: "hot" },
   holds: { word: "HOLDS", kind: "ok" },
   seenThrough: { word: "SEEN THROUGH", kind: "hot" },
-  letIn: { word: "LET IN", kind: "ok" },
-  flagged: { word: "FLAGGED", kind: "amber" },
+  letIn: { word: "GETS IN", kind: "ok" },
+  flagged: { word: "IN, BUT NOTICED", kind: "amber" },
   turnedAway: { word: "TURNED AWAY", kind: "hot" },
   shows: { word: "SHOWS", kind: "ok" },
   partly: { word: "PARTLY", kind: "amber" },
@@ -165,6 +170,11 @@ export const SIDES = ["left", "right", "pair"];
 
 /** Condition / wear — style penalty until cleaned/repaired (§5.2). */
 export const CONDITIONS = ["pristine", "worn", "damaged", "bloodied"];
+/** Patterns and materials a piece can show on its icon (engine/garment-texture.mjs draws them; 2026-11-12). */
+export const GARMENT_PATTERNS = ["tiedye", "holo", "chameleon", "opticamo", "glitch", "camo", "animal", "hazard", "plaid", "stripes", "floral", "polka", "graphic", "circuit", "distressed"];
+export const GARMENT_MATERIALS = ["smart", "latex", "chrome", "sequins", "reflective", "carbon", "mesh", "lace", "fur", "leather", "denim", "ripstop", "knit", "tweed", "silk"];
+/** Corner badges the GM can turn on or off (setting garmentBadges). */
+export const GARMENT_BADGES = ["condition", "tailored", "brand", "faction", "armor"];
 
 /** Garment fit (§15) — read quality + conceal potential. */
 export const FITS = ["skinTight", "slim", "tailored", "offTheRack", "loose", "oversized"]; // tight → baggy (design pass 2); a label only for now

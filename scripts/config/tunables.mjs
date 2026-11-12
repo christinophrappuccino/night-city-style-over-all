@@ -101,16 +101,20 @@ export const TUNABLES_DEFAULTS = {
   ratings: {
     // calculateDripRating cost→label table (verbatim from Phase 82), highest first.
     dripTiers: [
-      { minCost: 50000, rating: "👑 Living Monument", tier: 9, grade: "SSS" },
-      { minCost: 20000, rating: "⚡ Dynasty Drip", tier: 8, grade: "SS" },
-      { minCost: 10000, rating: "🔥 Top Shelf Trouble", tier: 7, grade: "S+" },
-      { minCost: 5000, rating: "🌟 Flex Fiend", tier: 6, grade: "S" },
-      { minCost: 2500, rating: "💎 Hustle Couture", tier: 5, grade: "A" },
-      { minCost: 1000, rating: "💧 Fresh Off the Rack", tier: 4, grade: "B" },
-      { minCost: 300, rating: "🌫️ Mid-tier Mediocre", tier: 3, grade: "C" },
-      { minCost: 100, rating: "🚫 Slumming It", tier: 2, grade: "D" },
-      { minCost: 0, rating: "❌ Fashion Disaster", tier: 1, grade: "F" },
+      // What everything worn adds up to, by name (GM 2026-11-12: renamed, "fun but not corny"; editable in
+      // GM Config → Tuning → Words on the cards).
+      { minCost: 50000, rating: "Priceless", tier: 9, grade: "SSS" },
+      { minCost: 20000, rating: "Old money", tier: 8, grade: "SS" },
+      { minCost: 10000, rating: "Penthouse", tier: 7, grade: "S+" },
+      { minCost: 5000, rating: "Corp-floor money", tier: 6, grade: "S" },
+      { minCost: 2500, rating: "Money on show", tier: 5, grade: "A" },
+      { minCost: 1000, rating: "Sharp", tier: 4, grade: "B" },
+      { minCost: 300, rating: "Street standard", tier: 3, grade: "C" },
+      { minCost: 100, rating: "Thrift bin", tier: 2, grade: "D" },
+      { minCost: 0, rating: "Rags", tier: 1, grade: "F" },
     ],
+    // How much the outfit sticks to one style (styleScoring.cohesion bands), in words for the cards.
+    cohesionWords: { SIGNATURE: "One clear look", COORDINATED: "Pulled together", MIXED: "Mixed styles", CHAOTIC: "All over the place", "NO OUTFIT": "Nothing on" },
   },
 
   // ── Heat (M2.3: heat.mjs) ─────────────────────────────────────────── EXTRACTED
@@ -456,7 +460,7 @@ export const TUNABLES_DEFAULTS = {
     // §27.6 default wearMode by scSlot — the natural, least-concealing worn state
     // (Christian's principle: concealment is always a deliberate toggle).
     defaultWearMode: {
-      coat: "open", jacket: "open", cape: "open", cloak: "open",
+      coat: "open", jacket: "open", cape: "open", cloak: "open", robe: "closed",
       hood: "lowered", mask: "lowered", respirator: "lowered", veil: "lowered",
       scarf: "loose", bag: "slung", backpack: "slung",
       glasses: "worn", mirrorshades: "worn",
@@ -504,6 +508,23 @@ export const TUNABLES_DEFAULTS = {
       shorts: { regions: ["legs"], layer: 1, coverage: "partial" },
       leggings: { regions: ["legs"], layer: 0, coverage: "major" },
       bodysuit: { regions: ["torso", "arms", "legs"], layer: 0, coverage: "major" },
+      // A dress covers the torso and the legs by itself (2026-11-12); a jacket or coat still goes over it.
+      dress: { regions: ["torso", "legs"], layer: 1, coverage: "major" },
+      // Underthings (2026-11-12): the innermost layer, covered by anything worn over them.
+      bra: { regions: ["torso"], layer: 0, coverage: "partial" },
+      // More garments (2026-11-12).
+      eyepatch: { regions: ["eyes"], layer: 1, coverage: "partial" },
+      pauldron: { regions: ["arms"], layer: 3, coverage: "partial" },
+      piercing: { regions: ["face"], layer: 0, coverage: "none" },
+      armwarmers: { regions: ["arms"], layer: 1, coverage: "partial" },
+      legwarmers: { regions: ["legs"], layer: 2, coverage: "partial" },
+      suspenders: { regions: ["torso"], layer: 2, coverage: "none" },
+      apron: { regions: ["torso", "legs"], layer: 3, coverage: "partial" },
+      sari: { regions: ["torso", "legs"], layer: 1, coverage: "major" },
+      hakama: { regions: ["legs", "waist"], layer: 1, coverage: "major" },
+      underwear: { regions: ["legs"], layer: 0, coverage: "partial" },
+      // A robe (kimono, yukata, haori, dressing gown) wraps the body and opens down the front.
+      robe: { regions: ["torso", "arms", "legs"], layer: 2, coverage: "major" },
       socks: { regions: ["feet"], layer: 0, coverage: "major" },
       shoes: { regions: ["feet"], layer: 1, coverage: "major" },
       boots: { regions: ["feet"], layer: 1, coverage: "major" },
@@ -649,10 +670,86 @@ export const TUNABLES_DEFAULTS = {
     descriptorMax: 2,  // tones named in the one-line descriptor (§22.4 #4)
   },
 
+  // ── Guessed tone and register (2026-11-12; engine/auto-tone.mjs) ──────────────────────────────── NEW
+  // Pieces without an authored vibe or register get a guess from their style, material, pattern, garment, name and
+  // condition. Authored values always win. Places and people react to the tones a look leads with.
+  tone: {
+    auto: true,         // guess tones and register for pieces that don't set them
+    itemCap: 2,         // one piece adds at most this to any tone
+    outfitCap: 6,       // guesses add at most this to any tone across the outfit
+    points: { name: 1 },
+    styleVibe: {
+      asiaPop: { cute: 0.5, flashy: 0.5 },
+      urbanFlash: { flashy: 1, cool: 0.5 },
+      businesswear: { sharp: 1 },
+      highFashion: { elegant: 1, flashy: 0.5 },
+      bohemian: { cool: 0.5 },
+      bagLadyChic: { scrappy: 1 },
+      gangColors: { menacing: 1, rugged: 0.5 },
+      nomadLeathers: { rugged: 1, cool: 0.5 },
+    },
+    materialVibe: {
+      latex: { sexy: 1, sleazy: 0.5 }, sequins: { flashy: 1 }, chrome: { flashy: 1 }, smart: { cool: 0.5, flashy: 0.5 },
+      reflective: { flashy: 0.5 }, carbon: { cool: 0.5, sharp: 0.5 }, mesh: { sexy: 0.5, cool: 0.5 },
+      lace: { sexy: 0.5, elegant: 0.5 }, fur: { elegant: 0.5, flashy: 0.5 }, leather: { rugged: 0.5, cool: 0.5 },
+      denim: { rugged: 0.5 }, ripstop: { rugged: 1 }, knit: { cute: 0.5 }, tweed: { elegant: 0.5, sharp: 0.5 }, silk: { elegant: 1 },
+    },
+    patternVibe: {
+      tiedye: { cute: 0.5, scrappy: 0.5 }, opticamo: { eerie: 1 }, chameleon: { flashy: 1 }, glitch: { eerie: 1 },
+      holo: { flashy: 1 }, camo: { rugged: 1 }, animal: { sexy: 0.5, sleazy: 0.5 }, hazard: { menacing: 0.5, rugged: 0.5 },
+      plaid: { cool: 0.5 }, stripes: { sharp: 0.5 }, floral: { cute: 1 }, polka: { cute: 1 }, graphic: { cool: 0.5 },
+      circuit: { cool: 0.5, flashy: 0.5 }, distressed: { scrappy: 1 },
+    },
+    garmentVibe: {
+      bra: { sexy: 0.5 }, underwear: { sexy: 0.5 }, pauldron: { menacing: 1 }, mask: { menacing: 0.5, eerie: 0.5 },
+      respirator: { eerie: 0.5, rugged: 0.5 }, cape: { flashy: 0.5 }, tie: { sharp: 0.5 }, eyepatch: { menacing: 0.5 },
+      piercing: { cool: 0.5 }, choker: { sexy: 0.5 }, holster: { menacing: 0.5 }, mirrorshades: { cool: 1 },
+    },
+    conditionVibe: { worn: { scrappy: 0.5 }, damaged: { scrappy: 1 }, bloodied: { menacing: 1.5 } },
+    chrome: { shownPer: 0.5, shownCap: 2, borgPer: 1, borgCap: 2 }, // visible chrome → menacing; full borg → eerie
+    styleRegister: { highFashion: 3, businesswear: 3, leisurewear: 1 },
+    // Register: guessed pieces weigh this much against authored ones; covered underthings barely count while a main
+    // garment (top, bottoms, dress, coat…) is on.
+    // Main garments lead; shoes and accessories count only when they clash by accessoryPull steps, at accessoryWeight.
+    register: { guessWeight: 0.8, intimateUnderWeight: 0.1, accessoryPull: 2, accessoryWeight: 0.5 },
+    // The register each type dresses in (by family, then the type's own key). Street (2) when unlisted.
+    typeRegister: {
+      corpo: 3, exec: 3, exec_socialite: 4, exec_richkid: 2, techie_corpo: 3, techie_corponet: 3, nomad_corpo: 3,
+      media_anchor: 3, solo_corpo: 3, solo_bodyguard: 3, fixer_corpo: 3, fixer_broker: 3, fixer_syndicate: 3,
+      rocker_corporate: 3, lawman_detective: 3, medtech_clinic: 2, clergy_corporate: 3, entertainer_companion: 3,
+      civilian_office: 3, civilian_salaryman: 3, civilian_tourist: 1, civilian_student: 1, athlete: 1,
+      streetrat: 1, courier: 1, entertainer_joytoy: 1, gang_party: 1,
+    },
+    // How much a type's register counts in the type read (0–1 part, weighted in types.weights.register).
+    typeRead: { tolerance: 0, perStep: 0.4 },
+    // Districts by type: their usual register and the tones they like and don't. A district's own register / tone
+    // fields win.
+    districtTypes: {
+      corpo: { register: 3, likes: ["sharp", "elegant"], dislikes: ["scrappy", "menacing", "sleazy"] },
+      luxury: { register: 3, likes: ["elegant", "flashy", "sharp"], dislikes: ["scrappy", "sleazy"] },
+      mixed: { register: 2, likes: [], dislikes: [] },
+      industrial: { register: 2, likes: ["rugged"], dislikes: ["elegant", "flashy"] },
+      danger: { register: 2, likes: ["menacing", "rugged", "scrappy"], dislikes: ["elegant", "cute", "sharp"] },
+      military: { register: 2, likes: ["rugged", "sharp"], dislikes: ["flashy", "sleazy", "cute"] },
+      wasteland: { register: 1, likes: ["rugged", "scrappy"], dislikes: ["elegant", "flashy", "sharp"] },
+    },
+    // District fit: each liked tone +, each disliked −, a register this many steps off counts against.
+    district: { toneWorth: 10, registerTolerance: 1, registerWorth: 10 },
+    // The tones each type family wears: a faction's look leans this way (a weak sign for the affiliation read).
+    familyTones: {
+      corpo: ["sharp"], exec: ["elegant", "sharp"], gang: ["menacing"], nomad: ["rugged"], techie: ["eerie", "rugged"],
+      media: ["flashy"], solo: ["menacing", "rugged"], fixer: ["cool", "sharp"], rockerboy: ["cool", "flashy"], academic: ["sharp"], edgerunner: ["cool", "menacing"],
+      lawman: ["sharp", "rugged"], medtech: ["sharp"], streetrat: ["scrappy"], chromer: ["eerie", "menacing"],
+      entertainer: ["sexy", "flashy"], clergy: ["eerie"], athlete: ["rugged"], courier: ["cool"],
+      gang_cult: ["eerie"], gang_cult_chrome: ["eerie", "menacing"], gang_cult_purity: ["eerie"], gang_party: ["flashy", "cute"],
+      gang_poser: ["flashy"], techie_netrunner: ["eerie"], techie_hacker: ["eerie", "cool"], entertainer_joytoy: ["sexy", "sleazy"],
+    },
+  },
+
   // ── Types: what are you? (archetype rework A4, 2026-11-12; engine/types.mjs) ──────────────── NEW
   // Six named parts scored 0–1 and weighted; parts with no data (no garment info, no Role) are left out.
   types: {
-    weights: { style: 0.35, garments: 0.15, chrome: 0.15, cost: 0.10, kit: 0.05, role: 0.20 },
+    weights: { style: 0.35, garments: 0.15, chrome: 0.15, cost: 0.10, kit: 0.05, role: 0.20, register: 0.10 },
     antiStyleFactor: 1,      // how hard styles the type avoids pull the style part down
     garmentsNeeded: 2,       // telling garments for a full garments score
     chrome: { expectsAbove: 0.15, lowGrace: 2, lowTolerance: 8 }, // chromeWeight above this = the type shows chrome; else a couple of pieces past the expected are fine, then it fades over lowTolerance
@@ -673,7 +770,7 @@ export const TUNABLES_DEFAULTS = {
     distinctiveChrome: ["borgware", "display_chrome"], // chrome that counts as a sign; other chrome only adds to the score
     minOtherSigns: 1,                              // motif, typical piece, brand, chrome, tagged gear, uniform
     hint: { minPieces: 3, coverageMin: 0.6 },      // colours alone this strong: "might be with", never a read
-    weights: { colours: 40, motif: 20, piece: 20, brand: 20, chrome: 15, gear: 30, uniformPartial: 20, uniformFull: 60 },
+    weights: { colours: 40, motif: 20, piece: 20, brand: 20, chrome: 15, gear: 30, uniformPartial: 20, uniformFull: 60, tone: 10 },
     typeFloor: 25,  // type reads below this confidence don't count toward the family check
     typeTop: 3,     // how many top type reads the faction's family is checked against
     offTypeFactor: 0.5, // the score of a faction's colours on the wrong type

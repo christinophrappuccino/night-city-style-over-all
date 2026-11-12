@@ -17,7 +17,8 @@ import { effectiveStats } from "../engine/collect.mjs";
 import { getTunables } from "../config/tunables.mjs";
 import { getEngineConfig } from "./engine-config.mjs";
 import { getUniforms, uniformForGroup } from "./uniforms.mjs";
-import { confidence as disguiseConfidence, applyScModsToDisguise, applyUniformToDisguise, dc as disguiseDC, confidenceBand } from "../engine/disguise.mjs";
+import { confidence as disguiseConfidence, applyScModsToDisguise, applyUniformToDisguise, registerForFaction, dc as disguiseDC, confidenceBand } from "../engine/disguise.mjs";
+import { toneTaste, districtTone } from "../engine/auto-tone.mjs";
 import { tokenDataFromReads } from "./style-reads.mjs";
 import { readFactionKeys } from "../engine/affiliation.mjs";
 
@@ -48,7 +49,18 @@ export function computeFit(reads, { districtKey = null, gateKey = null, gateResu
       playerArchetypeKey: top?.key, playerFactionKeys: reads.affiliation?.active ? readFactionKeys(reads, factions) : null, district: d, factions,
       roleData: reads.collected?.roleData, roleProfiles: config.factions?.ROLE_PROFILES, tunables,
     });
-    district = { name: d.name ?? districtKey, level: danger.level, styleScore: districtStyleFit(reads.collected?.styles ?? {}, d).currentScore };
+    // Tone and register (2026-11-12): the street's taste and how dressed up it usually is nudge the style score.
+    const DT = tunables.tone?.district ?? {};
+    const dt = districtTone(d, tunables.tone ?? {});
+    const taste = toneTaste(reads.vibes?.leading ?? [], dt);
+    const regOff = reads.formality?.counted ? Math.max(0, Math.abs(reads.formality.register - dt.register) - (DT.registerTolerance ?? 1)) : 0;
+    const nudge = taste.score * (DT.toneWorth ?? 10) - regOff * (DT.registerWorth ?? 10);
+    const styleScore = districtStyleFit(reads.collected?.styles ?? {}, d).currentScore + nudge;
+    const notes = [
+      ...taste.liked.map((t) => `${t} suits it`), ...taste.disliked.map((t) => `${t} doesn't`),
+      ...(regOff ? [`dressed ${reads.formality.register > dt.register ? "up" : "down"} for it`] : []),
+    ];
+    district = { name: d.name ?? districtKey, level: danger.level, styleScore, toneNotes: notes };
   }
   let gate = null;
   const g = gateKey ? config.sceneGates?.gates?.[gateKey] : null;
@@ -83,12 +95,18 @@ export function computeDisguiseRoll(reads, { factionKey, observerActor = null, c
   if (faction) {
     const conf = disguiseConfidence({ collected: reads.collected, cyberwareData: reads.cyberwareData, targetFactionKey: factionKey, factions: config.factions.FACTIONS, archetypes: config.factions.FACTION_ARCHETYPES, tunables });
     const inj = applyScModsToDisguise({ confidence: conf.confidence, label: conf.label, dcTarget: disguiseDC(conf.confidence, null, tunables).dc, scMods: reads.scMods, targetFactionKey: factionKey, tunables });
-    const uni = applyUniformToDisguise({ confidence: inj.confidence, label: inj.label, uniformMatch: match, tunables });
+    const uni0 = applyUniformToDisguise({ confidence: inj.confidence, label: inj.label, uniformMatch: match, tunables });
+    // Register (2026-11-12): passing as a corp suit in sweats fails on register alone.
+    const reg = registerForFaction({ confidence: uni0.confidence, label: uni0.label }, reads.formality, faction, config.factions.FACTION_ARCHETYPES, tunables);
+    const want = reg.expectedRegister;
+    const uni = reg.applied ? reg : uni0;
     // A3: the target's signature showing (its colours, motifs, pieces…) makes the costume more convincing.
     const aff = reads.affiliation?.entries?.find((e) => e.key === factionKey);
     const sigBonus = aff ? Math.min(tunables.affiliation.disguise.max, (aff.read ? tunables.affiliation.disguise.read : 0) + aff.signs.length * tunables.affiliation.disguise.perSign) : 0;
     const value = Math.min(100, Math.round(uni.confidence + sigBonus));
-    look = { confidence: value, label: confidenceBand(value, tunables), need: (conf.need ?? []).slice(0, 3), remove: (conf.remove ?? []).slice(0, 3) };
+    const need = (conf.need ?? []).slice(0, 3);
+    if (reg?.applied) need.unshift(`dress ${["intimate", "casual", "street", "formal", "ceremonial"][want]}`);
+    look = { confidence: value, label: confidenceBand(value, tunables), need: need.slice(0, 3), remove: (conf.remove ?? []).slice(0, 3), registerPenalty: reg?.applied ? reg.formalityPenalty : 0 };
   }
   const G = tunables.observer.generic;
   const o = observerActor ? effectiveStats(observerActor) : null;

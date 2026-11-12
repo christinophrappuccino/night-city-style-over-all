@@ -21,16 +21,37 @@ export const CPR_TYPE_SLOT = Object.freeze({
 
 /** Name keywords → scSlot (first match wins; checked before the CPR type). */
 export const NAME_SLOT_RULES = Object.freeze([
+  // Dresses and robes first (2026-11-12): a "Coat Dress" is a dress; a "dress shirt" or "dress shoes" isn't; a
+  // "Kimono-Sleeve Wrap Top" is a top.
+  // A wrestling or lifting singlet is one piece over torso and thighs; a plain "singlet" is a vest top (below).
+  [/\b(wrestling|lifting|weightlifting|powerlifting)\s+singlets?\b|\bleotard\b|\bnetrunn(er|ing)\b.*\bsuit\b|\bjack-?in suit\b/i, "bodysuit"],
+  [/\b(pauldron|spaulder|shoulder (plate|guard|armou?r))\b/i, "pauldron"],
+  [/\b(neck ?guard|port collar|data collar|neural collar|gorget)\b/i, "choker"],
+  [/\b(robe|yukata|haori|dressing ?gown|bathrobe)\b|\bkimono\b(?![- ]?sleeve)/i, "robe"],
+  [/\b(gown|sundress|qipao|cheongsam|romper|playsuit)\b|\bfrock\b(?!\s*coat)|\b(hanbok|ao ?dai)\b|\bdress\b(?!\s*(shirt|shoes?|pants|trousers|boots?|socks|coat|code|blues))/i, "dress"],
+  [/\b(eye-?patch)\b/i, "eyepatch"],
+  [/\b(piercings?|nose ?ring|lip ?ring|septum|labret|brow bar|eyebrow ring)\b/i, "piercing"],
+  [/\b(arm ?warmers?|arm ?sleeves?|gauntlet sleeves?|opera sleeves?)\b/i, "armwarmers"],
+  [/\b(leg ?warmers?|gaiters?)\b/i, "legwarmers"],
+  [/\b(suspenders|braces)\b/i, "suspenders"],
+  [/\b(apron|smock)\b/i, "apron"],
+  [/\b(sari|saree|lehenga)\b/i, "sari"],
+  [/\b(hakama)\b/i, "hakama"],
+  [/\b(bra|bralette|brassiere|bustier|bandeau|bikini top|swim top)\b/i, "bra"],
+  [/\b(underwear|briefs|boxers|boxer-?briefs|panties|knickers|thong|g-?string|trunks|lingerie)\b/i, "underwear"],
+  [/\b(stockings|fishnets?|pantyhose|hosiery|tights)\b/i, "leggings"],
+  [/\b(thigh-?highs?|knee-?highs?)\b(?!\s*boots?)/i, "socks"],
+  [/\bgarters?\b/i, "belt"],
   [/\b(trench|duster|long ?coat|overcoat|greatcoat|coat)\b/i, "coat"],
-  [/\b(cloak|poncho)\b/i, "cloak"],
+  [/\b(cloak|poncho|serape)\b/i, "cloak"],
   [/\bcape\b/i, "cape"],
   [/\b(hoodie|hooded)\b/i, "overshirt"],
   [/\b(vest|waistcoat)\b/i, "vest"],
   [/\b(tank( ?top)?|undershirt|singlet|camisole)\b/i, "undershirt"],
-  [/\b(bodysuit|jumpsuit|coverall|overalls|catsuit)\b/i, "bodysuit"],
+  [/\b(bodysuit|jumpsuit|coveralls?|overalls|dungarees|catsuit|unitard|swimsuit|one-piece|bathing suit|wetsuit|onesie|kigurumi|hazmat|flight ?suit|boiler ?suit)\b/i, "bodysuit"],
   [/\b(respirator|gas ?mask|rebreather|smog ?mask|anti-?smog)\b/i, "respirator"],
   [/\bmask\b/i, "mask"],
-  [/\b(helmet|beanie|cap|hat|fedora|beret|bandanna|headband)\b/i, "hat"],
+  [/\b(helmet|beanie|cap|hat|fedora|beret|bandann?a|headband|tiara|crown|diadem|turban|hijab|headscarf|stetson)\b/i, "hat"],
   [/\b(gloves?|gauntlets?|mitts?)\b/i, "gloves"],
   [/\b(boots?)\b/i, "boots"],
   [/\b(socks?)\b/i, "socks"],
@@ -39,13 +60,21 @@ export const NAME_SLOT_RULES = Object.freeze([
   [/\b(leggings|tights)\b/i, "leggings"],
   [/\b(belt|sash)\b/i, "belt"],
   [/\b(holster)\b/i, "holster"],
-  [/\b(scarf|shemagh)\b/i, "scarf"],
+  [/\b(scarf|shemagh|keffiyeh|shawl|stole|pashmina|boa)\b/i, "scarf"],
   [/\b(necklace|chain|pendant|choker)\b/i, "necklace"],
   [/\b(ring)s?\b/i, "ring"],
   [/\b(watch)\b/i, "watch"],
+  [/\b(bracelets?|bangles?|cuffs?|wristbands?|anklets?)\b/i, "wristband"],
   [/\b(backpack)\b/i, "backpack"],
-  [/\b(bag|satchel|purse)\b/i, "bag"],
+  [/\b(bag|satchel|purse|clutch|tote|briefcase|fanny ?pack|handbag)\b/i, "bag"],
+  [/\b(bow ?tie|neck ?tie|cravat)\b|\btie\b(?!-?\s*dye)/i, "tie"],
 ]);
+
+/** The garment the NAME says (no authored slot, no CPR fallback), or null when the name says nothing. */
+export function nameSlot(name = "") {
+  for (const [re, slot] of NAME_SLOT_RULES) if (re.test(name)) return slot;
+  return null;
+}
 
 /** The scSlot for an item: authored, else name guess, else CPR clothing type, else null. */
 export function guessScSlot({ name = "", cprType = null, authored = null } = {}) {
