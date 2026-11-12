@@ -15,8 +15,10 @@ player login.
   built-in), **Shops**, **Trends**.
 - **Places tab**: **Venues** (433 in the GM's world: dress code, crowd tastes, weapons and chrome, who gets in) and
   **Districts** (kind, usual register, tastes, styles, colours, who runs it).
-- **Factions tab** gains **Types** (each type and family: the register it dresses in, its tones, its telling
-  garments) and **Uniforms**.
+- **Factions tab** gains **Types**: every type's whole definition (name, family, description, style mix, styles it
+  avoids, chrome, outfit spend, armour) and how it dresses (register, tones, telling garments); make your own types,
+  hide or undo built-in ones, set a whole family's defaults. Types now live in custom content like factions, so packs
+  carry them and module updates never overwrite them. Also **Uniforms**.
 - **Tuning** gains **Tone guesses** (what each style, material, pattern, garment and condition leans toward, and a
   style's register) and **Kinds of district**, plus download/load of all the tone tables as one file.
 - **Config Data**: every settings blob (ratings, cyberware, comments, crews, style templates, garden…) can be edited as

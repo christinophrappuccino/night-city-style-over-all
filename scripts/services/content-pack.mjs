@@ -19,7 +19,7 @@
 
 export const PACK_FORMAT = "ncsoa-content-pack";
 export const PACK_VERSION = 1;
-const REGS = ["factions", "districts", "gates", "brands"];
+const REGS = ["factions", "districts", "gates", "brands", "archetypes"];
 const LISTS = ["shops", "trends", "uniforms"];
 const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 

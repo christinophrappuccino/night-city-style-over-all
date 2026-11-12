@@ -62,7 +62,7 @@ export function getEngineConfig() {
  */
 /** The built-in seed of each overlaid registry (custom-content.mjs diffs edits against these). */
 export const REGISTRY_SEEDS = Object.freeze({
-  factions: FACTIONS_SEED, districts: DISTRICTS_SEED, gates: SCENE_GATES_SEED, brands: BRANDS_SEED,
+  factions: FACTIONS_SEED, districts: DISTRICTS_SEED, gates: SCENE_GATES_SEED, brands: BRANDS_SEED, archetypes: FACTIONS_SEED,
 });
 
 let _regCache = null;

@@ -73,7 +73,7 @@ const LIB_UI = {
   trends: { title: "Trends", intro: "What's in fashion right now changes prices by style.", newLabel: "New trend", empty: "No trends yet." },
   venues: { title: "Venues", intro: "Doors and their rules: the dress code, who's unwelcome, and the tones the crowd likes or notices. A venue without its own taste borrows its district's.", newLabel: "New venue", empty: "No venues." },
   districts: { title: "Districts", intro: "Each district's styles, colours, who runs it, and its usual register and taste.", newLabel: "New district", empty: "No districts." },
-  types: { title: "Types", intro: "What each type (and each family of types) usually wears: its dress register, its tones, and the garments that give it away.", empty: "No types." },
+  types: { title: "Types", intro: "What the street reads people as. Change a type's style mix, chrome, spend and how it dresses (register, tones, telling garments), make your own, or set a whole family's defaults.", newLabel: "New type", empty: "No types." },
   uniforms: { title: "Uniforms", intro: "Looks that read as a group's uniform.", newLabel: "New uniform", empty: "No uniforms yet." },
   toneSources: { title: "Tone guesses", intro: "Pieces without their own tones get these. One piece adds at most a couple of points to a tone.", empty: "" },
   districtKinds: { title: "Kinds of district", intro: "", empty: "" },

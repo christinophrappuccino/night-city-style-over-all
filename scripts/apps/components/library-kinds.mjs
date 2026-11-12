@@ -409,16 +409,37 @@ const districts = registryKind({
 districts.rowData = (d) => ({ dtype: d.type ?? "" });
 
 // ── Factions tab: types and uniforms ──────────────────────────────────────────
+const CHROME_PROFILES = ["hidden_chrome", "visible_chrome", "fashionware", "bioware", "borgware", "display_chrome", "combat_chrome"];
+const TYPE_DEF_FIELDS = [
+  { section: "The type", path: "label", label: "Name", type: "text" },
+  { section: "The type", path: "parent", label: "Family", type: "select", options: () => [...new Set(Object.values(getEngineConfig().factions?.FACTION_ARCHETYPES ?? {}).map((a) => a.parent).filter(Boolean))].sort().map((f) => [f, humanize(f)]), blank: "None" },
+  { section: "The type", path: "description", label: "Description", type: "textarea" },
+  { section: "How they dress", path: "register", label: "Dresses", type: "select", options: REGISTERS, numeric: true, blank: "Like its family", hint: "the register this type usually wears" },
+  { section: "How they dress", path: "tones", label: "Tones they wear", type: "multi", options: TONES, hint: "empty = its family's" },
+  { section: "How they dress", path: "telling", label: "Telling garments", type: "multi", options: garmentOpts, hint: "pieces that give this type away" },
+  { section: "How they dress", path: "styleProfile", label: "Style mix (shares)", type: "styles", step: 0.05, hint: "0.5 = half the outfit" },
+  { section: "How they dress", path: "antiStyles", label: "Styles they avoid (penalty)", type: "styles", step: 5, hint: "negative numbers, e.g. -25" },
+  { section: "Chrome, spend, kit", path: "chromeProfile", label: "Chrome they show", type: "select", options: () => CHROME_PROFILES.map((c) => [c, humanize(c)]), blank: "Not set" },
+  { section: "Chrome, spend, kit", path: "chromeWeight", label: "How much chrome (0–1)", type: "number", step: 0.05 },
+  { section: "Chrome, spend, kit", path: "costExpectation.floor", label: "Outfit spend, at least", type: "number" },
+  { section: "Chrome, spend, kit", path: "costExpectation.sweet", label: "Outfit spend, typical", type: "number" },
+  { section: "Chrome, spend, kit", path: "costExpectation.ceiling", label: "Outfit spend, at most", type: "number" },
+  { section: "Chrome, spend, kit", path: "armorTolerance", label: "Armour (− avoids, + wears)", type: "number" },
+];
+/** Split an edited type into its definition (custom content) and how it dresses (tuning overlay). */
+const DRESS_KEYS = ["register", "tones", "telling"];
 const types = {
-  id: "types", csv: "types",
-  filters: [["all", "All"], ["family", "Families"], ["type", "Types"], ["changed", "Changed"]],
-  rowFilter: { family: "f_family", type: "f_type", changed: "f_changed" },
+  id: "types", csv: "types", registry: "archetypes",
+  filters: [["all", "All"], ["family", "Families"], ["type", "Types"], ["changed", "Changed"], ["yours", "Yours"], ["hidden", "Hidden"]],
+  rowFilter: { family: "f_family", type: "f_type", changed: "f_changed", yours: "f_yours", hidden: "f_hidden" },
   sorts: [["name", "Name"], ["family", "Family"]],
   selects: [],
   rows() {
     const A = getEngineConfig().factions?.FACTION_ARCHETYPES ?? {};
     const T = getTunables();
     const O = overlay();
+    const custom = getCustomContent().archetypes ?? {};
+    const built = builtInMap("archetypes");
     const fams = [...new Set(Object.values(A).map((a) => a.parent).filter(Boolean))].sort();
     const famRows = fams.map((f) => {
       const reg = typeRegister(f, null, T.tone);
@@ -429,55 +450,74 @@ const types = {
         avatar: { icon: "fa-people-group" }, kind: "family",
         chips: [{ text: FORMALITY_LABELS[reg] }, ...tones.map((t) => ({ text: t, kind: "tone" }))],
         stamp: changed ? { word: "CHANGED", kind: "amber", sm: true } : null,
-        search: lower(f, "family", ...tones), buttons: [{ action: "lib-edit", icon: "fa-pen-to-square", title: "Edit" }],
-        data: { name: `${f} 0`, family: f, f_family: 1, f_type: 0, f_changed: changed ? 1 : 0 },
+        search: lower(f, "family", ...tones),
+        buttons: [{ action: "lib-edit", icon: "fa-pen-to-square", title: "Edit" }, ...(changed ? [{ action: "lib-revert", icon: "fa-rotate-left", title: "Back to the default" }] : [])],
+        data: { name: `${f} 0`, family: f, f_family: 1, f_type: 0, f_changed: changed ? 1 : 0, f_yours: 0, f_hidden: 0 },
       };
     });
-    const typeRows = Object.entries(A).map(([k, a]) => {
+    const keys = [...new Set([...Object.keys(A), ...Object.keys(custom)])];
+    const typeRows = keys.map((k) => {
+      const a = A[k] ?? built[k] ?? {};
+      const hidden = custom[k] === null;
+      const yours = !built[k];
       const reg = typeRegister(k, a.parent, T.tone);
       const tones = T.tone?.familyTones?.[k] ?? T.tone?.familyTones?.[a.parent] ?? [];
       const tell = T.types?.telling?.[k] ?? TELLING_GARMENTS[k] ?? [];
-      const changed = O.tone?.typeRegister?.[k] !== undefined || O.tone?.familyTones?.[k] !== undefined || O.types?.telling?.[k] !== undefined;
+      const dressChanged = O.tone?.typeRegister?.[k] !== undefined || O.tone?.familyTones?.[k] !== undefined || O.types?.telling?.[k] !== undefined;
+      const defChanged = k in custom && !hidden && !yours;
+      const changed = dressChanged || defChanged;
+      const buttons = [];
+      if (!hidden) buttons.push({ action: "lib-edit", icon: "fa-pen-to-square", title: "Edit" });
+      if (!yours && !hidden) buttons.push({ action: "lib-hide", icon: "fa-eye-slash", title: "Hide in this world" });
+      if (hidden) buttons.push({ action: "lib-revert", icon: "fa-eye", title: "Bring back" });
+      else if (yours) buttons.push({ action: "lib-revert", icon: "fa-trash", title: custom[k]?._pack ? "Remove (it came from a pack)" : "Delete", danger: true });
+      else if (changed) buttons.push({ action: "lib-revert", icon: "fa-rotate-left", title: "Back to the built-in" });
       return {
         key: k, title: a.label || humanize(k), sub: `${humanize(a.parent ?? "")}${tell.length ? ` · telling: ${tell.slice(0, 4).map(humanize).join(", ")}` : ""}`,
-        avatar: { initials: initials(a.label || k) }, kind: "type",
+        avatar: { initials: initials(a.label || k) }, kind: hidden ? "hidden" : yours ? "yours" : "type", builtin: !yours, dim: hidden,
         chips: [{ text: FORMALITY_LABELS[reg] }, ...tones.map((t) => ({ text: t, kind: "tone" }))],
-        stamp: changed ? { word: "CHANGED", kind: "amber", sm: true } : null,
+        stamp: hidden ? { word: "HIDDEN", kind: "even", sm: true } : yours ? (custom[k]?._pack ? { word: "PACK", kind: "cy", sm: true } : { word: "YOURS", kind: "ok", sm: true }) : changed ? { word: "CHANGED", kind: "amber", sm: true } : null,
         search: lower(a.label, a.parent, a.description, ...tones, ...tell),
-        buttons: [{ action: "lib-edit", icon: "fa-pen-to-square", title: "Edit" }, ...(changed ? [{ action: "lib-revert", icon: "fa-rotate-left", title: "Undo my changes" }] : [])],
-        data: { name: `${a.parent ?? ""} 1 ${a.label ?? k}`, family: a.parent ?? "", f_family: 0, f_type: 1, f_changed: changed ? 1 : 0 },
+        buttons,
+        data: { name: `${a.parent ?? ""} 1 ${a.label ?? k}`, family: a.parent ?? "", f_family: 0, f_type: hidden ? 0 : 1, f_changed: changed ? 1 : 0, f_yours: yours ? 1 : 0, f_hidden: hidden ? 1 : 0 },
       };
     });
     return [...famRows, ...typeRows];
   },
   get(key) {
     const T = getTunables();
-    const A = getEngineConfig().factions?.FACTION_ARCHETYPES ?? {};
     if (key.startsWith("family:")) {
       const f = key.slice(7);
       return { label: humanize(f), register: T.tone?.typeRegister?.[f] ?? null, tones: T.tone?.familyTones?.[f] ?? [] };
     }
-    const a = A[key] ?? {};
+    const a = foundry.utils.deepClone(getEngineConfig().factions?.FACTION_ARCHETYPES?.[key] ?? builtInMap("archetypes")[key] ?? {});
     return {
-      label: a.label ?? key, description: a.description ?? "",
+      ...a,
       register: T.tone?.typeRegister?.[key] ?? null,
       tones: T.tone?.familyTones?.[key] ?? null,
       telling: T.types?.telling?.[key] ?? TELLING_GARMENTS[key] ?? [],
     };
   },
+  blank: () => ({ label: "", parent: null, description: "", styleProfile: {}, antiStyles: {}, chromeProfile: "hidden_chrome", chromeWeight: 0.1, costExpectation: { floor: 100, sweet: 500, ceiling: null }, armorTolerance: 0, register: null, tones: [], telling: [] }),
   fieldsFor(key) {
-    const fam = key?.startsWith("family:");
-    return [
-      { path: "register", label: "Dresses", type: "select", options: REGISTERS, numeric: true, blank: fam ? "Street" : "Like its family", hint: "the register this type usually wears" },
-      { path: "tones", label: "Tones they wear", type: "multi", options: TONES, hint: fam ? "a faction of this family leaning these tones is a weak sign" : "empty = its family's" },
-      ...(fam ? [] : [{ path: "telling", label: "Telling garments", type: "multi", options: garmentOpts, hint: "pieces that give this type away" }]),
-    ];
+    if (key?.startsWith("family:")) {
+      return [
+        { path: "register", label: "Dresses", type: "select", options: REGISTERS, numeric: true, blank: "Street", hint: "the register this family usually wears" },
+        { path: "tones", label: "Tones they wear", type: "multi", options: TONES, hint: "a faction of this family leaning these tones is a weak sign" },
+      ];
+    }
+    return TYPE_DEF_FIELDS;
   },
-  editTitle: (e, key) => `${key?.startsWith("family:") ? "Family" : "Type"}: ${e?.label ?? key}`,
-  other: false,
+  editTitle: (e, key) => (key ? `${key.startsWith("family:") ? "Family" : "Type"}: ${e?.label ?? key}` : "New type"),
   async save(key, next) {
-    const fam = key.startsWith("family:");
-    const k = fam ? key.slice(7) : key;
+    const fam = key?.startsWith("family:");
+    if (!fam && !String(next.label ?? "").trim()) { ui.notifications?.warn("A type needs a name."); return false; }
+    const k = fam ? key.slice(7) : key ?? newKeyFor("archetypes", next.label, getEngineConfig().factions?.FACTION_ARCHETYPES ?? {});
+    if (!fam) {
+      // The definition: everything but how it dresses.
+      const def = Object.fromEntries(Object.entries(next).filter(([f]) => !DRESS_KEYS.includes(f)));
+      await saveEntries("archetypes", { [k]: def });
+    }
     await writeOverlay((o) => {
       const tone = ensure(o, "tone");
       tone.typeRegister ??= {};
@@ -486,17 +526,20 @@ const types = {
       const t = next.tones ?? [];
       if (!fam && !t.length) delete tone.familyTones[k]; else tone.familyTones[k] = t;
       if (!fam) {
-        const types = ensure(o, "types");
-        types.telling ??= {};
+        const ty = ensure(o, "types");
+        ty.telling ??= {};
         const def = TELLING_GARMENTS[k] ?? [];
-        if (JSON.stringify(next.telling ?? []) === JSON.stringify(def)) delete types.telling[k]; else types.telling[k] = next.telling ?? [];
+        if (JSON.stringify(next.telling ?? []) === JSON.stringify(def)) delete ty.telling[k]; else ty.telling[k] = next.telling ?? [];
       }
     });
     ui.notifications?.info(`Saved ${next.label ?? k}.`);
     return true;
   },
+  async hide(key) { await saveEntries("archetypes", { [key]: null }); },
   async revert(key) {
-    const k = key.startsWith("family:") ? key.slice(7) : key;
+    const fam = key.startsWith("family:");
+    const k = fam ? key.slice(7) : key;
+    if (!fam && k in (getCustomContent().archetypes ?? {})) await revertEntry("archetypes", k);
     await writeOverlay((o) => {
       delete o.tone?.typeRegister?.[k];
       delete o.tone?.familyTones?.[k];

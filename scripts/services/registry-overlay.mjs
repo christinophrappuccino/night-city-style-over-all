@@ -22,9 +22,11 @@ export const REGISTRIES = Object.freeze({
   districts: { label: "Districts", mapOf: (seed) => seed, withMap: (_seed, map) => map },
   gates: { label: "Venues", mapOf: (seed) => seed?.gates, withMap: (seed, map) => ({ ...seed, gates: map }) },
   brands: { label: "Brands", mapOf: (seed) => seed?.BRANDS, withMap: (seed, map) => ({ ...seed, BRANDS: map }) },
+  // 2026-11-13: types (archetypes) live beside the factions in the same seed; the GM can change them or add their own.
+  archetypes: { label: "Types", mapOf: (seed) => seed?.FACTION_ARCHETYPES, withMap: (seed, map) => ({ ...seed, FACTION_ARCHETYPES: map }) },
 });
 
-export const EMPTY_CUSTOM_CONTENT = Object.freeze({ factions: {}, districts: {}, gates: {}, brands: {} });
+export const EMPTY_CUSTOM_CONTENT = Object.freeze({ factions: {}, districts: {}, gates: {}, brands: {}, archetypes: {} });
 
 const isPlainObject = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 
@@ -117,7 +119,12 @@ export function buildRegistries(seeds, custom = EMPTY_CUSTOM_CONTENT) {
     return R.withMap(seed, applyOverlay(R.mapOf(seed) ?? {}, c[name] ?? {}));
   };
   return {
-    factions: build("factions", seeds.factions),
+    // Factions first, then their types over the same seed (archetypes share the factions config).
+    factions: (() => {
+      const f = build("factions", seeds.factions);
+      if (!Object.keys(c.archetypes ?? {}).length) return f; // no type edits: the seed's own table, untouched
+      return REGISTRIES.archetypes.withMap(f, applyOverlay(REGISTRIES.archetypes.mapOf(f) ?? {}, c.archetypes));
+    })(),
     districts: build("districts", seeds.districts),
     sceneGates: build("gates", seeds.sceneGates),
     brands: build("brands", seeds.brands),
