@@ -43,6 +43,7 @@ import { matchSoftUniform } from "../engine/uniforms.mjs";
 import { getUniforms, uniformForGroup } from "./uniforms.mjs";
 import { outfitAutoVibe, mergeVibe, guessRegister, leadingTones } from "../engine/auto-tone.mjs";
 import { guessScSlot } from "../engine/slot-defaults.mjs";
+import { TELLING_GARMENTS } from "../config/telling-garments.mjs";
 
 /** Worn clothing as the tone guesser needs it. */
 function tonePieces(itemList) {
@@ -186,7 +187,7 @@ export function computeActorReads(actor, { sceneActors, config = getEngineConfig
   // A4: the new type read (named parts, telling garments, reasons) with the new read model; classic otherwise.
   const shownPieces = visiblePieces(itemList, factors);
   const archetypes = readModel() === "affiliation"
-    ? detectTypes({ collected, cyberwareData, archetypes: archetypeDefs, pieces: shownPieces, socialStats, roleData, roleProfiles, scMods: scMods.hasModifiers ? scMods : null, register: formality.counted ? formality.value : null, tunables })
+    ? detectTypes({ collected, cyberwareData, archetypes: archetypeDefs, pieces: shownPieces, socialStats, roleData, roleProfiles, scMods: scMods.hasModifiers ? scMods : null, register: formality.counted ? formality.value : null, telling: { ...TELLING_GARMENTS, ...(tunables.types?.telling ?? {}) }, tunables })
     : detectAllArchetypes({
       collected, cyberwareData, archetypes: archetypeDefs, socialStats, roleData, roleProfiles,
       scMods: scMods.hasModifiers ? scMods : null,

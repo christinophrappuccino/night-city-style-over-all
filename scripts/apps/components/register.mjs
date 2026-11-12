@@ -41,6 +41,7 @@ export const PARTIALS = {
   "ncsoa-stamp": P("stamp"), // design pass 2: the verdict stamp
   "ist-seg": P("ist-seg"),
   "ist-add": P("ist-add"), // design pass 2: item Style tab segmented buttons and add pickers
+  "ncsoa-library": P("library"), // 2026-11-13: the editable lists in GM Config (Clothing, Places, Types…)
 };
 
 /**

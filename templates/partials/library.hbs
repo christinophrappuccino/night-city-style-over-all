@@ -1,0 +1,60 @@
+{{!-- One list for every editable table (2026-11-13): search, filter chips, dropdown filters, sort, rows with actions.
+     Context: apps/gm-config-app.mjs _libraryContext. Filtering and sorting happen in place (no re-render). --}}
+<section class="ncsoa-wb-section soa-lib" data-lib="{{id}}">
+  <div class="ncsoa-wb-section-title">{{title}} <span class="ncsoa-wb-section-meta">{{meta}}</span></div>
+  {{#if intro}}<div class="ncsoa-cfg-intro">{{intro}}</div>{{/if}}
+  <div class="ncsoa-cfg-fxbar soa-lib-actions">
+    {{#each actions}}<button type="button" class="soa-cut soa-btn {{#if this.primary}}primary{{else}}ghost{{/if}}" data-action="{{this.action}}" data-lib="{{../id}}" {{#if this.title}}title="{{this.title}}"{{/if}}><i class="fas {{this.icon}}"></i> {{this.label}}</button>{{/each}}
+    {{#if csv}}
+      <button type="button" class="soa-cut soa-btn ghost" data-action="lib-csv-export" data-lib="{{id}}" title="Download this list as a spreadsheet"><i class="fas fa-file-arrow-down"></i> CSV</button>
+      <button type="button" class="soa-cut soa-btn ghost" data-action="lib-csv-import" data-lib="{{id}}" title="Bring in a spreadsheet: shows what would change first"><i class="fas fa-file-arrow-up"></i> Import</button>
+    {{/if}}
+  </div>
+  <div class="ncsoa-cfg-fxbar soa-fx-tools soa-lib-tools">
+    <input type="search" data-lib-q value="{{q}}" placeholder="Search…" aria-label="Search {{title}}" />
+    {{#each selects}}
+      <select data-lib-select="{{this.name}}" data-search="{{this.label}}" data-icon="fa-filter" data-search-width="240px" aria-label="{{this.label}}">
+        <option value="">{{this.label}}</option>
+        {{#each this.options}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+      </select>
+    {{/each}}
+    {{#if (gt sorts.length 1)}}
+      <select data-lib-sort data-search="Sort by" data-icon="fa-arrow-down-a-z" data-search-width="200px" aria-label="Sort">
+        {{#each sorts}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+      </select>
+    {{/if}}
+    <span class="soa-note" data-lib-count></span>
+  </div>
+  {{#if (gt filters.length 1)}}
+    <div class="soa-fx-chips" role="group" aria-label="Show">
+      {{#each filters}}<button type="button" class="soa-cut soa-chip" data-lib-filter="{{this.value}}" aria-pressed="{{#if this.on}}true{{else}}false{{/if}}">{{this.label}}</button>{{/each}}
+    </div>
+  {{/if}}
+  {{#if bulk}}
+    <div class="soa-lib-bulk" data-lib-bulkbar hidden>
+      <span data-lib-picked>0 picked</span>
+      <button type="button" class="soa-cut soa-btn primary" data-action="lib-bulk" data-lib="{{id}}"><i class="fas fa-pen-ruler"></i> Edit the picked ones</button>
+      <button type="button" class="soa-cut soa-btn ghost" data-action="lib-pick-shown" data-lib="{{id}}"><i class="fas fa-check-double"></i> Pick all shown</button>
+      <button type="button" class="soa-cut soa-btn ghost" data-action="lib-pick-none" data-lib="{{id}}"><i class="fas fa-xmark"></i> Clear</button>
+    </div>
+  {{/if}}
+  {{#if rows.length}}
+    <div class="soa-list soa-lib-list">
+      {{#each rows}}
+        <div class="soa-cut soa-tile soa-lib-row {{#if this.dim}}dim{{/if}}" data-lib-key="{{this.key}}" data-lib-kind="{{this.kind}}" data-lib-search="{{this.search}}" {{{this.dataAttrs}}}>
+          {{#if ../bulk}}<label class="soa-lib-pick" title="Pick for a bulk edit"><input type="checkbox" data-lib-pick value="{{this.key}}" /></label>{{/if}}
+          <div class="soa-cut soa-av" {{#if this.avatar.color}}style="color:{{this.avatar.color}}"{{/if}}>{{#if this.avatar.img}}<img src="{{this.avatar.img}}" alt="" />{{else}}{{#if this.avatar.icon}}<i class="fas {{this.avatar.icon}}"></i>{{else}}{{this.avatar.initials}}{{/if}}{{/if}}</div>
+          <div class="soa-who"><b>{{this.title}}</b>{{#if this.sub}}<small>{{this.sub}}</small>{{/if}}
+            {{#if this.chips.length}}<span class="soa-lib-chips">{{#each this.chips}}<em class="soa-lib-chip {{this.kind}}" {{#if this.title}}title="{{this.title}}"{{/if}}>{{this.text}}</em>{{/each}}</span>{{/if}}
+          </div>
+          <div class="soa-right">
+            {{#if this.stamp}}{{> ncsoa-stamp this.stamp}}{{/if}}
+            {{#each this.buttons}}<button type="button" class="soa-cut soa-btn icon ghost {{#if this.danger}}danger{{/if}}" data-action="{{this.action}}" data-lib="{{../../id}}" data-key="{{../key}}" title="{{this.title}}"><i class="fas {{this.icon}}"></i></button>{{/each}}
+          </div>
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="ncsoa-wb-empty">{{empty}}</div>
+  {{/if}}
+</section>

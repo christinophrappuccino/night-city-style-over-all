@@ -6,6 +6,26 @@ Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Fou
 GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). Licensed MIT (`LICENSE`, shipped in the release zip). **Still owed before tagging:** a player-to-GM Tailor request tried with a real
 player login.
 
+### Everything the GM can see, edit, import and export (GM 2026-11-12: "a Clothing tab… and anything else that isn't present for the GM")
+- **Clothing tab** (replaces Migration): every clothing item in the world, in the sidebar and on characters, with
+  search, filters (worn, carried, sidebar, branded, nothing set yet; who has it, garment, brand) and sort. Each row
+  shows its garment, brand, condition, register and leading tones (guesses marked). **Quick edit** one, or tick
+  several and **edit the picked ones** together (only what you change is applied). **Who wears what** lists every
+  dressed character. Sub-tabs: **Brands** (every brand, how many pieces carry it, make your own, change or hide a
+  built-in), **Shops**, **Trends**.
+- **Places tab**: **Venues** (433 in the GM's world: dress code, crowd tastes, weapons and chrome, who gets in) and
+  **Districts** (kind, usual register, tastes, styles, colours, who runs it).
+- **Factions tab** gains **Types** (each type and family: the register it dresses in, its tones, its telling
+  garments) and **Uniforms**.
+- **Tuning** gains **Tone guesses** (what each style, material, pattern, garment and condition leans toward, and a
+  style's register) and **Kinds of district**, plus download/load of all the tone tables as one file.
+- **Config Data**: every settings blob (ratings, cyberware, comments, crews, style templates, garden…) can be edited as
+  JSON in place.
+- One editor for all of them (apps/components/record-editor.mjs): folded sections, searchable pickers, a box per
+  tone or style, and "Other fields" as JSON for anything the form doesn't cover. Every list has CSV export and
+  import (new spreadsheets: clothing items, types); pack entries without a built-in say "Remove", not "Undo".
+- Migration is no longer in the window; `api.migration.migrateScItems` still runs it. GM Config opens wider (760).
+
 ### Small fixes (GM 2026-11-12)
 - **Item sheets stay put**: changing a colour, material or anything else on an item's Style tab no longer jumps back
   to the Description tab and the top; the tab, open sections and scroll position survive the save.

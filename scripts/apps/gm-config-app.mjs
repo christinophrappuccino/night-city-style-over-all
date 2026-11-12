@@ -8,7 +8,7 @@
  *    setting; getTunables() deep-merges it over the defaults. Untouched knobs keep
  *    tracking future default changes. Full per-config form editors are later (M9).
  *  · Data — the style config blobs (districts, factions, …): reset-to-seed + export.
- *  · Migration — the scoped sc.* → styleData migrator (M5, §5.4 Migration 002):
+ *  · (Migration — the scoped sc.* → styleData migrator; since 2026-11-13 only through api.migration.migrateScItems) (M5, §5.4 Migration 002):
  *    pick a scope (everything / world items / actor items / one folder / one actor),
  *    dry-run for a report, then convert. Conversion is non-destructive (AEs stay,
  *    flags win via D4 dual-read) and changes storage, never reads.
@@ -24,7 +24,6 @@ import { DataStore } from "../data/data-store.mjs";
 import { CONFIGS } from "../config/index.mjs";
 import { TUNABLES_DEFAULTS, getTunables } from "../config/tunables.mjs";
 import { SCORING_PRESETS, getPreset, matchPreset, flattenTunables, mergeKnobEdits, countLeaves, getByPath as presetGetByPath } from "../config/presets.mjs";
-import { migrateScItems, resolveScopeItems, summarizeReport } from "../data/migrations/002-sc-effects-to-flags.mjs";
 import { NCSOA_DIALOG } from "./components/register.mjs";
 import { getEngineConfig } from "../services/engine-config.mjs";
 import { rivalryPairs, areRivals, setRivalry } from "../services/faction-matrix.mjs";
@@ -58,6 +57,27 @@ import { CSV_SETS, csvSetList, exportCsv, planCsv, applyCsv } from "../services/
 import { cleanSignature, signatureSummary, SIGNATURE_CHROME } from "../engine/signature.mjs";
 import { SC_SLOTS } from "../constants.mjs";
 import { getUniforms } from "../services/uniforms.mjs";
+import { LIBRARY, fieldsOf, wearers } from "./components/library-kinds.mjs";
+import { openRecordEditor } from "./components/record-editor.mjs";
+
+/** The editable lists: what each tab shows, its words and its buttons (2026-11-13). */
+const SUBTABS = {
+  clothing: [["items", "Clothing", "fa-shirt"], ["brands", "Brands", "fa-tag"], ["shops", "Shops", "fa-store"], ["trends", "Trends", "fa-fire"]],
+  places: [["venues", "Venues", "fa-door-open"], ["districts", "Districts", "fa-city"]],
+  factions: [["factions", "Factions", "fa-handshake-slash"], ["types", "Types", "fa-masks-theater"], ["uniforms", "Uniforms", "fa-shirt"]],
+};
+const LIB_UI = {
+  items: { title: "Clothing", intro: "Every clothing item in the world, in the sidebar and on characters. Quick edit one, or tick several and edit them together. Things marked with ? are the module's guess.", empty: "No clothing in this world yet." },
+  brands: { title: "Brands", intro: "Every brand the module knows. Make your own, or change one; your changes are kept apart from the built-ins.", newLabel: "New brand", empty: "No brands." },
+  shops: { title: "Shops", intro: "Shops and what they stock.", newLabel: "New shop", empty: "No shops yet." },
+  trends: { title: "Trends", intro: "What's in fashion right now changes prices by style.", newLabel: "New trend", empty: "No trends yet." },
+  venues: { title: "Venues", intro: "Doors and their rules: the dress code, who's unwelcome, and the tones the crowd likes or notices. A venue without its own taste borrows its district's.", newLabel: "New venue", empty: "No venues." },
+  districts: { title: "Districts", intro: "Each district's styles, colours, who runs it, and its usual register and taste.", newLabel: "New district", empty: "No districts." },
+  types: { title: "Types", intro: "What each type (and each family of types) usually wears: its dress register, its tones, and the garments that give it away.", empty: "No types." },
+  uniforms: { title: "Uniforms", intro: "Looks that read as a group's uniform.", newLabel: "New uniform", empty: "No uniforms yet." },
+  toneSources: { title: "Tone guesses", intro: "Pieces without their own tones get these. One piece adds at most a couple of points to a tone.", empty: "" },
+  districtKinds: { title: "Kinds of district", intro: "", empty: "" },
+};
 
 // Curated dials. group → knobs[{path, label, step}]. path is a dot-path into tunables.
 const TUNING_SCHEMA = [
@@ -128,10 +148,9 @@ export class GMConfigApp extends FormApplication {
     this.tuningView = "common";      // M9.4a — "common" (curated) | "full" (every dial)
     this.tuningSearch = "";          // full-view path filter (DOM, keeps focus)
     this.presetPick = null;          // the preset selected in the bar (not yet applied)
-    this.migrationScope = "all";
-    this.migrationReport = null;     // last dry-run/convert report
-    this.migrationWasDryRun = true;
     this.matrixFaction = null;       // §14.7 — the faction whose rivals are being edited
+    this.sub = { clothing: "items", places: "venues", factions: "factions" }; // 2026-11-13: each tab's view
+    this.libState = {};              // per list: search, filter chip, dropdown filters, sort, picked rows
     this.matrixSearch = "";
   }
 
@@ -141,8 +160,8 @@ export class GMConfigApp extends FormApplication {
       classes: ["ncsoa", "ncsoa-config"],
       template: `modules/${MODULE_ID}/templates/gm-config.hbs`,
       title: "Style Over All — Config & Tuning",
-      width: 640,
-      height: 720,
+      width: 760,
+      height: 780,
       resizable: true,
       closeOnSubmit: false,
       submitOnChange: false,
@@ -160,16 +179,23 @@ export class GMConfigApp extends FormApplication {
     return {
       tabs: [
         { id: "tuning", label: "Tuning", icon: "fa-sliders", active: this.currentTab === "tuning" },
+        { id: "clothing", label: "Clothing", icon: "fa-shirt", active: this.currentTab === "clothing" },
+        { id: "places", label: "Places", icon: "fa-city", active: this.currentTab === "places" },
         { id: "data", label: "Config Data", icon: "fa-database", active: this.currentTab === "data" },
         { id: "factions", label: "Factions", icon: "fa-handshake-slash", active: this.currentTab === "factions" },
-        { id: "migration", label: "Migration", icon: "fa-wand-magic-sparkles", active: this.currentTab === "migration" },
         { id: "help", label: "Help", icon: "fa-circle-question", active: this.currentTab === "help" },
       ],
       tab: this.currentTab,
       isTuning: this.currentTab === "tuning",
       isData: this.currentTab === "data",
       isFactions: this.currentTab === "factions",
-      isMigration: this.currentTab === "migration",
+      isClothing: this.currentTab === "clothing",
+      isPlaces: this.currentTab === "places",
+      sub: SUBTABS[this.currentTab] ? { tabs: SUBTABS[this.currentTab].map(([id, label, icon]) => ({ id, label, icon, on: this.sub[this.currentTab] === id })) } : null,
+      lib: (() => { const v = this.sub[this.currentTab]; return SUBTABS[this.currentTab] && LIBRARY[v] ? this._libraryContext(v) : null; })(),
+      wearers: this.currentTab === "clothing" && this.sub.clothing === "items" ? wearers() : null,
+      libTone: this.currentTab === "tuning" ? this._libraryContext("toneSources") : null,
+      libKinds: this.currentTab === "tuning" ? this._libraryContext("districtKinds") : null,
       isHelp: this.currentTab === "help",
       groups,
       hasOverrides: Object.keys(overlay).length > 0,
@@ -177,7 +203,6 @@ export class GMConfigApp extends FormApplication {
       tuning: this.currentTab === "tuning" ? this._tuningContext(overlay) : null,
       words: this.currentTab === "tuning" ? this._wordsContext() : null,
       configs,
-      migration: this._migrationContext(),
       matrix: this.currentTab === "factions" ? this._matrixData() : null,
       yours: this.currentTab === "factions" ? this._yourFactionsData() : null,
       packs: this.currentTab === "data" ? importedPacks().map((p) => ({ ...p, summary: Object.entries(p.counts ?? {}).filter(([, n]) => n).map(([k, n]) => `${n} ${k}`).join(" · ") })) : null,
@@ -524,60 +549,158 @@ export class GMConfigApp extends FormApplication {
     this.render(false);
   }
 
-  // ── Migration tab (M5) ──────────────────────────────────────────────────────
+  // ── The editable lists (2026-11-13: Clothing, Places, Types, Uniforms, tone tables) ────────────────────────
 
-  _migrationContext() {
-    const folders = (game.folders?.contents ?? []).filter((f) => f.type === "Item");
-    const actors = (game.actors?.contents ?? []).filter((a) => a.type === "character" || a.type === "mook");
-    const scopes = [
-      { key: "all", name: "Everything (world items + all actors)" },
-      { key: "world", name: "World items only" },
-      { key: "actors", name: "All actors' items" },
-      ...folders.map((f) => ({ key: `folder:${f.id}`, name: `Item folder: ${f.name}` })),
-      ...actors.map((a) => ({ key: `actor:${a.id}`, name: `Actor: ${a.name}` })),
-    ];
-    const r = this.migrationReport;
+  /** One list's context for templates/partials/library.hbs. */
+  _libraryContext(id) {
+    const kind = LIBRARY[id];
+    const ui = LIB_UI[id] ?? {};
+    const st = (this.libState[id] ??= { q: "", filter: "all", sort: kind.sorts?.[0]?.[0] ?? "name", sel: {}, picked: [] });
+    const attr = (v) => esc(v ?? "");
+    const rows = kind.rows().map((r) => ({
+      ...r,
+      dataAttrs: Object.entries(r.data ?? {}).map(([k, v]) => `data-x-${k.replace(/[^\w-]/g, "").toLowerCase()}="${attr(v)}"`).join(" "),
+    }));
+    const shownCount = rows.length;
     return {
-      scopes: scopes.map((s) => ({ ...s, selected: s.key === this.migrationScope })),
-      report: r && {
-        summary: summarizeReport(r),
-        wasDryRun: this.migrationWasDryRun,
-        converted: r.converted,
-        conflicts: r.conflicts,
-        empty: r.empty,
-        errors: r.errors,
-        hasConverted: r.converted.length > 0,
-        hasConflicts: r.conflicts.length > 0,
-        hasEmpty: r.empty.length > 0,
-        hasErrors: r.errors.length > 0,
-      },
+      id, title: ui.title ?? id, intro: ui.intro ?? "", empty: ui.empty ?? "Nothing here.",
+      meta: `${shownCount} in all`,
+      csv: !!kind.csv, bulk: !!kind.bulk,
+      actions: ui.newLabel ? [{ action: "lib-new", label: ui.newLabel, icon: "fa-plus", primary: true }] : [],
+      q: st.q,
+      filters: (kind.filters ?? []).map(([value, label]) => ({ value, label, on: st.filter === value })),
+      sorts: (kind.sorts ?? []).map(([value, label]) => ({ value, label, selected: st.sort === value })),
+      selects: (kind.selects ?? []).map((s) => ({ name: s.name, label: s.label, options: s.options().map(([value, label]) => ({ value, label, selected: st.sel[s.name] === value })) })),
+      rows,
     };
   }
 
-  _resolveScope() {
-    const s = this.migrationScope;
-    if (s?.startsWith("folder:")) return { folderId: s.slice(7) };
-    if (s?.startsWith("actor:")) return { actorId: s.slice(6) };
-    return s;
+  /** Filter, sort and count a list in place (keeps focus in the search box). */
+  _libraryApply(html, id) {
+    const sec = html.find(`.soa-lib[data-lib="${id}"]`)[0];
+    if (!sec) return;
+    const kind = LIBRARY[id];
+    const st = this.libState[id];
+    const list = sec.querySelector(".soa-lib-list");
+    if (!list) return;
+    const rows = [...list.querySelectorAll("[data-lib-key]")];
+    const q = String(st.q ?? "").trim().toLowerCase();
+    const f = st.filter ?? "all";
+    const fAttr = kind.rowFilter?.[f];
+    let shown = 0;
+    for (const el of rows) {
+      let ok = !q || el.dataset.libSearch.includes(q);
+      if (ok && f !== "all") ok = fAttr ? el.getAttribute(`data-x-${fAttr.toLowerCase()}`) === "1" : el.dataset.libKind === f;
+      for (const [name, v] of Object.entries(st.sel ?? {})) if (ok && v) ok = el.getAttribute(`data-x-${name}`) === v;
+      el.hidden = !ok;
+      if (ok) shown++;
+    }
+    const by = st.sort ?? "name";
+    const keyOf = (el) => `${by === "kind" ? el.dataset.libKind : el.getAttribute(`data-x-${by}`) ?? ""}|${el.getAttribute("data-x-name") ?? ""}`;
+    rows.sort((a, b) => keyOf(a).localeCompare(keyOf(b))).forEach((el) => list.appendChild(el));
+    sec.querySelector("[data-lib-count]").textContent = `${shown} of ${rows.length}`;
+    sec.querySelectorAll("[data-lib-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.libFilter === f)));
+    const picked = (st.picked ?? []).length;
+    const bar = sec.querySelector("[data-lib-bulkbar]");
+    if (bar) { bar.hidden = !picked; bar.querySelector("[data-lib-picked]").textContent = `${picked} picked`; }
   }
 
-  async _runMigration(dryRun) {
-    if (!dryRun) {
-      const confirmed = await Dialog.confirm({
-        options: NCSOA_DIALOG,
-        title: "Convert sc.* effects to Style Data flags?",
-        content:
-          "<p>Writes a <strong>styleData</strong> flag onto every item in the chosen scope that has legacy <code>sc.*</code> effects. " +
-          "The effects are left in place but ignored from then on (flags win). Reads do not change.</p>",
-      });
-      if (!confirmed) return;
-    }
-    const items = resolveScopeItems(this._resolveScope());
-    this.migrationReport = await migrateScItems(items, { dryRun });
-    this.migrationWasDryRun = dryRun;
-    ui.notifications?.info(`Style Over All ${dryRun ? "(dry run)" : "migration"}: ${summarizeReport(this.migrationReport)}`);
+  /** Open the editor for one entry (key null = a new one). */
+  async _libraryEdit(id, key = null) {
+    const kind = LIBRARY[id];
+    const value = key ? await (kind.getAsync ?? kind.get).call(kind, key) : kind.blank?.();
+    if (key && !value) { ui.notifications?.warn("That entry is gone."); return; }
+    const item = id === "items" && key ? await fromUuid(key) : null;
+    await openRecordEditor({
+      title: kind.editTitle ? kind.editTitle(value, key, item) : (key ? "Edit" : "New"),
+      fields: fieldsOf(kind, key),
+      value: value ?? {},
+      other: kind.other !== false && id !== "items",
+      onSave: async (next) => { const ok = await kind.save(key, next); if (ok !== false) this.render(false); return ok; },
+    });
+  }
+
+  async _libraryBulk(id) {
+    const kind = LIBRARY[id];
+    const keys = this.libState[id]?.picked ?? [];
+    if (!keys.length) return;
+    await openRecordEditor({
+      title: `Edit ${keys.length} pieces`, fields: fieldsOf(kind, null), value: {}, bulk: true,
+      intro: "Only what you change is applied; everything left as is stays as each piece has it.",
+      onSave: async (next, edits) => {
+        if (!Object.keys(edits).length) return true;
+        await kind.saveMany(keys, edits);
+        this.libState[id].picked = [];
+        this.render(false);
+        return true;
+      },
+    });
+  }
+
+  async _libraryConfirm(id, key, action) {
+    const kind = LIBRARY[id];
+    const row = kind.rows().find((r) => r.key === key);
+    const name = esc(row?.title ?? key);
+    const WORDS = {
+      "lib-hide": ["Hide it in this world?", `<p>Hide <b>${name}</b>? It stops being used and drops out of lists. You can bring it back here.</p>`],
+      "lib-revert": row?.kind === "hidden" ? ["Bring it back?", `<p><b>${name}</b> is used again in this world.</p>`]
+        : row?.kind === "yours" || (row?.kind === "pack" && !row?.builtin) ? ["Remove it?", `<p>Remove <b>${name}</b> from this world? ${row?.kind === "pack" ? "Importing its pack again brings it back." : "This can't be undone."}</p>`]
+        : ["Back to the built-in?", `<p><b>${name}</b> goes back to how the module ships it; your changes (or the pack's) are dropped.</p>`],
+      "lib-delete": ["Delete it?", `<p>Delete <b>${name}</b>? This can't be undone.</p>`],
+    };
+    const [title, content] = WORDS[action];
+    const ok = await Dialog.confirm({ options: NCSOA_DIALOG, title, content });
+    if (!ok) return;
+    if (action === "lib-hide") await kind.hide(key);
+    else if (action === "lib-delete") await kind.remove(key);
+    else await kind.revert(key);
     this.render(false);
   }
+
+  /** Any settings blob as JSON: see it, change it, save it back (Config Data). */
+  async _jsonEdit(key) {
+    let data;
+    try { data = DataStore.get(key); } catch { data = null; }
+    const entry = CONFIGS.find((c) => c.key === key);
+    const content = `<form class="ncsoa ncsoa-rec"><p class="rec-intro">Changes are saved as soon as you press Save. Download a copy first if you might want this back.</p><textarea name="json" class="rec-json" rows="24">${esc(JSON.stringify(data ?? entry?.seed ?? {}, null, 2))}</textarea></form>`;
+    new Dialog({
+      title: `Edit: ${entry?.journal?.replace(/^Style Checker - /, "") ?? key}`,
+      content,
+      buttons: {
+        save: { icon: '<i class="fas fa-floppy-disk"></i>', label: "Save", callback: async (html) => {
+          const raw = html.find("textarea[name=json]").val();
+          let parsed;
+          try { parsed = JSON.parse(raw); } catch (e) { ui.notifications?.error(`Not valid JSON (${e.message}). Nothing was saved.`); return; }
+          await DataStore.set(key, parsed);
+          ui.notifications?.info("Saved.");
+          this.render(false);
+        } },
+        cancel: { icon: '<i class="fas fa-xmark"></i>', label: "Cancel" },
+      },
+      default: "save",
+    }, { ...NCSOA_DIALOG, classes: [...NCSOA_DIALOG.classes, "ncsoa-rec-dialog"], width: 640, height: 720, resizable: true }).render(true);
+  }
+
+  /** The tone tables (tunables.tone) as one JSON file, and back. */
+  _toneExport() {
+    saveFile(JSON.stringify({ format: "ncsoa-tone", tone: getTunables().tone ?? {}, typeTelling: getTunables().types?.telling ?? {} }, null, 2), "application/json", "ncsoa-tone-tables.json");
+  }
+  async _toneImport(file) {
+    if (!file) return;
+    let data;
+    try { data = JSON.parse(await file.text()); } catch (e) { ui.notifications?.error(`Can't read that file: ${e.message}`); return; }
+    if (data?.format !== "ncsoa-tone" || typeof data.tone !== "object") { ui.notifications?.error("That isn't a tone tables file from this module."); return; }
+    const ok = await Dialog.confirm({ options: NCSOA_DIALOG, title: "Load these tone tables?", content: `<p>Every tone guess, district kind, type register and telling garment is replaced by the ones in <b>${esc(file.name)}</b>.</p>` });
+    if (!ok) return;
+    const overlay = foundry.utils.deepClone(this._overlay());
+    overlay.tone = data.tone;
+    overlay.types = { ...(overlay.types ?? {}), telling: data.typeTelling ?? {} };
+    await DataStore.set(SETTINGS.TUNABLES, overlay);
+    ui.notifications?.info("Tone tables loaded.");
+    this.render(false);
+  }
+
+  // Migration (M5) left the window on 2026-11-13 (GM): api.migration.migrateScItems(items, { dryRun }) still runs it.
 
   _overlay() {
     try { return DataStore.get(SETTINGS.TUNABLES) || {}; } catch { return {}; }
@@ -875,9 +998,56 @@ export class GMConfigApp extends FormApplication {
     html.find("[data-action='csv-import']").on("click", () => html.find("[data-control='csv-file']").trigger("click"));
     html.find("[data-control='csv-file']").on("change", (e) => { this._importCsvFile(e.currentTarget.files?.[0]); e.currentTarget.value = ""; });
     html.find("[data-action='export-config']").on("click", (e) => this._exportConfig(e.currentTarget.dataset.key));
-    html.find("[data-control='migration-scope']").on("change", (e) => { this.migrationScope = e.currentTarget.value; });
-    html.find("[data-action='migrate-dry']").on("click", () => this._runMigration(true));
-    html.find("[data-action='migrate-run']").on("click", () => this._runMigration(false));
+    // The editable lists (2026-11-13).
+    html.find("[data-sub]").on("click", (e) => { this.sub[this.currentTab] = e.currentTarget.dataset.sub; this.render(false); });
+    html.find(".soa-lib").each((_, sec) => {
+      const id = sec.dataset.lib;
+      const st = this.libState[id];
+      if (!st) return;
+      const $s = $(sec);
+      $s.find("[data-lib-q]").on("input", (e) => { st.q = e.currentTarget.value; this._libraryApply(html, id); });
+      $s.find("[data-lib-filter]").on("click", (e) => { st.filter = e.currentTarget.dataset.libFilter; this._libraryApply(html, id); });
+      $s.find("[data-lib-sort]").on("change", (e) => { st.sort = e.currentTarget.value; this._libraryApply(html, id); });
+      $s.find("[data-lib-select]").on("change", (e) => { st.sel[e.currentTarget.dataset.libSelect] = e.currentTarget.value; this._libraryApply(html, id); });
+      $s.find("[data-lib-pick]").each((_, cb) => { cb.checked = (st.picked ?? []).includes(cb.value); });
+      $s.find("[data-lib-pick]").on("change", (e) => {
+        const set = new Set(st.picked ?? []);
+        if (e.currentTarget.checked) set.add(e.currentTarget.value); else set.delete(e.currentTarget.value);
+        st.picked = [...set];
+        this._libraryApply(html, id);
+      });
+      this._libraryApply(html, id);
+    });
+    html.find("[data-action='lib-new']").on("click", (e) => this._libraryEdit(e.currentTarget.dataset.lib, null));
+    html.find("[data-action='lib-edit']").on("click", (e) => this._libraryEdit(e.currentTarget.dataset.lib, e.currentTarget.dataset.key));
+    html.find("[data-action='lib-hide'], [data-action='lib-revert'], [data-action='lib-delete']").on("click", (e) => this._libraryConfirm(e.currentTarget.dataset.lib, e.currentTarget.dataset.key, e.currentTarget.dataset.action));
+    html.find("[data-action='lib-sheet']").on("click", async (e) => { const it = await fromUuid(e.currentTarget.dataset.key); it?.sheet?.render(true); });
+    html.find("[data-action='lib-bulk']").on("click", (e) => this._libraryBulk(e.currentTarget.dataset.lib));
+    html.find("[data-action='lib-pick-shown']").on("click", (e) => {
+      const id = e.currentTarget.dataset.lib;
+      const sec = html.find(`.soa-lib[data-lib="${id}"]`)[0];
+      this.libState[id].picked = [...sec.querySelectorAll("[data-lib-key]")].filter((el) => !el.hidden).map((el) => el.dataset.libKey);
+      sec.querySelectorAll("[data-lib-pick]").forEach((cb) => { cb.checked = this.libState[id].picked.includes(cb.value); });
+      this._libraryApply(html, id);
+    });
+    html.find("[data-action='lib-pick-none']").on("click", (e) => {
+      const id = e.currentTarget.dataset.lib;
+      this.libState[id].picked = [];
+      html.find(`.soa-lib[data-lib="${id}"] [data-lib-pick]`).prop("checked", false);
+      this._libraryApply(html, id);
+    });
+    html.find("[data-action='lib-csv-export']").on("click", (e) => { this.csvSet = LIBRARY[e.currentTarget.dataset.lib].csv; this._exportCsv(); });
+    html.find("[data-action='lib-csv-import']").on("click", (e) => {
+      this.csvSet = LIBRARY[e.currentTarget.dataset.lib].csv;
+      const input = document.createElement("input");
+      input.type = "file"; input.accept = ".csv,text/csv";
+      input.addEventListener("change", () => this._importCsvFile(input.files?.[0]));
+      input.click();
+    });
+    html.find("[data-action='json-edit']").on("click", (e) => this._jsonEdit(e.currentTarget.dataset.key));
+    html.find("[data-action='tone-export']").on("click", () => this._toneExport());
+    html.find("[data-action='tone-import']").on("click", () => html.find("[data-control='tone-file']").trigger("click"));
+    html.find("[data-control='tone-file']").on("change", (e) => { this._toneImport(e.currentTarget.files?.[0]); e.currentTarget.value = ""; });
 
     // §14.7 faction matrix.
     html.find("[data-control='matrix-faction']").on("change", (e) => {

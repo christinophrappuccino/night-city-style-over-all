@@ -199,3 +199,62 @@
 .ncsoa .soa-words .soa-dial { grid-template-columns: minmax(0, 1fr) minmax(120px, 42%); }
 .ncsoa .soa-words .soa-dial > span:last-child { min-width: 0; }
 .ncsoa .soa-words .soa-dials { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+
+/* ── The editable lists (2026-11-13: Clothing, Places, Types, Uniforms, tone tables) ───────────────────────── */
+.ncsoa .soa-subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 12px; }
+.ncsoa .window-content .soa-subtabs .soa-chip { font-size: 13px; padding: 5px 12px; }
+.ncsoa .window-content .soa-subtabs .soa-chip i { margin-right: 4px; }
+.ncsoa .window-content .soa-subtabs .soa-chip[aria-pressed="true"] { --soa-edge: var(--ncsoa-text); --soa-fill: var(--ncsoa-text); color: var(--ncsoa-panel); }
+.ncsoa .window-content .soa-lib .soa-fx-chips .soa-chip[aria-pressed="true"] { --soa-edge: var(--ncsoa-text); --soa-fill: var(--ncsoa-text); color: var(--ncsoa-panel); }
+.ncsoa .soa-lib-tools { flex-wrap: wrap; }
+.ncsoa .soa-lib-tools input[type="search"] { flex: 1 1 200px; min-width: 0; }
+.ncsoa .soa-lib-list { display: flex; flex-direction: column; gap: 6px; }
+.ncsoa .soa-lib-row { grid-template-columns: 44px minmax(0, 1fr) auto; }
+.ncsoa .soa-lib-row:has(.soa-lib-pick) { grid-template-columns: 22px 44px minmax(0, 1fr) auto; }
+.ncsoa .soa-lib-row .soa-av img { width: 100%; height: 100%; object-fit: contain; border: 0; }
+.ncsoa .soa-lib-row .soa-who { min-width: 0; }
+.ncsoa .soa-lib-row .soa-who small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ncsoa .soa-lib-row .soa-right { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.ncsoa .soa-lib-pick { display: flex; align-items: center; justify-content: center; margin: 0; }
+.ncsoa .soa-lib-pick input { margin: 0; width: 16px; height: 16px; }
+.ncsoa .soa-lib-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.ncsoa .soa-lib-chip { font: 600 11.5px/1 var(--ncsoa-font-ui); font-style: normal; padding: 3px 7px; color: #ffffff; background: #4b5563; }
+.ncsoa .soa-lib-chip.yes { background: #17803d; }
+.ncsoa .soa-lib-chip.no { background: #c81e3a; }
+.ncsoa .soa-lib-chip.amb { background: #c27c0e; }
+.ncsoa .soa-lib-chip.tone { background: #7c3aed; }
+/* A guessed tone: the same purple, outlined and tinted, so it reads on light and dark backgrounds alike. */
+.ncsoa .soa-lib-chip.tone.guessed { background: color-mix(in srgb, #7c3aed 22%, transparent); color: var(--ncsoa-text); box-shadow: inset 0 0 0 1.5px #7c3aed; }
+.ncsoa .soa-lib-bulk[hidden] { display: none; }
+.ncsoa .soa-lib-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; padding: 8px 10px; background: color-mix(in srgb, var(--ncsoa-cyan, #1d4ed8) 10%, transparent); }
+.ncsoa .soa-lib-bulk [data-lib-picked] { font-weight: 700; margin-right: auto; }
+.ncsoa .soa-wearers { display: flex; flex-direction: column; gap: 8px; }
+.ncsoa .soa-wearer { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 8px; align-items: start; }
+.ncsoa .soa-wearer > span { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.ncsoa .soa-wearer a { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-size: 13px; }
+.ncsoa .soa-wearer a img { width: 20px; height: 20px; border: 0; object-fit: contain; }
+.ncsoa .soa-lib .soa-fold-tools, .ncsoa .fb > .soa-fold-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+
+/* The editor dialog (components/record-editor.mjs). */
+.ncsoa-rec-dialog .window-content { padding: 10px 12px; }
+.ncsoa-rec { display: flex; flex-direction: column; gap: 8px; }
+.ncsoa-rec .rec-intro { margin: 0 0 4px; color: var(--ncsoa-muted); }
+.ncsoa-rec .rec-sec .fb, .ncsoa-rec .rec-sec.plain { display: flex; flex-direction: column; gap: 6px; }
+.ncsoa-rec .rec-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 10px; align-items: center; }
+.ncsoa-rec .rec-row.wide { grid-template-columns: 1fr; gap: 4px; }
+.ncsoa-rec .rec-row > label { font-weight: 600; font-size: 13px; line-height: 1.2; }
+.ncsoa-rec .rec-row > label small { display: block; font-weight: 400; color: var(--ncsoa-muted); font-size: 11.5px; }
+.ncsoa-rec .rec-ctl { min-width: 0; }
+.ncsoa-rec .rec-ctl > input[type="text"], .ncsoa-rec .rec-ctl > input[type="number"], .ncsoa-rec .rec-ctl > select, .ncsoa-rec textarea { width: 100%; box-sizing: border-box; }
+.ncsoa-rec textarea { min-height: 3.2em; font: 13px/1.4 var(--ncsoa-font-body); resize: vertical; }
+.ncsoa-rec textarea.rec-json { font: 12px/1.4 ui-monospace, Consolas, monospace; min-height: 12em; }
+.ncsoa-rec .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 8px; }
+.ncsoa-rec .rec-cell { display: grid; grid-template-columns: minmax(0, 1fr) 52px; align-items: center; gap: 4px; }
+.ncsoa-rec .rec-cell i { font-style: normal; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ncsoa-rec .rec-cell input { width: 100%; box-sizing: border-box; }
+.ncsoa-rec .rec-kvs { display: flex; flex-direction: column; gap: 4px; }
+.ncsoa-rec .rec-kv { display: grid; grid-template-columns: minmax(0, 1fr) 80px; gap: 6px; }
+.ncsoa-rec .rec-colors { display: flex; flex-wrap: wrap; gap: 10px; }
+.ncsoa-rec .rec-color { display: inline-flex; align-items: center; gap: 4px; }
+.ncsoa-rec .rec-color input[type="color"] { width: 40px; height: 26px; padding: 0; border: 0; }
+.ncsoa-rec-dialog .window-content { max-height: 82vh; overflow-y: auto; }

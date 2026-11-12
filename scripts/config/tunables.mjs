@@ -750,6 +750,7 @@ export const TUNABLES_DEFAULTS = {
   // Six named parts scored 0–1 and weighted; parts with no data (no garment info, no Role) are left out.
   types: {
     weights: { style: 0.35, garments: 0.15, chrome: 0.15, cost: 0.10, kit: 0.05, role: 0.20, register: 0.10 },
+    telling: {},             // the GM's telling garments per type, over config/telling-garments.mjs (GM Config → Factions → Types)
     antiStyleFactor: 1,      // how hard styles the type avoids pull the style part down
     garmentsNeeded: 2,       // telling garments for a full garments score
     chrome: { expectsAbove: 0.15, lowGrace: 2, lowTolerance: 8 }, // chromeWeight above this = the type shows chrome; else a couple of pieces past the expected are fine, then it fades over lowTolerance
