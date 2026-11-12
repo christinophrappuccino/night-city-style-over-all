@@ -176,3 +176,10 @@
 .ncsoa .ncsoa-fx-piece { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 4px; }
 .ncsoa .ncsoa-fx-piece .soa-pick { min-width: 0; }
 .ncsoa .soa-sigcheck { color: var(--ncsoa-amber); font-weight: 600; white-space: nowrap; }
+
+/* Factions: search, filters, sort (2026-11-12) */
+.ncsoa .soa-fx-tools { gap: 8px; align-items: center; }
+.ncsoa .window-content .soa-fx-tools input[type="search"] { flex: 1; min-width: 220px; height: 32px; }
+.ncsoa .soa-fx-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.ncsoa .window-content .soa-fx-chips .soa-chip[aria-pressed="true"] { --soa-edge: var(--ncsoa-text); --soa-fill: var(--ncsoa-text); color: var(--ncsoa-panel); }
+.ncsoa .soa-fx-list > [hidden] { display: none !important; }

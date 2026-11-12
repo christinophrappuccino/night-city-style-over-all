@@ -159,7 +159,7 @@
           <div class="soa-cut soa-av pc">{{#if this.img}}<img src="{{this.img}}" alt="" />{{else}}{{this.initial}}{{/if}}</div>
           <div class="soa-who">
             <b>{{this.name}} as {{../disguise.selectedName}}</b>
-            <small>{{#if this.roll.look}}Look reads <em>{{this.roll.look}}</em> · {{/if}}Acting <em>{{this.roll.total}} + 1d10</em> vs their Human Perception {{this.roll.identity}} · Perception {{this.roll.costume}}{{#if this.uniform}} · wearing {{this.uniform.name}}{{/if}}{{#if this.forced}} · <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i> pinned{{/if}}</small>
+            <small>{{#if this.roll.look}}Look: <em>{{this.roll.look}}</em> · {{/if}}Acting <em>{{this.roll.total}} + 1d10</em> vs their Human Perception {{this.roll.identity}} · Perception {{this.roll.costume}}{{#if this.uniform}} · wearing {{this.uniform.name}}{{/if}}{{#if this.forced}} · <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i> pinned{{/if}}</small>
             <div class="soa-odds mini"><i style="width:{{this.holdPct}}%"></i></div>
           </div>
           <div class="soa-right">

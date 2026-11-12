@@ -98,7 +98,7 @@ async function postDisguiseRoll({ actor, roll }) {
     dieText, total, crit: die.crit === "success" ? "Critical success: the 10 exploded." : die.crit === "failure" ? "Critical failure: the 1 cost you." : null,
     critKind: die.crit ?? null,
     observer: obs, holdPct: holds,
-    costumeDV: roll.lookMod ? costumeDV : null, look: roll.look ? `${roll.look.label.toLowerCase()} (${roll.look.mod > 0 ? "+" : ""}${roll.look.mod})` : null,
+    costumeDV: roll.lookMod ? costumeDV : null, look: roll.look ? `${roll.look.word} (${roll.look.mod > 0 ? "+" : ""}${roll.look.mod})` : null,
   }, { actor });
 }
 

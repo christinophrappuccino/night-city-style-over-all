@@ -6,6 +6,29 @@ Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Fou
 GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). Licensed MIT (`LICENSE`, shipped in the release zip). **Still owed before tagging:** a player-to-GM Tailor request tried with a real
 player login.
 
+### Wardrobe tabs, a full read that explains itself, searchable factions (GM 2026-11-12)
+- **Wardrobe tabs** under the readouts: Dress (where you are, body zones, closet), Pass as, Outfits, Full read, and
+  GM (templates and uniforms, GM only), with badges ("Pass as · Militech", "Outfits 1"). Tabs switch in place and
+  each user's last tab is remembered; `openWardrobe(actor, { fold: "full" })` and the old fold names open the tab.
+- **The full read explains every number**: the top three types, each with its six parts as bars and their reasons,
+  and what would tip you into the runner-up; every faction your look touches, its signs and what's missing to read
+  as them; then Fit here, Spotted, Threat, Recognised, Style, Drip and Concealment, each with the parts it's made of.
+  Black header bars in CPR's look.
+- **GM Config → Factions lists all factions** (built-ins too) with a search box (name, type, street look, family,
+  description), filter chips (All, Changed, Yours, From a pack, Needs review, Built-in, Hidden) and a sort (name,
+  type, family, kind, needs review first). Rows lead with "Reads as …"; built-ins can be edited or hidden in place.
+
+### Passing as someone: the look in plain words (GM 2026-11-12)
+- The look's level no longer uses the old disguise-confidence words ("blown", "suspicious") or a percentage. It
+  says how well the outfit matches the part: spot on, convincing, close enough, a bit off, nothing like them
+  ("Your look as Militech: nothing like them, −4 against the costume check"). Same in the Dashboard and chat card.
+
+### Wardrobe: black structure (GM 2026-11-12)
+- In CPR's look the Wardrobe now separates its parts the way CPR's light theme does: section headers are near-black
+  bars with a red edge, the readout labels (The street reads, Fit here, Spotted…) are black tags, the chosen body zone
+  is a black bar, box edges are darker, and the readouts' explanations use full text colour. Header colours come from
+  CPR, so dark mode keeps its own tone (there the bars rely on the red edge).
+
 ### Eight more archetypes (GM 2026-11-12)
 - Party Gang, Rich Kid / Trust-Fund, Full Borg / Conversion, Livestreamer / Influencer, NCPD Detective /
   Plainclothes, Mechanic, Joytoy / Doll, Fan / Groupie, each with telling garments; all 82 archetypes win their own

@@ -342,7 +342,7 @@ export class GMDashboardApp extends Application {
       // R1: the disguise as a RED roll — Acting sets the DV; the observer's Human Perception / Perception beats it.
       const roll = computeDisguiseRoll(t, { factionKey: selected, config });
       return {
-        roll: { total: roll.total, costumeTotal: roll.costumeTotal, complement: roll.complement, identity: roll.observer?.identity, costume: roll.observer?.costume, look: roll.look ? `${roll.look.label.toLowerCase()}${roll.look.mod ? ` (${roll.look.mod > 0 ? "+" : ""}${roll.look.mod} vs Perception)` : ""}` : null },
+        roll: { total: roll.total, costumeTotal: roll.costumeTotal, complement: roll.complement, identity: roll.observer?.identity, costume: roll.observer?.costume, look: roll.look ? `${roll.look.word}${roll.look.mod ? ` (${roll.look.mod > 0 ? "+" : ""}${roll.look.mod} vs Perception)` : ""}` : null },
         holdPct: Math.round((roll.odds?.worst ?? 0) * 100),
         initial: initial(t.name),
         duelStamp: forced

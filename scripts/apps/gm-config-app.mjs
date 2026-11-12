@@ -301,8 +301,11 @@ export class GMConfigApp extends FormApplication {
     const archDefs = getEngineConfig().factions?.FACTION_ARCHETYPES ?? {};
     const builtIns = builtInMap("factions");
     const custom = getCustomContent().factions ?? {};
-    const rows = Object.entries(custom).map(([key, v]) => {
-      const status = v === null ? "hidden" : builtIns[key] ? "edited" : "homebrew";
+    // Every faction (2026-11-12): the GM's own and changed ones, and the untouched built-ins, searchable and sortable.
+    const keys = [...new Set([...Object.keys(live), ...Object.keys(custom)])];
+    const rows = keys.map((key) => {
+      const v = key in custom ? custom[key] : undefined;
+      const status = v === undefined ? "builtin" : v === null ? "hidden" : builtIns[key] ? "edited" : "homebrew";
       const f = live[key] ?? builtIns[key] ?? {};
       return {
         key, status,
@@ -311,22 +314,26 @@ export class GMConfigApp extends FormApplication {
         avColor: f.palette?.[0] ?? null,
         identifiers: f.identifiers ?? null,
         sigCheck: !!(f.signature?.guessed?.length && !f.signature?.reviewed),
-        stamp: v?._pack
+        stamp: status === "builtin" ? { word: "BUILT-IN", kind: "even", sm: true }
+          : v?._pack
           ? { word: "PACK", kind: "cy", sm: true }
           : status === "homebrew" ? { word: "YOURS", kind: "ok", sm: true }
             : status === "hidden" ? { word: "HIDDEN", kind: "even", sm: true } : { word: "CHANGED", kind: "amber", sm: true },
         label: v?.label || builtIns[key]?.label || key,
-        isHomebrew: status === "homebrew", isEdited: status === "edited", isHidden: status === "hidden",
-        changed: status === "edited" ? Object.keys(v).filter((k) => !k.startsWith("_")).map((k) => FIELD_WORDS[k] ?? humanize(k)).join(", ") : null, // _src / _pack are bookkeeping
+        isHomebrew: status === "homebrew", isEdited: status === "edited", isHidden: status === "hidden", isBuiltIn: status === "builtin",
+        family: humanize(archDefs[f.archetype]?.parent ?? ""),
+        search: [v?.label || builtIns[key]?.label || key, f.identifiers, archDefs[f.archetype]?.label, archDefs[f.archetype]?.parent, f.description, ...(f.signature?.motifs ?? []), f.signature?.notes].filter(Boolean).join(" ").toLowerCase(),
+        kind: status === "builtin" ? "builtin" : status === "homebrew" ? "yours" : v?._pack ? "pack" : status === "hidden" ? "hidden" : "changed",
+        changed: status === "edited" && v ? Object.keys(v).filter((k) => !k.startsWith("_")).map((k) => FIELD_WORDS[k] ?? humanize(k)).join(", ") : null, // _src / _pack are bookkeeping
         archetype: status !== "hidden" ? (archDefs[live[key]?.archetype]?.label ?? null) : null,
         pack: v?._pack ? (getCustomContent()._packs?.[v._pack]?.name ?? v._pack) : null,
       };
-    }).sort((a, b) => a.status.localeCompare(b.status) || a.label.localeCompare(b.label));
+    }).sort((a, b) => a.label.localeCompare(b.label));
     const editable = Object.entries(live)
       .filter(([k]) => builtIns[k] && !(k in custom))
       .map(([k, f]) => ({ key: k, label: f.label || k }))
       .sort((a, b) => a.label.localeCompare(b.label));
-    return { rows, count: rows.length, homebrewCount: rows.filter((r) => r.isHomebrew).length, editable };
+    return { rows, count: rows.length, changedCount: rows.filter((r) => !r.isBuiltIn).length, homebrewCount: rows.filter((r) => r.isHomebrew).length, reviewCount: rows.filter((r) => r.sigCheck).length, editable, q: this.fxQ ?? "", filter: this.fxFilter ?? "all", sort: this.fxSort ?? "name" };
   }
 
   /** Open the faction editor: a new homebrew faction (no key) or any live faction. */
@@ -767,6 +774,31 @@ export class GMConfigApp extends FormApplication {
     });
     // Your factions (schema 3 custom content).
     html.find("[data-action='faction-new']").on("click", () => this._openFactionEditor(null));
+    // Factions: search, filter and sort in place (2026-11-12); the choices survive re-renders.
+    const fxApply = () => {
+      const list = html.find(".soa-fx-list")[0];
+      if (!list) return;
+      const q = String(this.fxQ ?? "").trim().toLowerCase();
+      const f = this.fxFilter ?? "all";
+      const rows = [...list.querySelectorAll("[data-fx-key]")];
+      let shown = 0;
+      for (const el of rows) {
+        const d = el.dataset;
+        const ok = (!q || d.fxSearch.includes(q)) && (f === "all" || (f === "review" ? d.fxReview === "1" : d.fxKind === f));
+        el.hidden = !ok;
+        if (ok) shown++;
+      }
+      const by = this.fxSort ?? "name";
+      const key = (el) => by === "type" ? `${el.dataset.fxArch}|${el.dataset.fxName}` : by === "family" ? `${el.dataset.fxFamily}|${el.dataset.fxName}`
+        : by === "review" ? `${el.dataset.fxReview === "1" ? 0 : 1}|${el.dataset.fxName}` : by === "kind" ? `${el.dataset.fxKind}|${el.dataset.fxName}` : el.dataset.fxName;
+      rows.sort((a, b) => key(a).localeCompare(key(b))).forEach((el) => list.appendChild(el));
+      html.find("[data-fx-count]").text(`${shown} of ${rows.length}`);
+      html.find("[data-fx-filter]").each((_, b) => b.setAttribute("aria-pressed", String(b.dataset.fxFilter === f)));
+    };
+    html.find("[data-control='fx-q']").on("input", (e) => { this.fxQ = e.currentTarget.value; fxApply(); });
+    html.find("[data-fx-filter]").on("click", (e) => { this.fxFilter = e.currentTarget.dataset.fxFilter; fxApply(); });
+    html.find("[data-control='fx-sort']").on("change", (e) => { this.fxSort = e.currentTarget.value; fxApply(); });
+    fxApply();
     html.find("[data-action='faction-edit']").on("click", (e) => this._openFactionEditor(e.currentTarget.dataset.key));
     html.find("[data-action='faction-revert']").on("click", (e) => this._revertFaction(e.currentTarget.dataset.key));
     html.find("[data-action='faction-hide']").on("click", (e) => this._hideFaction(e.currentTarget.dataset.key));

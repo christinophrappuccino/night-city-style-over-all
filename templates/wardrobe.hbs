@@ -71,6 +71,16 @@
     </div>
   </div>
 
+  {{!-- ───── tabs (2026-11-12) ───── --}}
+  <nav class="soa-wtabs" role="tablist" aria-label="Wardrobe">
+    <button type="button" role="tab" data-wtab-btn="dress" class="{{#if (eq v22.tab "dress")}}on{{/if}}"><i class="fas fa-shirt"></i> Dress</button>
+    <button type="button" role="tab" data-wtab-btn="pass" class="{{#if (eq v22.tab "pass")}}on{{/if}}"><i class="fas fa-user-secret"></i> Pass as{{#if v22.pass.roll}} <span class="badge">{{v22.pass.roll.as}}</span>{{/if}}</button>
+    <button type="button" role="tab" data-wtab-btn="outfits" class="{{#if (eq v22.tab "outfits")}}on{{/if}}"><i class="fas fa-floppy-disk"></i> Outfits{{#if outfits.length}} <span class="badge">{{outfits.length}}</span>{{/if}}</button>
+    <button type="button" role="tab" data-wtab-btn="full" class="{{#if (eq v22.tab "full")}}on{{/if}}"><i class="fas fa-chart-simple"></i> Full read</button>
+    {{#if isGM}}<button type="button" role="tab" data-wtab-btn="gm" class="{{#if (eq v22.tab "gm")}}on{{/if}}"><i class="fas fa-stamp"></i> GM <span class="badge">{{templates.length}} · {{uniforms.length}}</span></button>{{/if}}
+  </nav>
+
+  <section class="soa-wtab-panel" data-wtab="dress" {{#unless (eq v22.tab "dress")}}hidden{{/unless}}>
   {{#with v22.place}}
     <details class="soa-cut soa-fold" data-fold="place">
       <summary><i class="fas fa-map-location-dot"></i>Where you are
@@ -149,9 +159,10 @@
     </section>
   </div>
 
+  </section>
+
   {{!-- ───── pass as ───── --}}
-  <details class="soa-cut soa-fold" data-fold="pass" {{#if v22.pass.active}}open{{/if}}>
-    <summary><i class="fas fa-user-secret"></i>Pass as someone {{#if v22.pass.roll}}<span class="meta">as {{v22.pass.roll.as}}</span>{{/if}}</summary>
+  <section class="soa-wtab-panel" data-wtab="pass" {{#unless (eq v22.tab "pass")}}hidden{{/unless}}>
     <div class="fb">
       <select data-control="pass-as" data-search="Who are you passing as?" data-icon="fa-user-secret" data-search-width="280px">
         <option value="" data-group="">Nobody: be yourself</option>
@@ -165,18 +176,17 @@
             <span class="vs">vs</span>
             <div class="side r"><span class="l">{{this.observerLabel}} rolls</span><b>{{this.observer.identity}} · {{this.observer.costume}}</b><small>Human Perception · Perception</small></div>
           </div>
-          {{#if this.look}}<div class="soa-look {{#if this.look.minus}}hot{{/if}}{{#if this.look.plus}}ok{{/if}}"><b>Your look reads {{this.look.label}}</b> ({{this.look.confidence}}%){{#if this.look.mod}}: {{#if this.look.plus}}+{{/if}}{{this.look.mod}} against the costume check, so {{this.costumeTotal}} + 1d10 vs Perception{{else}}: no change to the roll{{/if}}.{{#if this.look.need}} <span class="meta">More of: {{this.look.need}}.</span>{{/if}}{{#if this.look.remove}} <span class="meta">Less of: {{this.look.remove}}.</span>{{/if}}</div>{{/if}}
+          {{#if this.look}}<div class="soa-look {{#if this.look.minus}}hot{{/if}}{{#if this.look.plus}}ok{{/if}}"><b>Your look as {{this.as}}: {{this.look.label}}</b>{{#if this.look.mod}}, {{#if this.look.plus}}+{{/if}}{{this.look.mod}} against the costume check ({{this.costumeTotal}} + 1d10 vs Perception){{else}}, no change to the roll{{/if}}.{{#if this.look.need}} <span class="meta">More of: {{this.look.need}}.</span>{{/if}}{{#if this.look.remove}} <span class="meta">Less of: {{this.look.remove}}.</span>{{/if}}</div>{{/if}}
           <div class="soa-odds"><i style="width:{{this.holdPct}}%"></i></div>
           <div class="soa-oddsl"><span>Holds about {{this.holdPct}}% of the time</span><span>Seen through {{this.seenPct}}%</span></div>
           <div class="acts"><button type="button" class="soa-cut soa-btn primary" data-action="roll-disguise"><i class="fas fa-dice-d10"></i> Roll Acting</button></div>
         </div>
       {{/with}}
     </div>
-  </details>
+  </section>
 
   {{!-- ───── outfits ───── --}}
-  <details class="soa-cut soa-fold" data-fold="outfits">
-    <summary><i class="fas fa-floppy-disk"></i>Outfits <span class="meta">{{outfits.length}} saved</span></summary>
+  <section class="soa-wtab-panel" data-wtab="outfits" {{#unless (eq v22.tab "outfits")}}hidden{{/unless}}>
     <div class="fb">
       <div class="soa-fold-tools"><button type="button" class="soa-cut soa-btn" data-action="save-outfit"><i class="fas fa-floppy-disk"></i> Save this look</button></div>
       {{#if hasOutfits}}
@@ -197,11 +207,10 @@
         <p class="ncsoa-wb-empty">No saved outfits yet. Dress up, then Save this look.</p>
       {{/if}}
     </div>
-  </details>
+  </section>
 
   {{#if isGM}}
-    <details class="soa-cut soa-fold" data-fold="gm">
-      <summary><i class="fas fa-stamp"></i>GM: templates and uniforms <span class="meta">{{templates.length}} templates · {{uniforms.length}} uniforms</span></summary>
+    <section class="soa-wtab-panel" data-wtab="gm" {{#unless (eq v22.tab "gm")}}hidden{{/unless}}>
       <div class="fb">
         <div class="soa-fold-tools">
           <button type="button" class="soa-cut soa-btn" data-action="save-template"><i class="fas fa-stamp"></i> Save as template</button>
@@ -225,23 +234,50 @@
         </div>
         {{#unless hasTemplates}}{{#unless hasUniforms}}<p class="ncsoa-wb-empty">No templates or uniforms yet. Style an NPC, then save the look.</p>{{/unless}}{{/unless}}
       </div>
-    </details>
+    </section>
   {{/if}}
 
-  {{!-- ───── the full read ───── --}}
-  <details class="soa-cut soa-fold" data-fold="full">
-    <summary><i class="fas fa-chart-simple"></i>The full read <span class="meta">style {{style.total}} · heat {{heat.value}} · danger {{danger.value}}</span></summary>
-    <div class="fb">
+  {{!-- ───── the full read: every number with its reasons (2026-11-12) ───── --}}
+  <section class="soa-wtab-panel" data-wtab="full" {{#unless (eq v22.tab "full")}}hidden{{/unless}}>
+    <div class="fb soa-fr">
+      <h4 class="soa-fr-h"><i class="fas fa-id-badge"></i> Type <span class="meta">what the street reads you as</span></h4>
+      {{#if v22.full.unaffiliated}}<p class="soa-note">No clear type reads off this look ({{v22.full.unaffiliated}}). In Night City that can be the smartest play.</p>{{/if}}
+      {{#each v22.full.types}}
+        <div class="soa-cut soa-fr-type {{#if @first}}top{{/if}}">
+          <div class="soa-fr-row"><b>{{this.label}}</b><span class="soa-fr-num">{{this.confidence}}</span></div>
+          {{#if this.parts.length}}
+            <div class="soa-fr-parts">{{#each this.parts}}<div class="soa-fr-part"><span class="n">{{this.name}}</span><span class="bar"><i style="width:{{this.pct}}%"></i></span><small>{{this.why}}</small></div>{{/each}}</div>
+          {{/if}}
+        </div>
+      {{/each}}
+      {{#if v22.full.tip}}<p class="soa-note"><i class="fas fa-arrow-right-arrow-left"></i> {{v22.full.tip}}</p>{{/if}}
+      {{#if v22.full.classic}}<p class="soa-note">The Classic read is on (module settings), so types come from the classic engine and have no parts to show.</p>{{/if}}
+
+      <h4 class="soa-fr-h"><i class="fas fa-fingerprint"></i> Faction <span class="meta">whose you look like, and why</span></h4>
+      {{#each v22.full.factions}}
+        <div class="soa-cut soa-fr-fx {{this.cls}}">
+          <div class="soa-fr-row"><b>{{this.label}}</b>{{#if this.palette.length}}<span class="soa-swatches">{{#each this.palette}}<i style="background:{{this}}"></i>{{/each}}</span>{{/if}}<span class="soa-fr-state">{{this.state}}</span></div>
+          {{#if this.signs.length}}<ul class="soa-fr-list">{{#each this.signs}}<li><i class="fas fa-check"></i> {{this}}</li>{{/each}}</ul>{{/if}}
+          {{#if this.missing}}<p class="soa-fr-miss"><i class="fas fa-circle-minus"></i> Missing: {{this.missing}}</p>{{/if}}
+        </div>
+      {{else}}
+        <p class="soa-note">Nothing on show ties you to a faction: no faction's colours plus one of their signs.</p>
+      {{/each}}
+
+      {{#each v22.full.explain}}
+        <h4 class="soa-fr-h"><i class="fas {{this.icon}}"></i> {{this.title}} <span class="meta">{{this.label}}</span></h4>
+        {{#if this.blurb}}<p class="soa-fr-blurb">{{this.blurb}}</p>{{/if}}
+        {{#if this.comps.length}}<ul class="soa-fr-list comps">{{#each this.comps}}<li><span>{{this.term}}</span>{{#if this.source}}<small>{{this.source}}</small>{{/if}}<b>{{this.value}}</b></li>{{/each}}</ul>{{/if}}
+      {{/each}}
+
+      <h4 class="soa-fr-h"><i class="fas fa-gauge"></i> The numbers <span class="meta">style · heat · danger</span></h4>
       <div class="soa-trio">
         <div class="soa-cut soa-num-card"><span class="l">Style</span><b>{{style.total}}</b><small>{{style.tierName}} {{style.tierGrade}}{{#with style.delta}} · <span class="{{this.cls}}">{{this.text}}</span>{{/with}}</small></div>
         <div class="soa-cut soa-num-card"><span class="l">Heat</span><b>{{heat.value}}</b><small>{{heat.level}}{{#with heat.delta}} · <span class="{{this.cls}}">{{this.text}}</span>{{/with}}</small></div>
         <div class="soa-cut soa-num-card"><span class="l">Danger</span><b>{{danger.value}}</b><small>{{danger.tier}}{{#with danger.delta}} · <span class="{{this.cls}}">{{this.text}}</span>{{/with}}</small></div>
       </div>
-      <p class="soa-sub">Also reads as</p>
-      <div class="soa-rules">
-        {{#each archetypes}}<span class="soa-cut soa-rule {{#if @first}}yes{{/if}}">{{this.label}} <b>{{this.confidence}}</b></span>{{/each}}
-        {{#with uniformRead}}<span class="soa-cut soa-rule yes"><i class="fas fa-user-tie"></i> {{this.name}} <b>{{this.value}}%</b></span>{{/with}}
-      </div>
+      {{#with uniformRead}}<div class="soa-rules"><span class="soa-cut soa-rule yes"><i class="fas fa-user-tie"></i> Reads as the uniform {{this.name}} <b>{{this.value}}%</b></span></div>{{/with}}
+      <h4 class="soa-fr-h"><i class="fas fa-microchip"></i> Chrome</h4>
       <p class="soa-sub">Chrome <span class="meta">{{chrome.totalCount}} installed · {{chrome.humanityPercent}}% Humanity</span></p>
       {{#if chrome.items.length}}
         <div class="soa-rules">{{#each chrome.items}}<span class="soa-cut soa-rule">{{this.name}} <small>{{this.category}}</small></span>{{/each}}</div>
@@ -249,7 +285,7 @@
         <p class="ncsoa-wb-empty">All meat. No chrome installed.</p>
       {{/if}}
     </div>
-  </details>
+  </section>
 
   {{!-- ───── try-on bar ───── --}}
   {{#if isDirty}}

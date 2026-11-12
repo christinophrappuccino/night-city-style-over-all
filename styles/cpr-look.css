@@ -126,3 +126,36 @@ body.ncsoa-cpr-look .ncsoa-chat-card.soa-cc.red .soa-cc-strip,
 body.ncsoa-cpr-look .ncsoa-chat-card.soa-cc.yellow .soa-cc-strip { background: var(--cpr-background-header, #0d0b0c); }
 body.ncsoa-cpr-look .ncsoa-chat-card .soa-cc-chips span { color: var(--ncsoa-cyan); border-color: color-mix(in srgb, var(--ncsoa-cyan) 45%, transparent); }
 body.ncsoa-cpr-look .ncsoa-chat-card:not(.soa-cc) { background: color-mix(in srgb, var(--cpr-background-box, #eaeaea) 94%, #ffffff); }
+
+/* ── Wardrobe: black structure (2026-11-12, GM: "still needs more black in some areas, a bit hard to decipher") ──
+   CPR's own light theme separates things with near-black header bars; the Wardrobe now does the same. Header colours
+   come from CPR (light and dark), so dark mode keeps its own header tone. */
+body.ncsoa-cpr-look .ncsoa-wardrobe { --wd-bar: var(--cpr-background-header, #0d0b0c); --wd-bar-text: var(--cpr-text-header, #eaeaea); --wd-bar-line: var(--cpr-text-header-line, #b90202); }
+/* boxes: firm edges */
+body.ncsoa-cpr-look .ncsoa-wardrobe .soa-cut { --soa-edge: color-mix(in srgb, var(--ncsoa-text) 62%, transparent); }
+body.ncsoa-cpr-look .ncsoa-wardrobe .soa-cut.soa-btn.ghost { --soa-edge: transparent; }
+/* section headers: black bars */
+body.ncsoa-cpr-look .ncsoa-wardrobe details.soa-fold > summary {
+  background: var(--wd-bar); color: var(--wd-bar-text); border-left: 3px solid var(--wd-bar-line); margin: var(--soa-bw, 1px);
+}
+body.ncsoa-cpr-look .ncsoa-wardrobe details.soa-fold > summary > i:first-child,
+body.ncsoa-cpr-look .ncsoa-wardrobe details.soa-fold > summary::after { color: var(--wd-bar-text); }
+body.ncsoa-cpr-look .ncsoa-wardrobe details.soa-fold > summary .meta { color: color-mix(in srgb, var(--wd-bar-text) 78%, transparent); }
+/* readouts: black label tags, full-colour explanations */
+body.ncsoa-cpr-look .ncsoa-wardrobe .soa-ro .l {
+  align-self: flex-start; background: var(--wd-bar); color: var(--wd-bar-text); padding: 1px 7px; font-weight: 600; letter-spacing: .3px;
+}
+body.ncsoa-cpr-look .ncsoa-wardrobe .soa-ro .why { color: var(--ncsoa-text); }
+/* the body-zone rail: black text, the chosen zone a black bar */
+body.ncsoa-cpr-look .ncsoa-wardrobe .window-content .ncsoa-wd-zone { --soa-edge: color-mix(in srgb, var(--ncsoa-text) 45%, transparent); }
+body.ncsoa-cpr-look .ncsoa-wardrobe .window-content .ncsoa-wd-zone b { color: var(--ncsoa-text); }
+body.ncsoa-cpr-look .ncsoa-wardrobe .window-content .ncsoa-wd-zone.on { --soa-edge: var(--wd-bar); --soa-fill: var(--wd-bar); background: var(--wd-bar); color: var(--wd-bar-text); }
+body.ncsoa-cpr-look .ncsoa-wardrobe .window-content .ncsoa-wd-zone.on :is(b, small, em, i) { color: var(--wd-bar-text); opacity: 1; }
+/* the pane heading and its layer rows */
+body.ncsoa-cpr-look .ncsoa-wardrobe .ncsoa-wd-pane-h { border-bottom: 2px solid var(--wd-bar); padding-bottom: 4px; }
+body.ncsoa-cpr-look .ncsoa-wardrobe .ncsoa-wd-layer .t small { color: var(--ncsoa-text); opacity: .85; }
+
+/* tabs and full-read headers take CPR's header colours */
+body.ncsoa-cpr-look .ncsoa-wardrobe .soa-wtabs { border-bottom-color: var(--wd-bar); }
+body.ncsoa-cpr-look .ncsoa-wardrobe .window-content .soa-wtabs button.on { background: var(--wd-bar); color: var(--wd-bar-text); box-shadow: inset 0 -3px 0 var(--wd-bar-line); }
+body.ncsoa-cpr-look .ncsoa-wardrobe .soa-fr-h { background: var(--wd-bar); color: var(--wd-bar-text); border-left: 3px solid var(--wd-bar-line); }

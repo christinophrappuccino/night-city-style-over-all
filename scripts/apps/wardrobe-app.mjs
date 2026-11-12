@@ -32,7 +32,7 @@ import { postLookbook, postDisguiseRoll } from "../services/chat-cards.mjs";
 import { ringView } from "./components/charts.mjs";
 import { CLOTHING_SLOTS } from "../engine/collect.mjs";
 import { formatStyleName } from "../engine/recommendations.mjs";
-import { computeActorReads } from "../services/style-reads.mjs";
+import { computeActorReads, readModel } from "../services/style-reads.mjs";
 import { sceneActors as listSceneActors, actorKey, domKey } from "../services/scene-actors.mjs";
 import { computeFit, computeDisguiseRoll } from "../services/red-context.mjs";
 import { buildStyleSummary, sceneContext } from "../engine/summary.mjs";
@@ -132,6 +132,8 @@ export class WardrobeApp extends Application {
     this.observerSel = "street";
     this.zone = "torso";     // R3: the body zone open on the right
     this.passAs = "";        // R3: the faction being impersonated ("" = none)
+    // Tabs (2026-11-12): Dress · Pass as · Outfits · Full read · GM; each user's last tab is remembered.
+    this.tab = (() => { try { return globalThis.localStorage?.getItem(`ncsoa.wardrobe.tab.${game.user?.id}`) || "dress"; } catch { return "dress"; } })();
     // One window per actor (unique element id; re-open focuses the existing one).
     this.options.id = `ncsoa-wardrobe-${domKey(actor)}`;
   }
@@ -177,6 +179,7 @@ export class WardrobeApp extends Application {
     if (observer) { app.observerSel = observer; app.lens = "observed"; }
     if (slot) app.zone = zoneForSlot(slot);
     if (fold) { app._folds ??= new Map(); app._folds.set(fold, true); }
+    if (["pass", "outfits", "full", "gm"].includes(fold)) app.tab = fold; // the old folds are tabs now
     app.render(true);
     if (app.rendered) app.bringToTop();
     return app;
@@ -546,18 +549,67 @@ export class WardrobeApp extends Application {
           }
         : null,
       closet,
+      tab: this.tab === "gm" && !game.user?.isGM ? "dress" : (this.tab || "dress"),
+      full: this._fullRead({ obs, fit, config }),
       pass: {
         options: passOptions,
         active: !!disguise,
         roll: disguise ? {
           as: disguise.asLabel, total: disguise.total, complement: disguise.complement, fullSet: disguise.fullSet, observer: disguise.observer,
           base: disguise.actingBase,
-          costumeTotal: disguise.costumeTotal, look: disguise.look ? { label: disguise.look.label.toLowerCase(), mod: disguise.look.mod, plus: disguise.look.mod > 0, minus: disguise.look.mod < 0, confidence: disguise.look.confidence, need: disguise.look.need.map(humanize).join(", "), remove: disguise.look.remove.map(humanize).join(", ") } : null,
+          costumeTotal: disguise.costumeTotal, look: disguise.look ? { label: disguise.look.word, mod: disguise.look.mod, plus: disguise.look.mod > 0, minus: disguise.look.mod < 0, confidence: disguise.look.confidence, need: disguise.look.need.map(humanize).join(", "), remove: disguise.look.remove.map(humanize).join(", ") } : null,
           holdPct: Math.round((disguise.odds?.worst ?? 0) * 100),
           seenPct: 100 - Math.round((disguise.odds?.worst ?? 0) * 100),
           observerLabel: observer.kind === "street" ? "The street" : observer.label,
         } : null,
       },
+    };
+  }
+
+  /** The full read: every number the Wardrobe shows, with the parts it's made of (2026-11-12). */
+  _fullRead({ obs, fit, config }) {
+    const PART = { style: "Style mix", garments: "Telling pieces", chrome: "Chrome", cost: "Cost", kit: "Kit (armour, weapons)", role: "Role" };
+    const archDefs = config.factions?.FACTION_ARCHETYPES ?? {};
+    const factions = config.factions?.FACTIONS ?? {};
+    const all = obs.archetypes ?? [];
+    const types = all.filter((a) => !a.isUnaffiliated).slice(0, 3);
+    const tip = (() => {
+      const [t1, t2] = types;
+      if (!t1 || !t2) return null;
+      if (!t1.parts?.length || !t2.parts?.length) return `Runner-up: ${t2.label}, ${t1.confidence - t2.confidence} behind.`;
+      const closer = t2.parts.filter((p) => p.score - (t1.parts.find((q) => q.name === p.name)?.score ?? 0) >= 0.15).map((p) => (PART[p.name] ?? p.name).toLowerCase());
+      return closer.length ? `${t2.label} is ${t1.confidence - t2.confidence} behind and closer on ${closer.join(", ")}: lean into those and it takes over.` : `Runner-up: ${t2.label}, ${t1.confidence - t2.confidence} behind.`;
+    })();
+    const fx = (obs.affiliation?.entries ?? []).filter((e) => e.read || e.offType || e.hint || e.signs.length >= 2).slice(0, 6).map((e) => {
+      const f = factions[e.key] ?? {};
+      const s = f.signature ?? {};
+      const has = new Set(e.signs.filter((x) => !x.weak).map((x) => x.kind));
+      const example = [s.motifs?.[0] && `"${s.motifs[0]}" on your gear`, s.pieces?.[0] && (s.pieces[0].note || `their ${s.pieces[0].garment}`)].filter(Boolean).join(" or ");
+      const missing = e.read ? null
+        : e.offType ? `the look of their people (${humanize(archDefs[f.archetype]?.parent ?? "their type")})`
+        : !has.has("colours") ? "their colours on two or more visible pieces"
+        : `one more sign${example ? `, like ${example}` : ""}`;
+      return {
+        label: e.label, cls: e.read ? "read" : e.offType ? "off" : e.hint ? "hint" : "",
+        state: e.read ? "Reads as them" : e.offType ? "Wearing their signs" : e.hint ? "Might be with them" : "Some of their signs",
+        signs: e.signs.map((x) => x.detail + (x.weak ? " (not enough on its own)" : "")), missing, palette: (f.palette ?? []).slice(0, 3),
+      };
+    });
+    const ex = (title, icon, x) => x ? {
+      title, icon, label: x.label || (x.value != null && typeof x.value !== "object" ? String(x.value) : ""), blurb: x.blurb ?? "",
+      comps: (x.components ?? []).slice(0, 8).map((c) => ({ term: c.term ?? c.label ?? "", source: c.source ?? c.note ?? "", value: typeof c.value === "number" && title === "Fit here" && c.value > 0 ? `+${c.value}` : c.value })),
+    } : null;
+    return {
+      classic: readModel() !== "affiliation",
+      unaffiliated: all[0]?.isUnaffiliated ? (all[0].reasons?.[0] ?? null) : null,
+      types: types.map((a) => ({ label: a.label, confidence: a.confidence, parts: (a.parts ?? []).map((p) => ({ name: PART[p.name] ?? p.name, pct: Math.round(p.score * 100), why: p.why })) })),
+      tip,
+      factions: fx,
+      explain: [
+        ex("Fit here", "fa-scale-balanced", fit), ex("Spotted", "fa-eye", obs.red?.spot), ex("Threat", "fa-hand-fist", obs.red?.threat),
+        ex("Recognised", "fa-user-check", obs.red?.recognised), ex("Style", "fa-star", obs.styleRating), ex("Drip", "fa-coins", obs.red?.drip),
+        ex("Concealment", "fa-user-ninja", obs.red?.conceal),
+      ].filter(Boolean),
     };
   }
 
@@ -854,6 +906,15 @@ export class WardrobeApp extends Application {
 
   activateListeners(html) {
     bindFolds(this, html); // R3: folds keep their state across live refreshes
+    // Tabs switch in place (no re-render) and remember the choice per user.
+    html.find("[data-wtab-btn]").on("click", (e) => {
+      const k = e.currentTarget.dataset.wtabBtn;
+      this.tab = k;
+      try { globalThis.localStorage?.setItem(`ncsoa.wardrobe.tab.${game.user?.id}`, k); } catch { /* private window */ }
+      html.find("[data-wtab-btn]").removeClass("on");
+      e.currentTarget.classList.add("on");
+      html.find(".soa-wtab-panel").each((_, el) => { el.hidden = el.dataset.wtab !== k; });
+    });
     enhancePickers(html); // design pass 2: searchable pickers for long lists
     html.find("[data-action='seen-by']").on("click", (e) => { this.observerSel = e.currentTarget.dataset.value; this.lens = "observed"; this.render(false); });
     super.activateListeners(html);

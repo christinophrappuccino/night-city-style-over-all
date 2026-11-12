@@ -259,6 +259,9 @@ export function dripClass(pieces = [], brandedCount = 0, tunables = getTunables(
  * @param {"full"|"partial"|"none"|null} [p.uniformGrade]  soft-uniform match for the target group
  * @param {string} [p.asLabel]  who they're passing as
  */
+/** How well an outfit matches the part, in words (the confidence bands are internal; nobody is "blown" by clothes alone). */
+export const LOOK_WORDS = Object.freeze({ "DEEP COVER": "spot on", CONVINCING: "convincing", PASSABLE: "close enough", SUSPICIOUS: "a bit off", BLOWN: "nothing like them" });
+
 export function disguiseRoll({ actor = {}, observer = null, uniformGrade = null, asLabel = null, look = null }, tunables = getTunables()) {
   const D = tunables.red.disguise;
   const actingBase = (actor.cool ?? 0) + (actor.acting ?? 0);
@@ -286,7 +289,7 @@ export function disguiseRoll({ actor = {}, observer = null, uniformGrade = null,
         component("COOL", actor.cool ?? 0, "stat"),
         component("Acting", actor.acting ?? 0, "skill"),
         ...(complement ? [component("full set of the part's pieces", complement, "complement")] : []),
-        ...(lookMod ? [component(`the look reads ${String(look.label).toLowerCase()} (vs Perception)`, lookMod, "look")] : []),
+        ...(lookMod ? [component(`the look: ${LOOK_WORDS[look.label] ?? String(look.label).toLowerCase()} (vs Perception)`, lookMod, "look")] : []),
       ],
       tunablesApplied: { "red.disguise.fullSetBonus": D.fullSetBonus, ...(look ? { [`red.disguise.lookMods.${look.label}`]: lookMod } : {}) },
     }),
@@ -295,7 +298,7 @@ export function disguiseRoll({ actor = {}, observer = null, uniformGrade = null,
     total: actingBase + complement,
     costumeTotal,
     lookMod,
-    look: look ? { ...look, mod: lookMod } : null,
+    look: look ? { ...look, mod: lookMod, word: LOOK_WORDS[look.label] ?? String(look.label).toLowerCase() } : null,
     fullSet,
     asLabel,
     optionalComplements: optional,

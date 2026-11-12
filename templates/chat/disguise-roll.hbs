@@ -13,6 +13,6 @@
       <span>Against the street ({{observer.identity}} / {{observer.costume}} + 1d10) it holds <b>{{holdPct}}%</b> of the time.</span>
     </div>
   {{/if}}
-  {{#if costumeDV}}<p class="soa-cc-note">The look reads {{look}}, so the costume's DV is <b>{{costumeDV}}</b>.</p>{{/if}}
+  {{#if costumeDV}}<p class="soa-cc-note">The look is {{look}}, so the costume's DV is <b>{{costumeDV}}</b>.</p>{{/if}}
   <p class="soa-cc-note">To see through it, someone rolls <b>Human Perception</b> (who you really are) and has to beat {{total}}, or <b>Perception</b> (the costume) and has to beat {{#if costumeDV}}{{costumeDV}}{{else}}{{total}}{{/if}}. A tie holds.</p>
 </div>

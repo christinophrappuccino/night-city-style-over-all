@@ -119,7 +119,7 @@
   {{!-- ───── FACTIONS — the §14.7 who-hates-whom editor (M9.3e) ───── --}}
   {{#if isFactions}}
     <section class="ncsoa-wb-section">
-      <div class="ncsoa-wb-section-title">Your factions <span class="ncsoa-wb-section-meta">{{yours.homebrewCount}} homebrew · {{yours.count}} total</span></div>
+      <div class="ncsoa-wb-section-title">Factions <span class="ncsoa-wb-section-meta">{{yours.count}} in all · {{yours.changedCount}} changed or yours · {{yours.homebrewCount}} homebrew{{#if yours.reviewCount}} · {{yours.reviewCount}} to review{{/if}}</span></div>
       <div class="ncsoa-cfg-intro">
         Make your own factions, or change a built-in one. Your changes are kept apart from the built-ins, so module updates never overwrite them.
       </div>
@@ -130,23 +130,43 @@
           {{#each yours.editable}}<option value="{{this.key}}">{{this.label}}</option>{{/each}}
         </select>
       </div>
+      <div class="ncsoa-cfg-fxbar soa-fx-tools">
+        <input type="search" data-control="fx-q" value="{{yours.q}}" placeholder="Search factions: name, type, street look…" aria-label="Search factions" />
+        <select data-control="fx-sort" data-search="Sort by" data-icon="fa-arrow-down-a-z" data-search-width="200px" aria-label="Sort factions">
+          <option value="name" {{#if (eq yours.sort "name")}}selected{{/if}}>Name</option>
+          <option value="type" {{#if (eq yours.sort "type")}}selected{{/if}}>Reads as (type)</option>
+          <option value="family" {{#if (eq yours.sort "family")}}selected{{/if}}>Family</option>
+          <option value="kind" {{#if (eq yours.sort "kind")}}selected{{/if}}>Built-in, changed, yours, pack</option>
+          <option value="review" {{#if (eq yours.sort "review")}}selected{{/if}}>Needs review first</option>
+        </select>
+        <span class="soa-note" data-fx-count></span>
+      </div>
+      <div class="soa-fx-chips" role="group" aria-label="Show">
+        <button type="button" class="soa-cut soa-chip" data-fx-filter="all">All</button>
+        <button type="button" class="soa-cut soa-chip" data-fx-filter="changed">Changed</button>
+        <button type="button" class="soa-cut soa-chip" data-fx-filter="yours">Yours</button>
+        <button type="button" class="soa-cut soa-chip" data-fx-filter="pack">From a pack</button>
+        <button type="button" class="soa-cut soa-chip" data-fx-filter="review">Needs review</button>
+        <button type="button" class="soa-cut soa-chip" data-fx-filter="builtin">Built-in</button>
+        <button type="button" class="soa-cut soa-chip" data-fx-filter="hidden">Hidden</button>
+      </div>
       {{#if yours.rows.length}}
-        <div class="soa-list">
+        <div class="soa-list soa-fx-list">
           {{#each yours.rows}}
-            <div class="soa-cut soa-tile {{#if this.isHidden}}dim{{/if}}">
+            <div class="soa-cut soa-tile {{#if this.isHidden}}dim{{/if}}" data-fx-key="{{this.key}}" data-fx-name="{{this.label}}" data-fx-arch="{{this.archetype}}" data-fx-family="{{this.family}}" data-fx-kind="{{this.kind}}" data-fx-review="{{#if this.sigCheck}}1{{else}}0{{/if}}" data-fx-search="{{this.search}}">
               <div class="soa-cut soa-av" {{#if this.avColor}}style="color:{{this.avColor}}"{{/if}}>{{this.initials}}</div>
               <div class="soa-who"><b>{{this.label}}</b>
-                <small>{{#if this.identifiers}}{{this.identifiers}}{{else}}{{#if this.archetype}}Reads as <em>{{this.archetype}}</em>{{/if}}{{/if}}{{#if this.changed}} · changed: {{this.changed}}{{/if}}{{#if this.pack}} · from <em>{{this.pack}}</em>{{/if}}{{#if this.sigCheck}} · <span class="soa-sigcheck" title="Its signature was drafted from the books with guesses; open it and tick Reviewed"><i class="fas fa-triangle-exclamation"></i> check signature</span>{{/if}}</small>
+                <small>{{#if this.archetype}}Reads as <em>{{this.archetype}}</em>{{/if}}{{#if this.identifiers}} · {{this.identifiers}}{{/if}}{{#if this.changed}} · changed: {{this.changed}}{{/if}}{{#if this.pack}} · from <em>{{this.pack}}</em>{{/if}}{{#if this.sigCheck}} · <span class="soa-sigcheck" title="Its signature was drafted from the books with guesses; open it and tick Reviewed"><i class="fas fa-triangle-exclamation"></i> check signature</span>{{/if}}</small>
               </div>
               <div class="soa-right">
                 {{#if this.palette.length}}<span class="soa-swatches">{{#each this.palette}}<i style="background:{{this}}"></i>{{/each}}</span>{{/if}}
                 {{> ncsoa-stamp this.stamp}}
                 {{#unless this.isHidden}}<button type="button" class="soa-cut soa-btn icon ghost" data-action="faction-edit" data-key="{{this.key}}" title="Edit"><i class="fas fa-pen-to-square"></i></button>{{/unless}}
-                {{#if this.isEdited}}<button type="button" class="soa-cut soa-btn icon ghost" data-action="faction-hide" data-key="{{this.key}}" title="Hide in this world"><i class="fas fa-eye-slash"></i></button>{{/if}}
-                <button type="button" class="soa-cut soa-btn icon ghost {{#if this.isHomebrew}}danger{{/if}}" data-action="faction-revert" data-key="{{this.key}}"
+                {{#if (or this.isEdited this.isBuiltIn)}}<button type="button" class="soa-cut soa-btn icon ghost" data-action="faction-hide" data-key="{{this.key}}" title="Hide in this world"><i class="fas fa-eye-slash"></i></button>{{/if}}
+                {{#unless this.isBuiltIn}}<button type="button" class="soa-cut soa-btn icon ghost {{#if this.isHomebrew}}danger{{/if}}" data-action="faction-revert" data-key="{{this.key}}"
                   title="{{#if this.isHomebrew}}Delete{{else}}{{#if this.isHidden}}Bring back{{else}}Undo my changes{{/if}}{{/if}}">
                   <i class="fas {{#if this.isHomebrew}}fa-trash{{else}}{{#if this.isHidden}}fa-eye{{else}}fa-rotate-left{{/if}}{{/if}}"></i>
-                </button>
+                </button>{{/unless}}
               </div>
             </div>
           {{/each}}
