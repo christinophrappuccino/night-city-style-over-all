@@ -59,14 +59,15 @@ export function districtStyleFit(styles = {}, district = {}) {
  * @param {object} [p.tunables]
  * @returns Phase 82 {level, visualLevel, controlling, warnings, friendlies, roleTension}
  */
-export function districtFactionDanger({ playerArchetypeKey, district, factions, roleData = null, roleProfiles = null, tunables = getTunables() }) {
+export function districtFactionDanger({ playerArchetypeKey, playerFactionKeys = null, district, factions, roleData = null, roleProfiles = null, tunables = getTunables() }) {
   if (!district.factions || !factions) {
     return { level: "NEUTRAL", controlling: [], warnings: [], friendlies: [], roleTension: null };
   }
   const DT = tunables.districts;
 
   // Layer 1 — visual danger (archetype-based).
-  const playerFactions = Object.keys(factions).filter((k) => factions[k].archetype === playerArchetypeKey);
+  // A3: the factions someone reads as, when the affiliation read supplies them; classic: every faction of their type.
+  const playerFactions = playerFactionKeys ? [...playerFactionKeys] : Object.keys(factions).filter((k) => factions[k].archetype === playerArchetypeKey);
   const controlling = (district.factions.controlling || []).map((k) => factions[k]?.label || k);
   const hostileMatches = playerFactions.filter((f) => (district.factions.hostile || []).includes(f));
   const friendlyMatches = playerFactions.filter((f) => (district.factions.friendly || []).includes(f) || (district.factions.controlling || []).includes(f));

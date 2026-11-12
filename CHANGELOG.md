@@ -6,6 +6,22 @@ Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Fou
 GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). Licensed MIT (`LICENSE`, shipped in the release zip). **Still owed before tagging:** a player-to-GM Tailor request tried with a real
 player login.
 
+### Archetype rework, phase A3: whose are you? (the affiliation read)
+- **A second read next to the type** (`engine/affiliation.mjs`, 12 checks): someone reads as a faction only when its
+  colours show on two or more visible pieces (a third of the coloured ones) **plus** one more sign: a motif on their
+  gear, a typical piece, a brand, distinctive chrome (borgware, display chrome), gear tagged to the faction, or its
+  uniform (a full uniform reads on its own). The type must fit the faction's family: Maelstrom's signs on a Street
+  Fixer read "Wearing Maelstrom's signs… borrowed, not belonging", not Maelstrom. Strong colours alone are a "might be
+  with" hint. Common chrome and a partial uniform add to the score but aren't enough of a sign. Motifs and brands
+  count only for an observer who'd know them. Tunable (`affiliation.*`).
+- **Doors, tension, district danger and observer stance use it**: a venue hostile to Maelstrom turns away people who
+  read as Maelstrom, not everyone who looks like a booster; rival tension fires between people who actually read as
+  rival factions. New door rule **hostileTypes** ("anything that reads as law": an archetype or its family).
+- **Passing as a faction**: its signature showing raises the look's score (up to +30), so wearing their colours and
+  pieces is what makes a disguise convincing.
+- **World setting "How factions are read"**: Type plus affiliation (default) or the Classic single read, kept while
+  play-testing. Archetype reads now carry their family (`parent`).
+
 ### Archetype rework, phase A2: faction signatures
 - **Every faction can have a signature**: how the street spots one of them besides their general type. Its colours
   (`palette`, as before) plus `signature`: motifs (words on their gear), up to four typical pieces (garment, style,

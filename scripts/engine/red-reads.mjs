@@ -124,15 +124,16 @@ export function recognised(rep = 0, tunables = getTunables()) {
  * How a faction observer takes a read archetype: their own people and allies → ally; rivals → rival.
  * @returns {"ally" | "rival" | "neutral"}
  */
-export function observerStance({ readArchetypeKey, observerFactionKey, factions = {} }) {
+export function observerStance({ readArchetypeKey, readFactionKeys = null, observerFactionKey, factions = {} }) {
   const obs = factions[observerFactionKey];
-  if (!obs || !readArchetypeKey) return "neutral";
-  const readFactions = Object.keys(factions).filter((k) => factions[k]?.archetype === readArchetypeKey);
+  if (!obs || (!readArchetypeKey && !readFactionKeys)) return "neutral";
+  // A3: the factions actually read, when supplied; classic: every faction of the read type.
+  const readFactions = readFactionKeys ? [...readFactionKeys] : Object.keys(factions).filter((k) => factions[k]?.archetype === readArchetypeKey);
   const rivals = new Set(obs.rivals ?? []);
   const allies = new Set(obs.allies ?? []);
   // Either side naming the other counts (the engine's rivalry semantics).
   if (readFactions.some((k) => rivals.has(k) || (factions[k]?.rivals ?? []).includes(observerFactionKey))) return "rival";
-  if (obs.archetype === readArchetypeKey || readFactions.some((k) => allies.has(k))) return "ally";
+  if (readFactions.includes(observerFactionKey) || (!readFactionKeys && obs.archetype === readArchetypeKey) || readFactions.some((k) => allies.has(k))) return "ally";
   return "neutral";
 }
 

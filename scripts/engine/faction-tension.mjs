@@ -12,6 +12,7 @@
 
 import { getTunables } from "../config/tunables.mjs";
 import { districtFactionDanger } from "./districts.mjs";
+import { readFactionKeys } from "./affiliation.mjs";
 
 /** Faction keys an archetype read maps to, above the confidence floor. */
 function factionKeysFor(archetypes, factions, floor) {
@@ -38,7 +39,9 @@ export function scanFactionTensions({ tokens = [], district = null, factions = n
 
   const tf = tokens.map((t) => ({
     name: t.name, img: t.img, isPC: t.isPC, topArch: t.topArch, roleData: t.roleData,
-    factionKeys: factionKeysFor(t.archetypes || [], factions, T.factionReadConfidenceFloor),
+    // A3: the affiliation read when it's on (only people who actually read as a faction); classic: their type.
+    factionKeys: t.affiliation?.active ? [...readFactionKeys(t, factions)] : factionKeysFor(t.archetypes || [], factions, T.factionReadConfidenceFloor),
+    affiliation: t.affiliation,
   }));
 
   // Pairwise rival detection.
@@ -72,7 +75,7 @@ export function scanFactionTensions({ tokens = [], district = null, factions = n
   if (district?.factions) {
     tf.forEach((t) => {
       if (!t.isPC) return;
-      const danger = districtFactionDanger({ playerArchetypeKey: t.topArch.key, district, factions, roleData: t.roleData, roleProfiles });
+      const danger = districtFactionDanger({ playerArchetypeKey: t.topArch.key, playerFactionKeys: t.affiliation?.active ? t.factionKeys : null, district, factions, roleData: t.roleData, roleProfiles });
       if (danger.level === "HOSTILE" || danger.level === "MIXED") {
         warnings.push({ name: t.name, arch: t.topArch.label, level: danger.level, controlling: danger.controlling, detail: danger.warnings, roleTension: danger.roleTension });
       }

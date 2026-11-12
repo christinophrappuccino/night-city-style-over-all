@@ -19,6 +19,7 @@ import { getEngineConfig } from "./engine-config.mjs";
 import { getUniforms, uniformForGroup } from "./uniforms.mjs";
 import { confidence as disguiseConfidence, applyScModsToDisguise, applyUniformToDisguise, dc as disguiseDC, confidenceBand } from "../engine/disguise.mjs";
 import { tokenDataFromReads } from "./style-reads.mjs";
+import { readFactionKeys } from "../engine/affiliation.mjs";
 
 /** The GM's "when a look stands out" setting (default: the GM's call). */
 export function standsOutMode() {
@@ -44,7 +45,7 @@ export function computeFit(reads, { districtKey = null, gateKey = null, gateResu
   const d = districtKey ? config.districts?.[districtKey] : null;
   if (d) {
     const danger = districtFactionDanger({
-      playerArchetypeKey: top?.key, district: d, factions,
+      playerArchetypeKey: top?.key, playerFactionKeys: reads.affiliation?.active ? readFactionKeys(reads, factions) : null, district: d, factions,
       roleData: reads.collected?.roleData, roleProfiles: config.factions?.ROLE_PROFILES, tunables,
     });
     district = { name: d.name ?? districtKey, level: danger.level, styleScore: districtStyleFit(reads.collected?.styles ?? {}, d).currentScore };
@@ -59,7 +60,7 @@ export function computeFit(reads, { districtKey = null, gateKey = null, gateResu
   }
   let obs = null;
   if (observer?.factionKey) {
-    obs = { label: observer.label, stance: observerStance({ readArchetypeKey: top?.key, observerFactionKey: observer.factionKey, factions }) };
+    obs = { label: observer.label, stance: observerStance({ readArchetypeKey: top?.key, readFactionKeys: reads.affiliation?.active ? readFactionKeys(reads, factions) : null, observerFactionKey: observer.factionKey, factions }) };
   }
   return fitVerdict({ district, gate, observer: obs }, mode, tunables);
 }
@@ -83,7 +84,10 @@ export function computeDisguiseRoll(reads, { factionKey, observerActor = null, c
     const conf = disguiseConfidence({ collected: reads.collected, cyberwareData: reads.cyberwareData, targetFactionKey: factionKey, factions: config.factions.FACTIONS, archetypes: config.factions.FACTION_ARCHETYPES, tunables });
     const inj = applyScModsToDisguise({ confidence: conf.confidence, label: conf.label, dcTarget: disguiseDC(conf.confidence, null, tunables).dc, scMods: reads.scMods, targetFactionKey: factionKey, tunables });
     const uni = applyUniformToDisguise({ confidence: inj.confidence, label: inj.label, uniformMatch: match, tunables });
-    const value = Math.round(uni.confidence);
+    // A3: the target's signature showing (its colours, motifs, pieces…) makes the costume more convincing.
+    const aff = reads.affiliation?.entries?.find((e) => e.key === factionKey);
+    const sigBonus = aff ? Math.min(tunables.affiliation.disguise.max, (aff.read ? tunables.affiliation.disguise.read : 0) + aff.signs.length * tunables.affiliation.disguise.perSign) : 0;
+    const value = Math.min(100, Math.round(uni.confidence + sigBonus));
     look = { confidence: value, label: confidenceBand(value, tunables), need: (conf.need ?? []).slice(0, 3), remove: (conf.remove ?? []).slice(0, 3) };
   }
   const G = tunables.observer.generic;

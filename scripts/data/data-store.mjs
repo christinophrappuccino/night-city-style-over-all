@@ -73,6 +73,18 @@ export const DataStore = {
       type: Boolean,
       default: true,
     });
+    // Archetype rework A3 (GM 2026-11-12): the read can be "type plus affiliation" (a faction only with evidence) or
+    // the classic single read, kept selectable while play-testing.
+    game.settings.register(MODULE_ID, SETTINGS.READ_MODEL, {
+      name: "How factions are read",
+      hint: "Type plus affiliation: someone reads as a faction only when its colours plus one other sign show. Classic: the old single read, where looking like a faction's type was enough.",
+      scope: "world",
+      config: true,
+      type: String,
+      choices: { affiliation: "Type plus affiliation (new)", classic: "Classic single read" },
+      default: "affiliation",
+      onChange: () => Hooks.callAll("ncsoaReadModelChanged"),
+    });
     game.settings.register(MODULE_ID, SETTINGS.STANDS_OUT_MODE, {
       name: "NCSOA.Settings.StandsOut.Name",
       hint: "NCSOA.Settings.StandsOut.Hint",

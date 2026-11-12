@@ -10,6 +10,7 @@
  */
 
 import { getTunables } from "../config/tunables.mjs";
+import { readFactionKeys } from "./affiliation.mjs";
 import { formatStyleName } from "./recommendations.mjs";
 import { FORMALITY_LABELS } from "../constants.mjs";
 
@@ -73,21 +74,27 @@ export function evaluateGate({ tokenData, criteria, factions = null, tunables = 
     flagYellow("chrome", `Only ${vc} visible chrome — minimum ${criteria.minVisibleChrome}`);
 
   // Faction reads.
+  // A3: with the affiliation read on, only factions someone actually reads as (colours plus a sign); classic: their type.
   if (criteria.hostileFactions?.length && factions) {
-    const playerFactionKeys = new Set();
-    tokenData.archetypes.slice(0, 3).forEach((arch) => {
-      if ((arch.confidence ?? 0) < G.factionReadConfidenceFloor) return;
-      Object.entries(factions).forEach(([fKey, fData]) => { if (fData.archetype === arch.key) playerFactionKeys.add(fKey); });
-    });
+    const playerFactionKeys = readFactionKeys(tokenData, factions, { floor: G.factionReadConfidenceFloor, top: 3 });
     const hostileMatch = criteria.hostileFactions.filter((hf) => playerFactionKeys.has(hf));
     if (hostileMatch.length) flagRed("faction", `Reads as ${hostileMatch.map((k) => factions[k]?.label || k).join(", ")} — hostile here`);
   }
   if (criteria.factionCheck && factions) {
     const targetFaction = factions[criteria.factionCheck];
     if (targetFaction) {
-      const matchesTarget = tokenData.archetypes.some((a) => a.key === targetFaction.archetype && (a.confidence ?? 0) >= G.gate.factionCheckMinConfidence);
+      const matchesTarget = tokenData.affiliation?.active
+        ? (tokenData.affiliation.read ?? []).includes(criteria.factionCheck)
+        : tokenData.archetypes.some((a) => a.key === targetFaction.archetype && (a.confidence ?? 0) >= G.gate.factionCheckMinConfidence);
       if (!matchesTarget) flagYellow("faction", `Doesn't read as ${targetFaction.label}`);
     }
+  }
+
+  // Type-level door rules (A3): "anything that reads as law". Matches the top type read's archetype or its family.
+  if (criteria.hostileTypes?.length) {
+    const top = (tokenData.archetypes ?? []).find((a) => !a.isUnaffiliated && (a.confidence ?? 0) >= G.factionReadConfidenceFloor);
+    const hit = top && criteria.hostileTypes.find((x) => x === top.key || x === top.parent);
+    if (hit) flagRed("type", `Reads as ${top.label} — ${String(hit).replace(/_/g, " ")} isn't welcome here`);
   }
 
   // Dress code (§28, M9.1). criteria.formality = target register (two-sided: a

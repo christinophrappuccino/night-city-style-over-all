@@ -43,7 +43,8 @@ export const SETTINGS = {
   ICON_RECOLOR_ENABLED: "iconRecolorEnabled",
   LIVE_REFRESH:         "liveRefresh",
   CONDITION_DYNAMICS:   "conditionDynamics", // combat dirties gear (M7.8)
-  STANDS_OUT_MODE:      "standsOutMode",     // R1: how "stands out" applies (gm | penalty | dvStep)
+  STANDS_OUT_MODE:      "standsOutMode",
+  READ_MODEL:           "readModel",         // A3: "affiliation" (type + whose) | "classic" (one read)     // R1: how "stands out" applies (gm | penalty | dvStep)
   TAILOR_APPROVAL:      "tailorApproval",    // design pass 2: players' Tailor work goes to the GM as a request
   PLAYERS_EDIT_STYLE:   "playersEditStyle",  // design pass 2: players see a read-only Style tab unless this is on
   ITEM_TAB_LOOK:        "itemTabLook",       // design pass 3: the whole module's look — CPR's light/dark theme (cpr) or Night City (key kept from pass 2)

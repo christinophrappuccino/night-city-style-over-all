@@ -649,6 +649,20 @@ export const TUNABLES_DEFAULTS = {
     descriptorMax: 2,  // tones named in the one-line descriptor (§22.4 #4)
   },
 
+  // ── Affiliation: whose are you? (archetype rework A3, 2026-11-12; engine/affiliation.mjs) ────── NEW
+  // A faction is read when its colours show plus at least one other sign, and the type fits its family.
+  affiliation: {
+    colours: { minPieces: 2, coverageMin: 0.34 }, // two or more visible pieces, and at least a third of the coloured ones, on the palette
+    distinctiveChrome: ["borgware", "display_chrome"], // chrome that counts as a sign; other chrome only adds to the score
+    minOtherSigns: 1,                              // motif, typical piece, brand, chrome, tagged gear, uniform
+    hint: { minPieces: 3, coverageMin: 0.6 },      // colours alone this strong: "might be with", never a read
+    weights: { colours: 40, motif: 20, piece: 20, brand: 20, chrome: 15, gear: 30, uniformPartial: 20, uniformFull: 60 },
+    typeFloor: 25,  // type reads below this confidence don't count toward the family check
+    typeTop: 3,     // how many top type reads the faction's family is checked against
+    offTypeFactor: 0.5, // the score of a faction's colours on the wrong type
+    disguise: { perSign: 6, read: 12, max: 30 }, // passing as a faction: its signature showing adds to the look's score
+  },
+
   // ── RED-rules readouts (R1, 2026-11-11; engine/red-reads.mjs) ──────────── NEW
   // The four table answers in Cyberpunk RED's own numbers: DVs on the 9/13/15/17/21/24 ladder, +1
   // complementary bonuses, Facedown. Pure additions: none of these change the legacy reads.

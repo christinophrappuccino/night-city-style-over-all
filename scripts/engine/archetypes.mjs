@@ -245,6 +245,7 @@ export function detectAllArchetypes({ collected, cyberwareData, archetypes, soci
     results.push({
       key: archKey,
       label: arch.label,
+      parent: arch.parent ?? null,
       confidence,
       description: arch.description,
       styleProfile: arch.styleProfile,

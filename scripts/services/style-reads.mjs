@@ -35,6 +35,11 @@ import { getEngineConfig } from "./engine-config.mjs";
 import { actorKey, sameActor } from "./scene-actors.mjs";
 import { spotDv, threat, recognised, dripClass, concealment } from "../engine/red-reads.mjs";
 import { collectWornBrands } from "../engine/recognition.mjs";
+import { affiliationRead } from "../engine/affiliation.mjs";
+import { getStyleData } from "../data/flags.mjs";
+import { MODULE_ID, SETTINGS } from "../constants.mjs";
+import { matchSoftUniform } from "../engine/uniforms.mjs";
+import { getUniforms, uniformForGroup } from "./uniforms.mjs";
 
 /** Actor → aggregated sc-key / styleData read-modifiers (dual-read, cascade applied). */
 function actorScMods(actor, config, items, tunables = getTunables(), factors = undefined) {
@@ -68,6 +73,26 @@ function actorScMods(actor, config, items, tunables = getTunables(), factors = u
  *   scene, heat, danger, archetypes, chromeProfile, scMods, vibes, visibility,
  *   view, woundInjuryHeat }
  */
+/** The world's read model: "affiliation" (default) or "classic". */
+export function readModel() {
+  try { return globalThis.game?.settings?.get(MODULE_ID, SETTINGS.READ_MODEL) ?? "affiliation"; } catch { return "affiliation"; }
+}
+
+/** The visible worn pieces as the affiliation read needs them (name and text, garment, style, colours, brand, tags). */
+function visiblePieces(itemList, factors) {
+  return itemList
+    .filter((i) => (cpr.isEquipped(i) || cpr.getEquipState(i) === "installed") && (factors?.[i.id] ?? 1) > 0)
+    .filter((i) => cpr.isType(i, cpr.ITEM_TYPE.CLOTHING) || getStyleData(i))
+    .map((i) => {
+      const sd = getStyleData(i) ?? {};
+      return {
+        id: i.id, name: i.name ?? "", text: cpr.getDescriptionText(i) ?? "", garment: sd.scSlot ?? null,
+        style: cpr.getClothingStyle(i) ?? sd.style ?? null, colors: [sd.colors?.primary, sd.colors?.accent].filter(Boolean),
+        brand: sd.brand ?? null, factions: sd.faction ?? {},
+      };
+    });
+}
+
 export function computeActorReads(actor, { sceneActors, config = getEngineConfig(), items, view = "self" } = {}) {
   const roleProfiles = config.factions?.ROLE_PROFILES ?? null;
   const archetypeDefs = config.factions?.FACTION_ARCHETYPES ?? {};
@@ -116,6 +141,27 @@ export function computeActorReads(actor, { sceneActors, config = getEngineConfig
     scMods: scMods.hasModifiers ? scMods : null,
   });
   const chromeProfile = detectChromeProfile(cyberwareData, archetypeDefs);
+
+  // Stage 4b — affiliation (archetype rework A3): whose are you, on evidence. Always computed (the Wardrobe shows it);
+  // `active` says whether doors, tension and the rest use it (the "How factions are read" setting).
+  const affiliation = (() => {
+    const factionsAll = config.factions?.FACTIONS ?? {};
+    const counts = cyberwareData?.profileCounts ?? {};
+    let uniforms = [];
+    try { uniforms = getUniforms() ?? []; } catch { uniforms = []; } // no world settings in node checks
+    const uniformGrades = {};
+    for (const [key, f] of Object.entries(factionsAll)) {
+      const u = (f.signature?.uniform && uniforms.find((x) => x.id === f.signature.uniform)) || uniformForGroup(uniforms, key);
+      if (!u?.soft) continue;
+      const m = matchSoftUniform({ collected, cyberwareData, scMods, signature: u.soft, tunables });
+      if (m?.grade && m.grade !== "none") uniformGrades[key] = m.grade;
+    }
+    const r = affiliationRead({
+      pieces: visiblePieces(itemList, factors), chromeShown: Object.keys(counts).filter((k) => counts[k] > 0), uniformGrades,
+      types: archetypes, factions: factionsAll, archetypeDefs, knowing: true, colorTunables: tunables.color ?? {},
+    }, tunables);
+    return { ...r, active: readModel() === "affiliation" };
+  })();
 
   // Scene (room) — only needed for heat's style-outlier term.
   // The reader is always part of their own room: a character with no token here would otherwise score 0 (false outlier).
@@ -205,6 +251,7 @@ export function computeActorReads(actor, { sceneActors, config = getEngineConfig
     heat: pinned.heat,
     danger,
     archetypes: pinned.archetypes,
+    affiliation,
     overrides,
     chromeProfile,
     scMods,
@@ -249,6 +296,7 @@ export function tokenDataFromReads(actor, r) {
       weapons: { visible: r.collected.weapons.equipped, concealed: r.collected.weapons.concealed },
       visibleChromeCount: (cw.visible_chrome?.length || 0) + (cw.borgware?.length || 0),
       archetypes: r.archetypes,
+      affiliation: r.affiliation,
       topArch,
       socialStats: r.collected.socialStats,
       roleData: r.collected.roleData,
