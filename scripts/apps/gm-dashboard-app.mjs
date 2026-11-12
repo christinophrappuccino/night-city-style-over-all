@@ -267,7 +267,7 @@ export class GMDashboardApp extends Application {
       return {
         name: t.name, img: t.img, isPC: t.isPC, initial: initial(t.name), status,
         stamp: { ...DOOR_STAMP[status], sm: true },
-        issues: issues.map((i) => ({ ...i, amb: i.severity === "yellow" })),
+        issues: issues.filter((i) => i.severity !== "green").map((i) => ({ ...i, amb: i.severity === "yellow" })), // the engine's "all clear" line is not an issue
       };
     });
     return {

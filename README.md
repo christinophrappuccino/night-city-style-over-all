@@ -20,10 +20,15 @@ in Cyberpunk RED's own numbers. Plus: dress for someone, and pass as someone.
 | **Threat** | Low → extreme; high and up gives +1 to Facedown |
 | **Face** | Showing or hidden (masks, respirators, a raised hood) |
 
+![The Wardrobe: who's looking, the five readouts, the body rail from head to feet, and the layers on the torso with a hidden knife](docs/screenshots/wardrobe.jpg)
+
 - **Dressing is physical.** Clothes sit on body zones in layers; a closed coat covers what's under it, an open jacket
   lets a holster *print*, gloves hide chrome hands. Plain Cyberpunk RED clothing gets sensible slots automatically.
 - **Pass as someone.** Impersonation is an Acting roll (COOL + Acting + 1d10) that sets the DV; a full set of the
-  group's pieces adds +1; the observer rolls Human Perception or Perception to see through it.
+  group's pieces adds +1; the observer rolls Human Perception or Perception to see through it. The Wardrobe shows
+  how often it holds before you roll.
+
+  ![Passing as NCCS: Acting 15 + 1d10 against the street's 11, holding about 78% of the time](docs/screenshots/wardrobe-pass-as.png)
 - **Recognised.** Reputation (RED core p.193): strangers have heard of you on a roll under your Rep; at Rep 7 you're
   known on sight, whatever you wear.
 - **Coloured garment icons** replace the generic clothing icons, coloured from the item's name, faction or style.
@@ -33,6 +38,18 @@ in Cyberpunk RED's own numbers. Plus: dress for someone, and pass as someone.
   them or import a setting.
 - **An API** (`getStyleSummary`) other modules and HUDs use to show the readouts.
 - Parked behind settings: the classic Style Checker with The Garden social feed, and Shops.
+
+### The GM Dashboard
+
+| Scene | Door | Disguise |
+|---|---|---|
+| ![Everyone in the scene with what they read as, their Spot DV and Facedown bonus](docs/screenshots/gm-dashboard-scene.jpg) | ![Totentanz's door rules and who gets let in, flagged or turned away](docs/screenshots/gm-dashboard-door.jpg) | ![Who could pass as NCCS, and how often each disguise holds](docs/screenshots/gm-dashboard-disguise.jpg) |
+
+### Chat cards and tuning
+
+| Chat cards | GM Config |
+|---|---|
+| ![The lookbook, door verdicts, a style read and a disguise roll in chat](docs/screenshots/chat-cards.png) | ![Tuning: the scoring preset and the RED-rules dials with their defaults](docs/screenshots/gm-config-tuning.png) |
 
 ## Requirements
 

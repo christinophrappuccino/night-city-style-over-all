@@ -103,7 +103,7 @@ async function postDisguiseRoll({ actor, roll }) {
 export function postGateVerdict({ actor, gateName, gateNotes, verdict }) {
   const status = verdict.status;
   const label = (DOOR_STAMP[status] ?? VERDICTS.flagged).word;
-  const issues = verdict.issues ?? [];
+  const issues = (verdict.issues ?? []).filter((i) => i.severity !== "green"); // drop the engine's "all clear" line
   const reds = issues.filter((i) => i.severity === "red").length;
   fireApiHook(API_HOOKS.GATE_VERDICT, { actor, gateName, verdict });
   return postCard(TPL("gate-verdict"), {

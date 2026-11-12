@@ -3,8 +3,7 @@
 ## 0.2.0 — not yet released (the rework, R0–R5)
 
 Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Foundry v12 world (R0–R4 tested by the
-GM; both design passes checked live). **Still owed before tagging:** importing the GM's private pack, and screenshots
-for the README.
+GM; both design passes checked live). **Still owed before tagging:** importing the GM's private pack.
 
 ### Design pass 2
 - **One look everywhere.** Wardrobe, GM Dashboard, GM Config, every chat card, the item Style tab and the token HUD
@@ -15,6 +14,16 @@ for the README.
 - **Disguise odds.** The Pass-as card and the Dashboard show how often a disguise holds, from RED's d10 (ties hold).
 - **RED dials in plain words.** Spot DVs, "known on sight" Rep, the Facedown band and the fit thresholds now sit at
   the top of GM Config → Tuning.
+- **README screenshots** (`docs/screenshots/`, repo only; not in the release zip).
+- **The item Style tab, reorganised.** It now answers the GM's questions in order: how it reads (always at the top),
+  where it's worn (body zones, garment, layer, open or closed), what it says (tags with a 3-step strength, brand, dress
+  register), make and condition (where the Tailor button now lives), and fine-tuning (folded). Players see a read-only
+  summary plus the Tailor; a world setting lets them edit. New fits: skin-tight, slim, loose (a label only for now).
+- **The Tailor** is a job list (recolour, retailor, repair or distress, modify, fake a label from the brand list) with a
+  running summary, in the same look as the tab.
+- **The item Style tab matches the Cyberpunk RED sheet** by default and follows CPR's light or dark theme. A per-user
+  setting ("Item Style tab look") brings back the Night City look.
+- **Door fix:** a clean pass no longer lists the engine's "all clear" line as an issue (Dashboard and the door card).
 - **Fonts bundled:** Saira Extra Condensed, Chakra Petch and Barlow (SIL OFL 1.1, licences in `fonts/`). Docs: README rewritten around the readouts; `docs/gm-guide.md`.
 
 ### Release hardening and layered try-on

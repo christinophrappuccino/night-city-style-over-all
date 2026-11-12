@@ -39,6 +39,8 @@ export const PARTIALS = {
   "ncsoa-info": P("info-affordance"),
   "ncsoa-glossary": P("help-glossary"),
   "ncsoa-stamp": P("stamp"), // design pass 2: the verdict stamp
+  "ist-seg": P("ist-seg"),
+  "ist-add": P("ist-add"), // design pass 2: item Style tab segmented buttons and add pickers
 };
 
 /**

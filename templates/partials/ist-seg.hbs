@@ -1,0 +1,2 @@
+{{!-- ist-seg.hbs — a row of segmented buttons for the item Style tab: [{label, value, path, on, auto}]. --}}
+<span class="ist-seg">{{#each this}}<button type="button" class="{{#if this.on}}on{{/if}} {{#if this.auto}}auto{{/if}}" data-seg="{{this.path}}" data-value="{{this.value}}" data-on="{{#if this.on}}1{{/if}}" {{#unless @root.canEdit}}disabled{{/unless}}>{{this.label}}</button>{{/each}}</span>

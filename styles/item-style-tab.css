@@ -1,145 +1,216 @@
 /*
- * item-style-tab.css — the Item Style Tab injected into CPR item sheets (M4, §8).
- * Self-contained dark theme scoped under .ncsoa-style-tab so it doesn't inherit
- * (or fight) the CPR sheet's styling. Tokens from base.css (.ncsoa).
+ * item-style-tab.css — the Item Style Tab injected into CPR item sheets (M4, §8), and the Tailor dialog.
+ * Design pass 2 (2026-11-11): reorganised around the GM's questions (how it reads → where it's worn → what it
+ * says → make and condition → fine-tuning). Mockup: 05 - Dev/Style Over All - Design/item-tab-redesign-mockup.html.
+ *
+ * Specificity: the tab is .ncsoa but sits INSIDE CPR's .window-content, so interactive pieces use
+ * :is(.window-app .ncsoa, .ncsoa .window-content) (0,2,0) + their own class to outrank CPR's
+ * `.window-app .window-content button` (0,2,1). The Tailor dialog is .ncsoa at the window root, so the same prefix
+ * reaches it through `.ncsoa .window-content`.
  */
 
 /* Self-sufficient show/hide so we don't depend on CPR's .tab.active rules. */
 .ncsoa-style-tab { display: none; }
 .ncsoa-style-tab.active { display: block; }
-
 .ncsoa-style-tab {
-  background: var(--ncsoa-bg);
-  color: var(--ncsoa-text);
-  padding: 8px 10px 12px;
-  overflow-y: auto;
-  font-size: 13px;
+  background: var(--ncsoa-void); color: var(--ncsoa-text);
+  padding: 10px 12px 14px; overflow-y: auto; overflow-x: hidden; box-sizing: border-box; max-width: 100%; font: 13px/1.4 var(--ncsoa-font-body);
 }
-.ncsoa-style-tab * { box-sizing: border-box; }
+.ncsoa-style-tab *, .ncsoa-tailor * { box-sizing: border-box; }
 
-/* nav link injected into the sheet's tab bar */
-.ncsoa-tab-link { color: var(--ncsoa-cyan); }
-.ncsoa-tab-link.active { text-shadow: 0 0 6px var(--ncsoa-dim); }
+/* ── 1 · How it reads ─────────────────────────────────────────────────────────────── */
+.ncsoa .ist-read { --soa-c: 10px; --soa-edge: var(--ncsoa-cyan); display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
+.ncsoa .ist-read .ist-ic { --soa-c: 8px; --soa-edge: var(--ncsoa-line2); --soa-fill: var(--ncsoa-panel2); width: 56px; height: 56px; display: grid; place-items: center; overflow: hidden; }
+.ncsoa .ist-read .ist-ic img { width: 46px; height: 46px; object-fit: contain; border: 0; }
+.ncsoa .ist-k { display: block; font: 12px var(--ncsoa-font-display); color: var(--ncsoa-muted); }
+.ncsoa .ist-big { display: block; font: 700 19px/1.15 var(--ncsoa-font-num); color: var(--ncsoa-text); letter-spacing: .2px; }
+.ncsoa .ist-big em { font-style: normal; color: var(--ncsoa-cyan); }
+.ncsoa .ist-big.dim { font: 500 14px/1.3 var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+.ncsoa .ist-facts { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font: 13px var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+.ncsoa .ist-facts b { color: var(--ncsoa-text); font-weight: 600; }
+.ncsoa .ist-stamps { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.ncsoa .ist-stamps .soa-stamp.sm { font-size: 12.5px; }
+.ncsoa .ist-signals { margin: 7px 0 0; font: 12px/1.6 var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+.ncsoa .ist-signals span { display: inline-block; margin: 0 0 0 6px; padding: 0 6px; border: 1px solid var(--ncsoa-line); color: var(--ncsoa-text); }
 
-.ncsoa-ist-section {
-  border: 1px solid var(--ncsoa-edge);
-  border-radius: var(--ncsoa-r-card);
-  background: var(--ncsoa-panel);
-  margin-bottom: 8px;
-  padding: 6px 8px 8px;
+/* ── sections ─────────────────────────────────────────────────────────────────────── */
+.ncsoa .ncsoa-ist-section { --soa-c: 10px; margin-top: 12px; overflow: hidden; }
+.ncsoa .ncsoa-ist-section > .soa-strip { margin: 1px 1px 0; }
+.ncsoa .ncsoa-ist-section > .soa-strip .meta { font: 12px var(--ncsoa-font-body); margin-left: 0; }
+.ncsoa .ncsoa-ist-section > .soa-strip .ist-tailor { margin-left: auto; }
+.ncsoa .ist-sb { padding: 10px 12px 12px; }
+.ncsoa .ist-row { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 10px; align-items: center; margin-top: 8px; }
+.ncsoa .ist-row:first-child { margin-top: 0; }
+.ncsoa .ist-l { font: 13px/1.25 var(--ncsoa-font-ui); color: var(--ncsoa-muted); }
+.ncsoa .ist-l small { display: block; font: 11.5px/1.2 var(--ncsoa-font-body); }
+.ncsoa .ist-hint { margin: 8px 0 0; font: 12px/1.4 var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+.ncsoa .ist-note { font: 12.5px var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+.ncsoa .ist-inline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ncsoa .ist-fold { --soa-c: 10px; margin-top: 12px; }
+.ncsoa .ist-fold > .ist-sb { padding-top: 4px; }
+.ncsoa .ncsoa-ist-source { margin: 10px 2px 0; font: 11.5px var(--ncsoa-font-body); color: var(--ncsoa-muted); text-align: right; }
+
+/* inputs */
+:is(.window-app .ncsoa, .ncsoa .window-content) :is(.ist-sb, .tl-job) :is(input[type="number"], input[type="text"], select) {
+  height: 28px; border: 1px solid var(--ncsoa-line2); border-radius: 0; background: var(--ncsoa-panel2);
+  color: var(--ncsoa-text); font: 13px var(--ncsoa-font-body); padding: 2px 8px; width: auto; max-width: 100%;
 }
-.ncsoa-ist-section-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; border-bottom: 1px solid var(--ncsoa-edge); padding-bottom: 4px; }
-.ncsoa-ist-section-title { color: var(--ncsoa-cyan); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: 11px; }
-.ncsoa-ist-section-hint { color: var(--ncsoa-muted); font-size: 11px; font-style: italic; flex: 1 1 100%; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-sb input[type="number"] { width: 84px; font: 600 15px var(--ncsoa-font-num); text-align: center; }
+:is(.window-app .ncsoa, .ncsoa .window-content) :is(.ist-sb, .tl-job) input[type="color"] { width: 34px; height: 28px; padding: 0; border: 1px solid var(--ncsoa-line2); border-radius: 0; background: none; }
+.ncsoa .ist-check { display: inline-flex; gap: 6px; align-items: center; font: 13px var(--ncsoa-font-body); color: var(--ncsoa-text); }
+.ncsoa .ist-sb .soa-pick { min-width: 240px; }
+.ncsoa .ist-tags .soa-pick { min-width: 0; }
 
-.ncsoa-ist-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
-.ncsoa-ist-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ncsoa-ist-field.control-weightedMap { grid-column: 1 / -1; }
-.ncsoa-ist-label { color: var(--ncsoa-dim); font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
-.ncsoa-ist-fieldhint { color: var(--ncsoa-muted); font-size: 10px; }
-
-.ncsoa-style-tab input,
-.ncsoa-style-tab select {
-  background: var(--ncsoa-bg);
-  color: var(--ncsoa-text);
-  border: 1px solid var(--ncsoa-edge);
-  border-radius: 4px;
-  padding: 2px 5px;
-  height: 24px;
-  font-size: 12px;
+/* segmented buttons */
+.ncsoa .ist-seg { display: inline-flex; flex-wrap: wrap; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-seg > button {
+  width: auto; height: auto; margin: 0 0 0 -1px; padding: 3px 11px 2px; line-height: 1.4;
+  font: 500 12.5px var(--ncsoa-font-ui); color: var(--ncsoa-text);
+  background: var(--ncsoa-panel2); border: 1px solid var(--ncsoa-line2); border-radius: 0; box-shadow: none;
 }
-.ncsoa-style-tab input:focus,
-.ncsoa-style-tab select:focus { border-color: var(--ncsoa-cyan); box-shadow: 0 0 4px var(--ncsoa-dim); outline: none; }
-.ncsoa-style-tab input[type="color"] { padding: 0; width: 42px; height: 24px; }
-.ncsoa-style-tab input[type="checkbox"] { height: auto; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-seg > button:first-child { margin-left: 0; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-seg > button:hover:not(:disabled) { color: var(--ncsoa-cyan); border-color: var(--ncsoa-cyan); position: relative; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-seg > button.on { background: var(--ncsoa-text); color: var(--ncsoa-void); border-color: var(--ncsoa-text); font-weight: 600; position: relative; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-seg > button.auto { border-style: dashed; border-color: var(--ncsoa-text); position: relative; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-seg > button:disabled { cursor: default; opacity: 1; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-seg > button:disabled:not(.on):not(.auto) { color: var(--ncsoa-muted); }
 
-/* weighted map rows */
-.ncsoa-ist-map { display: flex; flex-direction: column; gap: 4px; }
-.ncsoa-ist-maprow { display: grid; grid-template-columns: 1fr 70px 24px; gap: 6px; align-items: center; }
-.ncsoa-ist-mapkey { font-size: 12px; color: var(--ncsoa-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ncsoa-ist-mapdel, .ncsoa-ist-mapadd-btn {
-  background: transparent; border: 1px solid var(--ncsoa-edge); color: var(--ncsoa-dim);
-  border-radius: 4px; height: 24px; width: 24px; cursor: pointer; line-height: 1; padding: 0;
+/* body zones */
+.ncsoa .ist-zones { display: flex; flex-wrap: wrap; gap: 4px; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone {
+  --soa-c: 6px; --soa-edge: var(--ncsoa-line2); --soa-fill: var(--ncsoa-panel2);
+  width: auto; height: auto; margin: 0; padding: 3px 9px 2px; line-height: 1.4; font: 500 12.5px var(--ncsoa-font-ui);
+  color: var(--ncsoa-text); background: none; border: 0; box-shadow: none;
 }
-.ncsoa-ist-mapdel:hover { color: var(--ncsoa-red); border-color: var(--ncsoa-red); }
-.ncsoa-ist-mapadd-btn:hover { color: var(--ncsoa-cyan); border-color: var(--ncsoa-cyan); }
-.ncsoa-ist-mapadd { display: grid; grid-template-columns: 1fr 70px 24px; gap: 6px; margin-top: 2px; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone:hover:not(:disabled) { --soa-edge: var(--ncsoa-cyan); }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone.main { --soa-edge: var(--ncsoa-cyan); --soa-fill: var(--ncsoa-cyan); color: var(--ncsoa-void); font-weight: 600; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone.also { --soa-edge: var(--ncsoa-cyan); color: var(--ncsoa-cyan); font-weight: 600; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone.auto { --soa-edge: color-mix(in srgb, var(--ncsoa-cyan) 55%, transparent); --soa-fill: color-mix(in srgb, var(--ncsoa-cyan) 12%, var(--ncsoa-panel2)); }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone:disabled { cursor: default; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone:disabled:not(.main):not(.also):not(.auto) { color: var(--ncsoa-muted); opacity: .6; }
 
-/* multiselect chips */
-.ncsoa-ist-multi { display: flex; flex-wrap: wrap; gap: 4px; }
-.ncsoa-ist-chip { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-pill); padding: 1px 7px; cursor: pointer; transition: color var(--ncsoa-fast), border-color var(--ncsoa-fast); }
-.ncsoa-ist-chip:hover { border-color: var(--ncsoa-cyan); }
-.ncsoa-ist-check { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+/* tags with strength */
+.ncsoa .ist-tags { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.ncsoa .ist-tag { --soa-c: 6px; --soa-edge: var(--ncsoa-line2); --soa-fill: var(--ncsoa-panel2); display: inline-flex; gap: 7px; align-items: center; padding: 3px 5px 2px 9px; font: 500 13px var(--ncsoa-font-ui); color: var(--ncsoa-text); }
+.ncsoa .ist-tag.neg { color: var(--ncsoa-hot); }
+.ncsoa .ist-pips { display: inline-flex; gap: 2px; }
+.ncsoa .ist-pips i { display: block; width: 7px; height: 11px; background: var(--ncsoa-line2); }
+.ncsoa .ist-pips i.on { background: var(--ncsoa-cyan); }
+.ncsoa .ist-pips i[data-pip] { cursor: pointer; }
+.ncsoa .ist-pips i[data-pip]:hover { outline: 1px solid var(--ncsoa-cyan); }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-x { width: auto; height: auto; margin: 0; padding: 0 3px; line-height: 1; font-size: 11px; color: var(--ncsoa-muted); background: none; border: 0; box-shadow: none; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-x:hover { color: var(--ncsoa-hot); }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-tags .soa-pick > button { --soa-c: 6px; --soa-edge: var(--ncsoa-line2); --soa-fill: var(--ncsoa-void); padding: 3px 9px 2px; font: 600 12.5px var(--ncsoa-font-ui); color: var(--ncsoa-cyan); gap: 6px; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-tags .soa-pick > button .fa-chevron-down { display: none; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-tags .soa-pick > button > i { color: var(--ncsoa-cyan); font-size: 10px; }
 
-/* read-through */
-.ncsoa-ist-readthrough { border: 1px solid var(--ncsoa-yellow); border-radius: var(--ncsoa-r-card); padding: 8px 10px; background: color-mix(in srgb, var(--ncsoa-yellow) 6%, transparent); margin-bottom: 8px; }
-.ncsoa-ist-rt-head { display: flex; gap: 8px; align-items: flex-start; color: var(--ncsoa-yellow); margin-bottom: 6px; }
-.ncsoa-ist-rt-list { list-style: none; margin: 0 0 8px; padding: 0; font-size: 12px; max-height: 160px; overflow-y: auto; }
-.ncsoa-ist-rt-list li { padding: 1px 0; }
-.ncsoa-ist-rt-list code { color: var(--ncsoa-cyan); }
-.ncsoa-ist-rt-val { color: var(--ncsoa-text); font-weight: 700; }
-.ncsoa-ist-convert { background: var(--ncsoa-yellow); color: #1a1200; border: none; border-radius: 4px; padding: 4px 10px; font-weight: 700; cursor: pointer; }
-.ncsoa-ist-convert:hover { filter: brightness(1.1); }
-
-/* tab toolbar (Tailor launch, §15.1) */
-.ncsoa-ist-toolbar { display: flex; justify-content: flex-end; padding: 2px 0 6px; }
-.ncsoa-ist-toolbar .ncsoa-ist-convert { background: var(--ncsoa-panel); color: var(--ncsoa-cyan); border: 1px solid var(--ncsoa-edge); font-weight: 400; }
-.ncsoa-ist-toolbar .ncsoa-ist-convert:hover { filter: none; box-shadow: 0 0 6px var(--ncsoa-edge); }
-
-/* live preview */
-.ncsoa-ist-preview { border: 1px solid var(--ncsoa-cyan); border-radius: var(--ncsoa-r-card); padding: 6px 8px 8px; background: color-mix(in srgb, var(--ncsoa-cyan) 5%, transparent); }
-.ncsoa-ist-preview-label { color: var(--ncsoa-cyan); font-size: 11px; margin-left: auto; }
-.ncsoa-ist-preview-blurb { margin: 2px 0 6px; font-size: 12px; color: var(--ncsoa-text); }
-.ncsoa-ist-preview-grid { display: flex; flex-direction: column; gap: 5px; }
-.ncsoa-ist-pgroup { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-.ncsoa-ist-paxis { font-size: 10px; text-transform: uppercase; color: var(--ncsoa-dim); min-width: 60px; }
-.ncsoa-ist-pchip { font-size: 11px; background: color-mix(in srgb, var(--ncsoa-cyan) 12%, transparent); border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-pill); padding: 1px 7px; }
-.ncsoa-ist-source { margin-top: 6px; font-size: 10px; color: var(--ncsoa-muted); text-align: right; }
-
-/* ── Design pass 2 (2026-11-11): the shared language inside CPR's item sheet ──────────────────────
-   The tab is .ncsoa but sits INSIDE .window-content, so the window rules (.ncsoa .window-content …) don't reach
-   it; these use .window-app .ncsoa-style-tab (0,3,0) to outrank CPR's .window-app .window-content button (0,2,1). */
-.ncsoa-style-tab { background: var(--ncsoa-void); padding: 10px 12px 14px; font: 13px/1.4 var(--ncsoa-font-body); }
-.ncsoa-style-tab .ncsoa-ist-section { --soa-c: 10px; border: 0; border-radius: 0; background: none; padding: 0 0 10px; margin-bottom: 10px; overflow: hidden; }
-.ncsoa-style-tab .ncsoa-ist-section-head { margin: 1px 1px 8px; padding: 6px 12px 5px; border-bottom: 1px solid var(--ncsoa-line); flex-wrap: nowrap; }
-.ncsoa-style-tab .ncsoa-ist-section-head .meta { font: 12px var(--ncsoa-font-body); text-align: right; }
-.ncsoa-style-tab .ncsoa-ist-fields { padding: 0 12px; gap: 8px 14px; }
-.ncsoa-style-tab .ncsoa-ist-label { font: 12px var(--ncsoa-font-display); text-transform: none; letter-spacing: 0; color: var(--ncsoa-muted); }
-.ncsoa-style-tab .ncsoa-ist-fieldhint { font: 11.5px/1.3 var(--ncsoa-font-body); }
-.window-app .ncsoa-style-tab input, .window-app .ncsoa-style-tab select {
-  background: var(--ncsoa-panel2); border: 1px solid var(--ncsoa-line2); border-radius: 0; height: 28px; font: 13px var(--ncsoa-font-body); color: var(--ncsoa-text);
+/* modification chips */
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-chip {
+  --soa-c: 6px; --soa-edge: var(--ncsoa-line2); --soa-fill: var(--ncsoa-panel2);
+  width: auto; height: auto; margin: 0; padding: 3px 9px 2px; line-height: 1.4; font: 500 12.5px var(--ncsoa-font-ui);
+  color: var(--ncsoa-text); background: none; border: 0; box-shadow: none;
 }
-.window-app .ncsoa-style-tab input[type="number"] { font: 700 16px var(--ncsoa-font-num); text-align: center; }
-.ncsoa-style-tab .ncsoa-ist-mapkey { font: 500 13px var(--ncsoa-font-ui); }
-.ncsoa-style-tab .ncsoa-ist-maprow, .ncsoa-style-tab .ncsoa-ist-mapadd { grid-template-columns: 1fr 70px 28px; }
-.window-app .ncsoa-style-tab .ncsoa-ist-mapdel, .window-app .ncsoa-style-tab .ncsoa-ist-mapadd-btn {
-  width: 28px; height: 28px; border-radius: 0; background: var(--ncsoa-panel2); border: 1px solid var(--ncsoa-line2); color: var(--ncsoa-muted);
-}
-.window-app .ncsoa-style-tab .ncsoa-ist-mapdel:hover { color: var(--ncsoa-hot); border-color: var(--ncsoa-hot); }
-.window-app .ncsoa-style-tab .ncsoa-ist-mapadd-btn:hover { color: var(--ncsoa-cyan); border-color: var(--ncsoa-cyan); }
-.ncsoa-style-tab .ncsoa-ist-chip { --soa-c: 6px; --soa-fill: var(--ncsoa-panel2); border: 0; border-radius: 0; padding: 3px 9px 2px; font: 12.5px var(--ncsoa-font-body); }
-.ncsoa-style-tab .ncsoa-ist-chip input { display: none; }
-.ncsoa-style-tab .ncsoa-ist-chip.on { --soa-edge: var(--ncsoa-cyan); --soa-fill: color-mix(in srgb, var(--ncsoa-cyan) 14%, var(--ncsoa-panel)); color: var(--ncsoa-cyan); }
-.ncsoa-style-tab .ncsoa-ist-chip:hover { --soa-edge: var(--ncsoa-line2); }
-.window-app .ncsoa-style-tab .soa-btn {
-  --soa-c: 8px; --soa-edge: var(--ncsoa-line2); --soa-fill: var(--ncsoa-panel2);
-  display: inline-flex; align-items: center; gap: 7px; width: auto; padding: 6px 13px 5px;
-  font: 600 13.5px/1.2 var(--ncsoa-font-ui); color: var(--ncsoa-text); background: none; border: 0; box-shadow: none; cursor: pointer;
-}
-.window-app .ncsoa-style-tab .soa-btn:hover { --soa-edge: var(--ncsoa-cyan); color: var(--ncsoa-cyan); background: none; }
-.window-app .ncsoa-style-tab .soa-btn.primary { --soa-edge: var(--ncsoa-cyan); --soa-fill: color-mix(in srgb, var(--ncsoa-cyan) 16%, var(--ncsoa-panel)); color: var(--ncsoa-cyan); }
-.ncsoa-style-tab .ncsoa-ist-toolbar { padding: 0 0 10px; }
-.ncsoa-style-tab .ncsoa-ist-readthrough { border-radius: 0; border-color: var(--ncsoa-amber); background: color-mix(in srgb, var(--ncsoa-amber) 7%, var(--ncsoa-panel)); }
-.ncsoa-style-tab .ncsoa-ist-rt-head { color: var(--ncsoa-amber); }
-.ncsoa-style-tab .ncsoa-ist-preview { --soa-c: 10px; --soa-edge: var(--ncsoa-cyan); border: 0; border-radius: 0; background: none; padding: 0 0 10px; overflow: hidden; }
-.ncsoa-style-tab .ncsoa-ist-preview .soa-strip .soa-stamp { margin-left: auto; }
-.ncsoa-style-tab .ncsoa-ist-preview-blurb { margin: 0 12px 8px; font: 13.5px/1.45 var(--ncsoa-font-body); }
-.ncsoa-style-tab .ncsoa-ist-preview-grid { padding: 0 12px; gap: 6px; }
-.ncsoa-style-tab .ncsoa-ist-paxis { font: 12px var(--ncsoa-font-display); text-transform: none; color: var(--ncsoa-muted); min-width: 72px; }
-.ncsoa-style-tab .ncsoa-ist-pchip { border-radius: 0; border: 1px solid var(--ncsoa-line2); background: var(--ncsoa-panel2); font: 12.5px var(--ncsoa-font-body); padding: 1px 8px; }
-.ncsoa-style-tab .ncsoa-ist-source { margin: 8px 12px 0; font: 11.5px var(--ncsoa-font-body); }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-chip small { color: var(--ncsoa-muted); margin-left: 4px; font-weight: 400; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-chip:hover:not(:disabled) { --soa-edge: var(--ncsoa-cyan); }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-chip.on { --soa-edge: var(--ncsoa-cyan); color: var(--ncsoa-cyan); font-weight: 600; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-chip.have { opacity: .55; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-chip:disabled { cursor: default; }
+:is(.window-app .ncsoa, .ncsoa .window-content) .ist-chip:disabled:not(.on) { color: var(--ncsoa-muted); }
 
-/* the Style link in CPR's tab bar, and the eye on the token HUD */
-.ncsoa-tab-link { color: #00d9ff; }
+/* fine-tuning numbers */
+.ncsoa .ist-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.ncsoa .ist-num { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 8px; align-items: center; }
+
+/* buttons inside the sheet */
+:is(.window-app .ncsoa, .ncsoa .window-content) .soa-btn.ist-tailor { padding: 4px 11px 3px; font-size: 13px; }
+
+/* read-only (players) */
+.ncsoa .is-readonly select:disabled, .ncsoa .is-readonly input:disabled { opacity: 1; cursor: default; }
+
+/* read-through (old sc.* effects) */
+.ncsoa .ncsoa-ist-readthrough { --soa-edge: var(--ncsoa-amber); --soa-fill: color-mix(in srgb, var(--ncsoa-amber) 8%, var(--ncsoa-panel)); padding: 10px 12px; }
+.ncsoa .ncsoa-ist-rt-head { display: flex; gap: 8px; align-items: flex-start; color: var(--ncsoa-amber); margin-bottom: 6px; }
+.ncsoa .ncsoa-ist-rt-list { list-style: none; margin: 0 0 8px; padding: 0; font-size: 12px; max-height: 160px; overflow-y: auto; }
+.ncsoa .ncsoa-ist-rt-val { font-weight: 700; }
+
+/* ── the Tailor dialog ────────────────────────────────────────────────────────────── */
+.ncsoa .ncsoa-tailor { font: 13px/1.4 var(--ncsoa-font-body); color: var(--ncsoa-text); }
+.ncsoa .ncsoa-tailor .tl-intro { margin: 0 0 4px; }
+.ncsoa .ncsoa-tailor .tl-job { --soa-c: 8px; margin-top: 8px; padding: 7px 10px 9px; }
+.ncsoa .ncsoa-tailor .tl-jh { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; }
+.ncsoa .ncsoa-tailor .tl-jh b { font: 600 14px var(--ncsoa-font-ui); }
+.ncsoa .ncsoa-tailor .tl-jh span { font-size: 12px; color: var(--ncsoa-muted); }
+.ncsoa .ncsoa-tailor .tl-jb { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ncsoa .ncsoa-tailor .tl-sum { margin: 10px 0 0; font-size: 12.5px; color: var(--ncsoa-muted); }
+.ncsoa .ncsoa-tailor .tl-sum b { color: var(--ncsoa-text); font-weight: 600; }
+.ncsoa .ncsoa-tailor .soa-pick { min-width: 240px; }
+
+/* the eye on the token HUD (the Style link in CPR's tab bar takes CPR's own tab styling) */
 #token-hud .control-icon.ncsoa-scan i { color: #00d9ff; }
 #token-hud .control-icon.ncsoa-scan:hover { box-shadow: 0 0 0 1px #00d9ff, 0 0 8px rgba(0, 217, 255, .5); }
+
+/* ── Match the Cyberpunk RED sheet (setting "Item Style tab look", default) ─────────────────────────────
+   Same layout and pieces, but every module token points at CPR's own colour values, so the tab and the Tailor
+   follow CPR's light theme (off-white, red, black header bars) or its dark mode (charcoal, brighter red). */
+.ncsoa.soa-cpr-look {
+  color-scheme: light;
+  /* base.css remaps these CPR values inside every .ncsoa panel (design pass 1). Here we want CPR's real ones, and
+     the tokens below read them, so take them from around the element (otherwise the two would loop). */
+  --cpr-text-foundry-input: inherit; --cpr-background-foundry-input: inherit; --cpr-background-foundry-button: inherit;
+  --cpr-background-foundry-hover: inherit; --cpr-text-foundry-hover: inherit; --cpr-text-foundry-hint: inherit;
+  --cpr-text-normal: inherit; --cpr-background-window: inherit;
+  --ncsoa-void: var(--cpr-background-window, #eaeaea);
+  --ncsoa-bg: var(--cpr-background-window, #eaeaea);
+  --ncsoa-panel: color-mix(in srgb, var(--cpr-background-box, #eaeaea) 88%, var(--cpr-text-normal, #0d0b0c));
+  --ncsoa-panel2: var(--cpr-background-foundry-input, #eaeaea);
+  --ncsoa-text: var(--cpr-text-normal, #0d0b0c);
+  --ncsoa-muted: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 62%, transparent);
+  --ncsoa-line: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 22%, transparent);
+  --ncsoa-line2: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 40%, transparent);
+  --ncsoa-edge: var(--ncsoa-line);
+  --ncsoa-cyan: var(--cpr-text-icon-highlight, #b90202);
+  --ncsoa-dim: color-mix(in srgb, var(--cpr-text-icon-highlight, #b90202) 75%, transparent);
+  --ncsoa-hot: var(--cpr-text-icon-highlight, #b90202);
+  --ncsoa-red: var(--ncsoa-hot);
+  --ncsoa-ok: #1d7a43;
+  --ncsoa-amber: #9a6100;
+  --ncsoa-yellow: var(--ncsoa-amber);
+  --ncsoa-font-body: var(--cpr-font-primary, "Jost"), "Barlow", sans-serif;
+  --ncsoa-font-ui: var(--cpr-font-primary, "Jost"), "Chakra Petch", sans-serif;
+  --ncsoa-font-display: var(--cpr-font-primary, "Jost"), sans-serif;
+  --ncsoa-font-num: var(--cpr-font-hero, "Rubik"), "Saira Extra Condensed", sans-serif;
+}
+html[data-cpr-theme="darkmode"] .ncsoa.soa-cpr-look {
+  color-scheme: dark;
+  --ncsoa-panel: color-mix(in srgb, var(--cpr-background-box) 90%, #ffffff);
+  --ncsoa-muted: color-mix(in srgb, var(--cpr-text-normal) 78%, transparent);
+  --ncsoa-line2: color-mix(in srgb, var(--cpr-text-normal) 45%, transparent);
+  --ncsoa-ok: #6fd39b;
+  --ncsoa-amber: #f2b134;
+}
+/* section strips become CPR's header bars */
+.ncsoa.soa-cpr-look .soa-strip { background: var(--cpr-background-header, #0d0b0c); border-bottom: 2px solid var(--cpr-text-header-line, #b90202); }
+.ncsoa.soa-cpr-look .soa-strip > b { color: var(--cpr-text-header, #eaeaea); font: 600 15px/1 var(--ncsoa-font-ui); letter-spacing: .3px; }
+.ncsoa.soa-cpr-look .soa-strip .meta { color: color-mix(in srgb, var(--cpr-text-header, #eaeaea) 70%, transparent); }
+.ncsoa.soa-cpr-look .ist-read { --soa-edge: var(--cpr-text-header-line, #b90202); --soa-fill: color-mix(in srgb, var(--cpr-background-box, #eaeaea) 94%, #ffffff); }
+.ncsoa.soa-cpr-look .ist-read .ist-ic { --soa-fill: var(--cpr-background-header, #0d0b0c); --soa-edge: var(--cpr-background-header, #0d0b0c); }
+.ncsoa.soa-cpr-look .soa-stamp { --soa-fill: color-mix(in srgb, currentColor 10%, var(--ncsoa-void)); }
+.ncsoa.soa-cpr-look .soa-menu { --soa-fill: var(--cpr-background-window, #eaeaea); }
+.ncsoa.soa-cpr-look .ncsoa-ist-readthrough { --soa-fill: color-mix(in srgb, var(--ncsoa-amber) 10%, var(--ncsoa-void)); }
+:is(.window-app .ncsoa.soa-cpr-look, .window-app.ncsoa.soa-cpr-look) .soa-btn.primary { --soa-edge: var(--cpr-text-icon-highlight, #b90202); --soa-fill: var(--cpr-text-icon-highlight, #b90202); color: #fff; }
+:is(.window-app .ncsoa.soa-cpr-look, .window-app.ncsoa.soa-cpr-look) .soa-btn.primary:hover { color: #fff; filter: brightness(1.12); }
+:is(.window-app .ncsoa.soa-cpr-look, .window-app.ncsoa.soa-cpr-look) .soa-strip .soa-btn.primary { --soa-edge: var(--cpr-text-icon-highlight, #b90202); }
+/* the Tailor dialog's own frame in the CPR look */
+.window-app.ncsoa.soa-cpr-look .window-content { background: var(--cpr-background-window, #eaeaea); color: var(--ncsoa-text); }
+.window-app.ncsoa.soa-cpr-look .dialog-buttons button { font: 600 13.5px var(--ncsoa-font-ui); }
+
+/* CPR's lower pane is a grid column sized `auto` (to its widest content); with this tab inside, keep it to the
+   sheet's width so our rows wrap instead of pushing past the edge. */
+.item-sheet .item-bottom-pane:has(> .item-bottom-content-section > .ncsoa-style-tab) { grid-template-columns: minmax(0, 1fr); }
+.item-bottom-content-section > .ncsoa-style-tab { flex: 1 1 100%; min-width: 0; width: 100%; }
+
+/* read-only (players): show only what's set, at full strength — a summary, not a form */
+.ncsoa .is-readonly :is(.ist-zone, .ist-chip):not(.main):not(.also):not(.auto):not(.on) { display: none; }
+.ncsoa .is-readonly .ist-seg > button:not(.on):not(.auto) { display: none; }
+.ncsoa .is-readonly :is(.ist-zone, .ist-chip, .ist-seg > button) { opacity: 1; filter: none; }
+.ncsoa .is-readonly :is(.ist-seg, .ist-zones, .ist-tags):not(:has(.on, .auto, .main, .also, .ist-tag, input, .ist-note))::after { content: "not set"; font: 12.5px var(--ncsoa-font-body); color: var(--ncsoa-muted); }

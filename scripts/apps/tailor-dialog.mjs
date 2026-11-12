@@ -1,23 +1,29 @@
 /**
  * tailor-dialog.mjs — the Tailor (M6.7, guide §15.1): customize a garment.
  *
- * One dialog, launched from the Wardrobe (scissors on a slot/closet row) or the
- * Item Style Tab. Recolor · retailor (fit) · add modifications · distress ·
- * counterfeit-brand. Applies as either an edit to THIS item or a duplicated
- * "(modified)" copy — the copy path is GM-only (players don't mint free clothes).
+ * Launched from the Wardrobe (scissors on a layer) or the item Style tab's "Make and condition" bar.
+ * Design pass 2 (2026-11-11): laid out as a job list — recolour · retailor · repair or distress · modify ·
+ * fake a label — with a running summary of the work and, for the GM, where it goes (this item or a
+ * "(modified)" copy; players don't mint free clothes). Wears the CPR sheet look unless the "Item Style tab look"
+ * setting says Night City.
  *
- * The transform itself is services/tailor.mjs (pure); writes go through the
- * shared deletion-marker-safe updateStyleData.
- *
+ * The transform itself is services/tailor.mjs (pure); writes go through the shared deletion-safe updateStyleData.
  * Spec: SC-Module-Architecture-Guide.md §15.1, §13.4, §5.2.
  */
 
-import { FITS, CONDITIONS } from "../constants.mjs";
-import { getStyleData, updateStyleData } from "../data/flags.mjs";
+import { MODULE_ID, SETTINGS, FITS, FIT_LABELS, CONDITIONS } from "../constants.mjs";
+import { updateStyleData } from "../data/flags.mjs";
 import { dualReadStyleData } from "../data/sc-keys.mjs";
 import { applyTailorOps, modificationChoices } from "../services/tailor.mjs";
 import { humanize } from "../config/style-tab-schema.mjs";
-import { NCSOA_DIALOG } from "./components/register.mjs";
+import { getEngineConfig } from "../services/engine-config.mjs";
+import { esc } from "../compat.mjs";
+import { enhancePickers } from "./components/picker.mjs";
+
+const segHtml = (name, options, current) =>
+  `<span class="ist-seg" data-tl-seg="${name}">` +
+  options.map(([label, value]) => `<button type="button" data-value="${value}" class="${value === current ? "on" : ""}">${esc(label)}</button>`).join("") +
+  `</span><input type="hidden" name="${name}" value="${current ?? ""}"/>`;
 
 /**
  * Open the Tailor for an item. Resolves true when something was applied.
@@ -32,52 +38,87 @@ export async function openTailorDialog(item, { onApplied } = {}) {
   }
   const isGM = !!game.user?.isGM;
   const current = dualReadStyleData(item).styleData ?? {};
-  const existingMods = new Set(current.modifications ?? []);
+  const have = new Set(current.modifications ?? []);
+  const brands = Object.entries(getEngineConfig().brands?.BRANDS ?? {})
+    .map(([k, v]) => ({ k, label: v?.label || humanize(k) })).sort((a, b) => a.label.localeCompare(b.label));
+  const cprLook = (() => { try { return game.settings.get(MODULE_ID, SETTINGS.ITEM_TAB_LOOK) !== "nightCity"; } catch { return true; } })();
+  const c1 = current.colors?.primary ?? "#141414";
+  const c2 = current.colors?.accent ?? "#b90202";
+  const now = (v, labels) => (v ? `now ${(labels?.[v] ?? humanize(v)).toLowerCase()}` : "not set");
+  const modList = modificationChoices();
 
-  const fitOpts = ['<option value="">— keep —</option>',
-    ...FITS.map((f) => `<option value="${f}" ${current.fit === f ? "selected" : ""}>${humanize(f)}</option>`)].join("");
-  const condOpts = ['<option value="">— keep —</option>',
-    ...CONDITIONS.map((c) => `<option value="${c}" ${current.condition === c ? "selected" : ""}>${humanize(c)}</option>`)].join("");
-  const modRows = modificationChoices().map(({ key, label, mechanics }) => {
-    const has = existingMods.has(key);
-    return `<label class="ncsoa-tailor-mod ${has ? "owned" : ""}" title="${mechanics}">
-      <input type="checkbox" name="t-mod" value="${key}" ${has ? "checked disabled" : ""}/> ${label}${has ? " ✓" : ""}
-    </label>`;
+  const mods = modList.map(({ key, label, mechanics }) => {
+    const owned = have.has(key);
+    const what = mechanics.startsWith("flavor") ? "" : mechanics.replace(/ read/g, "").replace("armor", "armour");
+    return `<button type="button" class="soa-cut ist-chip ${owned ? "have" : ""}" data-tl-mod="${key}" ${owned ? "disabled" : ""}>` +
+      `${esc(label)}${owned ? " ✓" : ""}${what ? `<small>${esc(what)}</small>` : ""}</button>`;
   }).join("");
+
+  const job = (title, note, body) =>
+    `<div class="soa-cut tl-job"><div class="tl-jh"><b>${title}</b><span>${note}</span></div><div class="tl-jb">${body}</div></div>`;
 
   const content =
     `<div class="ncsoa-tailor">` +
-    `<p class="ncsoa-tailor-head"><strong>${item.name}</strong> — every change writes style data and feeds the reads automatically.</p>` +
-    `<p style="display:flex;gap:8px;align-items:end;">` +
-    `<span style="flex:1"><label>Primary color</label><input type="color" name="t-c1" value="${current.colors?.primary ?? "#222222"}" style="width:100%"/></span>` +
-    `<span style="flex:1"><label>Accent color</label><input type="color" name="t-c2" value="${current.colors?.accent ?? "#00d9ff"}" style="width:100%"/></span>` +
-    `<label style="white-space:nowrap"><input type="checkbox" name="t-recolor"/> apply recolor</label></p>` +
-    `<p style="display:flex;gap:8px;"><span style="flex:1"><label>Fit (retailor)</label><select name="t-fit" style="width:100%">${fitOpts}</select></span>` +
-    `<span style="flex:1"><label>Condition</label><select name="t-cond" style="width:100%">${condOpts}</select></span></p>` +
-    `<p><label>Modifications</label><br/>${modRows}</p>` +
-    `<p><label>Counterfeit brand stamp (§13.4)</label><input type="text" name="t-fake" placeholder="brand key — leave empty for none" style="width:100%"/></p>` +
-    (isGM
-      ? `<p><label><input type="radio" name="t-mode" value="edit" checked/> Modify this item</label><br/>` +
-        `<label><input type="radio" name="t-mode" value="copy"/> Create a "(modified)" copy, keep the original</label></p>`
-      : "") +
+    `<p class="tl-intro">Pick the work on <b>${esc(item.name)}</b>. Each change updates how it reads.</p>` +
+    job("Recolour", current.colors?.primary ? "has its own colours" : "no colours set",
+      `<input type="color" name="t-c1" value="${c1}" title="Main colour"/><input type="color" name="t-c2" value="${c2}" title="Accent colour"/>`) +
+    job("Retailor", now(current.fit, FIT_LABELS), segHtml("t-fit", FITS.map((f) => [FIT_LABELS[f] ?? humanize(f), f]), null)) +
+    job("Repair or distress", now(current.condition), segHtml("t-cond", CONDITIONS.map((c) => [humanize(c), c]), null)) +
+    job("Modify", "each one shows what it does", mods) +
+    job("Fake a label", "stamps a brand it doesn't carry; reads as counterfeit up close",
+      `<select name="t-fake" data-search="Find a brand…" data-icon="fa-tag"><option value="">No fake label</option>` +
+      brands.map((b) => `<option value="${b.k}">${esc(b.label)}</option>`).join("") + `</select>`) +
+    (isGM ? job("GM: where the work goes", "", segHtml("t-mode", [["Change this one", "edit"], ["Make a modified copy", "copy"]], "edit")) : "") +
+    `<p class="tl-sum"><b>No work chosen yet.</b></p>` +
     `</div>`;
 
+  const readForm = ($h) => {
+    const v = (n) => $h.find(`[name='${n}']`).val();
+    const recolour = v("t-c1") !== c1 || v("t-c2") !== c2;
+    return {
+      colors: recolour ? { primary: v("t-c1"), accent: v("t-c2") } : null,
+      fit: v("t-fit") || null,
+      condition: v("t-cond") || null,
+      addModifications: $h.find("[data-tl-mod].on").map((_, el) => el.dataset.tlMod).get(),
+      counterfeitBrand: v("t-fake") || null,
+      mode: v("t-mode") || "edit",
+    };
+  };
+  const summarise = (f) => {
+    const parts = [];
+    if (f.colors) parts.push("recolour");
+    if (f.fit) parts.push(`retailor to ${(FIT_LABELS[f.fit] ?? f.fit).toLowerCase()}`);
+    if (f.condition) parts.push(f.condition === "pristine" ? "repair" : `make it ${f.condition}`);
+    for (const m of f.addModifications) parts.push(`add ${(modList.find((x) => x.key === m)?.label ?? m).toLowerCase()}`);
+    if (f.counterfeitBrand) parts.push(`fake ${brands.find((b) => b.k === f.counterfeitBrand)?.label ?? f.counterfeitBrand} label`);
+    return parts;
+  };
+
   const form = await Dialog.prompt({
-    options: NCSOA_DIALOG,
-    title: `Tailor — ${item.name}`,
+    options: { classes: ["dialog", "ncsoa", ...(cprLook ? ["soa-cpr-look"] : [])], width: 520 },
+    title: `Tailor: ${item.name}`,
     content,
-    label: "Apply work",
+    label: "Do the work",
     rejectClose: false,
-    callback: (html) => ({
-      colors: html.find("[name='t-recolor']").is(":checked")
-        ? { primary: html.find("[name='t-c1']").val(), accent: html.find("[name='t-c2']").val() }
-        : null,
-      fit: html.find("[name='t-fit']").val() || null,
-      condition: html.find("[name='t-cond']").val() || null,
-      addModifications: html.find("[name='t-mod']:checked:not(:disabled)").map((_, el) => el.value).get(),
-      counterfeitBrand: html.find("[name='t-fake']").val()?.trim() || null,
-      mode: html.find("[name='t-mode']:checked").val() || "edit",
-    }),
+    render: (html) => {
+      const $h = html instanceof jQuery ? html : $(html);
+      const refresh = () => {
+        const parts = summarise(readForm($h));
+        $h.find(".tl-sum").html(parts.length ? `<b>${parts.length} change${parts.length === 1 ? "" : "s"}:</b> ${esc(parts.join(", "))}` : "<b>No work chosen yet.</b>");
+      };
+      $h.find("[data-tl-seg] > button").on("click", (ev) => {
+        const b = ev.currentTarget; const segEl = b.parentElement; const name = segEl.dataset.tlSeg;
+        const was = b.classList.contains("on");
+        segEl.querySelectorAll("button").forEach((x) => x.classList.remove("on"));
+        if (!was || name === "t-mode") b.classList.add("on");
+        $h.find(`[name='${name}']`).val(b.classList.contains("on") ? b.dataset.value : name === "t-mode" ? "edit" : "");
+        refresh();
+      });
+      $h.find("[data-tl-mod]").on("click", (ev) => { ev.currentTarget.classList.toggle("on"); refresh(); });
+      $h.find("input, select").on("change input", refresh);
+      enhancePickers($h);
+    },
+    callback: (html) => readForm(html instanceof jQuery ? html : $(html)),
   });
   if (!form) return false;
 
@@ -89,7 +130,7 @@ export async function openTailorDialog(item, { onApplied } = {}) {
     counterfeitBrand: form.counterfeitBrand ?? undefined,
   });
   if (!changes.length) {
-    ui.notifications?.info("No alterations chosen — the garment leaves the shop untouched.");
+    ui.notifications?.info("No work chosen; the piece leaves the shop as it came in.");
     return false;
   }
 
@@ -102,10 +143,10 @@ export async function openTailorDialog(item, { onApplied } = {}) {
       : await Item.createDocuments([data]);
     const copy = created[0];
     await updateStyleData(copy, styleData);
-    ui.notifications?.info(`Tailored a copy: ${copy.name} — ${changes.join(", ")}.`);
+    ui.notifications?.info(`Tailored a copy: ${copy.name} (${changes.join(", ")}).`);
   } else {
     await updateStyleData(item, styleData);
-    ui.notifications?.info(`${item.name} tailored — ${changes.join(", ")}.`);
+    ui.notifications?.info(`${item.name} tailored (${changes.join(", ")}).`);
   }
   onApplied?.();
   return true;

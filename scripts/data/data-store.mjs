@@ -86,6 +86,23 @@ export const DataStore = {
       },
       default: "gm",
     });
+    // Design pass 2: the item Style tab sits inside CPR's own sheet, so by default it wears CPR's colours
+    // (and follows CPR's light / dark theme setting). Per user.
+    game.settings.register(MODULE_ID, SETTINGS.ITEM_TAB_LOOK, {
+      name: "NCSOA.Settings.ItemTabLook.Name",
+      hint: "NCSOA.Settings.ItemTabLook.Hint",
+      scope: "client",
+      config: true,
+      type: String,
+      choices: { cpr: "NCSOA.Settings.ItemTabLook.CPR", nightCity: "NCSOA.Settings.ItemTabLook.NightCity" },
+      default: "cpr",
+      onChange: (v) => document.querySelectorAll(".ncsoa-style-tab").forEach((el) => el.classList.toggle("soa-cpr-look", v !== "nightCity")),
+    });
+    game.settings.register(MODULE_ID, SETTINGS.PLAYERS_EDIT_STYLE, {
+      name: "NCSOA.Settings.PlayersEditStyle.Name",
+      hint: "NCSOA.Settings.PlayersEditStyle.Hint",
+      scope: "world", config: true, type: Boolean, default: false,
+    });
     // R3: the parked extras. Off by default except tension; flip on to bring them back.
     for (const [key, def, req] of [
       [SETTINGS.CLASSIC_STYLE_CHECKER, false, true],
