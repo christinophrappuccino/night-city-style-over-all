@@ -228,8 +228,10 @@ It ships only original writing and tooling and does not reproduce sourcebook tex
 ## License
 
 [MIT](LICENSE). You can use, change and share this module, including in your own projects, as long as the copyright
-notice and licence text stay with it. It covers this module's original code and content only; Cyberpunk, Cyberpunk RED
-and Night City belong to their respective owners, and the bundled fonts keep their own licences (below).
+notice and licence text stay with it. It covers only this module's code and the text we wrote ourselves, including the
+Streets of 2045 pack. The names of places, gangs, corporations and brands from Cyberpunk, Cyberpunk RED and Cyberpunk 2077
+are used as references only and are not licensed here; they belong to R. Talsorian Games, CD PROJEKT RED and their
+licensees. The bundled fonts keep their own licences (below).
 
 ### Fonts
 

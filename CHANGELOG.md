@@ -37,6 +37,10 @@ player login.
 - Config Data: the imported packs list moved from under Spreadsheets to Content packs.
 - Parity check: the bundled pack validates, keeps its counts, carries the disclaimer, has no page refs (410/410).
 - The release zip must include `content/`.
+- GM's calls (2026-11-13): no security codes in the public version (venue tags and district codes dropped); the 12
+  venue secrets kept as rumour are gone, and two street rules that gave them away were rewritten; book NPC names stay in
+  the motifs but the crude Kill Krashers slogan is out; the module keeps its name. LICENSE and README now say MIT
+  covers only the code and our own text, with setting names used as references.
 
 ### Fix: changing one thing on an item no longer wipes its other style data (2026-11-13)
 - The Wardrobe's wear toggle (zip a coat, raise a hood), Wash, the Garment check's fix and the icon recolour wrote

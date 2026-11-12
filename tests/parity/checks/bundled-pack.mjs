@@ -21,11 +21,14 @@ export default function bundledPackChecks() {
         disclaimer: /Homebrew Content Policy of R\. Talsorian Games/.test(pack.note ?? ""),
         pageRefs: (raw.match(/"_src"|\bp\.\s?\d{1,3}\b/g) ?? []).length,
         bookTitleInName: /Night City 2045/i.test(pack.name ?? ""),
+        // GM 2026-11-13: no security codes in the public version, no crude slogan in the motifs.
+        securityCodes: (raw.match(/Code \d+|Security:|"securityCode"/g) ?? []).length,
+        slogan: /fuck/i.test(raw),
       },
       expected: {
         ok: true, errors: 0, id: "nc2045-public",
         counts: { factions: 104, districts: 27, gates: 411, brands: 12, items: 15 },
-        disclaimer: true, pageRefs: 0, bookTitleInName: false,
+        disclaimer: true, pageRefs: 0, bookTitleInName: false, securityCodes: 0, slogan: false,
       },
     },
   ];

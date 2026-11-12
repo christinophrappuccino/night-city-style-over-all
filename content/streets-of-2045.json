@@ -155,8 +155,7 @@
         "signature": {
           "motifs": [
             "black and red rippers",
-            "ripper",
-            "fuck everything"
+            "ripper"
           ],
           "pieces": [
             {
@@ -4028,11 +4027,6 @@
     },
     "districts": {
       "LITTLE_EUROPE": {
-        "securityCode": {
-          "level": 7,
-          "responder": "NCPD",
-          "intensity": "Medium"
-        },
         "streetRules": [
           "Police patrols are frequent and looking for an excuse to search someone; don't walk about dressed like an arsenal.",
           "The Irish pub turns away Eurotrashers, and the Gothic church takes no weapons and gives sanctuary even from the cops.",
@@ -4041,11 +4035,6 @@
         ]
       },
       "UPPER_MARINA": {
-        "securityCode": {
-          "level": 7,
-          "responder": "NCPD",
-          "intensity": "Medium"
-        },
         "streetRules": [
           "The police go by looks: money and a good address buy you patience, cheap clothes get your door broken down.",
           "The best French restaurant only seats guests who dress the part and are already on the head waiter's list.",
@@ -4054,11 +4043,6 @@
         ]
       },
       "DOWNTOWN": {
-        "securityCode": {
-          "level": 8,
-          "responder": "Whitewater",
-          "intensity": "Light"
-        },
         "streetRules": [
           "Whitewater guards wear pistols and rifles in plain view on purpose; it's meant to intimidate.",
           "Busking in the main plaza is for Julliard Guild members only, and the sticker on the case proves it.",
@@ -4068,11 +4052,6 @@
         ]
       },
       "HOT_ZONE": {
-        "securityCode": {
-          "level": 2,
-          "responder": "NCPD",
-          "intensity": "Heavy"
-        },
         "streetRules": [
           "No power, no neon, no CitiNet. Police almost never come, and when they do they come in hard.",
           "Totentanz keeps the peace inside; step out of the bouncers' view and you're on your own.",
@@ -4081,11 +4060,6 @@
         ]
       },
       "LITTLE_CHINA": {
-        "securityCode": {
-          "level": 5,
-          "responder": "Gold Dragons",
-          "intensity": "Light"
-        },
         "streetRules": [
           "Gold jackets mean Gold Dragons, and here they are the police.",
           "A respirator with glowing red eyes marks a Legionnaire of the Red Chrome Legion, and the Dragons hate them.",
@@ -4094,11 +4068,6 @@
         ]
       },
       "UNIVERSITY_DISTRICT": {
-        "securityCode": {
-          "level": 6,
-          "responder": "NCU Security",
-          "intensity": "Light"
-        },
         "streetRules": [
           "After the Bozo killings, the university bans anything to do with clowns: costumes, make-up, even decorations.",
           "Campus guards, nicknamed the Maxes, carry pistols with non-lethal ammunition.",
@@ -4107,11 +4076,6 @@
         ]
       },
       "THE_GLEN": {
-        "securityCode": {
-          "level": 8,
-          "responder": "NCPD",
-          "intensity": "Medium"
-        },
         "streetRules": [
           "If you look like you came from the street, be very polite to the police, or expect a beating for having an attitude.",
           "The consulate strip has gated checkpoints and biometric checks, and nobody walks it unescorted.",
@@ -4121,11 +4085,6 @@
         ]
       },
       "OLD_JAPANTOWN": {
-        "securityCode": {
-          "level": 5,
-          "responder": "Kimen-Gumi",
-          "intensity": "Light"
-        },
         "streetRules": [
           "The masked Kimen-Gumi seldom notice crimes committed by other Tyger Claws.",
           "Parts of the district are Iron Sights ground: wear colours they don't like and you'll pay in cash or blood.",
@@ -4135,11 +4094,6 @@
         ]
       },
       "SOUTH_NIGHT_CITY": {
-        "securityCode": {
-          "level": 5,
-          "responder": "Scythe Security",
-          "intensity": "Medium"
-        },
         "streetRules": [
           "The contract police wear patched scrap armour and can't cope; locals rely on the DeadWoods, the Zoners and the Sinful Adams instead.",
           "If you spot three little clown dolls bound together, you're on Bozo ground. Turn round and walk away slowly; don't run.",
@@ -4148,11 +4102,6 @@
         ]
       },
       "PORT_OF_NIGHT_CITY": {
-        "securityCode": {
-          "level": 7,
-          "responder": "Thelas Marines",
-          "intensity": "Heavy"
-        },
         "streetRules": [
           "Thelas marines run the docks with shotguns, light armour and fast, well-kept patrol boats.",
           "Honest dock workwear from the local marine outfitter earns respect from the Thelas.",
@@ -4161,11 +4110,6 @@
         ]
       },
       "RECLAMATION_ZONE": {
-        "securityCode": {
-          "level": 8,
-          "responder": "Los Perros Guardianes",
-          "intensity": "Light"
-        },
         "streetRules": [
           "Every grown-up here is a part-time deputy; the full-time volunteers dress in nomad leathers and handle chromed police dogs.",
           "Ordinary semi-auto pistols, rifles and shotguns need no paperwork, worn openly or not; full-auto, sniper and heavy weapons need a licence.",
@@ -4173,11 +4117,6 @@
         ]
       },
       "OLD_COMBAT_ZONE": {
-        "securityCode": {
-          "level": 3,
-          "responder": "ERI",
-          "intensity": "Medium"
-        },
         "streetRules": [
           "At ERI's bar, arguments start with talking, can move on to fists, and never get as far as knives or guns.",
           "ERI's guards bring their own weapons and chrome, so you'll see a bit of everything.",
@@ -4186,11 +4125,6 @@
         ]
       },
       "NORCAL_MILITARY_BASE": {
-        "securityCode": {
-          "level": 10,
-          "responder": "COG MPs",
-          "intensity": "Medium"
-        },
         "streetRules": [
           "Military police have sole authority here; uniform and rank count for more than any city law.",
           "There's one barber on base, and every cut is regulation.",
@@ -4199,11 +4133,6 @@
         ]
       },
       "WATSON_DEVELOPMENT": {
-        "securityCode": {
-          "level": 7,
-          "responder": "NCPD",
-          "intensity": "Medium"
-        },
         "streetRules": [
           "Two fashion-armour labels, SkidRow and Gibson, are based here; armoured clothing is the local look and the two are squaring up.",
           "Cops out of uniform are Gibson's most loyal shoppers.",
@@ -4212,11 +4141,6 @@
         ]
       },
       "KABUKI": {
-        "securityCode": {
-          "level": 8,
-          "responder": "Kimen-Gumi",
-          "intensity": "Light"
-        },
         "streetRules": [
           "Justice depends on rank: robbed by a Tyger Claw, you'll only see it put right if you matter more than they do.",
           "The masked Claw police come down hard on criminals from outside, and outsiders tend to lose.",
@@ -4226,11 +4150,6 @@
         ]
       },
       "NEW_WESTBROOK": {
-        "securityCode": {
-          "level": 6,
-          "responder": "NCPD",
-          "intensity": "Light"
-        },
         "streetRules": [
           "Residents with a SIN carry themselves like corporate citizens and treat the SINless as invisible.",
           "A police emergency that never ended: armoured turret cars, crowds broken up, rubber rounds for anyone without a SIN.",
@@ -4239,11 +4158,6 @@
         ]
       },
       "CHARTER_HILL": {
-        "securityCode": {
-          "level": 9,
-          "responder": "Militech",
-          "intensity": "Medium"
-        },
         "streetRules": [
           "Militech patrols stop outsiders who look out of place for ID and a pat-down; residents are waved past.",
           "Day labourers are bussed in scrubbed, in matching work jumpsuits, with tracking chips implanted.",
@@ -4254,11 +4168,6 @@
         ]
       },
       "EXEC_ZONE": {
-        "securityCode": {
-          "level": 10,
-          "responder": "Lazarus",
-          "intensity": "Heavy"
-        },
         "streetRules": [
           "Workers wear locked, chipped ankle trackers and have to clock in and out on time.",
           "Lazarus guards address residents by their exact titles, Doctor or Director, never a plain sir or madam.",
@@ -4269,24 +4178,14 @@
         ]
       },
       "HEYWOOD_DOCKS": {
-        "securityCode": {
-          "level": 6,
-          "responder": "SK Securities",
-          "intensity": "Light"
-        },
         "streetRules": [
           "Dock guards in pressed blue uniforms treat intruders as targets, and many of them are prisoners working off sentences.",
-          "Word on the docks is that the same family runs both the guards and the rackets.",
+          "The docks keep their own private guards, and they notice anyone wandering who has no reason to be there.",
           "Ordinary semi-auto pistols, rifles and shotguns need no paperwork, worn openly or not; full-auto, sniper and heavy weapons need a licence.",
           "Lots of visible chrome plus violence is enough for MAX-TAC to treat you as a cyberpsycho, and you get the bill afterwards."
         ]
       },
       "NORTH_HEYWOOD": {
-        "securityCode": {
-          "level": 6,
-          "responder": "6th Street",
-          "intensity": "Light"
-        },
         "streetRules": [
           "6th Street patrols now and then expect shops to make a 'contribution'.",
           "The underground fight club has three rules: no guns, no cops, no publicity.",
@@ -4296,11 +4195,6 @@
         ]
       },
       "HEYWOOD_INDUSTRIAL": {
-        "securityCode": {
-          "level": 8,
-          "responder": "NCPD",
-          "intensity": "Medium"
-        },
         "streetRules": [
           "Factory country: on company ground, corporate guards have the same powers as police.",
           "Ordinary semi-auto pistols, rifles and shotguns need no paperwork, worn openly or not; full-auto, sniper and heavy weapons need a licence.",
@@ -4308,11 +4202,6 @@
         ]
       },
       "SANTO_DOMINGO": {
-        "securityCode": {
-          "level": 7,
-          "responder": "Aldecaldo Peacekeepers",
-          "intensity": "Medium"
-        },
         "streetRules": [
           "Aldecaldo peacekeepers prefer to talk things down, but they ride custom bikes and carry nomad-built guns.",
           "At the full-borg bar, anyone still more flesh than machine is ignored.",
@@ -4321,11 +4210,6 @@
         ]
       },
       "PACIFICA_PLAYGROUND": {
-        "securityCode": {
-          "level": 8,
-          "responder": "Militech",
-          "intensity": "Light"
-        },
         "streetRules": [
           "The Korean Tanson compound and the Jodes nomad camp keep their own order; turn up uninvited at Tanson and you may not come back.",
           "The seaside theme park is a world of its own with its own rules.",
@@ -4334,11 +4218,6 @@
         ]
       },
       "RANCHO_CORONADO": {
-        "securityCode": {
-          "level": 2,
-          "responder": "NCPD",
-          "intensity": "Heavy"
-        },
         "streetRules": [
           "Police mostly fly over or roll through in armoured cars; you look after yourself.",
           "The local sweatshops stitch the bulk of what Night City wears, budget or designer, and plenty of fakes begin here.",
@@ -4347,11 +4226,6 @@
         ]
       },
       "BADLANDS": {
-        "securityCode": {
-          "level": 5,
-          "responder": "Sheriff",
-          "intensity": "Light"
-        },
         "streetRules": [
           "Past the city limits the county deputies are the only law, and there aren't many of them.",
           "Walk into a nomad camp with empty hands in view, guns put away and something to offer.",
@@ -4398,17 +4272,12 @@
           "coolWeight": 1,
           "groomingWeight": 1.1
         },
-        "securityCode": {
-          "level": 6,
-          "responder": "Protective Lightning",
-          "intensity": "Medium"
-        },
         "streetRules": [
           "Nothing that could be a weapon, and no drones, skateboards or roller skates, even built-in ones.",
           "No clown faces or clown clothes, ever; the Piranhas pass word up the chain about clowns and fake 'witch doctors'.",
           "Bootleg or homemade Elflines gear is taken off you at the gate and destroyed.",
           "During the first week of May the park belongs to Elflines: come in costume or get thrown out.",
-          "At the Piranhas' nail and ink salon, fashionware costs twice the usual price, and nobody asks for the fish tattoo.",
+          "At the Piranhas' nail and ink salon, fashionware costs twice the usual price.",
           "The adults-only zone is Piranha turf and closed to Bozos, Voodoo Boys and the Red Chrome Legion."
         ],
         "homebrew": true
@@ -4447,11 +4316,6 @@
           "repWeight": 1.1,
           "coolWeight": 1.1,
           "groomingWeight": 0.6
-        },
-        "securityCode": {
-          "level": 5,
-          "responder": "Sheriff",
-          "intensity": "Light"
         },
         "streetRules": [
           "County deputies here are short of money and long on attitude: pistols, shotguns and thin armour.",
@@ -4492,7 +4356,7 @@
           "maxRep": null,
           "minGrooming": 6,
           "minWS": 6,
-          "notes": "Cheap to enter, hard to pass. The door team knows what's current this month and turns away anything dated. Staff outfits hint at next season. Security: Militech (Code 9)."
+          "notes": "Cheap to enter, hard to pass. The door team knows what's current this month and turns away anything dated. Staff outfits hint at next season."
         },
         "district": "CHARTER_HILL"
       },
@@ -4558,7 +4422,7 @@
           "maxRep": null,
           "minGrooming": null,
           "minWS": null,
-          "notes": "A crowd of suits, fixers and rich kids. Gang colours stop at the door, Piranhas too, though their dealers hang around the parking lot. The top floor is invite-only and very expensive. Security: Danger Gal (Code 11)."
+          "notes": "A crowd of suits, fixers and rich kids. Gang colours stop at the door, Piranhas too, though their dealers hang around the parking lot. The top floor is invite-only and very expensive."
         },
         "district": "THE_GLEN"
       },
@@ -4591,7 +4455,7 @@
           "maxRep": null,
           "minGrooming": 5,
           "minWS": null,
-          "notes": "Entry needs the club's silver card; no card, no conversation. Chromed guards in black suits watch every entrance. Security: NCPD (Code 9)."
+          "notes": "Entry needs the club's silver card; no card, no conversation. Chromed guards in black suits watch every entrance."
         },
         "district": "THE_GLEN"
       },
@@ -4620,7 +4484,7 @@
           "maxRep": null,
           "minGrooming": 4,
           "minWS": null,
-          "notes": "A sculpted host comes with your table whether you want one or not, and the rooms come with them. Pricey and polished, guarded by a private firm rather than the local gang. Security: Danger Gal (Code 10)."
+          "notes": "A sculpted host comes with your table whether you want one or not, and the rooms come with them. Pricey and polished, guarded by a private firm rather than the local gang."
         },
         "district": "KABUKI"
       },
@@ -4651,7 +4515,7 @@
           "maxRep": null,
           "minGrooming": null,
           "minWS": null,
-          "notes": "The Queens clock every new face, to look after the lost and spot trouble early. Undercover cops, scouts and rival gangers are dealt with discreetly. Security: Street Queens (Code 9)."
+          "notes": "The Queens clock every new face, to look after the lost and spot trouble early. Undercover cops, scouts and rival gangers are dealt with discreetly."
         },
         "district": "NEW_WESTBROOK"
       },
@@ -4678,7 +4542,7 @@
           "maxRep": null,
           "minGrooming": null,
           "minWS": null,
-          "notes": "You need an exotic bodysculpt to join, and the yearly dues are steep. The regulars keep order themselves. Security: patrons (Code 10)."
+          "notes": "You need an exotic bodysculpt to join, and the yearly dues are steep. The regulars keep order themselves."
         },
         "district": "DOWNTOWN"
       },
@@ -4705,7 +4569,7 @@
           "maxRep": null,
           "minGrooming": null,
           "minWS": null,
-          "notes": "All weapons are checked in at the door, licensed or not, and handed back when you leave. Come for the music and dress how you like. Security: NCPD (Code 6)."
+          "notes": "All weapons are checked in at the door, licensed or not, and handed back when you leave. Come for the music and dress how you like."
         },
         "district": "UPPER_MARINA"
       },
@@ -4786,7 +4650,7 @@
           "maxRep": null,
           "minGrooming": null,
           "minWS": null,
-          "notes": "Weapons and fighting stay outside. The priests grant sanctuary even from the police, so rival gangers treat it as neutral ground. The 6th Street watch the door unpaid. Security: 6th Street (Code 8)."
+          "notes": "Weapons and fighting stay outside. The priests grant sanctuary even from the police, so rival gangers treat it as neutral ground. The 6th Street watch the door unpaid."
         },
         "district": "LITTLE_EUROPE"
       },
@@ -4815,7 +4679,7 @@
           "maxRep": null,
           "minGrooming": null,
           "minWS": null,
-          "notes": "A cop-and-veteran crowd that breaks up fights rather than starting them. Eurotrashers are barred. Quiet corners make it a handy dead drop. Security: NCPD (Code 9)."
+          "notes": "A cop-and-veteran crowd that breaks up fights rather than starting them. Eurotrashers are barred. Quiet corners make it a handy dead drop."
         },
         "district": "LITTLE_EUROPE"
       },
@@ -4842,7 +4706,7 @@
           "maxRep": null,
           "minGrooming": null,
           "minWS": null,
-          "notes": "House code: talk first, fists if you must, never steel or guns, and leave the weak alone. Security: ERI (Code 10)."
+          "notes": "House code: talk first, fists if you must, never steel or guns, and leave the weak alone."
         },
         "district": "OLD_COMBAT_ZONE"
       },
@@ -4902,7 +4766,7 @@
           "maxRep": null,
           "minGrooming": null,
           "minWS": null,
-          "notes": "Piranha turf. Well-mannered gangers from elsewhere are fine; Bozos, Voodoo Boys and Red Chrome Legion are turned back. The park's ban on weapons and clowns still applies. Security: Piranhas (Code 8)."
+          "notes": "Piranha turf. Well-mannered gangers from elsewhere are fine; Bozos, Voodoo Boys and Red Chrome Legion are turned back. The park's ban on weapons and clowns still applies."
         },
         "district": "PLAYLAND_BY_THE_SEA"
       },
@@ -4929,7 +4793,7 @@
           "maxRep": null,
           "minGrooming": null,
           "minWS": null,
-          "notes": "It earns the Claws good money, and paid company doesn't come safer anywhere in Kabuki. A new headline dancer is drawing crowds. Security: Tyger Claws (Code 7)."
+          "notes": "It earns the Claws good money, and paid company doesn't come safer anywhere in Kabuki. A new headline dancer is drawing crowds."
         },
         "district": "KABUKI"
       },
@@ -4957,7 +4821,7 @@
           "maxRep": null,
           "minGrooming": null,
           "minWS": null,
-          "notes": "Newcomers stay near the entrance, working talent fills the main room, and the deepest room belongs to the top tier. No dancing; fights are friendly or taken outside. The regulars keep order. Security: patrons (Code 11)."
+          "notes": "Newcomers stay near the entrance, working talent fills the main room, and the deepest room belongs to the top tier. No dancing; fights are friendly or taken outside. The regulars keep order."
         },
         "district": "UPPER_MARINA"
       },
@@ -5014,7 +4878,7 @@
           "minWS": null,
           "formality": 0,
           "dressCode": "none",
-          "notes": "Pay the small fee and walk in. Clothes come off anyway, so nobody judges, and guns don't go into the steam. Security: NCPD (Code 6)."
+          "notes": "Pay the small fee and walk in. Clothes come off anyway, so nobody judges, and guns don't go into the steam."
         }
       },
       "ez_cyberware": {
@@ -5042,7 +4906,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Walk-in clinic. Looks don't matter; paying does, and so does keeping weapons put away. Security: NCPD (Code 6)."
+          "notes": "Walk-in clinic. Looks don't matter; paying does, and so does keeping weapons put away."
         }
       },
       "choppers": {
@@ -5070,7 +4934,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Cheap booze, a whiff of the old trade, no questions. Since their ban from the Irish pub, Eurotrashers have made it their local. Security: NCPD (Code 5)."
+          "notes": "Cheap booze, a whiff of the old trade, no questions. Since their ban from the Irish pub, Eurotrashers have made it their local."
         }
       },
       "danger_gal_offices": {
@@ -5101,7 +4965,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "smart casual",
-          "notes": "Pastel and pretty, but the staff are trained operatives. Anyone looking armed or rowdy gets polite, close attention. Security: Danger Gal (Code 10)."
+          "notes": "Pastel and pretty, but the staff are trained operatives. Anyone looking armed or rowdy gets polite, close attention."
         }
       },
       "everything_and_more": {
@@ -5131,7 +4995,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "smart casual",
-          "notes": "Moneyed locals shop here; gang looks get followed down the aisles. Security: NCPD (Code 6)."
+          "notes": "Moneyed locals shop here; gang looks get followed down the aisles."
         }
       },
       "gretas": {
@@ -5159,7 +5023,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Spectators crowd the tables, and anyone who keeps the peace is fine. Security: NCPD (Code 5)."
+          "notes": "Spectators crowd the tables, and anyone who keeps the peace is fine."
         }
       },
       "kaito_market": {
@@ -5187,7 +5051,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Anyone can wander the lot. Wannabe gangers queue at the barber, and the gun stall trades in plain sight. Security: NCPD (Code 5)."
+          "notes": "Anyone can wander the lot. Wannabe gangers queue at the barber, and the gun stall trades in plain sight."
         }
       },
       "night_corp_hq": {
@@ -5222,7 +5086,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "A guarded corporate lobby. Dress like someone with a meeting upstairs or expect questions. Security: Lazarus (Code 10)."
+          "notes": "A guarded corporate lobby. Dress like someone with a meeting upstairs or expect questions."
         }
       },
       "old_saint_christopher_center": {
@@ -5257,7 +5121,7 @@
           "minWS": 4,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "Shabby outside, lavish inside. Staff judge guests by their clothes, and the private gaming floor downstairs is for a select few. Security: NCPD (Code 8)."
+          "notes": "Shabby outside, lavish inside. Staff judge guests by their clothes, and the private gaming floor downstairs is for a select few."
         }
       },
       "paradiso_terrestre": {
@@ -5291,7 +5155,7 @@
           "minWS": 6,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "There's no walking in. Each party is picked up and served alone, so anyone with a booking is already rich and well dressed. Security: NCPD (Code 8)."
+          "notes": "There's no walking in. Each party is picked up and served alone, so anyone with a booking is already rich and well dressed."
         }
       },
       "short_circuit": {
@@ -5319,7 +5183,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Shop talk and hardware swaps. Bring anything dangerous and the bar's drones and armed regulars will sort you out. Security: patrons (Code 9)."
+          "notes": "Shop talk and hardware swaps. Bring anything dangerous and the bar's drones and armed regulars will sort you out."
         }
       },
       "sopranos": {
@@ -5347,7 +5211,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Costumed staff and budget noodles. Anyone can eat, and real mob types stay away. Security: NCPD (Code 5)."
+          "notes": "Costumed staff and budget noodles. Anyone can eat, and real mob types stay away."
         }
       },
       "torrell_and_chiangs": {
@@ -5380,7 +5244,7 @@
           "minWS": 5,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "The clients work dangerous jobs and still want to look sharp. A holstered piece under the jacket is fine; poor taste is not. Security: NCPD (Code 5)."
+          "notes": "The clients work dangerous jobs and still want to look sharp. A holstered piece under the jacket is fine; poor taste is not."
         }
       },
       "night_owl_bar": {
@@ -5408,7 +5272,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Media types come here to write and talk in peace. Staff stay out of the way, and the soundproofing keeps secrets. Security: NCPD (Code 7)."
+          "notes": "Media types come here to write and talk in peace. Staff stay out of the way, and the soundproofing keeps secrets."
         }
       },
       "bless_your_heart": {
@@ -5438,7 +5302,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "on-trend",
-          "notes": "Bright green and yellow, spotless, full of creative types in fashionable outfits. Gang colours feel badly out of place. Security: NCPD (Code 7)."
+          "notes": "Bright green and yellow, spotless, full of creative types in fashionable outfits. Gang colours feel badly out of place."
         }
       },
       "bright_forest_casino": {
@@ -5474,13 +5338,13 @@
           "minWS": 4,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "Old-money styling, friendly dealers and steep bar prices. The players are rich or dressing like they will be soon; come in evening wear or a good suit. Security: 6th Street (Code 8)."
+          "notes": "Old-money styling, friendly dealers and steep bar prices. The players are rich or dressing like they will be soon; come in evening wear or a good suit."
         }
       },
       "buffalos": {
         "name": "Buffalo's",
         "icon": "fa-hamburger",
-        "description": "Modern fusion restaurant with inventive cocktails, on a plot locals swear is cursed.",
+        "description": "Modern fusion restaurant with inventive cocktails.",
         "district": "UPPER_MARINA",
         "criteria": {
           "requiredStyles": [],
@@ -5502,7 +5366,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "smart casual",
-          "notes": "A relaxed neighbourhood spot full of old-city nostalgia. Anyone neat and reasonably dressed gets a table. Security: NCPD (Code 5)."
+          "notes": "A relaxed neighbourhood spot full of old-city nostalgia. Anyone neat and reasonably dressed gets a table."
         }
       },
       "city_medical_center": {
@@ -5530,7 +5394,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Reception quietly steers poorer-looking patients elsewhere. Looking insured helps, and weapons stay outside. Security: Militech (Code 9)."
+          "notes": "Reception quietly steers poorer-looking patients elsewhere. Looking insured helps, and weapons stay outside."
         }
       },
       "cmax": {
@@ -5560,7 +5424,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Posergang ground with themed food stalls and fashion nights. Show up looking drab and the hangers-on outside may try to shake you down. Security: Prime-Time Players (Code 9)."
+          "notes": "Posergang ground with themed food stalls and fashion nights. Show up looking drab and the hangers-on outside may try to shake you down."
         }
       },
       "crystal_park_market": {
@@ -5588,7 +5452,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Easy-going and arty. Vendors will sell software, cosmetic mods or tools to whoever walks up. Security: NCPD (Code 7)."
+          "notes": "Easy-going and arty. Vendors will sell software, cosmetic mods or tools to whoever walks up."
         }
       },
       "digital_divinity_inc": {
@@ -5620,7 +5484,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Famous believers fly in by AV. Anyone arriving on foot gets screened and should look polished and calm. Security: NCPD (Code 5)."
+          "notes": "Famous believers fly in by AV. Anyone arriving on foot gets screened and should look polished and calm."
         }
       },
       "the_forge": {
@@ -5651,7 +5515,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Customers are people Maelstrom already trusts, buying without a middleman. Visible chrome is the norm; guards keep clear lines of fire. Security: Maelstrom (Code 9)."
+          "notes": "Customers are people Maelstrom already trusts, buying without a middleman. Visible chrome is the norm; guards keep clear lines of fire."
         }
       },
       "garden_of_earthly_delights": {
@@ -5683,7 +5547,7 @@
           "minWS": 5,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "The entry fee alone thins the crowd to the rich and the careful. Dress well and say little. Security: Gold Dragons (Code 8)."
+          "notes": "The entry fee alone thins the crowd to the rich and the careful. Dress well and say little."
         }
       },
       "graffitix": {
@@ -5713,7 +5577,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Downstairs is free to wander. The crowd notices bohemian or fashion-forward looks; gang colours get cold stares. Security: NCPD (Code 6)."
+          "notes": "Downstairs is free to wander. The crowd notices bohemian or fashion-forward looks; gang colours get cold stares."
         }
       },
       "mccartney_cubes": {
@@ -5741,7 +5605,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Noisy and crowded on match days. Pay and you're in; no one looks twice at what you wear. Security: NCPD (Code 3)."
+          "notes": "Noisy and crowded on match days. Pay and you're in; no one looks twice at what you wear."
         }
       },
       "mccartney_field_stadium": {
@@ -5769,7 +5633,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Ticket gates and big crowds. Wear your team's colours by all means; leave visible guns at home. Security: NCPD (Code 9)."
+          "notes": "Ticket gates and big crowds. Wear your team's colours by all means; leave visible guns at home."
         }
       },
       "metal_heaven": {
@@ -5797,7 +5661,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Music fans treat it as holy ground. Hired mercs and quiet Maelstrom deals keep it calm, though Prime-Time Players stir trouble now and then. Security: NCPD (Code 5)."
+          "notes": "Music fans treat it as holy ground. Hired mercs and quiet Maelstrom deals keep it calm, though Prime-Time Players stir trouble now and then."
         }
       },
       "midnight_arms_regional_office": {
@@ -5825,7 +5689,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "A corporate sales counter where most buyers come in carrying. Nobody minds the hardware as long as nobody makes a scene. Security: 6th Street (Code 8)."
+          "notes": "A corporate sales counter where most buyers come in carrying. Nobody minds the hardware as long as nobody makes a scene."
         }
       },
       "morro_strand_yacht_club": {
@@ -5860,7 +5724,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "Members look down on anyone poor, foreign or rough. The door judges strictly on appearance, and visible chrome is frowned on. Security: Militech (Code 6)."
+          "notes": "Members look down on anyone poor, foreign or rough. The door judges strictly on appearance, and visible chrome is frowned on."
         }
       },
       "night_city_bubbles": {
@@ -5892,7 +5756,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "Off-duty cops work the entrance, and bodyguards are parked in a separate lounge while clients relax. Security: NCPD (Code 10)."
+          "notes": "Off-duty cops work the entrance, and bodyguards are parked in a separate lounge while clients relax."
         }
       },
       "night_city_convention_center": {
@@ -5922,7 +5786,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "Any badge-holder can roam the show floors. The towers above are locked tight unless you pass for a delegate. Security: NCPD (Code 9)."
+          "notes": "Any badge-holder can roam the show floors. The towers above are locked tight unless you pass for a delegate."
         }
       },
       "quarantine": {
@@ -5950,7 +5814,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Everyone just wants a drink after a long shift. Start something and a couple of dozen tired regulars will finish it. Security: NCPD (Code 5)."
+          "notes": "Everyone just wants a drink after a long shift. Start something and a couple of dozen tired regulars will finish it."
         }
       },
       "travlstay_citycenter": {
@@ -5978,7 +5842,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Maelstrom take the rent, and your outfit is your own business. Security: Maelstrom (Code 3)."
+          "notes": "Maelstrom take the rent, and your outfit is your own business."
         }
       },
       "ziggurat_headquarters": {
@@ -6013,7 +5877,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Visitors stay on the first floor unless cleared. Dress for a business meeting. Security: Ziggurat Security (Code 10)."
+          "notes": "Visitors stay on the first floor unless cleared. Dress for a business meeting."
         }
       },
       "bella_vista_market": {
@@ -6041,7 +5905,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Daytime brings families and sightseers. Later, local fixers sell anything, and visible hardware bothers fewer people. Security: Whitewater (Code 6)."
+          "notes": "Daytime brings families and sightseers. Later, local fixers sell anything, and visible hardware bothers fewer people."
         }
       },
       "cafe_bouchon": {
@@ -6071,7 +5935,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "smart casual",
-          "notes": "Painters, long-time locals and visitors share the tables while the owner watches everyone. Gang colours get noticed. Security: Whitewater (Code 9)."
+          "notes": "Painters, long-time locals and visitors share the tables while the owner watches everyone. Gang colours get noticed."
         }
       },
       "continental_brands_office": {
@@ -6101,7 +5965,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "smart casual",
-          "notes": "Shoppers and tour groups are welcome downstairs. Above that it's staff badges only. Security: Continental Brands Security (Code 10)."
+          "notes": "Shoppers and tour groups are welcome downstairs. Above that it's staff badges only."
         }
       },
       "bodyweight_fitness": {
@@ -6129,7 +5993,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "athletic",
-          "notes": "Members train in proper gym kit, and boosted lifters are nothing unusual. Guns stay in the locker. Security: Whitewater (Code 6)."
+          "notes": "Members train in proper gym kit, and boosted lifters are nothing unusual. Guns stay in the locker."
         }
       },
       "delirium": {
@@ -6159,7 +6023,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Everyone dresses for their scene, from mohawks to the many shades of goth. A business suit sticks out badly. Security: Whitewater (Code 5)."
+          "notes": "Everyone dresses for their scene, from mohawks to the many shades of goth. A business suit sticks out badly."
         }
       },
       "the_eldritch_mirage": {
@@ -6193,7 +6057,7 @@
           "minWS": 5,
           "formality": 3,
           "dressCode": "on-trend",
-          "notes": "Finding the door is the first test; looking like you belong is the second. Dark, theatrical and bohemian dress fits the macabre crowd. Security: Whitewater (Code 9)."
+          "notes": "Finding the door is the first test; looking like you belong is the second. Dark, theatrical and bohemian dress fits the macabre crowd."
         }
       },
       "europa_meatworks": {
@@ -6221,7 +6085,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Food lovers queue out the door. No dress code; just don't look like trouble. Security: Whitewater (Code 5)."
+          "notes": "Food lovers queue out the door. No dress code; just don't look like trouble."
         }
       },
       "folio": {
@@ -6249,7 +6113,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Curious walk-ins are welcome. Your clothes only matter as far as they tell the reader about you. Security: Whitewater (Code 4)."
+          "notes": "Curious walk-ins are welcome. Your clothes only matter as far as they tell the reader about you."
         }
       },
       "gilded_phoenix_arcade": {
@@ -6277,7 +6141,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "The game floor is open to all. The booths upstairs, illegal recordings included, go to paying regulars the triad trusts. Security: Eastern Tigers Triad (Code 10)."
+          "notes": "The game floor is open to all. The booths upstairs, illegal recordings included, go to paying regulars the triad trusts."
         }
       },
       "goosetopia": {
@@ -6307,7 +6171,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "on-trend",
-          "notes": "Serious collectors queue for drops. An expensive look gets you served faster; gang colours get you watched. Security: Whitewater (Code 5)."
+          "notes": "Serious collectors queue for drops. An expensive look gets you served faster; gang colours get you watched."
         }
       },
       "guns_and_dolls": {
@@ -6335,7 +6199,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Fetish meets firepower. Chrome and holsters fit right in. The place pays a triad for protection, and other crews are not happy about it. Security: Eastern Tigers Triad (Code 8)."
+          "notes": "Fetish meets firepower. Chrome and holsters fit right in. The place pays a triad for protection, and other crews are not happy about it."
         }
       },
       "jade_blossom_spa": {
@@ -6367,7 +6231,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "The public rooms are polished and calm, and guests should match them. The back rooms are off-limits to outsiders. Security: Eastern Tiger Triad (Code 10)."
+          "notes": "The public rooms are polished and calm, and guests should match them. The back rooms are off-limits to outsiders."
         }
       },
       "molehartys_books_and_antiques": {
@@ -6395,7 +6259,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "smart casual",
-          "notes": "On the surface, a quiet place for collectors. Anything beyond browsing depends on the owner deciding you're trustworthy. Security: Whitewater (Code 9)."
+          "notes": "On the surface, a quiet place for collectors. Anything beyond browsing depends on the owner deciding you're trustworthy."
         }
       },
       "new_libertine_tower": {
@@ -6430,7 +6294,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Whitewater holds the lower floors. Visitors need to show they have real business with the Chamber, and dress like it. Security: Whitewater (Code 11)."
+          "notes": "Whitewater holds the lower floors. Visitors need to show they have real business with the Chamber, and dress like it."
         }
       },
       "the_nightingale_theater": {
@@ -6458,7 +6322,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Proudly independent and unpretentious. The musicians' guild that owns it lets in anyone who isn't a corporate shark. Security: Julliard Guild (Code 10)."
+          "notes": "Proudly independent and unpretentious. The musicians' guild that owns it lets in anyone who isn't a corporate shark."
         }
       },
       "west_hill_church_of_god": {
@@ -6489,7 +6353,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Greaser territory. Suits, high fashion and anyone who smells of the Chamber are unwelcome. Security: The Undertow (Code 8)."
+          "notes": "Greaser territory. Suits, high fashion and anyone who smells of the Chamber are unwelcome."
         }
       },
       "graceland_medical": {
@@ -6517,7 +6381,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Scavengers get patched up for free, provided they sit through the preacher-medic's odd Elvis videos. Guards with cat-styled chrome keep things orderly. Security: Lightning Cats (Code 10)."
+          "notes": "Scavengers get patched up for free, provided they sit through the preacher-medic's odd Elvis videos. Guards with cat-styled chrome keep things orderly."
         }
       },
       "toggles_temple": {
@@ -6545,7 +6409,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Invitation only. Drones and regulars watch the entrance, and only fellow gun lovers get past it. Security: Toggle's Drones & Patrons (Code 8)."
+          "notes": "Invitation only. Drones and regulars watch the entrance, and only fellow gun lovers get past it."
         }
       },
       "chrome_cross": {
@@ -6576,7 +6440,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Heavily chromed gangers drink without anyone reining them in. Showing up in a suit or designer wear is asking for it. Security: Red Chrome Legion (Code 10)."
+          "notes": "Heavily chromed gangers drink without anyone reining them in. Showing up in a suit or designer wear is asking for it."
         }
       },
       "guangbo_tower": {
@@ -6604,7 +6468,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "It's the redevelopment's showpiece, so the lobby expects visitors to look tidy. Gold Dragons mind the entrance. Security: Gold Dragons (Code 10)."
+          "notes": "It's the redevelopment's showpiece, so the lobby expects visitors to look tidy. Gold Dragons mind the entrance."
         }
       },
       "libertine_lanes": {
@@ -6632,7 +6496,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Off-duty Dragons bowl and drink here. Relaxed, as long as you don't look like you're hunting for a fight. Security: Gold Dragons (Code 10)."
+          "notes": "Off-duty Dragons bowl and drink here. Relaxed, as long as you don't look like you're hunting for a fight."
         }
       },
       "guanyin_temple": {
@@ -6660,7 +6524,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "A quiet place of prayer. Flashy gear and visible weapons come across as disrespectful. Security: Gold Dragons (Code 4)."
+          "notes": "A quiet place of prayer. Flashy gear and visible weapons come across as disrespectful."
         }
       },
       "hong_kong_market": {
@@ -6688,7 +6552,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "If you can pay, you can shop. Stallholders care about cash, not clothes. Security: Gold Dragons (Code 4)."
+          "notes": "If you can pay, you can shop. Stallholders care about cash, not clothes."
         }
       },
       "little_red_book": {
@@ -6718,7 +6582,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "on-trend",
-          "notes": "Stylish regulars and a display of vintage qipao set the mood. The back lounge is for those in the know. Gang colours look wrong here. Security: Gold Dragons (Code 4)."
+          "notes": "Stylish regulars and a display of vintage qipao set the mood. The back lounge is for those in the know. Gang colours look wrong here."
         }
       },
       "yuenyang_tea_shop": {
@@ -6746,7 +6610,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Sit anywhere, but remember half the room is Gold Dragons. A local information broker keeps a regular table. Security: Gold Dragons (Code 4)."
+          "notes": "Sit anywhere, but remember half the room is Gold Dragons. A local information broker keeps a regular table."
         }
       },
       "the_bonesetter": {
@@ -6774,7 +6638,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "The desperate are welcome. If the healer can't fix it, he says so and sends you away. Security: Gold Dragons (Code 4)."
+          "notes": "The desperate are welcome. If the healer can't fix it, he says so and sends you away."
         }
       },
       "hydrosubsidium": {
@@ -6805,7 +6669,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "A corporate lobby that checks whether you have business there. Dress for a meeting. Security: Hydrosubsidium Security (Code 10)."
+          "notes": "A corporate lobby that checks whether you have business there. Dress for a meeting."
         }
       },
       "ling_husan_pharmacy": {
@@ -6833,7 +6697,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Walk-ins get herbal remedies. Familiar faces can ask about the other shelf. Security: Gold Dragons (Code 8)."
+          "notes": "Walk-ins get herbal remedies. Familiar faces can ask about the other shelf."
         }
       },
       "madam_yaps": {
@@ -6861,7 +6725,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "Almost anyone who pays the fee gets treated. The best suite is reserved for Tong members. Security: Gold Dragons (Code 5)."
+          "notes": "Almost anyone who pays the fee gets treated. The best suite is reserved for Tong members."
         }
       },
       "madame_lins": {
@@ -6889,7 +6753,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Walk-ins welcome, weapons handed over first, and nothing beyond a massage. Security: Gold Dragons (Code 4)."
+          "notes": "Walk-ins welcome, weapons handed over first, and nothing beyond a massage."
         }
       },
       "the_parisian": {
@@ -6917,7 +6781,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Closed to the public; only crew and guests cleared by the owners get in. Security: Gold Dragons (Code 3)."
+          "notes": "Closed to the public; only crew and guests cleared by the owners get in."
         }
       },
       "richard_night_aquarium": {
@@ -6945,7 +6809,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "A family day out. Shuttle staff and guards keep anyone visibly armed off the ride. Security: Lazarus (Code 3)."
+          "notes": "A family day out. Shuttle staff and guards keep anyone visibly armed off the ride."
         }
       },
       "ncu_radio": {
@@ -6976,7 +6840,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Scruffy beats sharp here, and corporate polish looks lost. Piranha dealers work the crowd. Security: NCU Security (Code 5)."
+          "notes": "Scruffy beats sharp here, and corporate polish looks lost. Piranha dealers work the crowd."
         }
       },
       "biograph_theater": {
@@ -7004,7 +6868,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Cheap tickets and an odd mix of students and film obsessives. Wear what you like. Security: NCU Security (Code 4)."
+          "notes": "Cheap tickets and an odd mix of students and film obsessives. Wear what you like."
         }
       },
       "biotechnica_campus": {
@@ -7034,7 +6898,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Tidy visitors can take the public tour. Everywhere else needs a staff pass, and armed patrols enforce it. Security: Biotechnica Security (Code 10)."
+          "notes": "Tidy visitors can take the public tour. Everywhere else needs a staff pass, and armed patrols enforce it."
         }
       },
       "campus_chapel": {
@@ -7062,7 +6926,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Open and low-key. Come as you are, but keep weapons out of sight. Security: NCU Security (Code 8)."
+          "notes": "Open and low-key. Come as you are, but keep weapons out of sight."
         }
       },
       "carriage_street_books": {
@@ -7090,7 +6954,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Laid-back students and nobody checking anything. Security: NCU Security (Code 6)."
+          "notes": "Laid-back students and nobody checking anything."
         }
       },
       "fashion_cuts": {
@@ -7118,7 +6982,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Students pop in for cuts and cosmetic chrome. The owner sends gang recruiters packing. Security: NCU Security (Code 4)."
+          "notes": "Students pop in for cuts and cosmetic chrome. The owner sends gang recruiters packing."
         }
       },
       "food_truck_plaza": {
@@ -7146,7 +7010,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "No door and no rules beyond the queue. Security: NCU Security (Code 8)."
+          "notes": "No door and no rules beyond the queue."
         }
       },
       "kosmos_hospital": {
@@ -7174,7 +7038,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Reception treats the wealthy and turns away anyone who looks like a broke student. Dress like money. Security: Whitewater (Code 10)."
+          "notes": "Reception treats the wealthy and turns away anyone who looks like a broke student. Dress like money."
         }
       },
       "nc_symphony_hall": {
@@ -7204,7 +7068,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "Gothic spectacle and live music. The resident gang dress theatrically, so a bold, striking outfit fits in. Security: NCU Security (Code 5)."
+          "notes": "Gothic spectacle and live music. The resident gang dress theatrically, so a bold, striking outfit fits in."
         }
       },
       "night_city_university": {
@@ -7234,7 +7098,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Anyone who passes for a student or lecturer can stroll in. Campus security remove troublemakers, open carry and gang colours. Security: NCU Security (Code 9)."
+          "notes": "Anyone who passes for a student or lecturer can stroll in. Campus security remove troublemakers, open carry and gang colours."
         }
       },
       "thompson_hall": {
@@ -7262,7 +7126,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Workout gear is the uniform. Security: NCU Security (Code 9)."
+          "notes": "Workout gear is the uniform."
         }
       },
       "ncu_clinic": {
@@ -7290,7 +7154,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Mostly students and staff; chrome work costs extra. Weapons stay holstered. Security: NCU Security (Code 9)."
+          "notes": "Mostly students and staff; chrome work costs extra. Weapons stay holstered."
         }
       },
       "lombardy_groceries": {
@@ -7318,7 +7182,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "An ordinary shop counter. Security: NCU Security (Code 9)."
+          "notes": "An ordinary shop counter."
         }
       },
       "princessland": {
@@ -7348,7 +7212,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Gate guards vet everyone. You get in if you need shelter or come bearing gifts, never in gang colours. Security: Princesses of Justice (Code 10)."
+          "notes": "Gate guards vet everyone. You get in if you need shelter or come bearing gifts, never in gang colours."
         }
       },
       "retail_resale": {
@@ -7376,7 +7240,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "A friendly thrifting crowd that prizes individual style. Security: NCU Security (Code 3)."
+          "notes": "A friendly thrifting crowd that prizes individual style."
         }
       },
       "stems_and_seeds": {
@@ -7404,7 +7268,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Anyone can buy at the day stall. Special orders need the right password. Security: NCU Security (Code 7)."
+          "notes": "Anyone can buy at the day stall. Special orders need the right password."
         }
       },
       "university_cubes": {
@@ -7432,7 +7296,7 @@
           "minWS": null,
           "formality": 0,
           "dressCode": "none",
-          "notes": "Cheap rooms; paying is the only check. Security: NCU Security (Code 4)."
+          "notes": "Cheap rooms; paying is the only check."
         }
       },
       "yewtree": {
@@ -7462,7 +7326,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Bouncers look at ID but wave students through. It stays tidy, and anyone causing trouble or flying gang colours is out fast. Security: NCU Security (Code 7)."
+          "notes": "Bouncers look at ID but wave students through. It stays tidy, and anyone causing trouble or flying gang colours is out fast."
         }
       },
       "first_night_city_bank": {
@@ -7490,7 +7354,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Calm, orderly lobby. Anything that looks threatening brings the guards over. Security: Militech (Code 11)."
+          "notes": "Calm, orderly lobby. Anything that looks threatening brings the guards over."
         }
       },
       "air": {
@@ -7521,7 +7385,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "on-trend",
-          "notes": "Pricey and spotless. The clientele dress smart and current; rags and gang colours don't fit. Security: NCPD (Code 7)."
+          "notes": "Pricey and spotless. The clientele dress smart and current; rags and gang colours don't fit."
         }
       },
       "archer_and_li": {
@@ -7549,7 +7413,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Clients come here to see designs, so anyone walking in should look polished. Security: NCPD (Code 8)."
+          "notes": "Clients come here to see designs, so anyone walking in should look polished."
         }
       },
       "bears": {
@@ -7577,7 +7441,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Friendly beer hall. Genuine troublemakers get thrown out by the owner, cheerfully. Security: NCPD (Code 7)."
+          "notes": "Friendly beer hall. Genuine troublemakers get thrown out by the owner, cheerfully."
         }
       },
       "beth_el_congregation": {
@@ -7605,7 +7469,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "A respectful place; weapons are not welcome. Expect a lot more NCPD on high holidays. Security: NCPD (Code 9)."
+          "notes": "A respectful place; weapons are not welcome. Expect a lot more NCPD on high holidays."
         }
       },
       "city_hall": {
@@ -7633,7 +7497,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Security is heavy, but a convincing suit vanishes into the daily crowd of officials. Security: NCPD (Code 10)."
+          "notes": "Security is heavy, but a convincing suit vanishes into the daily crowd of officials."
         }
       },
       "consulate_causeway": {
@@ -7661,7 +7525,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Layered scans at the gate, then an escort to wherever you're going unless your business is clear. Look official. Security: Lazarus (Code 10)."
+          "notes": "Layered scans at the gate, then an escort to wherever you're going unless your business is clear. Look official."
         }
       },
       "eec_consulate": {
@@ -7689,13 +7553,13 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Appointments only; dress like a diplomat. Security: EEC Troops (Code 10)."
+          "notes": "Appointments only; dress like a diplomat."
         }
       },
       "japanese_consulate": {
         "name": "Japanese Consulate",
         "icon": "fa-flag",
-        "description": "Japan's consulate, protected by SDF troops and rumoured to shelter Arasaka operatives.",
+        "description": "Japan's consulate, guarded by SDF troops.",
         "district": "THE_GLEN",
         "criteria": {
           "requiredStyles": [],
@@ -7717,7 +7581,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Visitors are carefully vetted and come on Co-Prosperity Sphere business. Security: SDF Troops (Code 10)."
+          "notes": "Visitors are carefully vetted and come on Co-Prosperity Sphere business."
         }
       },
       "mexican_consulate": {
@@ -7745,7 +7609,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Feels like a visa office at the front, with more muscle than it shows. Security: Mexican Troops (Code 10)."
+          "notes": "Feels like a visa office at the front, with more muscle than it shows."
         }
       },
       "pacifica_confederation_offices": {
@@ -7773,7 +7637,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Official business only, and the guards take that seriously. Security: NorCal Marshals (Code 10)."
+          "notes": "Official business only, and the guards take that seriously."
         }
       },
       "oas_mission": {
@@ -7801,7 +7665,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "A residential mission; the staff never really leave. Visitors need a reason to be there. Security: OOA Troops (Code 10)."
+          "notes": "A residential mission; the staff never really leave. Visitors need a reason to be there."
         }
       },
       "us_consulate": {
@@ -7829,7 +7693,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Nervous atmosphere; Militech troopers study everyone who enters. Security: Militech (Code 10)."
+          "notes": "Nervous atmosphere; Militech troopers study everyone who enters."
         }
       },
       "dmv": {
@@ -7857,7 +7721,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Long queues and bored clerks. Nobody cares what you're wearing. Security: NCPD (Code 7)."
+          "notes": "Long queues and bored clerks. Nobody cares what you're wearing."
         }
       },
       "eurobank": {
@@ -7885,7 +7749,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Expect a full-body scan and armed guards. The public gets the lobby and a couple of offices, nothing more. Security: Lazarus (Code 11)."
+          "notes": "Expect a full-body scan and armed guards. The public gets the lobby and a couple of offices, nothing more."
         }
       },
       "first_baptist_church": {
@@ -7913,7 +7777,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "A warm congregation that welcomes newcomers in their Sunday best. The 6th Street look after it. Security: 6th Street (Code 8)."
+          "notes": "A warm congregation that welcomes newcomers in their Sunday best. The 6th Street look after it."
         }
       },
       "hall_of_justice": {
@@ -7941,7 +7805,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Built to intimidate. Police search anyone not in uniform at random, and drones scan everyone. Security: NCPD (Code 11)."
+          "notes": "Built to intimidate. Police search anyone not in uniform at random, and drones scan everyone."
         }
       },
       "kasims": {
@@ -7969,7 +7833,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Comfortable and warm; buy a coffee or a pipe and you're welcome. Security: NCPD (Code 7)."
+          "notes": "Comfortable and warm; buy a coffee or a pipe and you're welcome."
         }
       },
       "lazarus_regional_hq": {
@@ -7997,7 +7861,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Administrative base behind reinforced walls; visitors are few and closely watched. Security: Lazarus (Code 11)."
+          "notes": "Administrative base behind reinforced walls; visitors are few and closely watched."
         }
       },
       "le_jardin": {
@@ -8032,7 +7896,7 @@
           "minWS": 5,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "The outfit you need to get through the front door costs more than most people earn. Couture or a superb suit only. Security: NCPD (Code 8)."
+          "notes": "The outfit you need to get through the front door costs more than most people earn. Couture or a superb suit only."
         }
       },
       "merrill_asukaga_finch": {
@@ -8067,7 +7931,7 @@
           "minWS": 5,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Appointments only, with an escort from the lobby. Quiet, expensive tailoring is the expected look. Security: Lazarus (Code 9)."
+          "notes": "Appointments only, with an escort from the lobby. Quiet, expensive tailoring is the expected look."
         }
       },
       "2a": {
@@ -8095,7 +7959,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Firearm-friendly counter; bring your licence and your money. Security: Lazarus (Code 9)."
+          "notes": "Firearm-friendly counter; bring your licence and your money."
         }
       },
       "ebony_chair": {
@@ -8123,7 +7987,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "A friendly neighbourhood chair. Security: Lazarus (Code 9)."
+          "notes": "A friendly neighbourhood chair."
         }
       },
       "the_molly_may": {
@@ -8151,7 +8015,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Anyone with cash can play, though regulars grumble about the odds. Upstairs is locked behind a keypad. Security: The DeadWoods (Code 10)."
+          "notes": "Anyone with cash can play, though regulars grumble about the odds. Upstairs is locked behind a keypad."
         }
       },
       "ncpd_precinct_1": {
@@ -8179,7 +8043,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Every visitor is scanned for implants and guns, sprayed down and kept under armed eyes. Leave the hardware outside. Security: NCPD (Code 10)."
+          "notes": "Every visitor is scanned for implants and guns, sprayed down and kept under armed eyes. Leave the hardware outside."
         }
       },
       "night_city_news_today": {
@@ -8207,7 +8071,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "Reporters and tipsters drift in and out in whatever they slept in. The guards mostly watch for anyone a powerful person might want hurt. Security: NCPD (Code 7)."
+          "notes": "Reporters and tipsters drift in and out in whatever they slept in. The guards mostly watch for anyone a powerful person might want hurt."
         }
       },
       "raven_microcybernetics": {
@@ -8235,7 +8099,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "A plain reception, one guard and a button that summons the police. Business dress and visible chrome both read as staff. Security: McCain Security (Code 10)."
+          "notes": "A plain reception, one guard and a button that summons the police. Business dress and visible chrome both read as staff."
         }
       },
       "seafoam": {
@@ -8263,7 +8127,7 @@
           "minWS": null,
           "formality": 0,
           "dressCode": "none",
-          "notes": "Anyone can rent a cube. Sleep too deep after a night upstairs and your pockets get lighter; Reckoners work the halls. Security: NCPD (Code 4)."
+          "notes": "Anyone can rent a cube. Sleep too deep after a night upstairs and your pockets get lighter; Reckoners work the halls."
         }
       },
       "souls_respite": {
@@ -8291,7 +8155,7 @@
           "minWS": null,
           "formality": 0,
           "dressCode": "none",
-          "notes": "No one in need is turned away, whatever they wear, so long as they stay for the full lecture. Security: The Reckoners (Code 5)."
+          "notes": "No one in need is turned away, whatever they wear, so long as they stay for the full lecture."
         }
       },
       "world_stock_exchange": {
@@ -8326,7 +8190,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Wear a good suit and act busy and you'll pass as a trader. The guards stay back until something goes wrong. Security: Lazarus (Code 11)."
+          "notes": "Wear a good suit and act busy and you'll pass as a trader. The guards stay back until something goes wrong."
         }
       },
       "the_basement": {
@@ -8354,7 +8218,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Strangers see the cheap shelves. Win the owner over and the rare stock comes out from the back. Security: Kimen-Gumi (Code 6)."
+          "notes": "Strangers see the cheap shelves. Win the owner over and the rare stock comes out from the back."
         }
       },
       "the_bodukkan": {
@@ -8382,7 +8246,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Walk in with a complaint and you might leave in cuffs. Keep weapons out of sight and colours neutral. Security: Kimen-Gumi (Code 9)."
+          "notes": "Walk in with a complaint and you might leave in cuffs. Keep weapons out of sight and colours neutral."
         }
       },
       "crisis_medical_center": {
@@ -8410,7 +8274,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Cheap and quick, plastered with sponsor adverts on every wall and gown. Nobody cares what you came in wearing. Security: Kimen-Gumi (Code 6)."
+          "notes": "Cheap and quick, plastered with sponsor adverts on every wall and gown. Nobody cares what you came in wearing."
         }
       },
       "the_cutting_edge": {
@@ -8440,7 +8304,7 @@
           "minWS": 4,
           "formality": 3,
           "dressCode": "on-trend",
-          "notes": "Corporate clients and a well-known fixer get styled here. A sharp, current look gets a warm welcome; rags get none. Security: Kimen-Gumi (Code 6)."
+          "notes": "Corporate clients and a well-known fixer get styled here. A sharp, current look gets a warm welcome; rags get none."
         }
       },
       "dine_n_dash": {
@@ -8468,7 +8332,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "The camera is always rolling, so people dress and act for it. Expect posing, not privacy. Security: Kimen-Gumi (Code 4)."
+          "notes": "The camera is always rolling, so people dress and act for it. Expect posing, not privacy."
         }
       },
       "highcourt_plaza_hotel": {
@@ -8503,7 +8367,7 @@
           "minWS": 5,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "Guests are rich and look it. Hired guards remove anyone who doesn't belong, politely and fast. Security: Hotel Security (Code 9)."
+          "notes": "Guests are rich and look it. Hired guards remove anyone who doesn't belong, politely and fast."
         }
       },
       "honest_hiros_used_cars": {
@@ -8531,7 +8395,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Bring cash to buy or rent. A hard-looking guard keeps an eye on the lot, not on your outfit. Security: Steve & Friends (Code 10)."
+          "notes": "Bring cash to buy or rent. A hard-looking guard keeps an eye on the lot, not on your outfit."
         }
       },
       "imperial_bank": {
@@ -8559,7 +8423,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Payday loans and nothing else. The heavies inside remember every face that comes through. Security: Kimen-Gumi (Code 5)."
+          "notes": "Payday loans and nothing else. The heavies inside remember every face that comes through."
         }
       },
       "kakoi_cho": {
@@ -8587,7 +8451,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Residents and their household staff pass; everyone else is questioned. Neat, conservative clothes help a lot. Security: Kimen-Gumi (Code 10)."
+          "notes": "Residents and their household staff pass; everyone else is questioned. Neat, conservative clothes help a lot."
         }
       },
       "lovely_drone_heroes_cafe": {
@@ -8615,7 +8479,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Spend money and the drones adore you. Dress as you like; the regulars wear fandom. Security: Kimen-Gumi (Code 6)."
+          "notes": "Spend money and the drones adore you. Dress as you like; the regulars wear fandom."
         }
       },
       "miyasaka_clinic": {
@@ -8643,7 +8507,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Neighbours come first. The doctor will often take a favour instead of payment. Security: Kimen-Gumi (Code 5)."
+          "notes": "Neighbours come first. The doctor will often take a favour instead of payment."
         }
       },
       "mrs_suzukis_bodega": {
@@ -8671,7 +8535,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Anyone can shop. Regulars who spend well get invited to the night market. Security: Kimen-Gumi (Code 7)."
+          "notes": "Anyone can shop. Regulars who spend well get invited to the night market."
         }
       },
       "neo_galaxy_cards_and_comics": {
@@ -8699,7 +8563,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Gamers and collectors fill the tables. Word is the Iron Sights do business through the back door. Security: Iron Sights (Code 8)."
+          "notes": "Gamers and collectors fill the tables. Casual, comfortable clothes fit right in."
         }
       },
       "sanroo_complex": {
@@ -8727,7 +8591,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Visitors pass a mixed screening crew, Danger Gal among them. Look like you're expected. Security: Various (Code 10)."
+          "notes": "Visitors pass a mixed screening crew, Danger Gal among them. Look like you're expected."
         }
       },
       "segotari_station_japantown": {
@@ -8755,7 +8619,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Gamers of every colour share the cabinets. Fighting breaks the truce, and nobody wants to lose the arcade. Security: Kimen-Gumi (Code 6)."
+          "notes": "Gamers of every colour share the cabinets. Fighting breaks the truce, and nobody wants to lose the arcade."
         }
       },
       "tartarus": {
@@ -8786,7 +8650,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Punks with scars and chrome everywhere. Suits and designer labels mark you as a target. Security: Iron Sights (Code 10)."
+          "notes": "Punks with scars and chrome everywhere. Suits and designer labels mark you as a target."
         }
       },
       "tsukuyomi": {
@@ -8814,7 +8678,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Easy to get in, easy to get thrown out: treat the staff well or leave. Keep guns out of sight. Security: Kimen-Gumi (Code 4)."
+          "notes": "Easy to get in, easy to get thrown out: treat the staff well or leave. Keep guns out of sight."
         }
       },
       "unnamed_cube_hotel": {
@@ -8842,7 +8706,7 @@
           "minWS": null,
           "formality": 0,
           "dressCode": "none",
-          "notes": "No desk, no people, no questions. Just keep your time paid up. Security: Kimen-Gumi (Code 2)."
+          "notes": "No desk, no people, no questions. Just keep your time paid up."
         }
       },
       "white_side": {
@@ -8873,7 +8737,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Scavvers put up with the hate-slogans on the walls for clean water. Expensive clothes draw hard looks. Security: Red Chrome Legion (Code 9)."
+          "notes": "Scavvers put up with the hate-slogans on the walls for clean water. Expensive clothes draw hard looks."
         }
       },
       "the_crypt": {
@@ -8903,7 +8767,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Black lace and pale faces. The Sinful Adams keep an eye on who drinks; corporate clothes get stared at. Security: Sinful Adams (Code 10)."
+          "notes": "Black lace and pale faces. The Sinful Adams keep an eye on who drinks; corporate clothes get stared at."
         }
       },
       "container_mart": {
@@ -8931,7 +8795,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Crowded and casual; nobody polices what you wear. Security: Scythe Security (Code 5)."
+          "notes": "Crowded and casual; nobody polices what you wear."
         }
       },
       "ancestral_threads": {
@@ -8959,7 +8823,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "A friendly local salon with an open front. Come as you are. Security: Scythe Security (Code 5)."
+          "notes": "A friendly local salon with an open front. Come as you are."
         }
       },
       "choppers_dental": {
@@ -8987,7 +8851,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Pay up and behave and you're seen. Looks don't matter. Security: Scythe Security (Code 5)."
+          "notes": "Pay up and behave and you're seen. Looks don't matter."
         }
       },
       "getaway_tours": {
@@ -9015,7 +8879,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Relaxed and a little sad; customers are dreamers on small budgets. Security: Scythe Security (Code 5)."
+          "notes": "Relaxed and a little sad; customers are dreamers on small budgets."
         }
       },
       "panik": {
@@ -9043,7 +8907,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "The staff check your hands before your face. Chromed nails are a plus. Security: Scythe Security (Code 5)."
+          "notes": "The staff check your hands before your face. Chromed nails are a plus."
         }
       },
       "slushslurp": {
@@ -9071,7 +8935,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Loud kids, no dress rules. The only thing that gets you frozen out is smelling like a cop. Security: Scythe Security (Code 5)."
+          "notes": "Loud kids, no dress rules. The only thing that gets you frozen out is smelling like a cop."
         }
       },
       "fort_sumter": {
@@ -9102,7 +8966,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Anyone can ask for help downstairs. The upstairs rooms are for friends, the basement for members. Polished money looks feel out of place. Security: The DeadWoods (Code 10)."
+          "notes": "Anyone can ask for help downstairs. The upstairs rooms are for friends, the basement for members. Polished money looks feel out of place."
         }
       },
       "gunmart": {
@@ -9130,7 +8994,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Weapons on show are completely normal here. Behave at the counter and your outfit is irrelevant. Security: GunMart Security (Code 9)."
+          "notes": "Weapons on show are completely normal here. Behave at the counter and your outfit is irrelevant."
         }
       },
       "haakensen_tower": {
@@ -9163,7 +9027,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "The best-guarded building in the district, with guards on every floor. Business clothes and a reason to be there are expected. Security: Scythe Security (Code 10)."
+          "notes": "The best-guarded building in the district, with guards on every floor. Business clothes and a reason to be there are expected."
         }
       },
       "oh_mayoral_race": {
@@ -9193,7 +9057,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "The tower's workers and their followers sip here and notice everything. Gang colours make the room go quiet. Security: Scythe Security (Code 10)."
+          "notes": "The tower's workers and their followers sip here and notice everything. Gang colours make the room go quiet."
         }
       },
       "mindnutz_lover": {
@@ -9221,7 +9085,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Easy door, mixed crowd. A bit of flash and colour helps you fit in. Security: Scythe Security (Code 3)."
+          "notes": "Easy door, mixed crowd. A bit of flash and colour helps you fit in."
         }
       },
       "savage_docs": {
@@ -9249,7 +9113,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Fair, clean and safe. Guns stay holstered and grudges stay outside. Security: Tyger Claws and Kanzaki (Code 9)."
+          "notes": "Fair, clean and safe. Guns stay holstered and grudges stay outside."
         }
       },
       "the_slammer": {
@@ -9277,7 +9141,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Loud, packed and heavy on chrome. Corporate polish sticks out, and whatever is agreed in the ring is binding. Security: patrons (Code 10)."
+          "notes": "Loud, packed and heavy on chrome. Corporate polish sticks out, and whatever is agreed in the ring is binding."
         }
       },
       "union_chapel_building": {
@@ -9305,13 +9169,13 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "none",
-          "notes": "Anyone can attend, but you'll hear the full Harvest of Souls message. Security: The Reckoners (Code 5)."
+          "notes": "Anyone can attend, but you'll hear the full Harvest of Souls message."
         }
       },
       "the_amber_room": {
         "name": "The Amber Room",
         "icon": "fa-glass-martini-alt",
-        "description": "Consortium bar with amber-look walls and absurdly expensive vodka.",
+        "description": "Upscale bar with amber-look walls and absurdly expensive vodka.",
         "district": "PORT_OF_NIGHT_CITY",
         "criteria": {
           "requiredStyles": [],
@@ -9333,7 +9197,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Neat clothes and good manners. Talk shady business with the wrong regular and the bouncers walk you out. Security: Consortium (Code 10)."
+          "notes": "Neat clothes and good manners. Talk shady business with the wrong regular and the bouncers walk you out."
         }
       },
       "dock_13": {
@@ -9361,7 +9225,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Market crowds and a barker on the loudspeakers. Nobody checks your look. Security: Thelas Marines (Code 2)."
+          "notes": "Market crowds and a barker on the loudspeakers. Nobody checks your look."
         }
       },
       "randy_dandy": {
@@ -9389,7 +9253,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Easy-going sailors' bar with no dress rules. Just keep a civil tongue around the captain. Security: Thelas Marines (Code 10)."
+          "notes": "Easy-going sailors' bar with no dress rules. Just keep a civil tongue around the captain."
         }
       },
       "flotsam_greek_orthodox_chapel": {
@@ -9417,7 +9281,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "Quiet and kept by a nomad priest. Tidy clothes and no guns on show. Security: Thelas Marines (Code 10)."
+          "notes": "Quiet and kept by a nomad priest. Tidy clothes and no guns on show."
         }
       },
       "pilots_club": {
@@ -9445,7 +9309,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "A working crew's hangout. Strangers are fine if they show respect. Security: Thelas Marines (Code 10)."
+          "notes": "A working crew's hangout. Strangers are fine if they show respect."
         }
       },
       "maritime_supply": {
@@ -9473,7 +9337,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "The owner warms to people who know boats. Working sea clothes earn more respect than money does. Security: Thelas Marines (Code 7)."
+          "notes": "The owner warms to people who know boats. Working sea clothes earn more respect than money does."
         }
       },
       "medical_technologies": {
@@ -9501,13 +9365,13 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Chrome on show is the norm here, and questions about sourcing are not welcome. Security: various gangs (Code 5)."
+          "notes": "Chrome on show is the norm here, and questions about sourcing are not welcome."
         }
       },
       "mestnyy_bank": {
         "name": "Mestnyy Bank",
         "icon": "fa-landmark",
-        "description": "Port community bank offering loans that look friendlier than they are.",
+        "description": "Port community bank offering friendly-looking loans.",
         "district": "PORT_OF_NIGHT_CITY",
         "criteria": {
           "requiredStyles": [],
@@ -9531,7 +9395,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Tellers out front, quiet watchers behind them. Gang colours get you turned away. Security: Consortium (Code 9)."
+          "notes": "Tellers out front, quiet watchers behind them. Gang colours get you turned away."
         }
       },
       "naiads_embrace": {
@@ -9559,7 +9423,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Dockhands burn their wages here; the drinks are thin and the odds are worse than they look. Street clothes are fine. Security: Consortium (Code 8)."
+          "notes": "Dockhands burn their wages here; the drinks are thin and the odds are worse than they look. Street clothes are fine."
         }
       },
       "rustys_dive_shack": {
@@ -9589,7 +9453,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Punches are allowed, guns aren't. Dress up and you'll regret it. A tattooist works from a container next door. Security: Thelas Marines (Code 5)."
+          "notes": "Punches are allowed, guns aren't. Dress up and you'll regret it. A tattooist works from a container next door."
         }
       },
       "booster_bistro": {
@@ -9617,7 +9481,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Forgiving and warm; people down on their luck are welcome. Security: Los Perros Guardianes (Code 8)."
+          "notes": "Forgiving and warm; people down on their luck are welcome."
         }
       },
       "earls_second_hand_shop": {
@@ -9645,7 +9509,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Pay in cash, trade or favours. Your clothes don't come into it. Security: Los Perros Guardianes (Code 8)."
+          "notes": "Pay in cash, trade or favours. Your clothes don't come into it."
         }
       },
       "flashback": {
@@ -9673,7 +9537,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "Corporate guests get extra pours. A bit of polish or eighties flair goes down well. Security: Los Perros Guardianes (Code 8)."
+          "notes": "Corporate guests get extra pours. A bit of polish or eighties flair goes down well."
         }
       },
       "gordons_garage": {
@@ -9701,7 +9565,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Grease-stained crews and wheelmen. Talk engines, not fashion. Security: Los Perros Guardianes (Code 8)."
+          "notes": "Grease-stained crews and wheelmen. Talk engines, not fashion."
         }
       },
       "second_city_solos_firing_range": {
@@ -9729,7 +9593,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "A friendly, gun-heavy crowd. Good aim earns respect. Security: Los Perros Guardianes (Code 8)."
+          "notes": "A friendly, gun-heavy crowd. Good aim earns respect."
         }
       },
       "mobile_mosque_prayer_center": {
@@ -9757,7 +9621,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Quiet and respectful. Modest clothes are expected and weapons wait outside. Security: Los Perros Guardianes (Code 8)."
+          "notes": "Quiet and respectful. Modest clothes are expected and weapons wait outside."
         }
       },
       "underground_market": {
@@ -9785,7 +9649,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Crowded stalls of makeup, electronics, flowers and odds and ends. Come as you are. Security: Los Perros Guardianes (Code 8)."
+          "notes": "Crowded stalls of makeup, electronics, flowers and odds and ends. Come as you are."
         }
       },
       "carmens_cosmetics": {
@@ -9813,7 +9677,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Browse freely; the stock turns over fast. Security: Los Perros Guardianes (Code 8)."
+          "notes": "Browse freely; the stock turns over fast."
         }
       },
       "eggheadz": {
@@ -9841,7 +9705,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Runners and techs browse the boxes. No door to speak of. Security: Los Perros Guardianes (Code 8)."
+          "notes": "Runners and techs browse the boxes. No door to speak of."
         }
       },
       "forgotten_treasures": {
@@ -9869,7 +9733,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Handmade pieces at market prices. Anyone can browse. Security: Los Perros Guardianes (Code 8)."
+          "notes": "Handmade pieces at market prices. Anyone can browse."
         }
       },
       "alices": {
@@ -9897,7 +9761,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Wealthy-looking guests only. Discretion is the product, and people who aren't paying aren't welcome. Security: Iron Sights (Code 7)."
+          "notes": "Wealthy-looking guests only. Discretion is the product, and people who aren't paying aren't welcome."
         }
       },
       "always_hot": {
@@ -9925,7 +9789,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Locals train here. Show you can shoot and you're respected. Security: Edgerunners Inc. (Code 5)."
+          "notes": "Locals train here. Show you can shoot and you're respected."
         }
       },
       "the_arena_ocz": {
@@ -9953,7 +9817,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "A loud sports crowd where the Faded and ERI cheer side by side. Rich clothes feel out of place. Security: Edgerunners Inc. (Code 5)."
+          "notes": "A loud sports crowd where the Faded and ERI cheer side by side. Rich clothes feel out of place."
         }
       },
       "bladeware": {
@@ -9981,7 +9845,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Gang-run. Chrome and talk of edges are welcome; browsers in suits are not. Security: Iron Sights (Code 8)."
+          "notes": "Gang-run. Chrome and talk of edges are welcome; browsers in suits are not."
         }
       },
       "from_the_ashes": {
@@ -10009,7 +9873,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Everyone gets treated. Leave colours and grudges outside, or the whole neighbourhood will make you sorry. Security: Edgerunners Inc. (Code 6)."
+          "notes": "Everyone gets treated. Leave colours and grudges outside, or the whole neighbourhood will make you sorry."
         }
       },
       "kibble_kirkle": {
@@ -10037,7 +9901,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Poor goods and no real door. Nobody checks your look. Security: Edgerunners Inc. (Code 3)."
+          "notes": "Poor goods and no real door. Nobody checks your look."
         }
       },
       "the_lodge": {
@@ -10071,7 +9935,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "By invitation only. Members arrive escorted, masked and dressed for an occasion. Visible chrome is frowned on, and nobody says what goes on inside. Security: Edgerunners Inc. (Code 6)."
+          "notes": "By invitation only. Members arrive escorted, masked and dressed for an occasion. Visible chrome is frowned on, and nobody says what goes on inside."
         }
       },
       "the_warren": {
@@ -10101,7 +9965,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Trade happens at the edges. Living deeper in has to be earned, and every door hides a veteran with a gun. Suits look out of place. Security: The Faded (Code 8)."
+          "notes": "Trade happens at the edges. Living deeper in has to be earned, and every door hides a veteran with a gun. Suits look out of place."
         }
       },
       "baskin_books": {
@@ -10129,7 +9993,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Snug and welcoming, in the Warren's outer ring. Security: The Faded (Code 8)."
+          "notes": "Snug and welcoming, in the Warren's outer ring."
         }
       },
       "the_pantheon": {
@@ -10157,7 +10021,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Quiet and respectful. Neat clothes, no weapons out, and the caretaker runs the library firmly. Security: The Faded (Code 8)."
+          "notes": "Quiet and respectful. Neat clothes, no weapons out, and the caretaker runs the library firmly."
         }
       },
       "smithery": {
@@ -10185,7 +10049,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Locals pay fair prices; outsiders pay a steep mark-up. Looking like you belong helps. Security: The Faded (Code 8)."
+          "notes": "Locals pay fair prices; outsiders pay a steep mark-up. Looking like you belong helps."
         }
       },
       "uncle_annes": {
@@ -10213,7 +10077,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Buy, eat, and don't ask what's in it. Security: The Faded (Code 8)."
+          "notes": "Buy, eat, and don't ask what's in it."
         }
       },
       "akagi_ryu_karate": {
@@ -10241,7 +10105,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "casual",
-          "notes": "Students train in gi or plain kit. A Kimen-Gumi scout sometimes watches from the side. No bare blades. Security: Kimen-Gumi (Code 8)."
+          "notes": "Students train in gi or plain kit. A Kimen-Gumi scout sometimes watches from the side. No bare blades."
         }
       },
       "canadian_consulate": {
@@ -10271,7 +10135,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Everyone is searched. Tidy visitors with papers get in; armed or gang-marked ones don't. Security: Canadian troops (Code 10)."
+          "notes": "Everyone is searched. Tidy visitors with papers get in; armed or gang-marked ones don't."
         }
       },
       "faisals_customs": {
@@ -10299,7 +10163,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Factory noise and a clerk who only wants payment. Guns on show raise no eyebrows. Security: NCPD (Code 8)."
+          "notes": "Factory noise and a clerk who only wants payment. Guns on show raise no eyebrows."
         }
       },
       "fudhouse": {
@@ -10327,7 +10191,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Families and tired shift workers under loud pop music. Anyone can walk in. Security: NCPD (Code 5)."
+          "notes": "Families and tired shift workers under loud pop music. Anyone can walk in."
         }
       },
       "gibson_battlegear_outlet": {
@@ -10355,7 +10219,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Practical shoppers, armed and armoured, and half of them are cops on their day off. Security: NCPD (Code 8)."
+          "notes": "Practical shoppers, armed and armoured, and half of them are cops on their day off."
         }
       },
       "hammered_up_liquor": {
@@ -10383,7 +10247,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Grab and pay; no one looks at your clothes. Security: NCPD (Code 6)."
+          "notes": "Grab and pay; no one looks at your clothes."
         }
       },
       "hundred_under_haven": {
@@ -10411,7 +10275,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Cheap plastic, messy shelves and clerks who don't care who's browsing. Security: NCPD (Code 5)."
+          "notes": "Cheap plastic, messy shelves and clerks who don't care who's browsing."
         }
       },
       "highwall_club": {
@@ -10446,7 +10310,7 @@
           "minWS": 4,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "The block's wealthiest keep this bar for themselves. The door judges your clothes and grooming before you reach the counter. Security: NCPD (Code 7)."
+          "notes": "The block's wealthiest keep this bar for themselves. The door judges your clothes and grooming before you reach the counter."
         }
       },
       "big_h_casino": {
@@ -10474,7 +10338,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "casual",
-          "notes": "Anyone with coins plays the front. The back table is for high rollers who look the part. Security: NCPD (Code 7)."
+          "notes": "Anyone with coins plays the front. The back table is for high rollers who look the part."
         }
       },
       "data_inc": {
@@ -10502,7 +10366,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Runners hang around the counters trading tips. Street clothes are normal. Security: NCPD (Code 7)."
+          "notes": "Runners hang around the counters trading tips. Street clothes are normal."
         }
       },
       "hammer_me_nail_salon": {
@@ -10530,7 +10394,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "casual",
-          "notes": "Laid-back and boozy; nobody is choosy about customers. Security: NCPD (Code 7)."
+          "notes": "Laid-back and boozy; nobody is choosy about customers."
         }
       },
       "united_martial_arts": {
@@ -10558,7 +10422,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "casual",
-          "notes": "A training floor. Chrome earns respect; weapons stay packed. Security: NCPD (Code 7)."
+          "notes": "A training floor. Chrome earns respect; weapons stay packed."
         }
       },
       "delta_777": {
@@ -10588,7 +10452,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Polished and pricey. The house likes its guests tidy; scruffy looks are shown out. Security: NCPD (Code 7)."
+          "notes": "Polished and pricey. The house likes its guests tidy; scruffy looks are shown out."
         }
       },
       "divine_tastes": {
@@ -10616,13 +10480,13 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "casual",
-          "notes": "Warm and unfussy, with a short menu. Come as you are. Security: NCPD (Code 7)."
+          "notes": "Warm and unfussy, with a short menu. Come as you are."
         }
       },
       "future_buildworks": {
         "name": "Future BuildWorks",
         "icon": "fa-hard-hat",
-        "description": "H11 offices of a construction firm with yakuza money behind it.",
+        "description": "H11 offices of a construction firm.",
         "district": "WATSON_DEVELOPMENT",
         "criteria": {
           "requiredStyles": [],
@@ -10644,7 +10508,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "A reception desk backed by plenty of Kanzaki muscle. Come in business clothes and on business, or don't come. Security: NCPD (Code 7)."
+          "notes": "A reception desk backed by plenty of muscle. Come in business clothes and on business, or don't come."
         }
       },
       "iron_spirit": {
@@ -10672,7 +10536,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "casual",
-          "notes": "Sweat and straight talk. Chrome is fine; scouts watch who can take a hit. Security: NCPD (Code 7)."
+          "notes": "Sweat and straight talk. Chrome is fine; scouts watch who can take a hit."
         }
       },
       "savage_docs_north": {
@@ -10700,7 +10564,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Nobody minds your look, only whether you can pay. Bring patience. Security: NCPD (Code 7)."
+          "notes": "Nobody minds your look, only whether you can pay. Bring patience."
         }
       },
       "morgans": {
@@ -10728,7 +10592,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Anyone can buy basic pistols and vests. The good gear is for faces the owner knows. Security: Patrons (Code 7)."
+          "notes": "Anyone can buy basic pistols and vests. The good gear is for faces the owner knows."
         }
       },
       "ncpd_precinct_3": {
@@ -10758,7 +10622,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Disarm before you enter. Show up in colours and the desk sergeant gets very interested. Security: NCPD (Code 10)."
+          "notes": "Disarm before you enter. Show up in colours and the desk sergeant gets very interested."
         }
       },
       "neosoviet_consulate": {
@@ -10789,7 +10653,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Guards check for weapons and scruffiness. The staff's polish makes casual visitors feel underdressed. Security: SovOil Security (Code 10)."
+          "notes": "Guards check for weapons and scruffiness. The staff's polish makes casual visitors feel underdressed."
         }
       },
       "the_obituary": {
@@ -10820,7 +10684,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Members and invited friends only, in heavy makeup and gang gear. Visible chrome fits right in. Security: Dragula Racers (Code 8)."
+          "notes": "Members and invited friends only, in heavy makeup and gang gear. Visible chrome fits right in."
         }
       },
       "old_black_rum_pub": {
@@ -10848,7 +10712,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Rough working crowd. Looking well-off makes you stand out. Security: NCPD (Code 5)."
+          "notes": "Rough working crowd. Looking well-off makes you stand out."
         }
       },
       "oumei_ji_temple": {
@@ -10876,7 +10740,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "modest",
-          "notes": "Modest clothes and quiet respect. Claws loyalists run the food stalls outside. Security: Tyger Claws (Code 7)."
+          "notes": "Modest clothes and quiet respect. Claws loyalists run the food stalls outside."
         }
       },
       "petrochem_offices": {
@@ -10906,7 +10770,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Visitors get the company story and the souvenirs. Beyond that, every door is biometric. Gang colours aren't welcome. Security: Petrochem Security (Code 9)."
+          "notes": "Visitors get the company story and the souvenirs. Beyond that, every door is biometric. Gang colours aren't welcome."
         }
       },
       "sovoil_offices": {
@@ -10936,7 +10800,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Visitors see the exhibits and nothing else. Keep it tidy, leave the colours at home and don't drift past the ropes. Security: SovOil Security (Code 9)."
+          "notes": "Visitors see the exhibits and nothing else. Keep it tidy, leave the colours at home and don't drift past the ropes."
         }
       },
       "pochinko_carnival": {
@@ -10964,7 +10828,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "casual",
-          "notes": "Parents, kids and couples on a cheap night out. Guns get you turned away, and anyone dressed like a Bozo gets a very cold welcome. Security: Staff (Code 10)."
+          "notes": "Parents, kids and couples on a cheap night out. Guns get you turned away, and anyone dressed like a Bozo gets a very cold welcome."
         }
       },
       "red_oktober": {
@@ -10992,7 +10856,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "casual",
-          "notes": "Kitschy and friendly; the bar crew wear naval costume and everybody gets served, whatever they turn up in. Security: NCPD (Code 5)."
+          "notes": "Kitschy and friendly; the bar crew wear naval costume and everybody gets served, whatever they turn up in."
         }
       },
       "redline": {
@@ -11020,7 +10884,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Scars and visible chrome fit right in; a sharp outfit gets laughed at. People are here for the bloodshed. Security: Wild Things (Code 10)."
+          "notes": "Scars and visible chrome fit right in; a sharp outfit gets laughed at. People are here for the bloodshed."
         }
       },
       "sakuras": {
@@ -11048,7 +10912,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "casual",
-          "notes": "Relaxed after-work drinking. Whatever beef you carry, it waits on the street. Security: NCPD (Code 6)."
+          "notes": "Relaxed after-work drinking. Whatever beef you carry, it waits on the street."
         }
       },
       "skidrow_limited": {
@@ -11081,7 +10945,7 @@
           "minWS": 4,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Fashion-literate mercs shop here, and the floor staff judge your fit before your wallet. Scruffy looks get ignored. Security: NCPD (Code 6)."
+          "notes": "Fashion-literate mercs shop here, and the floor staff judge your fit before your wallet. Scruffy looks get ignored."
         }
       },
       "smash_cut": {
@@ -11109,7 +10973,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "A huge floor, a wall of sound and a crowd chasing a high and a hook-up. Leave guns outside; dress to be seen. Security: NCPD (Code 5)."
+          "notes": "A huge floor, a wall of sound and a crowd chasing a high and a hook-up. Leave guns outside; dress to be seen."
         }
       },
       "snack_and_shack": {
@@ -11137,7 +11001,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "The till asks nothing and the neighbours hear nothing, even when they should. Come as you are. Security: NCPD (Code 4)."
+          "notes": "The till asks nothing and the neighbours hear nothing, even when they should. Come as you are."
         }
       },
       "trauma_team_tower": {
@@ -11166,7 +11030,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Past the lobby you need a contract or a staff badge. Guards are heavy and gang colours get stopped cold. Security: Lazarus (Code 10)."
+          "notes": "Past the lobby you need a contract or a staff badge. Guards are heavy and gang colours get stopped cold."
         }
       },
       "turbo_neon_motors": {
@@ -11194,7 +11058,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Grease monkeys and petrolheads. They look at your vehicle, not your clothes. Security: NCPD (Code 7)."
+          "notes": "Grease monkeys and petrolheads. They look at your vehicle, not your clothes."
         }
       },
       "unomas_bar_and_grill": {
@@ -11222,7 +11086,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Hi-vis, dust and loud music. Turn up in a suit and every head in the room turns with you. Security: NCPD (Code 5)."
+          "notes": "Hi-vis, dust and loud music. Turn up in a suit and every head in the room turns with you."
         }
       },
       "vargtimmen": {
@@ -11252,7 +11116,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "casual",
-          "notes": "Warm, odd regulars who take their festival nights seriously. Corporate suits feel the chill. Security: NCPD (Code 5)."
+          "notes": "Warm, odd regulars who take their festival nights seriously. Corporate suits feel the chill."
         }
       },
       "whammer_arena": {
@@ -11280,7 +11144,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "casual",
-          "notes": "Ticket holders only, and weapons are left at the gate. Fan gear and team colours are the dress code. Security: NCPD (Code 8)."
+          "notes": "Ticket holders only, and weapons are left at the gate. Fan gear and team colours are the dress code."
         }
       },
       "g3_gun_gal_station": {
@@ -11312,7 +11176,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Fans in cute, colourful fashion hang around hoping to spot a G3 idol. Office wear looks out of place. Security: G3 (Code 9)."
+          "notes": "Fans in cute, colourful fashion hang around hoping to spot a G3 idol. Office wear looks out of place."
         }
       },
       "animelocaris": {
@@ -11340,7 +11204,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "casual",
-          "notes": "Welcoming to every fan. Sneer at the stock and G3 will come and discuss it with you. Security: G3 (Code 7)."
+          "notes": "Welcoming to every fan. Sneer at the stock and G3 will come and discuss it with you."
         }
       },
       "cyborg_station": {
@@ -11367,7 +11231,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Mercs line up for upgrades, chrome on show, while Claws guards watch the queue. Guns stay holstered. Security: Kimen-Gumi (Code 9)."
+          "notes": "Mercs line up for upgrades, chrome on show, while Claws guards watch the queue. Guns stay holstered."
         }
       },
       "hiroto_miyamoto_clinic": {
@@ -11394,7 +11258,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Bomb sweeps are routine, so everyone gets checked and nothing armed gets in. Security: Kimen-Gumi (Code 9)."
+          "notes": "Bomb sweeps are routine, so everyone gets checked and nothing armed gets in."
         }
       },
       "houou": {
@@ -11422,7 +11286,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Gambling up front, J-pop dance floor further in. Dress current and bright; guns stay outside. Shady paperwork is said to be sold upstairs. Security: Tyger Claws (Code 7)."
+          "notes": "Gambling up front, J-pop dance floor further in. Dress current and bright; guns stay outside. Shady paperwork is said to be sold upstairs."
         }
       },
       "kabuki_ceremonial_hall": {
@@ -11452,7 +11316,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "Weddings and funerals both expect proper formal dress. No gang colours at someone else's ceremony. Security: Kimen-Gumi (Code 8)."
+          "notes": "Weddings and funerals both expect proper formal dress. No gang colours at someone else's ceremony."
         }
       },
       "kabuki_market": {
@@ -11480,7 +11344,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Packed aisles and fierce rivalry over flavour, not fashion. Nobody minds what you wear. Security: Kimen-Gumi (Code 7)."
+          "notes": "Packed aisles and fierce rivalry over flavour, not fashion. Nobody minds what you wear."
         }
       },
       "murakami_suiun_imports": {
@@ -11508,7 +11372,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "A showroom-and-warehouse operation with a polished front. Neat dress helps if you want to be taken seriously. Security: Kimen-Gumi (Code 8)."
+          "notes": "A showroom-and-warehouse operation with a polished front. Neat dress helps if you want to be taken seriously."
         }
       },
       "nakagawa_kabuki_theater": {
@@ -11539,7 +11403,7 @@
           "minWS": 4,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "The district's pride: locals put on their best for a show. Gang colours and rags are turned away. Security: Kimen-Gumi (Code 10)."
+          "notes": "The district's pride: locals put on their best for a show. Gang colours and rags are turned away."
         }
       },
       "no_tell_motel": {
@@ -11567,7 +11431,7 @@
           "minWS": null,
           "formality": 0,
           "dressCode": "none",
-          "notes": "Nobody here is innocent and nobody looks. Wear what you like. Security: Kimen-Gumi (Code 3)."
+          "notes": "Nobody here is innocent and nobody looks. Wear what you like."
         }
       },
       "oasis_kabuki": {
@@ -11595,7 +11459,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Walk in, grab what you need, walk out. The shutters have seen worse than you. Security: Kimen-Gumi (Code 2)."
+          "notes": "Walk in, grab what you need, walk out. The shutters have seen worse than you."
         }
       },
       "rokumei_kan": {
@@ -11625,7 +11489,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "Sweet, mannerly and safe. Leave gang colours and guns at home; the manager has antlers and uses them. Security: G3 (Code 6)."
+          "notes": "Sweet, mannerly and safe. Leave gang colours and guns at home; the manager has antlers and uses them."
         }
       },
       "sanroo_neuro_land": {
@@ -11653,7 +11517,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "The front is open to anyone stylish and curious; the back is by invitation. Security: Kimen-Gumi/G3 (Code 10)."
+          "notes": "The front is open to anyone stylish and curious; the back is by invitation."
         }
       },
       "segotari_excel_i": {
@@ -11681,7 +11545,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "casual",
-          "notes": "Pay for your hours and play. Casual clothes are fine; weapons are not. Shuts for a few hours before dawn. Security: Kimen-Gumi (Code 9)."
+          "notes": "Pay for your hours and play. Casual clothes are fine; weapons are not. Shuts for a few hours before dawn."
         }
       },
       "tengen_towers": {
@@ -11709,7 +11573,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Chrome is what's on sale, so wearing some helps. Kendachi people get waved through; keep blades and guns away. Security: Kimen-Gumi (Code 9)."
+          "notes": "Chrome is what's on sale, so wearing some helps. Kendachi people get waved through; keep blades and guns away."
         }
       },
       "tyger_works_tower": {
@@ -11739,7 +11603,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "You don't drop by. The lobby is for people with gang business, and they don't dress like beggars. Security: Tyger Claws (Code 10)."
+          "notes": "You don't drop by. The lobby is for people with gang business, and they don't dress like beggars."
         }
       },
       "canalside_plaza": {
@@ -11767,7 +11631,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "An everyday plaza where nobody gets a second look. Security: NCPD (Code 5)."
+          "notes": "An everyday plaza where nobody gets a second look."
         }
       },
       "chatelaines": {
@@ -11797,7 +11661,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Glamour and costume are encouraged. Gang colours and guns are not. Security: NCPD (Code 4)."
+          "notes": "Glamour and costume are encouraged. Gang colours and guns are not."
         }
       },
       "denya_jinja": {
@@ -11825,7 +11689,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "modest",
-          "notes": "Dress soberly and behave. Show disrespect and two gangs take it personally. Security: Tombstone Preservers/Tyger Claws (Code 9)."
+          "notes": "Dress soberly and behave. Show disrespect and two gangs take it personally."
         }
       },
       "dillys": {
@@ -11853,7 +11717,7 @@
           "minWS": null,
           "formality": 0,
           "dressCode": "none",
-          "notes": "Check-in is by vending machine. Discretion is the whole point, so no one notices what you wore. Security: NCPD (Code 5)."
+          "notes": "Check-in is by vending machine. Discretion is the whole point, so no one notices what you wore."
         }
       },
       "hardgrind": {
@@ -11881,7 +11745,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "casual",
-          "notes": "A big bouncer keeps the door, and the owner pays close attention to what customers play. No guns inside. Security: NCPD (Code 5)."
+          "notes": "A big bouncer keeps the door, and the owner pays close attention to what customers play. No guns inside."
         }
       },
       "holliday_market": {
@@ -11909,7 +11773,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Anybody can buy or sell. Security: NCPD (Code 3)."
+          "notes": "Anybody can buy or sell."
         }
       },
       "medical_errors": {
@@ -11937,7 +11801,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Treatment costs nothing, as long as you sign up as a test subject. Looks don't matter. Security: NCPD (Code 6)."
+          "notes": "Treatment costs nothing, and looks don't matter."
         }
       },
       "network_54_plaza": {
@@ -11967,7 +11831,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Media-polished and camera-ready. Anyone who looks like trouble gets a closer look from guards and bodyguards. Security: Lazarus (Code 10)."
+          "notes": "Media-polished and camera-ready. Anyone who looks like trouble gets a closer look from guards and bodyguards."
         }
       },
       "rocklin_augmentics_campus": {
@@ -11995,7 +11859,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "The gallery is the only door open to the public. Chrome is admired, weapons aren't allowed, and guards are everywhere. Security: Rocklin Augmentics Security (Code 10)."
+          "notes": "The gallery is the only door open to the public. Chrome is admired, weapons aren't allowed, and guards are everywhere."
         }
       },
       "silver_pixel_cloud": {
@@ -12023,7 +11887,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Regulars are armed and will defend the screening themselves. Come as you are. Security: Various (Code 4)."
+          "notes": "Regulars are armed and will defend the screening themselves. Come as you are."
         }
       },
       "virtual_variety": {
@@ -12051,7 +11915,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Rows of coders below, a glass office above. Office dress expected; leave weapons behind. Security: NCPD (Code 6)."
+          "notes": "Rows of coders below, a glass office above. Office dress expected; leave weapons behind."
         }
       },
       "92_9_night_fm": {
@@ -12078,7 +11942,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Drop-ins are put up with. The staff care about the music and the story, not your outfit. Security: Militech (Code 6)."
+          "notes": "Drop-ins are put up with. The staff care about the music and the story, not your outfit."
         }
       },
       "anielika_s": {
@@ -12107,7 +11971,7 @@
           "minGrooming": 5,
           "minWS": null,
           "dressCode": "on-trend",
-          "notes": "Visible chrome is taken as a compliment here. Corp-zone prices keep the clientele well groomed. No guns. Security: Militech (Code 9)."
+          "notes": "Visible chrome is taken as a compliment here. Corp-zone prices keep the clientele well groomed. No guns."
         }
       },
       "charter_hill_museum_of_all_art": {
@@ -12137,7 +12001,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Anything that could harm the art is held at the door, hidden blades and guns included. Entry is costly. Security: Lazarus (Code 9)."
+          "notes": "Anything that could harm the art is held at the door, hidden blades and guns included. Entry is costly."
         }
       },
       "checkpoint_lincoln": {
@@ -12172,7 +12036,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Residents and cleared guests only. Cars roll through a scanner, dogs sniff for contraband, and anyone without an executive look is stopped. Security: Militech/Lazarus (Code 10)."
+          "notes": "Residents and cleared guests only. Cars roll through a scanner, dogs sniff for contraband, and anyone without an executive look is stopped."
         }
       },
       "colonial_studios": {
@@ -12201,7 +12065,7 @@
           "minGrooming": 4,
           "minWS": null,
           "dressCode": "smart casual",
-          "notes": "Look like cast or crew and you'll pass the gate. Talking your way past the front desk is the hard part. Security: Militech (Code 9)."
+          "notes": "Look like cast or crew and you'll pass the gate. Talking your way past the front desk is the hard part."
         }
       },
       "the_columbarium": {
@@ -12231,7 +12095,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "Somber dress and quiet voices. The Tombstone Preservers deal firmly with anyone who mocks the place. Gifts are welcome but optional. Security: Tombstone Preservers (Code 10)."
+          "notes": "Somber dress and quiet voices. The Tombstone Preservers deal firmly with anyone who mocks the place. Gifts are welcome but optional."
         }
       },
       "drgs_247": {
@@ -12260,7 +12124,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "corporate",
-          "notes": "Spotless aisles for the career-minded. Shabby browsers get followed. Security: Militech (Code 8)."
+          "notes": "Spotless aisles for the career-minded. Shabby browsers get followed."
         }
       },
       "eye_of_the_tiger": {
@@ -12289,7 +12153,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "smart casual",
-          "notes": "Anyone who pays can play, but real guns have no place at a game of pretend. Security: Militech (Code 8)."
+          "notes": "Anyone who pays can play, but real guns have no place at a game of pretend."
         }
       },
       "the_flow_megachurch": {
@@ -12319,7 +12183,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "The faithful dress like the promotion they're praying for; suits are greeted warmly and obvious chrome gets a look. Security: Militech (Code 9)."
+          "notes": "The faithful dress like the promotion they're praying for; suits are greeted warmly and obvious chrome gets a look."
         }
       },
       "hillside_country_club": {
@@ -12354,7 +12218,7 @@
           "minWS": 4,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Only members, plus whoever they bring. Staff can tell a pretender by the tailoring. Security: Militech (Code 10)."
+          "notes": "Only members, plus whoever they bring. Staff can tell a pretender by the tailoring."
         }
       },
       "hotel_muy_caro": {
@@ -12388,7 +12252,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Staff measure guests against a corporate expense account. The lobby café admits anyone who dresses to match. Security: Militech (Code 9)."
+          "notes": "Staff measure guests against a corporate expense account. The lobby café admits anyone who dresses to match."
         }
       },
       "many_hands": {
@@ -12417,13 +12281,13 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Recruiters count heads and hit quotas. Workers are issued coveralls and tracked by implant. Designer clothes look wrong here. Security: Militech (Code 8)."
+          "notes": "Recruiters count heads and hit quotas. Workers are issued coveralls and tracked by implant. Designer clothes look wrong here."
         }
       },
       "seral_grove": {
         "name": "Seral Grove",
         "icon": "fa-ghost",
-        "description": "Secret neon graveyard where AI echoes of the dead answer visitors.",
+        "description": "Neon memorial garden where the wealthy come to remember their dead.",
         "district": "CHARTER_HILL",
         "criteria": {
           "requiredStyles": [
@@ -12450,7 +12314,7 @@
           "minWS": 5,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "You only find it if someone tells you, and only the rich get past the gate. Security: Militech (Code 6)."
+          "notes": "Quiet and exclusive; only the rich get past the gate."
         }
       },
       "ward_security": {
@@ -12479,7 +12343,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "corporate",
-          "notes": "Clients should look worth protecting, and the guards are hired to make them look even better. Security: Militech (Code 7)."
+          "notes": "Clients should look worth protecting, and the guards are hired to make them look even better."
         }
       },
       "executive_zone_casino_country_club": {
@@ -12514,7 +12378,7 @@
           "minWS": 6,
           "formality": 4,
           "dressCode": "formal",
-          "notes": "Every name is logged at the gate and every outfit is weighed on arrival. Inviting a rival as your guest is a statement. Security: Lazarus (Code 10)."
+          "notes": "Every name is logged at the gate and every outfit is weighed on arrival. Inviting a rival as your guest is a statement."
         }
       },
       "firebird_tearoom_and_steam_baths": {
@@ -12548,7 +12412,7 @@
           "minWS": 5,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "No resident to vouch for you, no seat. The baths are private and nobody forgives a slip there. Security: Lazarus (Code 10)."
+          "notes": "No resident to vouch for you, no seat. The baths are private and nobody forgives a slip there."
         }
       },
       "hoa_offices": {
@@ -12579,7 +12443,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Residents walk in; outsiders need a booked meeting and the suit to match. Security: Lazarus (Code 10)."
+          "notes": "Residents walk in; outsiders need a booked meeting and the suit to match."
         }
       },
       "executive_zone_monorail_station": {
@@ -12614,7 +12478,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Boarding needs an executive card tied to your biometrics, and each car is scanned for listening devices and arms. Security: Lazarus (Code 10)."
+          "notes": "Boarding needs an executive card tied to your biometrics, and each car is scanned for listening devices and arms."
         }
       },
       "oasis_executive_zone": {
@@ -12644,7 +12508,7 @@
           "minGrooming": 5,
           "minWS": null,
           "dressCode": "smart casual",
-          "notes": "Most orders go out by drone, so anyone shopping in person stands out. Dress like you live here. Security: Lazarus (Code 10)."
+          "notes": "Most orders go out by drone, so anyone shopping in person stands out. Dress like you live here."
         }
       },
       "puddleforge_games": {
@@ -12673,7 +12537,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "smart casual",
-          "notes": "Once past the Zone's gate, gamers and fans are more welcome here than anywhere else inside. Security: Lazarus (Code 8)."
+          "notes": "Once past the Zone's gate, gamers and fans are more welcome here than anywhere else inside."
         }
       },
       "decker_tanaka_and_rogers": {
@@ -12702,7 +12566,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "corporate",
-          "notes": "They'll talk security contracts with mercs who turn up looking presentable. Security: SK Securities (Code 7)."
+          "notes": "They'll talk security contracts with mercs who turn up looking presentable."
         }
       },
       "dockside_billhooks_track": {
@@ -12729,7 +12593,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "street",
-          "notes": "Loud, rowdy fans who care about the bout, not your outfit. Security: SK Securities (Code 5)."
+          "notes": "Loud, rowdy fans who care about the bout, not your outfit."
         }
       },
       "hfands_construction": {
@@ -12756,7 +12620,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Unknown faces get spotted fast and asked their business. No guns on site. Security: SK Securities (Code 7)."
+          "notes": "Unknown faces get spotted fast and asked their business. No guns on site."
         }
       },
       "loadstar_continental_shipping": {
@@ -12783,7 +12647,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "corporate",
-          "notes": "For company staff only. Crew rivalries boil over into fistfights. Security: Continental Brands Security (Code 8)."
+          "notes": "For company staff only. Crew rivalries boil over into fistfights."
         }
       },
       "heywood_docks_rail_yard": {
@@ -12810,13 +12674,13 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Rail workers and nomads come and go; strangers are tracked by DeadWoods eyes. Security: DeadWoods (Code 8)."
+          "notes": "Rail workers and nomads come and go; strangers are tracked by DeadWoods eyes."
         }
       },
       "sk_securities": {
         "name": "SK Securities",
         "icon": "fa-user-secret",
-        "description": "Head office of the Heywood Docks security firm, and of the family behind it.",
+        "description": "Head office of the Heywood Docks security firm.",
         "district": "HEYWOOD_DOCKS",
         "criteria": {
           "requiredStyles": [],
@@ -12839,7 +12703,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "corporate",
-          "notes": "An office on the surface and a mob front underneath. Guards take bribes, but they never meddle in the family's affairs. Security: SK Securities (Code 8)."
+          "notes": "A plain corporate office with guards in the lobby. Tidy clothes and a reason to be there get you to the front desk."
         }
       },
       "warehouse_13": {
@@ -12866,7 +12730,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "The renter sets the rules on the night, so the door could be anything. Security: SK Securities (Code 4)."
+          "notes": "The renter sets the rules on the night, so the door could be anything."
         }
       },
       "americar_distribution_center": {
@@ -12893,7 +12757,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Fixers and dealers have business here. Sightseers don't get in. Security: 6th Street (Code 9)."
+          "notes": "Fixers and dealers have business here. Sightseers don't get in."
         }
       },
       "the_armory": {
@@ -12920,7 +12784,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "You come by invitation or not at all. Veterans run the place and clock every stranger. Security: 6th Street (Code 10)."
+          "notes": "You come by invitation or not at all. Veterans run the place and clock every stranger."
         }
       },
       "byte_and_switch": {
@@ -12947,7 +12811,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "street",
-          "notes": "Chrome on show is expected. Wear anything, say little. Security: 6th Street (Code 6)."
+          "notes": "Chrome on show is expected. Wear anything, say little."
         }
       },
       "dynalar_campus": {
@@ -12980,7 +12844,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Employees and approved visitors only, and staff dress like Dynalar people. Business wear required. Security: Dynalar Security (Code 10)."
+          "notes": "Employees and approved visitors only, and staff dress like Dynalar people. Business wear required."
         }
       },
       "the_forlorn_hope": {
@@ -13007,13 +12871,13 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Mercs and veterans relax here and look after their own. Friends of regulars find a sympathetic ear. Security: Patrons (Code 10)."
+          "notes": "Mercs and veterans relax here and look after their own. Friends of regulars find a sympathetic ear."
         }
       },
       "haven_spa_and_recovery": {
         "name": "Haven Spa & Recovery",
         "icon": "fa-spa",
-        "description": "Fashionable spa that quietly sells new faces and new names in its rear suite.",
+        "description": "Fashionable spa and recovery clinic for people who can afford to be pampered.",
         "district": "NORTH_HEYWOOD",
         "criteria": {
           "requiredStyles": [],
@@ -13036,7 +12900,7 @@
           "minGrooming": 4,
           "minWS": null,
           "dressCode": "smart casual",
-          "notes": "Pricey pampering out front, quiet surgery for the hunted behind. Dress well and keep questions to yourself. Security: 6th Street (Code 5)."
+          "notes": "Pricey pampering for a well-dressed clientele. Dress well and keep your questions to yourself."
         }
       },
       "haywire_circuit_gym": {
@@ -13063,7 +12927,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "street",
-          "notes": "Pay in cash or favours. Your look means nothing here, only how hard you train. Security: 6th Street (Code 7)."
+          "notes": "Pay in cash or favours. Your look means nothing here, only how hard you train."
         }
       },
       "nana_meow_s_nursery": {
@@ -13090,7 +12954,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Everyone's welcome, and she'll throw in a story or a recipe for free. No guns in the shop. Security: 6th Street (Code 6)."
+          "notes": "Everyone's welcome, and she'll throw in a story or a recipe for free. No guns in the shop."
         }
       },
       "neon_hollow_strip": {
@@ -13117,7 +12981,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "street",
-          "notes": "Each door has its own rules, but most just want your money. Security: 6th Street (Code 4)."
+          "notes": "Each door has its own rules, but most just want your money."
         }
       },
       "edgework_escapes": {
@@ -13144,13 +13008,13 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "street",
-          "notes": "Street kids and office workers wait in the same queue. Guns are left at the counter. Security: 6th Street (Code 4)."
+          "notes": "Street kids and office workers wait in the same queue. Guns are left at the counter."
         }
       },
       "the_night_city_animal_shelter": {
         "name": "The Night City Animal Shelter",
         "icon": "fa-clinic-medical",
-        "description": "Clinic that treats and reshapes exotics and bioexotics, despite the name.",
+        "description": "Animal shelter with a busy veterinary clinic attached.",
         "district": "NORTH_HEYWOOD",
         "criteria": {
           "requiredStyles": [],
@@ -13171,7 +13035,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Anyone with the money gets seen, whatever shape they're in. Security: 6th Street (Code 7)."
+          "notes": "Walk-ins are seen; nobody cares much what you're wearing."
         }
       },
       "north_heywood_civic_nexus": {
@@ -13198,7 +13062,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Open to all, with cameras on every corner. No guns. Security: 6th Street (Code 8)."
+          "notes": "Open to all, with cameras on every corner. No guns."
         }
       },
       "sleepeasy_home_solutions": {
@@ -13225,7 +13089,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Sales staff on commission will help anybody whose clothes suggest a working wallet. Security: 6th Street (Code 5)."
+          "notes": "Sales staff on commission will help anybody whose clothes suggest a working wallet."
         }
       },
       "kibbles_cookies_and_smash": {
@@ -13252,7 +13116,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "The owner greets regulars by name. New faces are spotted at once but made welcome. Security: 6th Street (Code 5)."
+          "notes": "The owner greets regulars by name. New faces are spotted at once but made welcome."
         }
       },
       "truvy_s_salon": {
@@ -13279,7 +13143,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "street",
-          "notes": "A cosy local salon whose speciality is fashionware, so a little shine helps. No guns. Security: 6th Street (Code 5)."
+          "notes": "A cosy local salon whose speciality is fashionware, so a little shine helps. No guns."
         }
       },
       "turbine_alley": {
@@ -13306,7 +13170,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "street",
-          "notes": "Shouting bettors, no ID checks, nobody cares how you dress. Security: 6th Street (Code 3)."
+          "notes": "Shouting bettors, no ID checks, nobody cares how you dress."
         }
       },
       "breeze": {
@@ -13333,7 +13197,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Helpful advice and odd mixes; regulars get trusted. Security: 6th Street (Code 5)."
+          "notes": "Helpful advice and odd mixes; regulars get trusted."
         }
       },
       "burning_bright_bodega": {
@@ -13360,7 +13224,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Anyone can shop. She knows every local's gossip and doesn't like other people's guns on show. Security: 6th Street (Code 5)."
+          "notes": "Anyone can shop. She knows every local's gossip and doesn't like other people's guns on show."
         }
       },
       "terminus": {
@@ -13387,7 +13251,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "A neighbourhood spot with its regulars. Security: 6th Street (Code 5)."
+          "notes": "A neighbourhood spot with its regulars."
         }
       },
       "xanadu": {
@@ -13414,7 +13278,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "on-trend",
-          "notes": "The manager prizes originality, so a bold, clever outfit gets you noticed. Leave guns outside. Security: 6th Street (Code 5)."
+          "notes": "The manager prizes originality, so a bold, clever outfit gets you noticed. Leave guns outside."
         }
       },
       "aldecaldo_depot": {
@@ -13441,7 +13305,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Corp visitors are welcome to talk deals; nomad leathers are the norm. Security: Aldecaldos Peacekeepers (Code 6)."
+          "notes": "Corp visitors are welcome to talk deals; nomad leathers are the norm."
         }
       },
       "agron_s_boxed_lunches": {
@@ -13468,7 +13332,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "One box, no seats, cheap. Miss a loan payment and the Consortium comes to collect. Security: NCPD (Code 7)."
+          "notes": "One box, no seats, cheap. Miss a loan payment and the Consortium comes to collect."
         }
       },
       "arroyo_concern_offices": {
@@ -13498,7 +13362,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Bring a purpose for visiting and the business wear to back it up. Security: NCPD (Code 8)."
+          "notes": "Bring a purpose for visiting and the business wear to back it up."
         }
       },
       "d_v_rambling_rose": {
@@ -13525,7 +13389,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "street",
-          "notes": "Couriers and their friends wander freely. Strangers get sized up. Security: Fixie's Couriers (Code 9)."
+          "notes": "Couriers and their friends wander freely. Strangers get sized up."
         }
       },
       "the_interchange": {
@@ -13552,7 +13416,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Cargo has priority. Passengers may ride but are watched, and guns stay out of sight. Security: DeadWoods (Code 8)."
+          "notes": "Cargo has priority. Passengers may ride but are watched, and guns stay out of sight."
         }
       },
       "the_furnace": {
@@ -13579,7 +13443,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Mostly locals. Outsiders stand out. Security: NCPD (Code 7)."
+          "notes": "Mostly locals. Outsiders stand out."
         }
       },
       "the_rodeo": {
@@ -13606,7 +13470,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "street",
-          "notes": "Derby nights come round every few weeks, and the stands are good-natured. Security: NCPD (Code 6)."
+          "notes": "Derby nights come round every few weeks, and the stands are good-natured."
         }
       },
       "yang_s_wheels": {
@@ -13633,7 +13497,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "street",
-          "notes": "Gangers can ride the park, provided their guns stay put away. Security: NCPD (Code 7)."
+          "notes": "Gangers can ride the park, provided their guns stay put away."
         }
       },
       "zhirafa_office_park": {
@@ -13665,7 +13529,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Sign in, get recorded, and follow your drone guide: it is allowed to use force. Business dress required. Security: Zhirafa Security (Code 10)."
+          "notes": "Sign in, get recorded, and follow your drone guide: it is allowed to use force. Business dress required."
         }
       },
       "vodka_container": {
@@ -13692,7 +13556,7 @@
           "minGrooming": null,
           "minWS": null,
           "dressCode": "none",
-          "notes": "Quiet and cheap. Most drinkers are recent arrivals who dress like they came over with the Consortium. Security: Zhirafa Security (Code 5)."
+          "notes": "Quiet and cheap. Most drinkers are recent arrivals who dress like they came over with the Consortium."
         }
       },
       "trinity_church": {
@@ -13720,7 +13584,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Calm and devout. Neat, covered-up clothes go down well; guns should stay out of sight. Security: Zhirafa Security (Code 5)."
+          "notes": "Calm and devout. Neat, covered-up clothes go down well; guns should stay out of sight."
         }
       },
       "aldecaldo_camp": {
@@ -13750,7 +13614,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "This is nomad home ground. Keep your head down and leave the corporate gloss behind; runway clothes mark you as a mark. Security: Aldecaldo Peacekeepers (Code 9)."
+          "notes": "This is nomad home ground. Keep your head down and leave the corporate gloss behind; runway clothes mark you as a mark."
         }
       },
       "bazaar_el_saber": {
@@ -13778,7 +13642,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Walk in, haggle, walk out. Nobody here is looking at your outfit. Security: Aldecaldo Peacekeepers (Code 9)."
+          "notes": "Walk in, haggle, walk out. Nobody here is looking at your outfit."
         }
       },
       "caitlin_market": {
@@ -13806,7 +13670,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Elbow-to-elbow and loud. A hulking Peacekeeper patrols the rows so tempers don't flare. Security: Aldecaldo Peacekeepers (Code 9)."
+          "notes": "Elbow-to-elbow and loud. A hulking Peacekeeper patrols the rows so tempers don't flare."
         }
       },
       "aldecaldo_warriors_track": {
@@ -13834,7 +13698,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Families and fans, all in team colours. Drawing a gun here would turn the whole stand against you. Security: Aldecaldo Peacekeepers (Code 6)."
+          "notes": "Families and fans, all in team colours. Drawing a gun here would turn the whole stand against you."
         }
       },
       "altar_a_nuestra_senora_de_la_santa_muerte": {
@@ -13864,7 +13728,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Visitors come softly and leave offerings. Anyone dressed for a gala sticks out at once. Security: Aldecaldo Peacekeepers (Code 7)."
+          "notes": "Visitors come softly and leave offerings. Anyone dressed for a gala sticks out at once."
         }
       },
       "heywood_suites": {
@@ -13892,7 +13756,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Noisy but oddly safe: nearly every tenant carries a gun for a living and clocks any unfamiliar face. Security: Residents (Code 10)."
+          "notes": "Noisy but oddly safe: nearly every tenant carries a gun for a living and clocks any unfamiliar face."
         }
       },
       "hunger_street": {
@@ -13920,7 +13784,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Pay and eat. Builders in work gear and locals crowd the kerb; dress is irrelevant. Security: Aldecaldo Peacekeepers (Code 7)."
+          "notes": "Pay and eat. Builders in work gear and locals crowd the kerb; dress is irrelevant."
         }
       },
       "live_wire_barb_house": {
@@ -13948,7 +13812,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Relaxed gig crowd, drinks flowing, nobody fussed about your look. Security: Aldecaldo Peacekeepers (Code 7)."
+          "notes": "Relaxed gig crowd, drinks flowing, nobody fussed about your look."
         }
       },
       "maria_s": {
@@ -13976,7 +13840,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Folding chairs, proper spirits, and a family that defends its seating fiercely. Road-worn clothes fit right in. Security: Aldecaldo Peacekeepers (Code 8)."
+          "notes": "Folding chairs, proper spirits, and a family that defends its seating fiercely. Road-worn clothes fit right in."
         }
       },
       "bar_of_gold": {
@@ -14004,7 +13868,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Gang-heavy and cheap. Nobody checks brands at the door, but colours from the wrong crew get noticed. Security: Aldecaldo Peacekeepers (Code 6)."
+          "notes": "Gang-heavy and cheap. Nobody checks brands at the door, but colours from the wrong crew get noticed."
         }
       },
       "pink_mohawk": {
@@ -14032,7 +13896,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Bright hair, bright chrome, bright attitude. Staff rate guts over cash, and visible chrome is welcome. Security: Aldecaldo Peacekeepers (Code 6)."
+          "notes": "Bright hair, bright chrome, bright attitude. Staff rate guts over cash, and visible chrome is welcome."
         }
       },
       "gatcha_hotel": {
@@ -14060,7 +13924,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Rock-bottom rates and no curiosity about who you are. Security: Aldecaldo Peacekeepers (Code 6)."
+          "notes": "Rock-bottom rates and no curiosity about who you are."
         }
       },
       "h4_clinic": {
@@ -14088,7 +13952,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "The queue is long and discreet: slip the desk a little and you go sooner, and nobody talks about the other patients. Security: Aldecaldo Peacekeepers (Code 6)."
+          "notes": "The queue is long and discreet: slip the desk a little and you go sooner, and nobody talks about the other patients."
         }
       },
       "yobro": {
@@ -14116,7 +13980,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Hobbyists talking calibres. Turning up armed is normal here. Security: Aldecaldo Peacekeepers (Code 6)."
+          "notes": "Hobbyists talking calibres. Turning up armed is normal here."
         }
       },
       "salon_de_valentino": {
@@ -14144,7 +14008,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "A civic building: tidy clothes expected and weapons kept out of sight. Locals don't ask what goes on below ground. Security: Aldecaldo Peacekeepers (Code 6)."
+          "notes": "A civic building: tidy clothes expected and weapons kept out of sight. Locals don't ask what goes on below ground."
         }
       },
       "woodchipper_s_garage": {
@@ -14172,7 +14036,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Walk-ins are turned away; you come recommended or invited, and the fixer in charge only makes time for people who matter. Leave the guns holstered. Security: Aldecaldo Peacekeepers (Code 9)."
+          "notes": "Walk-ins are turned away; you come recommended or invited, and the fixer in charge only makes time for people who matter. Leave the guns holstered."
         }
       },
       "the_ascension": {
@@ -14203,7 +14067,7 @@
           "minWS": 4,
           "formality": 3,
           "dressCode": "on-trend",
-          "notes": "Spending opens doors deck by deck. Resort-chic is the floor; ragged or gang looks don't get aboard, and guns stay hidden. Security: Militech (Code 9)."
+          "notes": "Spending opens doors deck by deck. Resort-chic is the floor; ragged or gang looks don't get aboard, and guns stay hidden."
         }
       },
       "daiseiko": {
@@ -14235,7 +14099,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Quiet, formal service. Come presentable; no colours, no rags, no road leathers. Security: Militech (Code 9)."
+          "notes": "Quiet, formal service. Come presentable; no colours, no rags, no road leathers."
         }
       },
       "bits_n_bolts": {
@@ -14263,7 +14127,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Straightforward and unfussy; overalls and grease are perfectly welcome. Security: Militech (Code 6)."
+          "notes": "Straightforward and unfussy; overalls and grease are perfectly welcome."
         }
       },
       "cubeland_by_the_sea": {
@@ -14291,7 +14155,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Cheap and damp, and the desk never looks up. Security: Militech (Code 5)."
+          "notes": "Cheap and damp, and the desk never looks up."
         }
       },
       "dream_forest_development": {
@@ -14325,7 +14189,7 @@
           "minWS": 5,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Closed to the public: workers, relatives and guests on the list, all of them graded. Visitors need sharp business wear and impeccable grooming. Security: Tanson Security (Code 10)."
+          "notes": "Closed to the public: workers, relatives and guests on the list, all of them graded. Visitors need sharp business wear and impeccable grooming."
         }
       },
       "flaire": {
@@ -14353,7 +14217,7 @@
           "minWS": 5,
           "formality": 3,
           "dressCode": "on-trend",
-          "notes": "Strictly for serious money. Consultants pitch chrome as your future and size up your wallet from the doorway. Security: Militech (Code 8)."
+          "notes": "Strictly for serious money. Consultants pitch chrome as your future and size up your wallet from the doorway."
         }
       },
       "jodes_camp": {
@@ -14383,7 +14247,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Road people trading among themselves. Polished city fashion earns suspicion, not respect. Security: Jodes (Code 7)."
+          "notes": "Road people trading among themselves. Polished city fashion earns suspicion, not respect."
         }
       },
       "doc_miles_tent_clinic": {
@@ -14411,7 +14275,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Casual and kind, with a shot of tequila for the nerves. Come as you are. Security: Jodes (Code 7)."
+          "notes": "Casual and kind, with a shot of tequila for the nerves. Come as you are."
         }
       },
       "the_nomad_s_market": {
@@ -14439,7 +14303,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Anyone who trades honestly is welcome. Security: Jodes (Code 7)."
+          "notes": "Anyone who trades honestly is welcome."
         }
       },
       "the_ring": {
@@ -14467,7 +14331,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Outsiders are turned away unless they pass a test of endurance. No weapons on the mat. Security: Jodes (Code 7)."
+          "notes": "Outsiders are turned away unless they pass a test of endurance. No weapons on the mat."
         }
       },
       "mister_rice_guy": {
@@ -14495,7 +14359,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Queue like everyone else and pay by the plate. Security: Militech (Code 7)."
+          "notes": "Queue like everyone else and pay by the plate."
         }
       },
       "obsidian_equinox_marina_docks": {
@@ -14529,7 +14393,7 @@
           "minWS": 5,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "Boat owners and whoever they bring, and the deck parties are invitation-only. High fashion and full grooming; no colours or street wear. Security: Militech (Code 9)."
+          "notes": "Boat owners and whoever they bring, and the deck parties are invitation-only. High fashion and full grooming; no colours or street wear."
         }
       },
       "pursuit_security_showroom": {
@@ -14557,7 +14421,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "Staff want customers who look legitimate and solvent; neat clothes help. Security: Militech (Code 8)."
+          "notes": "Staff want customers who look legitimate and solvent; neat clothes help."
         }
       },
       "shellshock_central": {
@@ -14585,7 +14449,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Proud, noisy home fans. Leave the guns at home. Security: Militech (Code 8)."
+          "notes": "Proud, noisy home fans. Leave the guns at home."
         }
       },
       "scenic_cubes": {
@@ -14613,7 +14477,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Laid-back, creative residents. Treat the walls with respect. Security: Militech (Code 6)."
+          "notes": "Laid-back, creative residents. Treat the walls with respect."
         }
       },
       "smile_another_day": {
@@ -14641,7 +14505,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Fans and collectors browse at will; the owner has no patience for trouble. Security: 6th Street (Code 6)."
+          "notes": "Fans and collectors browse at will; the owner has no patience for trouble."
         }
       },
       "stop_shop_stitch": {
@@ -14669,7 +14533,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "A local spot. The owners save their arguments for each other, not the customers. Security: Militech (Code 8)."
+          "notes": "A local spot. The owners save their arguments for each other, not the customers."
         }
       },
       "tanson_group_headquarters": {
@@ -14699,7 +14563,7 @@
           "minWS": 5,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Uninvited visitors are detained and interrogated. Booked business contacts in immaculate suits get through. Security: Tanson Security (Code 10)."
+          "notes": "Uninvited visitors are detained and interrogated. Booked business contacts in immaculate suits get through."
         }
       },
       "torta_sienda": {
@@ -14727,7 +14591,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Friendly and plain. Respect the family and they'll look after you. Security: Militech (Code 7)."
+          "notes": "Friendly and plain. Respect the family and they'll look after you."
         }
       },
       "volkodav_racetrack": {
@@ -14755,7 +14619,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Small-stakes gamblers in cheap clothes. Showing up looking wealthy paints a target on you. Security: Voodoo Boys (Code 9)."
+          "notes": "Small-stakes gamblers in cheap clothes. Showing up looking wealthy paints a target on you."
         }
       },
       "wns_offices": {
@@ -14783,7 +14647,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "Ordinary media offices, though talent scouts hang around and notice a strong look. Keep weapons out of sight. Security: Militech (Code 8)."
+          "notes": "Ordinary media offices, though talent scouts hang around and notice a strong look. Keep weapons out of sight."
         }
       },
       "the_xx": {
@@ -14811,7 +14675,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Juice at the bar, noise on stage, and nobody fussing over what you wear. Security: Militech (Code 6)."
+          "notes": "Juice at the bar, noise on stage, and nobody fussing over what you wear."
         }
       },
       "albino_alligator_car_wash": {
@@ -14841,7 +14705,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "No invite, no party. The gang is easygoing but guards the water hard, and suits get a cold welcome. Security: Albino Alligators (Code 10)."
+          "notes": "No invite, no party. The gang is easygoing but guards the water hard, and suits get a cold welcome."
         }
       },
       "the_henhouse": {
@@ -14869,7 +14733,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "Packed with home fans, and the gang's leader is ringside for every home bout. No guns in the stands. Security: Albino Alligators (Code 6)."
+          "notes": "Packed with home fans, and the gang's leader is ringside for every home bout. No guns in the stands."
         }
       },
       "the_island": {
@@ -14897,7 +14761,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Only ranked members go inside; everyone else waits out in the tents. Strangers are spotted the moment they arrive. Security: Voodoo Boys (Code 10)."
+          "notes": "Outsiders are kept in the tent camp around it, and strangers are spotted the moment they arrive."
         }
       },
       "minimallism": {
@@ -14925,7 +14789,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Bargain hunters from across the city, but it's a tough crowd and everyone comes armed. Security: 6th Street (Code 8)."
+          "notes": "Bargain hunters from across the city, but it's a tough crowd and everyone comes armed."
         }
       },
       "the_samaritan": {
@@ -14953,7 +14817,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Long waits and tempting discounts; nobody checks how you're dressed. Security: 6th Street (Code 8)."
+          "notes": "Long waits and tempting discounts; nobody checks how you're dressed."
         }
       },
       "xoox": {
@@ -14981,7 +14845,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "A welcoming shop for nomads and neighbours alike. Security: 6th Street (Code 8)."
+          "notes": "A welcoming shop for nomads and neighbours alike."
         }
       },
       "rc_night_market": {
@@ -15009,7 +14873,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Low prices and stock that changes hourly. On clothing night, don't stare at the seller's bodyguard. Security: 6th Street (Code 8)."
+          "notes": "Low prices and stock that changes hourly. On clothing night, don't stare at the seller's bodyguard."
         }
       },
       "jackson_plains_regional_airport": {
@@ -15037,7 +14901,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Passengers go armed and nobody minds. Just don't be the one who starts something. Security: Aldecaldo Peacekeepers (Code 9)."
+          "notes": "Passengers go armed and nobody minds. Just don't be the one who starts something."
         }
       },
       "calbraith_diner": {
@@ -15065,7 +14929,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Travellers killing time over coffee and beer. Security: Aldecaldo Peacekeepers (Code 9)."
+          "notes": "Travellers killing time over coffee and beer."
         }
       },
       "flo_s_diner": {
@@ -15093,7 +14957,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Small-town regulars who notice every new face. Security: Sheriff (Code 7)."
+          "notes": "Small-town regulars who notice every new face."
         }
       },
       "saint_catherine_s": {
@@ -15121,7 +14985,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Hushed and respectful. Locals wear their tidy clothes to Mass; guns stay holstered or home. Security: Sheriff (Code 7)."
+          "notes": "Hushed and respectful. Locals wear their tidy clothes to Mass; guns stay holstered or home."
         }
       },
       "sunshine_motel": {
@@ -15149,7 +15013,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Cheap, clean and locked. The family keeps watch on the highway for raiders. Security: Staff (Code 7)."
+          "notes": "Cheap, clean and locked. The family keeps watch on the highway for raiders."
         }
       },
       "union_railroad_station": {
@@ -15177,7 +15041,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Marshals inspect cargo for contraband and watch for train robbers. Keep weapons out of sight. Security: NorCal Marshals (Code 7)."
+          "notes": "Marshals inspect cargo for contraband and watch for train robbers. Keep weapons out of sight."
         }
       },
       "playland_by_the_sea_park_gate": {
@@ -15207,7 +15071,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "Pay admission, surrender every weapon, and leave the clown look and the skates behind. Gang colours get turned away, and drones follow you inside. Security: Protective Lightning (Code 6)."
+          "notes": "Pay admission, surrender every weapon, and leave the clown look and the skates behind. Gang colours get turned away, and drones follow you inside."
         }
       },
       "aquarium_fantastique": {
@@ -15235,7 +15099,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "The Piranhas expect good behaviour here. Dress up a little and mind your manners. Security: Piranhas (Code 8)."
+          "notes": "The Piranhas expect good behaviour here. Dress up a little and mind your manners."
         }
       },
       "garden_of_desire": {
@@ -15263,7 +15127,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Adults only, and appearance feeds straight into who you're paired with. Security: Piranhas (Code 8)."
+          "notes": "Adults only, and appearance feeds straight into who you're paired with."
         }
       },
       "hall_of_nightmares": {
@@ -15291,7 +15155,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "A tourist ride for anyone with a ticket. Security: Piranhas (Code 8)."
+          "notes": "A tourist ride for anyone with a ticket."
         }
       },
       "hydrosubsidium_artificial_ocean": {
@@ -15319,7 +15183,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "leisure",
-          "notes": "Swimwear crowd; any ticket gets you in. Weapons stay out. Security: Piranhas (Code 8)."
+          "notes": "Swimwear crowd; any ticket gets you in. Weapons stay out."
         }
       },
       "island_dreams_hotel": {
@@ -15347,7 +15211,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "Rooms are for paying guests, and staff want to see swimwear, sandals and a tan, not street gear. Security: Piranhas (Code 8)."
+          "notes": "Rooms are for paying guests, and staff want to see swimwear, sandals and a tan, not street gear."
         }
       },
       "smash_bar_grill": {
@@ -15375,7 +15239,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "street",
-          "notes": "A loud game-day crowd, with Piranha product changing hands at the bar. Security: Piranhas (Code 8)."
+          "notes": "A loud game-day crowd, with Piranha product changing hands at the bar."
         }
       },
       "the_playtower": {
@@ -15405,7 +15269,7 @@
           "minWS": 4,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Four dance floors for the trendy; the VIP room in the middle needs the boss's nod. No shabby looks. Security: Piranhas (Code 8)."
+          "notes": "Four dance floors for the trendy; the VIP room in the middle needs the boss's nod. No shabby looks."
         }
       },
       "classique_corsets": {
@@ -15433,7 +15297,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Old-world charm, and the staff look you up and down as you come in. Security: Protective Lightning (Code 7)."
+          "notes": "Old-world charm, and the staff look you up and down as you come in."
         }
       },
       "grand_junction_gift_shop": {
@@ -15461,7 +15325,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Any park guest can browse. Security: Protective Lightning (Code 7)."
+          "notes": "Any park guest can browse."
         }
       },
       "paradiso_acqua": {
@@ -15495,7 +15359,7 @@
           "minWS": 5,
           "formality": 3,
           "dressCode": "formal",
-          "notes": "Formal, costly and exclusive. You need a booking, a credit line and a high-fashion outfit. Security: Protective Lightning (Code 7)."
+          "notes": "Formal, costly and exclusive. You need a booking, a credit line and a high-fashion outfit."
         }
       },
       "san_francisco_sweets": {
@@ -15523,7 +15387,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Open to all who can stomach the bill. Security: Protective Lightning (Code 7)."
+          "notes": "Open to all who can stomach the bill."
         }
       },
       "sourdough_central": {
@@ -15551,7 +15415,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Open to all; local kids sit through the pitch just to eat. Security: Protective Lightning (Code 7)."
+          "notes": "Open to all; local kids sit through the pitch just to eat."
         }
       },
       "wharf_hotel": {
@@ -15579,7 +15443,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "The staff play haughty and really do judge you by your clothes. Security: Protective Lightning (Code 7)."
+          "notes": "The staff play haughty and really do judge you by your clothes."
         }
       },
       "carnival_of_screams": {
@@ -15607,7 +15471,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Anyone can play for a few eddies. Security: Protective Lightning (Code 3)."
+          "notes": "Anyone can play for a few eddies."
         }
       },
       "circle_of_the_supernatural": {
@@ -15635,7 +15499,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Costumes encouraged at the table; weapons are not. Security: Protective Lightning (Code 3)."
+          "notes": "Costumes encouraged at the table; weapons are not."
         }
       },
       "frighthunter_society_lodge": {
@@ -15663,7 +15527,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Log-cabin dinners by the fire for anyone who pays. Security: Protective Lightning (Code 3)."
+          "notes": "Log-cabin dinners by the fire for anyone who pays."
         }
       },
       "gunmart_museum_of_movie_weapons": {
@@ -15691,7 +15555,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Mostly deserted, with staff who love films and love to chat. Security: Protective Lightning (Code 3)."
+          "notes": "Mostly deserted, with staff who love films and love to chat."
         }
       },
       "horror_classics_buffet_theatre": {
@@ -15719,7 +15583,7 @@
           "minWS": null,
           "formality": 0,
           "dressCode": "none",
-          "notes": "Grubby and cheap. Staff ignore you unless you snore or get frisky. Security: Protective Lightning (Code 3)."
+          "notes": "Grubby and cheap. Staff ignore you unless you snore or get frisky."
         }
       },
       "grand_hotel": {
@@ -15747,7 +15611,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "smart casual",
-          "notes": "Families and a solid breakfast spread; staff like guests to look neat. Security: Protective Lightning (Code 6)."
+          "notes": "Families and a solid breakfast spread; staff like guests to look neat."
         }
       },
       "lovers_cafe": {
@@ -15775,7 +15639,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Couples and groups of partners only. Dress for a date; keep it decent or you're out. Security: Protective Lightning (Code 6)."
+          "notes": "Couples and groups of partners only. Dress for a date; keep it decent or you're out."
         }
       },
       "autumn_palace_hotel": {
@@ -15803,7 +15667,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "on-trend",
-          "notes": "Premium and themed; a touch of fantasy in your outfit goes down well. Security: Militech (Code 7)."
+          "notes": "Premium and themed; a touch of fantasy in your outfit goes down well."
         }
       },
       "bioexotic_cat_cafe": {
@@ -15831,7 +15695,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Cute, but the sales pitch never stops: staff earn commission on body sculpting. Security: Militech (Code 7)."
+          "notes": "Cute, but the sales pitch never stops: staff earn commission on body sculpting."
         }
       },
       "boba_world": {
@@ -15859,7 +15723,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Easygoing tea hangout open to anyone with a park pass. Security: Militech (Code 7)."
+          "notes": "Easygoing tea hangout open to anyone with a park pass."
         }
       },
       "continental_brands_kibble_court": {
@@ -15887,7 +15751,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Cheap calories for staff and visitors. Security: Militech (Code 7)."
+          "notes": "Cheap calories for staff and visitors."
         }
       },
       "the_elflines_online_experience": {
@@ -15915,7 +15779,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "No pass needed. A generous offer that some players find very hard to walk away from. Security: Militech (Code 7)."
+          "notes": "No pass needed. A generous offer that some players find very hard to walk away from."
         }
       },
       "the_hula_room": {
@@ -15943,7 +15807,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Cyberware is the attraction, and showing off your own chrome gets applause. Security: Militech (Code 7)."
+          "notes": "Cyberware is the attraction, and showing off your own chrome gets applause."
         }
       },
       "klaws": {
@@ -15971,7 +15835,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "on-trend",
-          "notes": "Stylish and expensive, and visible chrome suits the room. Never request the gang's fish as ink. Security: Militech (Code 7)."
+          "notes": "Stylish and expensive, and visible chrome suits the room."
         }
       },
       "moo_moo_burger_pier": {
@@ -15999,7 +15863,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Fast and greasy; anyone with a few eddies eats. Security: Protective Lightning (Code 5)."
+          "notes": "Fast and greasy; anyone with a few eddies eats."
         }
       },
       "hammered_industries_beer_garden": {
@@ -16027,7 +15891,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Cheap beer and a rough crowd. Things turn ugly after dark. Security: Protective Lightning (Code 5)."
+          "notes": "Cheap beer and a rough crowd. Things turn ugly after dark."
         }
       },
       "kibble_cakes": {
@@ -16055,7 +15919,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Be nice to the server or forget the prize. Security: Protective Lightning (Code 5)."
+          "notes": "Be nice to the server or forget the prize."
         }
       },
       "norcal_main_gate": {
@@ -16085,7 +15949,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "none",
-          "notes": "Show credentials, then wait for an escort. Gang colours or a drawn weapon end the visit on the spot. Security: COG MPs (Code 10)."
+          "notes": "Show credentials, then wait for an escort. Gang colours or a drawn weapon end the visit on the spot."
         }
       },
       "cog_treatment_facility": {
@@ -16115,7 +15979,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Chrome is everyday here, but weapons are surrendered on arrival and every patient is screened for cyberpsychosis. Security: COG MPs (Code 10)."
+          "notes": "Chrome is everyday here, but weapons are surrendered on arrival and every patient is screened for cyberpsychosis."
         }
       },
       "norcal_mess_hall": {
@@ -16146,7 +16010,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Nobody minds your clothes if you take a tray and get fed, but a civilian in designer wear stands out among all the uniforms. Security: COG MPs (Code 9)."
+          "notes": "Nobody minds your clothes if you take a tray and get fed, but a civilian in designer wear stands out among all the uniforms."
         }
       },
       "militech_corporate_housing_lounge": {
@@ -16178,7 +16042,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Expect a thorough security check downstairs. Conversation runs to wars and promotions, so dress like you outrank someone. Security: Militech (Code 10)."
+          "notes": "Expect a thorough security check downstairs. Conversation runs to wars and promotions, so dress like you outrank someone."
         }
       },
       "militech_offices": {
@@ -16212,7 +16076,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "corporate",
-          "notes": "Visitors are escorted at every step, and a further MP checkpoint seals off the wider base. Corporate dress is mandatory. Security: Militech (Code 10)."
+          "notes": "Visitors are escorted at every step, and a further MP checkpoint seals off the wider base. Corporate dress is mandatory."
         }
       },
       "post_exchange_px": {
@@ -16240,7 +16104,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Warehouse shopping for anyone with base access. A smart uniform earns a nod and nothing more. Security: COG MPs (Code 9)."
+          "notes": "Warehouse shopping for anyone with base access. A smart uniform earns a nod and nothing more."
         }
       },
       "norcal_rec_center": {
@@ -16270,7 +16134,7 @@
           "minWS": null,
           "formality": 1,
           "dressCode": "none",
-          "notes": "Relaxed and family-friendly; casual sportswear blends in. No weapons. Security: COG MPs (Code 9)."
+          "notes": "Relaxed and family-friendly; casual sportswear blends in. No weapons."
         }
       },
       "relief_valve_enlisted_club": {
@@ -16300,7 +16164,7 @@
           "minWS": null,
           "formality": 2,
           "dressCode": "street",
-          "notes": "Boisterous soldiers and an easy door. Officers are allowed but rarely show, and MPs pop in to stop fights. Security: COG MPs (Code 7)."
+          "notes": "Boisterous soldiers and an easy door. Officers are allowed but rarely show, and MPs pop in to stop fights."
         }
       },
       "officers_club": {
@@ -16331,7 +16195,7 @@
           "minWS": null,
           "formality": 3,
           "dressCode": "smart casual",
-          "notes": "Rank opens the door. A composed, well-dressed civilian brought by an officer gets in. Security: COG MPs (Code 7)."
+          "notes": "Rank opens the door. A composed, well-dressed civilian brought by an officer gets in."
         }
       }
     },
