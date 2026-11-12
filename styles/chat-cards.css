@@ -126,3 +126,7 @@
 .ncsoa-cc-grid { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
 .ncsoa-cc-row { display: flex; justify-content: space-between; gap: 10px; }
 .ncsoa-cc-row .k { color: var(--ncsoa-muted); }
+
+/* Tailor requests (design pass 2): the work list and the GM's buttons */
+.ncsoa-chat-card .soa-cc-work li::before { color: var(--ncsoa-cyan); }
+.ncsoa-chat-card .soa-cc-foot { gap: 6px; flex-wrap: wrap; }

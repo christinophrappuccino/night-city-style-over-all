@@ -10,6 +10,10 @@
  * real `change` event, so every existing listener keeps working unchanged.
  *
  * Keyboard: type to filter, ↑/↓ to move, Enter to choose, Esc to close.
+ *
+ * While open, the menu is lifted out of the cut-corner boxes (each one is its own stacking layer, and some clip) into
+ * the window's content (or the item Style tab) and placed with position:fixed by the button, flipping upwards when
+ * there's no room below. It goes back inside the picker when it closes.
  */
 
 const escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -76,15 +80,48 @@ export function enhancePickers(root) {
       opts[hl]?.classList.add("hl");
       opts[hl]?.scrollIntoView({ block: "nearest" });
     };
-    const close = () => { wrap.classList.remove("open"); document.removeEventListener("pointerdown", outside, true); };
-    const outside = (e) => { if (!wrap.contains(e.target)) close(); };
+    // Where the open menu lives: the module window's content, else the nearest .ncsoa panel (the item Style tab).
+    const host = () => {
+      const wc = wrap.closest(".window-content");
+      return wc?.closest(".ncsoa") ? wc : (wrap.closest(".ncsoa:not(.soa-cut)") ?? document.body);
+    };
+    const place = () => {
+      const r = btn.getBoundingClientRect();
+      const want = parseInt(select.dataset.searchWidth, 10) || 300;
+      const width = Math.max(r.width, want);
+      const left = Math.max(8, Math.min(r.left, window.innerWidth - width - 8));
+      const below = window.innerHeight - r.bottom - 12;
+      const above = r.top - 12;
+      const flip = below < 240 && above > below;
+      const room = Math.max(160, (flip ? above : below) - 8);
+      Object.assign(menu.style, { position: "fixed", left: `${left}px`, width: `${width}px`, zIndex: "1000",
+        top: flip ? "auto" : `${r.bottom + 4}px`, bottom: flip ? `${window.innerHeight - r.top + 4}px` : "auto" });
+      menu.querySelector(".scroll").style.maxHeight = `${Math.min(260, room - 56)}px`;
+    };
+    const onScroll = (e) => { if (!menu.contains(e.target)) close(); };
+    const close = () => {
+      if (!wrap.classList.contains("open")) return;
+      wrap.classList.remove("open");
+      menu.classList.remove("open");
+      menu.removeAttribute("style");
+      wrap.appendChild(menu);
+      document.removeEventListener("pointerdown", outside, true);
+      document.removeEventListener("scroll", onScroll, true);
+      window.removeEventListener("resize", close);
+    };
+    const outside = (e) => { if (!wrap.contains(e.target) && !menu.contains(e.target)) close(); };
     const open = () => {
       wrap.classList.add("open");
+      host().appendChild(menu);
+      menu.classList.add("open");
+      place();
       input.value = "";
       hits = renderList(menu, options, select.value, "");
       hl = -1;
       input.focus();
       document.addEventListener("pointerdown", outside, true);
+      document.addEventListener("scroll", onScroll, true);
+      window.addEventListener("resize", close);
     };
     const choose = (value) => {
       close();

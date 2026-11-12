@@ -19,6 +19,7 @@ import { humanize } from "../config/style-tab-schema.mjs";
 import { getEngineConfig } from "../services/engine-config.mjs";
 import { esc } from "../compat.mjs";
 import { enhancePickers } from "./components/picker.mjs";
+import { requestTailorWork } from "../services/tailor-requests.mjs";
 
 const segHtml = (name, options, current) =>
   `<span class="ist-seg" data-tl-seg="${name}">` +
@@ -42,6 +43,8 @@ export async function openTailorDialog(item, { onApplied } = {}) {
   const brands = Object.entries(getEngineConfig().brands?.BRANDS ?? {})
     .map(([k, v]) => ({ k, label: v?.label || humanize(k) })).sort((a, b) => a.label.localeCompare(b.label));
   const cprLook = (() => { try { return game.settings.get(MODULE_ID, SETTINGS.ITEM_TAB_LOOK) !== "nightCity"; } catch { return true; } })();
+  // GM decision 2026-11-11: players' work goes to the GM as a request (setting "The GM approves Tailor work").
+  const needsApproval = !isGM && (() => { try { return game.settings.get(MODULE_ID, SETTINGS.TAILOR_APPROVAL) !== false; } catch { return true; } })();
   const c1 = current.colors?.primary ?? "#141414";
   const c2 = current.colors?.accent ?? "#b90202";
   const now = (v, labels) => (v ? `now ${(labels?.[v] ?? humanize(v)).toLowerCase()}` : "not set");
@@ -59,7 +62,7 @@ export async function openTailorDialog(item, { onApplied } = {}) {
 
   const content =
     `<div class="ncsoa-tailor">` +
-    `<p class="tl-intro">Pick the work on <b>${esc(item.name)}</b>. Each change updates how it reads.</p>` +
+    `<p class="tl-intro">Pick the work on <b>${esc(item.name)}</b>. ${needsApproval ? "The GM approves it before it's done." : "Each change updates how it reads."}</p>` +
     job("Recolour", current.colors?.primary ? "has its own colours" : "no colours set",
       `<input type="color" name="t-c1" value="${c1}" title="Main colour"/><input type="color" name="t-c2" value="${c2}" title="Accent colour"/>`) +
     job("Retailor", now(current.fit, FIT_LABELS), segHtml("t-fit", FITS.map((f) => [FIT_LABELS[f] ?? humanize(f), f]), null)) +
@@ -98,7 +101,7 @@ export async function openTailorDialog(item, { onApplied } = {}) {
     options: { classes: ["dialog", "ncsoa", ...(cprLook ? ["soa-cpr-look"] : [])], width: 520 },
     title: `Tailor: ${item.name}`,
     content,
-    label: "Do the work",
+    label: needsApproval ? "Send to the GM" : "Do the work",
     rejectClose: false,
     render: (html) => {
       const $h = html instanceof jQuery ? html : $(html);
@@ -121,6 +124,15 @@ export async function openTailorDialog(item, { onApplied } = {}) {
     callback: (html) => readForm(html instanceof jQuery ? html : $(html)),
   });
   if (!form) return false;
+
+  if (needsApproval) {
+    const parts = summarise(form);
+    if (!parts.length) { ui.notifications?.info("No work chosen; nothing was sent."); return false; }
+    const { colors, fit, condition, addModifications, counterfeitBrand } = form;
+    await requestTailorWork({ item, ops: { colors: colors ?? undefined, fit: fit ?? undefined, condition: condition ?? undefined, addModifications, counterfeitBrand: counterfeitBrand ?? undefined }, parts });
+    ui.notifications?.info("Sent to the GM. The work happens when they approve it.");
+    return false;
+  }
 
   const { styleData, changes } = applyTailorOps(current, {
     colors: form.colors ?? undefined,

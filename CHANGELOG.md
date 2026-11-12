@@ -21,6 +21,12 @@ GM; both design passes checked live). **Still owed before tagging:** importing t
   summary plus the Tailor; a world setting lets them edit. New fits: skin-tight, slim, loose (a label only for now).
 - **The Tailor** is a job list (recolour, retailor, repair or distress, modify, fake a label from the brand list) with a
   running summary, in the same look as the tab.
+- **The GM approves Tailor work** (world setting, on by default). A player's "Send to the GM" posts a card whispered to
+  the GM and the player; Approve does the work on the item as it is then, Turn down marks it. Off: players' work
+  happens straight away.
+- **Searchable lists open on top.** The open list is lifted out of the cut-corner boxes, so it no longer drops behind
+  the folds below it or gets clipped, and flips upwards near the bottom of the screen.
+- **Chat buttons:** each feature now marks a chat message separately, so one card feature can't block another's buttons.
 - **The item Style tab matches the Cyberpunk RED sheet** by default and follows CPR's light or dark theme. A per-user
   setting ("Item Style tab look") brings back the Night City look.
 - **Door fix:** a clean pass no longer lists the engine's "all clear" line as an issue (Dashboard and the door card).

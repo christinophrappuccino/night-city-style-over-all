@@ -98,6 +98,11 @@ export const DataStore = {
       default: "cpr",
       onChange: (v) => document.querySelectorAll(".ncsoa-style-tab").forEach((el) => el.classList.toggle("soa-cpr-look", v !== "nightCity")),
     });
+    game.settings.register(MODULE_ID, SETTINGS.TAILOR_APPROVAL, {
+      name: "NCSOA.Settings.TailorApproval.Name",
+      hint: "NCSOA.Settings.TailorApproval.Hint",
+      scope: "world", config: true, type: Boolean, default: true,
+    });
     game.settings.register(MODULE_ID, SETTINGS.PLAYERS_EDIT_STYLE, {
       name: "NCSOA.Settings.PlayersEditStyle.Name",
       hint: "NCSOA.Settings.PlayersEditStyle.Hint",

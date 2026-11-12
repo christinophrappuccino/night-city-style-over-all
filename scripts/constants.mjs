@@ -44,6 +44,7 @@ export const SETTINGS = {
   LIVE_REFRESH:         "liveRefresh",
   CONDITION_DYNAMICS:   "conditionDynamics", // combat dirties gear (M7.8)
   STANDS_OUT_MODE:      "standsOutMode",     // R1: how "stands out" applies (gm | penalty | dvStep)
+  TAILOR_APPROVAL:      "tailorApproval",    // design pass 2: players' Tailor work goes to the GM as a request
   PLAYERS_EDIT_STYLE:   "playersEditStyle",  // design pass 2: players see a read-only Style tab unless this is on
   ITEM_TAB_LOOK:        "itemTabLook",       // design pass 2: item Style tab follows CPR's sheet (cpr) or the module look (nightCity)
   CLASSIC_STYLE_CHECKER: "classicStyleChecker", // R3: the old 6-tab Style Checker (Garden, Crew) — parked, off

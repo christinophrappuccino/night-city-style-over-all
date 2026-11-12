@@ -23,6 +23,7 @@ import { registerSceneStyle } from "./hooks/scene-style.mjs";
 import { registerTokenScan } from "./hooks/token-scan.mjs";
 import { registerConditionDynamics } from "./hooks/condition-dynamics.mjs";
 import { registerLookbookChat } from "./hooks/lookbook.mjs";
+import { registerTailorRequests } from "./services/tailor-requests.mjs";
 import { registerSocket, onSocket, MESSAGE, isPrimaryGM } from "./services/sockets.mjs";
 import { recordPublicRead, checkReadReport } from "./services/known-for.mjs";
 import { registerChartPartials } from "./apps/components/register.mjs";
@@ -138,6 +139,7 @@ registerSceneStyle();
 registerTokenScan();
 registerConditionDynamics();
 registerLookbookChat();
+registerTailorRequests(); // design pass 2: players' Tailor work waits for the GM
 
 Hooks.once("ready", async () => {
   // Socket layer (M7): typed GM→player pushes ride module.<id>.

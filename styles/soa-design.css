@@ -192,7 +192,7 @@
   --soa-c: 10px; --soa-edge: var(--ncsoa-cyan); --soa-fill: #0b111b;
   position: absolute; z-index: 50; top: calc(100% + 4px); left: 0; width: max(100%, 300px); padding: 8px; display: none;
 }
-.ncsoa .soa-pick.open .soa-menu { display: block; }
+.ncsoa .soa-pick.open .soa-menu, .ncsoa .soa-menu.open { display: block; }
 .ncsoa .soa-menu .q { display: flex; align-items: center; gap: 8px; padding: 2px 6px 6px; border-bottom: 1px solid var(--ncsoa-line); margin-bottom: 4px; }
 .ncsoa .soa-menu .q > i { color: var(--ncsoa-cyan); }
 :is(.ncsoa .window-content, .window-content .ncsoa) .soa-menu .q input { flex: 1; background: transparent; border: 0; box-shadow: none; color: var(--ncsoa-text); font: 500 14px var(--ncsoa-font-body); padding: 3px 0; }

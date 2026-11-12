@@ -1,0 +1,18 @@
+{{!-- tailor-request.hbs — a player's Tailor work waiting for the GM (design pass 2). Whispered to the GM and the
+     player. Only the GM sees the buttons; the card updates in place to DONE or TURNED DOWN. --}}
+<div class="ncsoa-chat-card soa-cc {{#if done}}green{{/if}}{{#if declined}}red{{/if}}">
+  <div class="soa-cc-strip"><i class="fas fa-scissors"></i><b>Tailor: {{itemName}}</b><span>{{requester}}</span></div>
+  <div class="soa-cc-who">
+    <div class="soa-cut soa-av"><img src="{{itemImg}}" alt="" /></div>
+    <div class="soa-cc-name"><b>{{ownerName}}</b><small>{{#if pending}}wants this work done{{/if}}{{#if done}}the work is done{{/if}}{{#if declined}}the tailor won't do it{{/if}}</small></div>
+    {{> ncsoa-stamp stamp}}
+  </div>
+  <ul class="soa-cc-issues soa-cc-work">{{#each parts}}<li>{{this}}</li>{{/each}}</ul>
+  {{#if pending}}
+    <div class="soa-cc-foot ncsoa-gm-only">
+      <button type="button" class="soa-cut soa-btn" data-action="ncsoa-tailor-decline"><i class="fas fa-xmark"></i> Turn down</button>
+      <button type="button" class="soa-cut soa-btn primary" data-action="ncsoa-tailor-approve"><i class="fas fa-check"></i> Approve</button>
+    </div>
+    <p class="soa-cc-note ncsoa-player-only">Waiting for the GM.</p>
+  {{/if}}
+</div>

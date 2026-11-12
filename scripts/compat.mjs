@@ -42,12 +42,15 @@ export const appKey = (app) => app?.appId ?? app?.id;
  * may fire on v13 during its deprecation window, so the handler gets each message element once.
  * @param {(message, $html) => void} handler
  */
+let chatHandlerSeq = 0;
 export function onChatMessageRender(handler) {
+  // One mark per handler: a shared mark let the first feature to bind a message block every other feature's buttons.
+  const key = `ncsoaBound${++chatHandlerSeq}`;
   const once = (message, html) => {
     const $html = toJQ(html);
     const el = $html[0];
-    if (!el || el.dataset.ncsoaBound) return;
-    el.dataset.ncsoaBound = "1";
+    if (!el || el.dataset[key]) return;
+    el.dataset[key] = "1";
     handler(message, $html);
   };
   Hooks.on("renderChatMessageHTML", once);
