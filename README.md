@@ -221,9 +221,7 @@ Additions keep `api.apiVersion`; renames/removals bump it.
 
 ## Links
 
-- **Source:** `https://github.com/christinophrappuccino/night-city-style-over-all`
-- **Support & updates:** *(Patreon — link TBD)*
-- **Community:** *(Discord — link TBD)*
+- **Source:** [github.com/christinophrappuccino/night-city-style-over-all](https://github.com/christinophrappuccino/night-city-style-over-all)
 
 ## License
 
