@@ -90,6 +90,28 @@ export function applyTailorOps(styleData, ops = {}, tunables = getTunables()) {
   return { styleData: next, changes };
 }
 
+/**
+ * Take a modification back off (design pass 2: the item Style tab's chips). Reverses what adding it did to armour and
+ * chrome; a condition it set stays (repairing is the Tailor's "Repair or distress" job). Pure.
+ * @returns {{styleData:object, changed:boolean}}
+ */
+export function removeModification(styleData, key, tunables = getTunables()) {
+  const next = structuredClone(styleData ?? {});
+  const mods = new Set(next.modifications ?? []);
+  if (!mods.has(key)) return { styleData: next, changed: false };
+  mods.delete(key);
+  if (mods.size) next.modifications = [...mods]; else delete next.modifications;
+  const fx = tunables.tailor.modifications[key]?.effects ?? {};
+  if (fx.armor) { const a = (next.armor || 0) - fx.armor; if (a) next.armor = a; else delete next.armor; }
+  for (const [cat, v] of Object.entries(fx.chrome ?? {})) {
+    const c = ((next.chrome ?? {})[cat] || 0) - v;
+    next.chrome = { ...(next.chrome ?? {}) };
+    if (c) next.chrome[cat] = c; else delete next.chrome[cat];
+    if (!Object.keys(next.chrome).length) delete next.chrome;
+  }
+  return { styleData: next, changed: true };
+}
+
 /** Dialog descriptors: every modification with its label + a mechanics blurb. */
 export function modificationChoices(tunables = getTunables()) {
   const MODS = tunables.tailor.modifications;

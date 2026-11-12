@@ -21,8 +21,8 @@
 export const SCORING_PRESETS = [
   {
     key: "phase82",
-    label: "Phase 82 Faithful",
-    blurb: "The play-tested macro, verbatim. Every dial at its extracted default — the baseline philosophy.",
+    label: "Standard",
+    blurb: "Every dial as the module ships it, tuned from play. Start here; the other presets lean one way or another.",
     overlay: {},
   },
   {

@@ -553,6 +553,13 @@ export class GMConfigApp extends FormApplication {
   }
 
   async _resetTuning() {
+    // Design pass 2: this used to reset on one click.
+    const ok = await Dialog.confirm({
+      options: NCSOA_DIALOG,
+      title: "Reset all tuning?",
+      content: "<p>Every dial goes back to the module's default, and any preset you picked is cleared. This can't be undone; download your settings from Config Data first if you might want them back.</p>",
+    });
+    if (!ok) return;
     await DataStore.set(SETTINGS.TUNABLES, {});
     ui.notifications?.info("Tuning reset to defaults.");
     this.render(false);

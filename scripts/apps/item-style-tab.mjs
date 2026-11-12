@@ -32,6 +32,7 @@ import { withSlotDefaults } from "../engine/slot-defaults.mjs";
 import { formatStyleName } from "../engine/recommendations.mjs";
 import * as cpr from "../data/cpr-adapter.mjs";
 import { openTailorDialog } from "./tailor-dialog.mjs";
+import { applyTailorOps, removeModification } from "../services/tailor.mjs";
 import { renderTpl } from "../compat.mjs";
 import { enhancePickers } from "./components/picker.mjs";
 
@@ -428,13 +429,11 @@ class ItemStyleTabController {
       this._commit();
     });
 
-    // Modification chips and the icon tint.
+    // Modification chips: the same effects as the Tailor (armoured lining +1 armour …), and taken back off again.
     root.find("[data-mod]").on("click", (ev) => {
       const k = ev.currentTarget.dataset.mod;
-      const mods = new Set(this.working.modifications ?? []);
-      if (mods.has(k)) mods.delete(k); else mods.add(k);
-      this.working.modifications = mods.size ? [...mods] : undefined;
-      if (!this.working.modifications) delete this.working.modifications;
+      const has = (this.working.modifications ?? []).includes(k);
+      this.working = has ? removeModification(this.working, k).styleData : applyTailorOps(this.working, { addModifications: [k] }).styleData;
       this._commit();
     });
 

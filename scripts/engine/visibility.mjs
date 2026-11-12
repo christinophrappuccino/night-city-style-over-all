@@ -111,6 +111,7 @@ export function resolveVisibility({ items = [] } = {}, slotTunables = {}) {
       regions, occludes: ownRegions, // an anchored pin never hides its anchor
       layer: Number.isFinite(sd.layer) ? sd.layer : 0,
       wearMode, coverage, effectiveCoverage: eff,
+      fit: sd.fit ?? null, // design pass 2: loose cuts hide a holster, tight ones print
       transmission: trans[eff] ?? 1,
       readPriority: Number.isFinite(sd.readPriority) ? sd.readPriority : 1,
     });

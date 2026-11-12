@@ -113,7 +113,7 @@
       <button type="button" class="soa-cut soa-btn primary ist-tailor" data-action="open-tailor" title="Take it to a tailor: recolour, retailor, repair or distress, modify, fake a label"><i class="fas fa-scissors"></i> Tailor…</button>
     </header>
     <div class="ist-sb">
-      <div class="ist-row"><span class="ist-l">Fit</span>{{> ist-seg make.fits}}</div>
+      <div class="ist-row"><span class="ist-l">Fit<small>loose hides a holster; tight shows it</small></span>{{> ist-seg make.fits}}</div>
       <div class="ist-row"><span class="ist-l">Condition</span>{{> ist-seg make.conditions}}</div>
       <div class="ist-row"><span class="ist-l">Modifications</span>
         <div class="ist-tags">{{#each make.mods}}<button type="button" class="soa-cut ist-chip {{#if this.on}}on{{/if}}" data-mod="{{this.key}}" {{#unless @root.canEdit}}disabled{{/unless}}>{{this.label}}</button>{{/each}}</div>

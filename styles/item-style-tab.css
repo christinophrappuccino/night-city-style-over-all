@@ -202,7 +202,6 @@ html[data-cpr-theme="darkmode"] .ncsoa.soa-cpr-look {
 :is(.window-app .ncsoa.soa-cpr-look, .window-app.ncsoa.soa-cpr-look) .soa-strip .soa-btn.primary { --soa-edge: var(--cpr-text-icon-highlight, #b90202); }
 /* the Tailor dialog's own frame in the CPR look */
 .window-app.ncsoa.soa-cpr-look .window-content { background: var(--cpr-background-window, #eaeaea); color: var(--ncsoa-text); }
-.window-app.ncsoa.soa-cpr-look .dialog-buttons button { font: 600 13.5px var(--ncsoa-font-ui); }
 
 /* CPR's lower pane is a grid column sized `auto` (to its widest content); with this tab inside, keep it to the
    sheet's width so our rows wrap instead of pushing past the edge. */

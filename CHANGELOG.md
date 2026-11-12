@@ -3,7 +3,8 @@
 ## 0.2.0 — not yet released (the rework, R0–R5)
 
 Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Foundry v12 world (R0–R4 tested by the
-GM; both design passes checked live). **Still owed before tagging:** importing the GM's private pack.
+GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). **Still owed before tagging:** a licence, the README links,
+and a player-to-GM Tailor request tried with a real player login.
 
 ### Design pass 2
 - **One look everywhere.** Wardrobe, GM Dashboard, GM Config, every chat card, the item Style tab and the token HUD
@@ -21,6 +22,11 @@ GM; both design passes checked live). **Still owed before tagging:** importing t
   summary plus the Tailor; a world setting lets them edit. New fits: skin-tight, slim, loose (a label only for now).
 - **The Tailor** is a job list (recolour, retailor, repair or distress, modify, fake a label from the brand list) with a
   running summary, in the same look as the tab.
+- **Fit hides or shows a weapon:** a loose or oversized layer hides a holster even worn open; a skin-tight or slim one
+  shows its outline even closed (`red.conceal.looseFits` / `tightFits`).
+- **Small fixes:** the default scoring preset is called Standard; a door no longer lists one chrome problem twice;
+  modification chips in the Style tab add and remove their effects like the Tailor; "Reset all to defaults" and
+  deleting a trend now ask first; dialog buttons size to their text (the faction editor's were huge).
 - **The GM approves Tailor work** (world setting, on by default). A player's "Send to the GM" posts a card whispered to
   the GM and the player; Approve does the work on the item as it is then, Turn down marks it. Off: players' work
   happens straight away.

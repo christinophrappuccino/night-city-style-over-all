@@ -328,6 +328,9 @@ export class ShopApp extends Application {
 
   async _deleteTrend(id) {
     if (!game.user?.isGM) return;
+    const t = getTrends().find((x) => x.id === id);
+    const ok = await Dialog.confirm({ options: NCSOA_DIALOG, title: "Delete this trend?", content: `<p>${foundry.utils.escapeHTML?.(t?.name ?? "This trend") ?? "This trend"} is removed for the whole world. This can't be undone.</p>` });
+    if (!ok) return;
     await setTrends(getTrends().filter((t) => t.id !== id));
     this.render(false);
   }

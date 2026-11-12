@@ -678,6 +678,8 @@ export const TUNABLES_DEFAULTS = {
     },
     conceal: {
       coverLayerMin: 2, // a covering garment must sit at this layer or above (over the holster)
+      looseFits: ["loose", "oversized"], // these cuts hide what's under them even worn open
+      tightFits: ["skinTight", "slim"], // these cuts show a holster's outline even closed
     },
     coverings: {
       superChromeWeight: 1, // a SuperChrome-covered limb reads this much more chrome (RealSkinn hides it)

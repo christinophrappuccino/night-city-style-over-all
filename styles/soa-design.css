@@ -222,3 +222,36 @@
 
 /* Scrolling tab bodies are flex columns: a child with overflow:hidden (the cut cards) would shrink to nothing. */
 .ncsoa .ncsoa-sc-content > * { flex-shrink: 0; }
+
+/* ── Module dialogs (faction editor, Tailor, confirms, help) ─────────────────────────────────────────────
+   A broader rule gives every child of a dialog's content flex:1, so in a tall dialog the button bar took half the
+   window (GM report: huge Save / Cancel). Content scrolls, the bar sizes to its buttons, buttons size to their text. */
+.window-app.dialog.ncsoa .dialog-content { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.window-app.dialog.ncsoa .dialog-buttons {
+  flex: 0 0 auto; display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--ncsoa-line);
+}
+.window-app.dialog.ncsoa .dialog-buttons button {
+  --soa-c: 8px; --soa-edge: var(--ncsoa-line2); --soa-fill: var(--ncsoa-panel2);
+  position: relative; isolation: isolate; flex: 0 0 auto; width: auto; min-width: 104px; height: auto; margin: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 7px 16px 6px;
+  font: 600 13.5px/1.2 var(--ncsoa-font-ui); color: var(--ncsoa-text);
+  background: none; border: 0; border-radius: 0; box-shadow: none; cursor: pointer;
+}
+.window-app.dialog.ncsoa .dialog-buttons button::before,
+.window-app.dialog.ncsoa .dialog-buttons button::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.window-app.dialog.ncsoa .dialog-buttons button::before {
+  inset: 0; background: var(--soa-edge);
+  clip-path: polygon(var(--soa-c) 0, 100% 0, 100% calc(100% - var(--soa-c)), calc(100% - var(--soa-c)) 100%, 0 100%, 0 var(--soa-c));
+}
+.window-app.dialog.ncsoa .dialog-buttons button::after {
+  inset: 1px; background: var(--soa-fill);
+  clip-path: polygon(calc(var(--soa-c) - .41px) 0, 100% 0, 100% calc(100% - var(--soa-c) + .41px), calc(100% - var(--soa-c) + .41px) 100%, 0 100%, 0 calc(var(--soa-c) - .41px));
+}
+.window-app.dialog.ncsoa .dialog-buttons button:hover { --soa-edge: var(--ncsoa-cyan); color: var(--ncsoa-cyan); background: none; box-shadow: none; }
+.window-app.dialog.ncsoa .dialog-buttons button.default {
+  --soa-edge: var(--ncsoa-cyan); --soa-fill: color-mix(in srgb, var(--ncsoa-cyan) 16%, var(--ncsoa-panel)); color: var(--ncsoa-cyan);
+}
+.window-app.dialog.ncsoa.soa-cpr-look .dialog-buttons button.default { --soa-fill: var(--ncsoa-cyan); color: #fff; }
+.window-app.dialog.ncsoa.soa-cpr-look .dialog-buttons button.default:hover { color: #fff; filter: brightness(1.12); }
+.window-app.dialog.ncsoa .dialog-buttons button i { font-size: 0.95em; }

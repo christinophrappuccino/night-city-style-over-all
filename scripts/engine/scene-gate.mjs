@@ -62,11 +62,14 @@ export function evaluateGate({ tokenData, criteria, factions = null, tunables = 
 
   // Chrome.
   const vc = tokenData.visibleChromeCount || 0;
-  if (criteria.visibleChromePolicy === "banned" && vc > 0) flagRed("chrome", `${vc} visible chrome — not allowed`);
-  if (criteria.visibleChromePolicy === "required" && vc === 0) flagYellow("chrome", "No visible chrome — expected here");
-  if (criteria.maxVisibleChrome !== null && criteria.maxVisibleChrome !== undefined && vc > criteria.maxVisibleChrome)
+  // One line per problem (design pass 2): "banned" already covers a max of 0, and "required" already covers none at all.
+  const chromeBanned = criteria.visibleChromePolicy === "banned" && vc > 0;
+  const chromeMissing = criteria.visibleChromePolicy === "required" && vc === 0;
+  if (chromeBanned) flagRed("chrome", `${vc} visible chrome — not allowed`);
+  if (chromeMissing) flagYellow("chrome", "No visible chrome — expected here");
+  if (!chromeBanned && criteria.maxVisibleChrome !== null && criteria.maxVisibleChrome !== undefined && vc > criteria.maxVisibleChrome)
     flagRed("chrome", `${vc} visible chrome exceeds max ${criteria.maxVisibleChrome}`);
-  if (criteria.minVisibleChrome && vc < criteria.minVisibleChrome)
+  if (!chromeMissing && criteria.minVisibleChrome && vc < criteria.minVisibleChrome)
     flagYellow("chrome", `Only ${vc} visible chrome — minimum ${criteria.minVisibleChrome}`);
 
   // Faction reads.

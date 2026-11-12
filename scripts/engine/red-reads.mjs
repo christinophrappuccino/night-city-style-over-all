@@ -317,11 +317,18 @@ export function concealment({ concealed = [], worn = [], carrier = {} }, tunable
     (w.layer ?? 0) >= C.coverLayerMin &&
     (w.regions ?? []).some((r) => r === "torso" || r === "waist") &&
     w.coverage && w.coverage !== "none");
-  const closed = covers.filter((w) => w.wearMode !== "open" && w.effectiveCoverage !== "none");
+  // Design pass 2: the cut matters. A loose or oversized layer hides what's under it even worn open; a skin-tight or
+  // slim one shows the outline even closed. (Lists are tunables; empty them to ignore fit.)
+  const loose = new Set(C.looseFits ?? []);
+  const tight = new Set(C.tightFits ?? []);
+  const closed = covers.filter((w) =>
+    !tight.has(w.fit) &&
+    ((w.wearMode !== "open" && w.effectiveCoverage !== "none") || (loose.has(w.fit) && w.coverage !== "none")));
+  const tooTight = covers.filter((w) => tight.has(w.fit) && w.wearMode !== "open");
   const status = closed.length ? "hidden" : covers.length ? "prints" : "exposed";
   const base = (carrier.int ?? 0) + (carrier.concealReveal ?? 0);
   const items = concealed.map((c) => ({ id: c.id, name: c.name, status }));
-  const openCovers = covers.filter((w) => !closed.includes(w) && w.wearMode === "open").map((w) => ({ id: w.id, name: w.name }));
+  const openCovers = covers.filter((w) => !closed.includes(w) && w.wearMode === "open" && !tight.has(w.fit)).map((w) => ({ id: w.id, name: w.name }));
   const label = !items.length ? "Nothing concealed" : status === "hidden" ? "Hidden under clothes" : status === "prints" ? "Prints through an open layer" : "Nothing covering it";
   return {
     ...result({
@@ -332,13 +339,15 @@ export function concealment({ concealed = [], worn = [], carrier = {} }, tunable
         : status === "hidden"
           ? `Covered by ${closed.map((w) => w.name).join(", ")}. Spotting it: their Conceal/Reveal Object vs yours (INT + skill ${base} + 1d10).`
           : status === "prints"
-            ? `Your ${covers.map((w) => w.name).join(", ")} is open, so it prints. Close it, or it's easy to spot.`
+            ? tooTight.length && tooTight.length === covers.length
+              ? `Your ${tooTight.map((w) => w.name).join(", ")} is cut too close, so the outline shows. Something looser would hide it.`
+              : `Your ${covers.map((w) => w.name).join(", ")} is open, so it prints. Close it, or it's easy to spot.`
             : "No jacket or coat over it: anyone looking can see it.",
       components: [
         ...closed.map((w) => component(w.name, 1, "covers")),
         ...covers.filter((w) => !closed.includes(w)).map((w) => component(w.name, 0, "open")),
       ],
-      tunablesApplied: { "red.conceal.coverLayerMin": C.coverLayerMin },
+      tunablesApplied: { "red.conceal.coverLayerMin": C.coverLayerMin, "red.conceal.looseFits": C.looseFits, "red.conceal.tightFits": C.tightFits },
     }),
     status: items.length ? status : "none",
     items,
