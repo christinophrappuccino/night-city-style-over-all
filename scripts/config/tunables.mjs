@@ -680,30 +680,30 @@ export const TUNABLES_DEFAULTS = {
     points: { name: 1 },
     styleVibe: {
       asiaPop: { cute: 0.5, flashy: 0.5 },
-      urbanFlash: { flashy: 1, cool: 0.5 },
+      urbanFlash: { flashy: 1 },
       businesswear: { sharp: 1 },
       highFashion: { elegant: 1, flashy: 0.5 },
       bohemian: { cool: 0.5 },
       bagLadyChic: { scrappy: 1 },
       gangColors: { menacing: 1, rugged: 0.5 },
-      nomadLeathers: { rugged: 1, cool: 0.5 },
+      nomadLeathers: { rugged: 1 },
     },
     materialVibe: {
-      latex: { sexy: 1, sleazy: 0.5 }, sequins: { flashy: 1 }, chrome: { flashy: 1 }, smart: { cool: 0.5, flashy: 0.5 },
-      reflective: { flashy: 0.5 }, carbon: { cool: 0.5, sharp: 0.5 }, mesh: { sexy: 0.5, cool: 0.5 },
-      lace: { sexy: 0.5, elegant: 0.5 }, fur: { elegant: 0.5, flashy: 0.5 }, leather: { rugged: 0.5, cool: 0.5 },
+      latex: { sexy: 1, sleazy: 0.5 }, sequins: { flashy: 1 }, chrome: { flashy: 1 }, smart: { flashy: 0.5 },
+      reflective: { flashy: 0.5 }, carbon: { sharp: 0.5 }, mesh: { sexy: 0.5 },
+      lace: { sexy: 0.5, elegant: 0.5 }, fur: { elegant: 0.5, flashy: 0.5 }, leather: { rugged: 0.5 },
       denim: { rugged: 0.5 }, ripstop: { rugged: 1 }, knit: { cute: 0.5 }, tweed: { elegant: 0.5, sharp: 0.5 }, silk: { elegant: 1 },
     },
     patternVibe: {
       tiedye: { cute: 0.5, scrappy: 0.5 }, opticamo: { eerie: 1 }, chameleon: { flashy: 1 }, glitch: { eerie: 1 },
       holo: { flashy: 1 }, camo: { rugged: 1 }, animal: { sexy: 0.5, sleazy: 0.5 }, hazard: { menacing: 0.5, rugged: 0.5 },
-      plaid: { cool: 0.5 }, stripes: { sharp: 0.5 }, floral: { cute: 1 }, polka: { cute: 1 }, graphic: { cool: 0.5 },
-      circuit: { cool: 0.5, flashy: 0.5 }, distressed: { scrappy: 1 },
+      plaid: { rebel: 0.5 }, stripes: { sharp: 0.5 }, floral: { cute: 1 }, polka: { cute: 1 }, graphic: { rebel: 0.5 },
+      circuit: { flashy: 0.5 }, distressed: { scrappy: 0.5, rebel: 0.5 },
     },
     garmentVibe: {
       bra: { sexy: 0.5 }, underwear: { sexy: 0.5 }, pauldron: { menacing: 1 }, mask: { menacing: 0.5, eerie: 0.5 },
       respirator: { eerie: 0.5, rugged: 0.5 }, cape: { flashy: 0.5 }, tie: { sharp: 0.5 }, eyepatch: { menacing: 0.5 },
-      piercing: { cool: 0.5 }, choker: { sexy: 0.5 }, holster: { menacing: 0.5 }, mirrorshades: { cool: 1 },
+      piercing: { rebel: 0.5 }, choker: { sexy: 0.5 }, holster: { menacing: 0.5 }, mirrorshades: { cool: 1 },
     },
     conditionVibe: { worn: { scrappy: 0.5 }, damaged: { scrappy: 1 }, bloodied: { menacing: 1.5 } },
     chrome: { shownPer: 0.5, shownCap: 2, borgPer: 1, borgCap: 2 }, // visible chrome → menacing; full borg → eerie
@@ -725,12 +725,12 @@ export const TUNABLES_DEFAULTS = {
     // Districts by type: their usual register and the tones they like and don't. A district's own register / tone
     // fields win.
     districtTypes: {
-      corpo: { register: 3, likes: ["sharp", "elegant"], dislikes: ["scrappy", "menacing", "sleazy"] },
+      corpo: { register: 3, likes: ["sharp", "elegant"], dislikes: ["scrappy", "menacing", "sleazy", "rebel"] },
       luxury: { register: 3, likes: ["elegant", "flashy", "sharp"], dislikes: ["scrappy", "sleazy"] },
       mixed: { register: 2, likes: [], dislikes: [] },
       industrial: { register: 2, likes: ["rugged"], dislikes: ["elegant", "flashy"] },
-      danger: { register: 2, likes: ["menacing", "rugged", "scrappy"], dislikes: ["elegant", "cute", "sharp"] },
-      military: { register: 2, likes: ["rugged", "sharp"], dislikes: ["flashy", "sleazy", "cute"] },
+      danger: { register: 2, likes: ["menacing", "rugged", "scrappy", "rebel"], dislikes: ["elegant", "cute", "sharp"] },
+      military: { register: 2, likes: ["rugged", "sharp"], dislikes: ["flashy", "sleazy", "cute", "rebel"] },
       wasteland: { register: 1, likes: ["rugged", "scrappy"], dislikes: ["elegant", "flashy", "sharp"] },
     },
     // District fit: each liked tone +, each disliked −, a register this many steps off counts against.
@@ -738,11 +738,11 @@ export const TUNABLES_DEFAULTS = {
     // The tones each type family wears: a faction's look leans this way (a weak sign for the affiliation read).
     familyTones: {
       corpo: ["sharp"], exec: ["elegant", "sharp"], gang: ["menacing"], nomad: ["rugged"], techie: ["eerie", "rugged"],
-      media: ["flashy"], solo: ["menacing", "rugged"], fixer: ["cool", "sharp"], rockerboy: ["cool", "flashy"], academic: ["sharp"], edgerunner: ["cool", "menacing"],
+      media: ["flashy"], solo: ["menacing", "rugged"], fixer: ["cool", "sharp"], rockerboy: ["rebel", "flashy"], academic: ["sharp"], edgerunner: ["cool", "menacing", "rebel"],
       lawman: ["sharp", "rugged"], medtech: ["sharp"], streetrat: ["scrappy"], chromer: ["eerie", "menacing"],
       entertainer: ["sexy", "flashy"], clergy: ["eerie"], athlete: ["rugged"], courier: ["cool"],
       gang_cult: ["eerie"], gang_cult_chrome: ["eerie", "menacing"], gang_cult_purity: ["eerie"], gang_party: ["flashy", "cute"],
-      gang_poser: ["flashy"], techie_netrunner: ["eerie"], techie_hacker: ["eerie", "cool"], entertainer_joytoy: ["sexy", "sleazy"],
+      techie_netrunner: ["eerie"], techie_hacker: ["eerie", "rebel"], rocker_activist: ["rebel"], media_pirate: ["rebel"], media_gonzo: ["rebel", "scrappy"], gang_poser: ["flashy", "rebel"], entertainer_joytoy: ["sexy", "sleazy"],
     },
   },
 

@@ -103,14 +103,16 @@ export default function autoToneChecks() {
       expected: { gowned: "Ceremonial", guessed: 2, flipflops: "Formal", smartCasual: "Street", loafersOnly: "Street", fullSuit: "Formal", lingerieOnly: "Intimate", authoredWins: "Formal", nothingSays: "Street", nothingCounted: 0 },
     },
     {
-      name: "auto-tone — two new tones on the radar; leading tones fall back to the top tone",
+      name: "auto-tone — three new tones on the radar (rebel: punk words); cool only from obviously cool pieces; leading tones fall back to the top tone",
       actual: {
-        tags: VIBE_TAGS.includes("sharp") && VIBE_TAGS.includes("eerie"),
+        tags: ["sharp", "eerie", "rebel"].every((t) => VIBE_TAGS.includes(t)),
+        punk: guessVibe({ name: "Studded Punk Jacket", cprStyle: "urbanFlash" }, T).vibe,
+        coolOnlyWhenPlain: [guessVibe({ name: "Leather Pants", cprStyle: "urbanFlash" }, T).vibe.cool ?? 0, guessVibe({ name: "Mirrorshades" }, T).vibe.cool ?? 0],
         dominant: leadingTones(vibeProfile({ vibe: { sharp: 4, cool: 1 } }, TD.vibe)),
         fallback: leadingTones(vibeProfile({ vibe: { eerie: 2 } }, TD.vibe)),
         faint: leadingTones(vibeProfile({ vibe: { eerie: 1 } }, TD.vibe)),
       },
-      expected: { tags: true, dominant: ["sharp"], fallback: ["eerie"], faint: [] },
+      expected: { tags: true, punk: { flashy: 1, rebel: 1 }, coolOnlyWhenPlain: [0, 1], dominant: ["sharp"], fallback: ["eerie"], faint: [] },
     },
     {
       name: "auto-tone — doors: a disliked tone is noticed (yellow, still in); a liked one is a pass",

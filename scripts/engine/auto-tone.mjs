@@ -39,7 +39,8 @@ export const REGISTER_SLOT = Object.freeze({ bra: 0, underwear: 0, robe: 1 });
 export const VIBE_NAME_RULES = Object.freeze([
   [/\b(gowns?|evening|couture|silk|satin|velvet|pearls?|diamonds?|opera)\b/i, "elegant"],
   [/\b(lingerie|corset|bustier|garters?|fishnets?|stockings|negligee|thong|g-?string|plunge|backless|sheer|leotard|catsuit)\b/i, "sexy"],
-  [/\b(spiked?|spikes|studded|skulls?|bones?|teeth|razor|barbed|blades?|chains?|reaper|death)\b/i, "menacing"],
+  [/\b(spiked?|spikes|skulls?|bones?|teeth|razor|barbed|blades?|reaper|death)\b/i, "menacing"],
+  [/\b(punk|anarch\w*|studs|studded|safety ?pins?|slogans?|mohawk|band tee|anti-?corp\w*|protest|riot|graffiti|patches|tartan|bondage|rocker(boy)?|rebel\w*|defiant|chains?)\b/i, "rebel"],
   [SUIT, "sharp"],
   [/\b(blazers?|tailored|pinstripe|power|executive|corporate|office|briefcase|necktie|oxfords?)\b/i, "sharp"],
   [/\b(tactical|combat|cargo|utility|work|field|ripstop|hiking|survival|mil-?spec|kevlar)\b/i, "rugged"],

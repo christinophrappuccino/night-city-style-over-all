@@ -6,6 +6,20 @@ Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Fou
 GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). Licensed MIT (`LICENSE`, shipped in the release zip). **Still owed before tagging:** a player-to-GM Tailor request tried with a real
 player login.
 
+### The rebel tone, and "cool" only where it means something (GM 2026-11-12)
+- **New tone, rebel** (twelve spokes): punk, Rockerboys, anti-corp: defiant rather than dangerous (menacing) or poor
+  (scrappy). Guessed from words like punk, studs, safety pins, slogans, patches, tartan, chains, anti-corp; tartan
+  and graphic prints, piercings, and half of "distressed".
+- **Cool is guessed far less**: no longer from Urban Flash, Nomad Leathers, leather, mesh, carbon fibre, smart
+  fabric, circuit prints or piercings; aviators, mirrorshades, biker and bomber jackets still read cool. In the GM's
+  world, guessed cool went from most pieces to the two pairs of aviators.
+- **Who reacts to rebel**: Rockerboys, activists, pirate and gonzo media, hackers, posers and edgerunners wear it
+  (weak faction sign); the Afterlife, dive bars, underground raves and galleries like it; corp lobbies, galas, the
+  executive restaurant, upscale hotels, malls, precincts, checkpoints and the Tyger Claw dojo notice it; danger
+  districts like it, corp and military districts don't.
+- Built-in brands: Arasaka now reads sharp, elegant and menacing (was cool); Militech adds sharp. NC2045 pack (and the
+  world's imported copy, pack tag kept): SkidRow Limited adds rebel, Corporate Cool adds sharp, Arasaka sharp.
+
 ### Tone and dress register, guessed and used (GM 2026-11-12: "Build all of it")
 - **Tones are guessed** for pieces without their own vibe: from the CPR style (Gang Colors → menacing, High Fashion →
   elegant, Bag Lady Chic → scrappy…), material and pattern (latex → sexy, sequins → flashy, distressed → scrappy,

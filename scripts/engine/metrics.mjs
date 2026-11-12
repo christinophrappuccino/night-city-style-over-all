@@ -95,7 +95,7 @@ export const METRICS = [
   {
     key: "vibes",
     label: "Vibe Profile",
-    definition: "The TONE of your look across nine spokes (cool, cute, sexy, sleazy, menacing, flashy, elegant, rugged, scrappy). A shape with tradeoffs — never a score to maximize.",
+    definition: "The TONE of your look across twelve spokes (cool, cute, sexy, sleazy, menacing, flashy, elegant, rugged, scrappy, sharp, eerie, rebel). A shape with tradeoffs — never a score to maximize.",
     chart: "radar",
     scale: () => null,
   },

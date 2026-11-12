@@ -23,7 +23,7 @@ export const SCENE_GATES = {
           icon: "fa-skull-crossbones",
           description: "Legendary fixer bar. Only edgerunners with rep get in.",
           criteria: {
-            likesVibe: ["cool", "menacing"],
+            likesVibe: ["cool", "menacing", "rebel"],
             dislikesVibe: ["cute", "sharp"],
             minStyleScore: 300,
             maxStyleScore: null,
@@ -52,7 +52,7 @@ export const SCENE_GATES = {
           description: "High-end executive dining. Formal only.",
           criteria: {
             likesVibe: ["sharp", "elegant"],
-            dislikesVibe: ["scrappy", "sleazy", "menacing"],
+            dislikesVibe: ["scrappy", "sleazy", "menacing", "rebel"],
             minStyleScore: 500,
             maxStyleScore: null,
             requiredStyles: ["highFashion", "businesswear"],
@@ -108,7 +108,7 @@ export const SCENE_GATES = {
           description: "Tyger Claw territory. Wrong colors mean confrontation.",
           criteria: {
             likesVibe: ["menacing", "sharp"],
-            dislikesVibe: ["sleazy", "scrappy"],
+            dislikesVibe: ["sleazy", "scrappy", "rebel"],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: ["asiaPop"],
@@ -136,7 +136,7 @@ export const SCENE_GATES = {
           icon: "fa-beer",
           description: "Sticky floors, cheap synthahol, nobody asks.",
           criteria: {
-            likesVibe: ["rugged", "scrappy"],
+            likesVibe: ["rugged", "scrappy", "rebel"],
             dislikesVibe: ["elegant"],
             minStyleScore: null,
             maxStyleScore: 1500,
@@ -224,7 +224,7 @@ export const SCENE_GATES = {
           description: "Clean floors, piped music, rent-a-cops.",
           criteria: {
             likesVibe: ["cute", "cool"],
-            dislikesVibe: ["menacing", "scrappy"],
+            dislikesVibe: ["menacing", "scrappy", "rebel"],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],
@@ -318,7 +318,7 @@ export const SCENE_GATES = {
           icon: "fa-headphones",
           description: "A warehouse, a sound system, an address that changes weekly.",
           criteria: {
-            likesVibe: ["flashy", "eerie", "cool"],
+            likesVibe: ["flashy", "eerie", "rebel"],
             dislikesVibe: ["sharp", "elegant"],
             minStyleScore: null,
             maxStyleScore: 1500,
@@ -414,7 +414,7 @@ export const SCENE_GATES = {
           description: "Marble, glass and a security desk.",
           criteria: {
             likesVibe: ["sharp"],
-            dislikesVibe: ["scrappy", "sleazy", "menacing"],
+            dislikesVibe: ["scrappy", "sleazy", "menacing", "rebel"],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],
@@ -446,7 +446,7 @@ export const SCENE_GATES = {
           description: "A doorman, a quiet lobby and a bar with a view.",
           criteria: {
             likesVibe: ["elegant", "sharp"],
-            dislikesVibe: ["scrappy", "sleazy"],
+            dislikesVibe: ["scrappy", "sleazy", "rebel"],
             minStyleScore: 400,
             maxStyleScore: null,
             requiredStyles: [],
@@ -506,7 +506,7 @@ export const SCENE_GATES = {
           icon: "fa-palette",
           description: "Wine, art and people who talk about it.",
           criteria: {
-            likesVibe: ["elegant", "cool", "eerie"],
+            likesVibe: ["elegant", "eerie", "rebel"],
             dislikesVibe: ["rugged"],
             minStyleScore: 400,
             maxStyleScore: null,
@@ -538,7 +538,7 @@ export const SCENE_GATES = {
           description: "Black tie, a charity, and every exec in the district.",
           criteria: {
             likesVibe: ["elegant", "sharp"],
-            dislikesVibe: ["scrappy", "sleazy", "rugged", "menacing"],
+            dislikesVibe: ["scrappy", "sleazy", "rugged", "menacing", "rebel"],
             minStyleScore: 800,
             maxStyleScore: null,
             requiredStyles: [
@@ -690,7 +690,7 @@ export const SCENE_GATES = {
           description: "Front desk, metal detectors, a long wait.",
           criteria: {
             likesVibe: ["sharp"],
-            dislikesVibe: ["menacing"],
+            dislikesVibe: ["menacing", "rebel"],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],
@@ -719,7 +719,7 @@ export const SCENE_GATES = {
           description: "A corp, gang or police checkpoint between zones.",
           criteria: {
             likesVibe: [],
-            dislikesVibe: ["menacing"],
+            dislikesVibe: ["menacing", "rebel"],
             minStyleScore: null,
             maxStyleScore: null,
             requiredStyles: [],

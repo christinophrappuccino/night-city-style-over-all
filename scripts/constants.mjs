@@ -101,8 +101,9 @@ export const CHROME_READ_KEYS = [
 export const VIBE_TAGS = [
   "cool", "cute", "sexy", "sleazy", "menacing",
   "flashy", "elegant", "rugged", "scrappy",
-  // 2026-11-12: "sharp" (professional, corporate) and "eerie" (netrunners, heavy chrome, the uncanny).
-  "sharp", "eerie",
+  // 2026-11-12: "sharp" (professional, corporate), "eerie" (netrunners, heavy chrome, the uncanny) and "rebel"
+  // (punk, Rockerboys, anti-corp: studs, slogans, torn sleeves; defiant rather than dangerous or poor).
+  "sharp", "eerie", "rebel",
 ];
 
 /** Body regions for the slot model (§27.1). */
