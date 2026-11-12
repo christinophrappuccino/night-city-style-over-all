@@ -68,6 +68,7 @@ import { openGlossaryDialog } from "./components/register.mjs";
 import { bindFolds } from "./components/folds.mjs";
 import { setSceneStyle } from "../data/flags.mjs";
 import { GMConfigApp } from "./gm-config-app.mjs";
+import { affiliationView } from "./components/affiliation-view.mjs";
 
 // Design pass 3: one job per tab. Pins live on each person in Scene; faction tension has its own tab; Help and
 // Tuning are header buttons.
@@ -210,6 +211,7 @@ export class GMDashboardApp extends Application {
       sortKey: (fit?.verdict === "out" ? 1000 : fit?.verdict === "even" ? 500 : 0) + (t.heat?.value ?? 0),
       name: t.name, img: t.img, isPC: t.isPC,
       arch: t.topArch?.label || "—", archManual: !!t.topArch?.pinned,
+      archWhy: (t.archetypes?.[0]?.reasons ?? []).join(" · "), aff: affiliationView(t.affiliation),
       fit: fit ? { verdict: fit.verdict, label: fit.label, why: fit.components.map((c) => `${c.term}: ${c.source}`).join("; ") } : null,
       spot: red.spot?.dv ?? null,
       threat: red.threat ? { band: red.threat.band, cls: THREAT_CLASS[red.threat.band] ?? "low", plus: red.threat.plus } : null,

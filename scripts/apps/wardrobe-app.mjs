@@ -59,6 +59,7 @@ import { openTailorDialog } from "./tailor-dialog.mjs";
 import { humanize } from "../config/style-tab-schema.mjs";
 import { NCSOA_DIALOG, openGlossaryDialog } from "./components/register.mjs";
 import { esc } from "../compat.mjs";
+import { affiliationView, rivalColoursWarning } from "./components/affiliation-view.mjs";
 
 const SLOT_LABELS = {
   top: "Top", bottoms: "Bottoms", jacket: "Jacket", footwear: "Footwear", hats: "Hat",
@@ -413,6 +414,10 @@ export class WardrobeApp extends Application {
     const why = !lens.reveal?.anything
       ? "Your composure gives them nothing to go on."
       : showing.length ? `From your ${showing.slice(0, 2).map((w) => w.name).join(" and ")}` : "From what little shows";
+    // A5: the new type read gives its reasons; the affiliation read its faction line and a turf warning.
+    const typeReasons = lens.reveal?.anything ? (obs.archetypes?.[0]?.reasons ?? []) : [];
+    const aff = lens.reveal?.anything ? affiliationView(obs.affiliation) : null;
+    const affWarn = lens.reveal?.anything ? rivalColoursWarning(obs.affiliation, tags.district ? config.districts?.[tags.district] : null, config.factions?.FACTIONS ?? {}) : null;
 
     const FIT_TEXT = {
       fits: { cls: "ok", word: "FITS", line: `+${sum.fit?.plus ?? 1} to Persuasion, Bribery, Trading, Conversation` },
@@ -511,7 +516,8 @@ export class WardrobeApp extends Application {
         tierWord: { failed: "no read", minimal: "a passing glance", partial: "a good look", full: "a studied look" }[lens.tier],
         };
       })(),
-      readAs: { label: sum.readAs.label, why, confidence: sum.readAs.confidence, vibe: sum.vibeLine },
+      readAs: { label: sum.readAs.label, why: typeReasons.length ? typeReasons.slice(0, 2).join(" · ") : why, reasons: typeReasons.join(" · "), confidence: sum.readAs.confidence, vibe: sum.vibeLine, aff },
+      affWarn,
       fit: { ...fitV, where: [sum.context.district?.name, sum.context.venue?.name].filter(Boolean).join(" · ") || null },
       // R4: the place you're in, from content packs (security code, street rules, the venue's door).
       place: sum.context.district || sum.context.venue

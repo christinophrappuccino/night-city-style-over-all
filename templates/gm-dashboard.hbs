@@ -61,7 +61,7 @@
               <div class="soa-cut soa-av {{#if this.isPC}}pc{{/if}}">{{#if this.img}}<img src="{{this.img}}" alt="" />{{else}}{{this.initial}}{{/if}}<span class="tag {{#unless this.isPC}}npc{{/unless}}">{{#if this.isPC}}PC{{else}}NPC{{/if}}</span></div>
               <div class="soa-who">
                 <b>{{this.name}}{{#if this.recognised}} <i class="fas fa-star soa-known" title="Known on sight"></i>{{/if}}</b>
-                <small>Reads as <em>{{this.arch}}</em>{{#if this.archManual}} <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i>{{/if}} · heat {{this.heat.value}}{{#if this.heat.manual}} <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i>{{/if}}{{#if this.drip}} · {{this.drip}}{{/if}}{{#if this.conceal}} · <span class="{{#if this.concealBad}}soa-warn{{/if}}"><i class="fas fa-gun"></i> {{this.conceal}}</span>{{/if}}</small>
+                <small>Reads as <em {{#if this.archWhy}}title="{{this.archWhy}}"{{/if}}>{{this.arch}}</em>{{#if this.aff}} · <span class="soa-aff {{this.aff.cls}}" title="{{this.aff.why}}"><i class="fas fa-fingerprint"></i> {{this.aff.text}}</span>{{/if}}{{#if this.archManual}} <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i>{{/if}} · heat {{this.heat.value}}{{#if this.heat.manual}} <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i>{{/if}}{{#if this.drip}} · {{this.drip}}{{/if}}{{#if this.conceal}} · <span class="{{#if this.concealBad}}soa-warn{{/if}}"><i class="fas fa-gun"></i> {{this.conceal}}</span>{{/if}}</small>
               </div>
               <div class="soa-right">
                 <div class="soa-num {{#if (eq this.spot 9)}}hot{{/if}}{{#if (eq this.spot 13)}}amber{{/if}}"><b>{{this.spot}}</b><span>Spot DV</span></div>

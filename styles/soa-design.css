@@ -266,3 +266,12 @@
 .ncsoa .soa-multi .opt.cur { font-weight: 600; }
 .ncsoa .soa-multi .opt input { margin: 0; flex: none; }
 .ncsoa .soa-multi .none { padding: 4px; font-size: 13px; color: var(--ncsoa-muted); }
+
+/* ── A5: the affiliation line next to the type ───────────────────────────────────────── */
+.ncsoa .soa-aff { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 12.5px; }
+.ncsoa .soa-ro .soa-aff { display: flex; margin: 2px 0; }
+.ncsoa .soa-aff.read { color: var(--ncsoa-hot); }
+.ncsoa .soa-aff.off { color: var(--ncsoa-amber); }
+.ncsoa .soa-aff.hint { color: var(--ncsoa-muted); font-weight: 500; font-style: italic; }
+.ncsoa .soa-affwarn { margin: 0 0 8px; padding: 6px 10px; border-left: 3px solid var(--ncsoa-hot); background: color-mix(in srgb, var(--ncsoa-hot) 10%, transparent); color: var(--ncsoa-text); font-size: 13px; }
+.ncsoa .soa-affwarn i { color: var(--ncsoa-hot); }

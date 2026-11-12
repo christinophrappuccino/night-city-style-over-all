@@ -37,11 +37,13 @@
   </section>
 
   {{!-- ───── the readouts ───── --}}
+  {{#if v22.affWarn}}<p class="soa-affwarn"><i class="fas fa-triangle-exclamation"></i> {{v22.affWarn}}</p>{{/if}}
   <div class="soa-readouts">
     <div class="soa-cut soa-ro read">
       <span class="l">{{#if (eq v22.observer.kind "street")}}The street reads{{else}}{{v22.observer.label}} reads{{/if}}</span>
       <span class="big">{{v22.readAs.label}}</span>
-      <span class="why">{{v22.readAs.why}}{{#if v22.readAs.vibe}} · {{v22.readAs.vibe}}{{/if}}</span>
+      {{#if v22.readAs.aff}}<span class="soa-aff {{v22.readAs.aff.cls}}" title="{{v22.readAs.aff.why}}"><i class="fas fa-fingerprint"></i> {{v22.readAs.aff.text}}</span>{{/if}}
+      <span class="why" {{#if v22.readAs.reasons}}title="{{v22.readAs.reasons}}"{{/if}}>{{v22.readAs.why}}{{#if v22.readAs.vibe}} · {{v22.readAs.vibe}}{{/if}}</span>
       {{#if v22.was.readAs}}<span class="was">was {{v22.was.readAs}}</span>{{/if}}
     </div>
     <div class="soa-cut soa-ro {{v22.fit.cls}}" title="{{#if v22.fit.where}}Here: {{v22.fit.where}}{{else}}Tag the scene with a district or venue for a sharper call{{/if}}">

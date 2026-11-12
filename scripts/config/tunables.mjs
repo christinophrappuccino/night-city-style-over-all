@@ -649,6 +649,23 @@ export const TUNABLES_DEFAULTS = {
     descriptorMax: 2,  // tones named in the one-line descriptor (§22.4 #4)
   },
 
+  // ── Types: what are you? (archetype rework A4, 2026-11-12; engine/types.mjs) ──────────────── NEW
+  // Six named parts scored 0–1 and weighted; parts with no data (no garment info, no Role) are left out.
+  types: {
+    weights: { style: 0.35, garments: 0.15, chrome: 0.15, cost: 0.10, kit: 0.05, role: 0.20 },
+    antiStyleFactor: 1,      // how hard styles the type avoids pull the style part down
+    garmentsNeeded: 2,       // telling garments for a full garments score
+    chrome: { expectsAbove: 0.15, lowGrace: 2, lowTolerance: 8 }, // chromeWeight above this = the type shows chrome; else a couple of pieces past the expected are fine, then it fades over lowTolerance
+    unarmedFamilies: ["civilian", "academic", "clergy", "entertainer", "athlete", "media", "exec"], // visible weapons halve kit
+    streetFamilies: ["streetrat", "civilian", "nomad", "gang"],
+    polishedFamilies: ["exec", "corpo", "fixer", "media", "academic", "clergy"],
+    nudge: { shabby: 0.06, tailored: 0.06, shabbyAway: 0.08, tailoredAway: 0.04 }, // condition and fit, by share of pieces
+    noClothesFactor: 0.6,    // nothing worn: every read is weaker
+    wsSharpenPer: 1,         // Wardrobe & Style points added to the top read (from W&S minWS up)
+    reasonMin: 0.55,         // a part must score this to be given as a reason
+    unaffiliatedBelow: 50,   // best read under this: Unaffiliated
+  },
+
   // ── Affiliation: whose are you? (archetype rework A3, 2026-11-12; engine/affiliation.mjs) ────── NEW
   // A faction is read when its colours show plus at least one other sign, and the type fits its family.
   affiliation: {

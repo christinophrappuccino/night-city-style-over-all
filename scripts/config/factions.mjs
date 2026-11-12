@@ -1485,6 +1485,178 @@ export const FACTIONS = {
           armorTolerance: -30
         },
 
+        // ── NEW ARCHETYPES (2026-11-12) ──
+        gang_party: {
+          label: "Party Gang",
+          parent: "gang",
+          description: "Rich kids and good-time crews who treat the city as their club: the Piranhas, the Eurotrashers, the Albino Alligators. Designer pieces worn carelessly, crew colours as an accent, a drink in one hand and a gun somewhere. Everybody's having fun until somebody isn't.",
+          styleProfile: {
+            highFashion: 0.25,
+            urbanFlash: 0.25,
+            gangColors: 0.20,
+            leisurewear: 0.15,
+            asiaPop: 0.15
+          },
+          antiStyles: {
+            bagLadyChic: -30,
+            businesswear: -20,
+            nomadLeathers: -15
+          },
+          chromeProfile: "fashionware",
+          chromeWeight: 0.2,
+          costExpectation: { floor: 600, sweet: 1800, ceiling: 5000 },
+          armorTolerance: 0
+        },
+
+        exec_richkid: {
+          label: "Rich Kid / Trust-Fund",
+          parent: "exec",
+          description: "Money without power, yet. The children of execs and old money: this week's labels, the newest fashionware, a bodyguard a few steps behind. They wear what the brands haven't released to anyone else and they want you to notice.",
+          styleProfile: {
+            highFashion: 0.50,
+            leisurewear: 0.25,
+            urbanFlash: 0.15,
+            asiaPop: 0.10
+          },
+          antiStyles: {
+            bagLadyChic: -35,
+            gangColors: -20,
+            nomadLeathers: -20,
+            genericChic: -15
+          },
+          chromeProfile: "fashionware",
+          chromeWeight: 0.25,
+          costExpectation: { floor: 4000, sweet: 10000, ceiling: null },
+          armorTolerance: -25
+        },
+
+        chromer_borg: {
+          label: "Full Borg / Conversion",
+          parent: "chromer",
+          description: "More machine than meat: a full-body conversion or close to it. Clothes are an afterthought hung on a chassis, and the street reads the body, not the outfit. Militech borgs, the Hellstriders' firefighting frames, the occasional corp exec who never wants to die.",
+          styleProfile: {
+            genericChic: 0.35,
+            nomadLeathers: 0.25,
+            urbanFlash: 0.25,
+            gangColors: 0.15
+          },
+          antiStyles: {
+            highFashion: -15,
+            bohemian: -10
+          },
+          chromeProfile: "borgware",
+          chromeWeight: 0.9,
+          costExpectation: { floor: 200, sweet: 800, ceiling: 4000 },
+          armorTolerance: 10
+        },
+
+        media_streamer: {
+          label: "Livestreamer / Influencer",
+          parent: "media",
+          description: "Always on, always filming. Camera eyes or a drone over the shoulder, an outfit chosen for the feed, and a running commentary for followers on the Garden. They're not reporting the story; they're making themselves the story.",
+          styleProfile: {
+            urbanFlash: 0.35,
+            asiaPop: 0.25,
+            highFashion: 0.20,
+            leisurewear: 0.20
+          },
+          antiStyles: {
+            bagLadyChic: -25,
+            nomadLeathers: -15,
+            businesswear: -10
+          },
+          chromeProfile: "display_chrome",
+          chromeWeight: 0.3,
+          costExpectation: { floor: 800, sweet: 2500, ceiling: 6000 },
+          armorTolerance: -25
+        },
+
+        lawman_detective: {
+          label: "NCPD Detective / Plainclothes",
+          parent: "lawman",
+          description: "A cop without the vest: a tired coat, a cheap suit, a badge on the belt and a gun under the arm. Nobody's fooled for long. The posture, the eyes and the shoes give them away to anyone who's been arrested before.",
+          styleProfile: {
+            genericChic: 0.40,
+            businesswear: 0.35,
+            nomadLeathers: 0.15,
+            leisurewear: 0.10
+          },
+          antiStyles: {
+            gangColors: -30,
+            highFashion: -15,
+            bohemian: -15,
+            asiaPop: -10
+          },
+          chromeProfile: "hidden_chrome",
+          chromeWeight: 0.25,
+          costExpectation: { floor: 400, sweet: 1200, ceiling: 3000 },
+          armorTolerance: -5
+        },
+
+        techie_mechanic: {
+          label: "Mechanic",
+          parent: "techie",
+          description: "Grease to the elbow and a tool hand where a hand used to be. Garage coveralls, work boots, a rag in the back pocket. The person who keeps Night City's cars, bikes and AVs running, and the first one anyone calls when something breaks.",
+          styleProfile: {
+            genericChic: 0.40,
+            nomadLeathers: 0.30,
+            leisurewear: 0.15,
+            urbanFlash: 0.15
+          },
+          antiStyles: {
+            highFashion: -25,
+            businesswear: -20,
+            asiaPop: -10
+          },
+          chromeProfile: "visible_chrome",
+          chromeWeight: 0.3,
+          costExpectation: { floor: 150, sweet: 500, ceiling: 1500 },
+          armorTolerance: -5
+        },
+
+        entertainer_joytoy: {
+          label: "Joytoy / Doll",
+          parent: "entertainer",
+          description: "Street-level companionship: bright, cheap, made to be noticed for exactly as long as it pays. Bodysculpted looks, flashy fashionware and clothes that come off easily. Some are chipped to be whatever the client wants; all of them are reading the room better than you.",
+          styleProfile: {
+            asiaPop: 0.35,
+            urbanFlash: 0.35,
+            highFashion: 0.15,
+            leisurewear: 0.15
+          },
+          antiStyles: {
+            businesswear: -20,
+            nomadLeathers: -20,
+            bagLadyChic: -15
+          },
+          chromeProfile: "fashionware",
+          chromeWeight: 0.35,
+          costExpectation: { floor: 200, sweet: 700, ceiling: 2000 },
+          armorTolerance: -30
+        },
+
+        civilian_fan: {
+          label: "Fan / Groupie",
+          parent: "civilian",
+          description: "Merch from head to toe: the idol's face on the shirt, the band's patch on the bag, this morning's copy of last night's stage outfit. Fans are everywhere a show is, loud, loyal and easy to read.",
+          styleProfile: {
+            asiaPop: 0.40,
+            leisurewear: 0.30,
+            urbanFlash: 0.20,
+            genericChic: 0.10
+          },
+          antiStyles: {
+            businesswear: -20,
+            nomadLeathers: -15,
+            highFashion: -10
+          },
+          chromeProfile: "fashionware",
+          chromeWeight: 0.1,
+          costExpectation: { floor: 100, sweet: 350, ceiling: 1000 },
+          armorTolerance: -25
+        },
+        // ── END NEW ARCHETYPES ──
+
 
         // ═══════════════════════════════════════
         // ENTERTAINER — 3 Sub-Archetypes
@@ -1741,10 +1913,10 @@ export const FACTIONS = {
           parent: "academic",
           description: "Biotechnica lab coats, Night Corp data analysts, Zhirafa think tank members. Corporate-funded intellect in business-casual packaging. They have clearance levels instead of street cred and their most dangerous weapon is a published paper.",
           styleProfile: {
-            businesswear: 0.35,
             genericChic: 0.35,
+            businesswear: 0.30,
             leisurewear: 0.20,
-            urbanFlash: 0.10
+            bohemian: 0.15
           },
           antiStyles: {
             gangColors: -20,
@@ -1752,7 +1924,7 @@ export const FACTIONS = {
             nomadLeathers: -10
           },
           chromeProfile: "bioware",
-          chromeWeight: 0.10,
+          chromeWeight: 0.2,
           costExpectation: { floor: 600, sweet: 1800, ceiling: 4000 },
           armorTolerance: -20
         }
@@ -2313,7 +2485,7 @@ export const FACTIONS = {
       // ── PARTY & CULTURAL GANGS ──
       albino_alligators: {
         label: "Albino Alligators",
-        archetype: "rocker_idol",
+        archetype: "gang_party",
         rivals: ["raffen_shiv"],
         allies: ["piranhas"],
         styleModifiers: { urbanFlash: +0.12, genericChic: +0.05, highFashion: -0.10, bohemian: -0.07 },
@@ -2336,7 +2508,7 @@ export const FACTIONS = {
       },
       eurotrashers: {
         label: "Eurotrashers",
-        archetype: "rocker_idol",
+        archetype: "gang_party",
         rivals: ["undertow"],
         allies: ["piranhas"],
         styleModifiers: { highFashion: +0.12, businesswear: +0.05, asiaPop: -0.10, bohemian: -0.07 },
@@ -2346,7 +2518,7 @@ export const FACTIONS = {
       },
       piranhas: {
         label: "Piranhas",
-        archetype: "rocker_idol",
+        archetype: "gang_party",
         rivals: ["andersons"], // was "the_andersons" (undefined key; R0 2026-11-11)
         allies: ["voodoo_boys"],
         styleModifiers: { highFashion: +0.10, urbanFlash: +0.08, bohemian: -0.10, genericChic: -0.08 },
@@ -3375,7 +3547,7 @@ export const FACTIONS = {
       },
       hellstriders: { // NC2045 pp.218, 220 (a firefighting squad, not a gang)
         label: "Hellstriders (NC Firestation #1)",
-        archetype: "lawman_trauma",
+        archetype: "chromer_borg",
         rivals: [],
         allies: [],
         styleModifiers: { genericChic: +0.05, highFashion: -0.10 },

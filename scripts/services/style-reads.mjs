@@ -36,6 +36,7 @@ import { actorKey, sameActor } from "./scene-actors.mjs";
 import { spotDv, threat, recognised, dripClass, concealment } from "../engine/red-reads.mjs";
 import { collectWornBrands } from "../engine/recognition.mjs";
 import { affiliationRead } from "../engine/affiliation.mjs";
+import { detectTypes } from "../engine/types.mjs";
 import { getStyleData } from "../data/flags.mjs";
 import { MODULE_ID, SETTINGS } from "../constants.mjs";
 import { matchSoftUniform } from "../engine/uniforms.mjs";
@@ -75,7 +76,9 @@ function actorScMods(actor, config, items, tunables = getTunables(), factors = u
  */
 /** The world's read model: "affiliation" (default) or "classic". */
 export function readModel() {
-  try { return globalThis.game?.settings?.get(MODULE_ID, SETTINGS.READ_MODEL) ?? "affiliation"; } catch { return "affiliation"; }
+  // Outside Foundry (the node parity gate) there is no world setting: the classic read, which the gate checks.
+  if (!globalThis.game?.settings) return "classic";
+  try { return globalThis.game.settings.get(MODULE_ID, SETTINGS.READ_MODEL) ?? "affiliation"; } catch { return "affiliation"; }
 }
 
 /** The visible worn pieces as the affiliation read needs them (name and text, garment, style, colours, brand, tags). */
@@ -88,7 +91,7 @@ function visiblePieces(itemList, factors) {
       return {
         id: i.id, name: i.name ?? "", text: cpr.getDescriptionText(i) ?? "", garment: sd.scSlot ?? null,
         style: cpr.getClothingStyle(i) ?? sd.style ?? null, colors: [sd.colors?.primary, sd.colors?.accent].filter(Boolean),
-        brand: sd.brand ?? null, factions: sd.faction ?? {},
+        brand: sd.brand ?? null, factions: sd.faction ?? {}, condition: sd.condition ?? null, fit: sd.fit ?? null,
       };
     });
 }
@@ -136,10 +139,14 @@ export function computeActorReads(actor, { sceneActors, config = getEngineConfig
     formula: config.ratings.RATING_FORMULA, roleProfiles, tiers: config.ratings.TIERS,
   });
   const coh = cohesion(collected, socialStats);
-  const archetypes = detectAllArchetypes({
-    collected, cyberwareData, archetypes: archetypeDefs, socialStats, roleData, roleProfiles,
-    scMods: scMods.hasModifiers ? scMods : null,
-  });
+  // A4: the new type read (named parts, telling garments, reasons) with the new read model; classic otherwise.
+  const shownPieces = visiblePieces(itemList, factors);
+  const archetypes = readModel() === "affiliation"
+    ? detectTypes({ collected, cyberwareData, archetypes: archetypeDefs, pieces: shownPieces, socialStats, roleData, roleProfiles, scMods: scMods.hasModifiers ? scMods : null, tunables })
+    : detectAllArchetypes({
+      collected, cyberwareData, archetypes: archetypeDefs, socialStats, roleData, roleProfiles,
+      scMods: scMods.hasModifiers ? scMods : null,
+    });
   const chromeProfile = detectChromeProfile(cyberwareData, archetypeDefs);
 
   // Stage 4b — affiliation (archetype rework A3): whose are you, on evidence. Always computed (the Wardrobe shows it);
@@ -157,7 +164,7 @@ export function computeActorReads(actor, { sceneActors, config = getEngineConfig
       if (m?.grade && m.grade !== "none") uniformGrades[key] = m.grade;
     }
     const r = affiliationRead({
-      pieces: visiblePieces(itemList, factors), chromeShown: Object.keys(counts).filter((k) => counts[k] > 0), uniformGrades,
+      pieces: shownPieces, chromeShown: Object.keys(counts).filter((k) => counts[k] > 0), uniformGrades,
       types: archetypes, factions: factionsAll, archetypeDefs, knowing: true, colorTunables: tunables.color ?? {},
     }, tunables);
     return { ...r, active: readModel() === "affiliation" };

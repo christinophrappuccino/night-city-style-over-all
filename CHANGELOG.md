@@ -6,6 +6,32 @@ Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Fou
 GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). Licensed MIT (`LICENSE`, shipped in the release zip). **Still owed before tagging:** a player-to-GM Tailor request tried with a real
 player login.
 
+### Eight more archetypes (GM 2026-11-12)
+- Party Gang, Rich Kid / Trust-Fund, Full Borg / Conversion, Livestreamer / Influencer, NCPD Detective /
+  Plainclothes, Mechanic, Joytoy / Doll, Fan / Groupie, each with telling garments; all 82 archetypes win their own
+  outfit in both engines. The Piranhas, Eurotrashers and Albino Alligators read as a Party Gang (were Pop Idol),
+  the Hellstriders as Full Borgs (were Trauma Team); the GM's pack refiles the Glitters as Livestreamers.
+
+### Archetype rework, phases A4 and A5: a clearer type read, shown with its faction
+- **A new type engine** (`engine/types.mjs`) for the new read setting: six named parts each scored 0–1 and weighted
+  (style mix 35%, telling garments 15%, chrome 15%, cost 10%, armour and weapons 5%, Role 20%), parts with no data
+  left out, plus a small nudge from worn or damaged pieces and tailoring. Every read carries its parts and its top
+  three reasons in plain words ("Gang Colors and Urban Flash · a Fixer by Role · an outfit worth 1,755eb"). Every
+  archetype wins its own outfit with and without garment data (74 of 74), by a median of 12–19 points (the classic
+  engine won many by 1–3). The Classic setting and the parity gate keep the old engine.
+- **Telling garments for all 74 archetypes** (`config/telling-garments.mjs`, original): a suit and tie for an exec,
+  scrubs and badge for a clinic medtech, vest, holster and boots for a merc.
+- Low-chrome types tolerate a couple of pieces past what's expected (everyone in Night City has a little chrome).
+  The Corporate Researcher now reads apart from the Office Worker (a little bohemian, some bioware).
+- **The Wardrobe** shows the type with its reasons (all three on hover), the faction line under it (red: reads as
+  them; amber: wearing their signs on the wrong type; grey: might be with), and a warning when your colours belong to
+  a faction this district is hostile to or whose rivals run it ("You're wearing Maelstrom's colours in NCPD turf").
+- **The GM Dashboard's Scene card** shows each person's faction line next to their type, with the reasons on hover.
+- Compared on the GM's world: Brandino stays a Street Fixer; Hannibal reads Syndicate Operator (was Organized
+  Crime); Jamie reads Netrunner (was Street Hustler; Jamie's Role); Suta reads Junkyard Engineer (was Scavenger, a
+  close second); R3gen reads Black Hat Hacker (was Combat Medic: a MedTech in Asia Pop and display chrome looks
+  more like a hacker; the Role is now 20% of the read rather than the classic engine's large bonus).
+
 ### Archetype rework, phase A3: whose are you? (the affiliation read)
 - **A second read next to the type** (`engine/affiliation.mjs`, 12 checks): someone reads as a faction only when its
   colours show on two or more visible pieces (a third of the coloured ones) **plus** one more sign: a motif on their
