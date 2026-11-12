@@ -136,7 +136,7 @@
             <div class="soa-cut soa-tile {{#if this.isHidden}}dim{{/if}}">
               <div class="soa-cut soa-av" {{#if this.avColor}}style="color:{{this.avColor}}"{{/if}}>{{this.initials}}</div>
               <div class="soa-who"><b>{{this.label}}</b>
-                <small>{{#if this.identifiers}}{{this.identifiers}}{{else}}{{#if this.archetype}}Reads as <em>{{this.archetype}}</em>{{/if}}{{/if}}{{#if this.changed}} · changed: {{this.changed}}{{/if}}{{#if this.pack}} · from <em>{{this.pack}}</em>{{/if}}</small>
+                <small>{{#if this.identifiers}}{{this.identifiers}}{{else}}{{#if this.archetype}}Reads as <em>{{this.archetype}}</em>{{/if}}{{/if}}{{#if this.changed}} · changed: {{this.changed}}{{/if}}{{#if this.pack}} · from <em>{{this.pack}}</em>{{/if}}{{#if this.sigCheck}} · <span class="soa-sigcheck" title="Its signature was drafted from the books with guesses; open it and tick Reviewed"><i class="fas fa-triangle-exclamation"></i> check signature</span>{{/if}}</small>
               </div>
               <div class="soa-right">
                 {{#if this.palette.length}}<span class="soa-swatches">{{#each this.palette}}<i style="background:{{this}}"></i>{{/each}}</span>{{/if}}

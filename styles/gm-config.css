@@ -170,3 +170,9 @@
 .ncsoa .soa-cfg .ncsoa-wb-section-title::before, .ncsoa .soa-cfg .ncsoa-wb-section-title::after { content: none; }
 .ncsoa .soa-cfg .ncsoa-wb-section-meta { font: 12.5px var(--ncsoa-font-body); }
 .ncsoa .soa-cfg .ncsoa-cfg-intro { color: var(--ncsoa-muted); line-height: 1.45; max-width: 80ch; }
+
+/* A2: the faction editor's signature pieces */
+.ncsoa .ncsoa-fx-pieces { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.ncsoa .ncsoa-fx-piece { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 4px; }
+.ncsoa .ncsoa-fx-piece .soa-pick { min-width: 0; }
+.ncsoa .soa-sigcheck { color: var(--ncsoa-amber); font-weight: 600; white-space: nowrap; }

@@ -45,12 +45,15 @@ const CHROME_OPTIONS = [
 const FIELD_WORDS = {
   label: "name", archetype: "reads as", description: "description", disguiseDifficulty: "hard to fake", identifiers: "street look",
   rivals: "rivals", allies: "allies", styleModifiers: "style", palette: "colours", chromeOverride: "chrome",
-  chromeWeightMod: "chrome weight", costOverride: "spend", armorMod: "armour",
+  chromeWeightMod: "chrome weight", costOverride: "spend", armorMod: "armour", signature: "street signs",
 };
 const esc = (v) => foundry.utils.escapeHTML?.(String(v)) ?? String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 import { glossary } from "../engine/metrics.mjs";
 import { renderTpl, saveFile } from "../compat.mjs";
 import { CSV_SETS, csvSetList, exportCsv, planCsv, applyCsv } from "../services/csv-io.mjs";
+import { cleanSignature, signatureSummary, SIGNATURE_CHROME } from "../engine/signature.mjs";
+import { SC_SLOTS } from "../constants.mjs";
+import { getUniforms } from "../services/uniforms.mjs";
 
 // Curated dials. group → knobs[{path, label, step}]. path is a dot-path into tunables.
 const TUNING_SCHEMA = [
@@ -307,6 +310,7 @@ export class GMConfigApp extends FormApplication {
         palette: (f.palette ?? []).slice(0, 3),
         avColor: f.palette?.[0] ?? null,
         identifiers: f.identifiers ?? null,
+        sigCheck: !!(f.signature?.guessed?.length && !f.signature?.reviewed),
         stamp: v?._pack
           ? { word: "PACK", kind: "cy", sm: true }
           : status === "homebrew" ? { word: "YOURS", kind: "ok", sm: true }
@@ -364,6 +368,30 @@ export class GMConfigApp extends FormApplication {
       chromeWeightMod: cur.chromeWeightMod ?? 0,
       costFloor: cur.costOverride?.floor ?? "", costSweet: cur.costOverride?.sweet ?? "",
       armorMod: cur.armorMod ?? 0,
+      sig: (() => {
+        const s = cur.signature ?? {};
+        const brandsAll = getEngineConfig().brands?.BRANDS ?? {};
+        const pieces = [0, 1, 2, 3].map((i) => {
+          const p = s.pieces?.[i] ?? {};
+          return {
+            note: p.note ?? "",
+            garments: [{ key: "", label: "None", selected: !p.garment }, ...SC_SLOTS.map((g) => ({ key: g, label: humanize(g), selected: g === p.garment }))],
+            styles: [{ key: "", label: "Any style", selected: !p.style }, ...STYLE_KEYS.map((k) => ({ key: k, label: formatStyleName(k), selected: k === p.style }))],
+          };
+        });
+        return {
+          open: !!(s.guessed?.length && !s.reviewed),
+          summary: signatureSummary(cur, { labels: Object.fromEntries(Object.entries(brandsAll).map(([k, b]) => [k, b.label ?? k])) }),
+          guessed: s.reviewed ? "" : (s.guessed ?? []).join(", "),
+          motifs: (s.motifs ?? []).join(", "),
+          pieces,
+          brands: Object.entries(brandsAll).map(([k, b]) => ({ key: k, label: b.label ?? k, selected: (s.brands ?? []).includes(k) })).sort((a, b) => a.label.localeCompare(b.label)),
+          chrome: SIGNATURE_CHROME.map((c) => ({ key: c, label: humanize(c), selected: (s.chrome ?? []).includes(c) })),
+          uniforms: [{ key: "", label: "None", selected: !s.uniform }, ...getUniforms().map((u) => ({ key: u.id, label: u.name, selected: u.id === s.uniform }))],
+          notes: s.notes ?? "",
+          reviewed: !!s.reviewed,
+        };
+      })(),
     };
     const content = await renderTpl(FACTION_EDITOR, ctx);
     new Dialog({
@@ -420,6 +448,19 @@ export class GMConfigApp extends FormApplication {
       chromeWeightMod: num("chromeWeightMod", 0),
       costOverride: floor === null && sweet === null ? null : { ...(before.costOverride ?? {}), floor, sweet },
       armorMod: num("armorMod", 0),
+      signature: (() => {
+        const all = (name) => [...form.querySelectorAll(`[name='${name}'] option`)].filter((o) => o.selected).map((o) => o.value);
+        const raw = {
+          motifs: String(fd.get("sigMotifs") ?? ""),
+          pieces: [0, 1, 2, 3].map((i) => ({ garment: String(fd.get(`sigPieceGarment:${i}`) ?? ""), style: String(fd.get(`sigPieceStyle:${i}`) ?? "") || null, note: String(fd.get(`sigPieceNote:${i}`) ?? "") })).filter((p) => p.garment),
+          brands: all("sigBrands"), chrome: all("sigChrome"),
+          uniform: String(fd.get("sigUniform") ?? "") || null,
+          notes: String(fd.get("sigNotes") ?? ""),
+          guessed: before.signature?.guessed ?? [],
+          reviewed: !!fd.get("sigReviewed"),
+        };
+        return cleanSignature(raw, { garments: SC_SLOTS, styles: STYLE_KEYS, brands: Object.keys(getEngineConfig().brands?.BRANDS ?? {}), uniforms: getUniforms().map((u) => u.id) }).signature;
+      })(),
     };
 
     // Rivalries stay symmetric (faction-matrix invariant): toggle each changed pair through setRivalry.

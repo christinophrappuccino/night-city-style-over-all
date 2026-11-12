@@ -75,6 +75,48 @@
     </div>
   </details>
 
+  <details class="ncsoa-fx-fold" {{#if sig.open}}open{{/if}}>
+    <summary><i class="fas fa-fingerprint"></i> How the street spots them <span class="ncsoa-fx-count">{{#if sig.summary}}{{sig.summary}}{{else}}no signature yet{{/if}}</span></summary>
+    <p class="ncsoa-fx-hint">Someone reads as this faction only when their visible outfit shows its colours (under Their look) plus one of these signs.</p>
+    {{#if sig.guessed}}<p class="ncsoa-fx-note"><i class="fas fa-triangle-exclamation"></i> Drafted from the books. Guessed rather than read: <b>{{sig.guessed}}</b>. Tick Reviewed once you've checked it.</p>{{/if}}
+    <div class="ncsoa-fx-row">
+      <label>Motifs <span class="ncsoa-fx-hint">words on their gear, commas</span></label>
+      <input type="text" name="sigMotifs" value="{{sig.motifs}}" placeholder="e.g. tiger, gold dragon, skull" />
+    </div>
+    <div class="ncsoa-fx-row ncsoa-fx-top">
+      <label>Typical pieces</label>
+      <div class="ncsoa-fx-pieces">
+        {{#each sig.pieces}}
+          <div class="ncsoa-fx-piece">
+            <select name="sigPieceGarment:{{@index}}" data-search="Garment" data-search-width="200px">{{#each this.garments}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}</select>
+            <select name="sigPieceStyle:{{@index}}" data-search="Style" data-search-width="180px">{{#each this.styles}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}</select>
+            <input type="text" name="sigPieceNote:{{@index}}" value="{{this.note}}" placeholder="note, e.g. sukajan" />
+          </div>
+        {{/each}}
+      </div>
+    </div>
+    <div class="ncsoa-fx-row ncsoa-fx-top">
+      <label>Brands</label>
+      <select name="sigBrands" multiple data-search="Filter brands…">{{#each sig.brands}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}</select>
+    </div>
+    <div class="ncsoa-fx-row ncsoa-fx-top">
+      <label>Chrome they show</label>
+      <select name="sigChrome" multiple data-search="Filter…">{{#each sig.chrome}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}</select>
+    </div>
+    <div class="ncsoa-fx-row">
+      <label>Uniform</label>
+      <select name="sigUniform" data-search="Which uniform?">{{#each sig.uniforms}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}</select>
+    </div>
+    <div class="ncsoa-fx-row">
+      <label>Note</label>
+      <input type="text" name="sigNotes" value="{{sig.notes}}" placeholder="How the street spots one of them" />
+    </div>
+    <div class="ncsoa-fx-row">
+      <label>Reviewed</label>
+      <label class="ncsoa-cfg-keep"><input type="checkbox" name="sigReviewed" {{#if sig.reviewed}}checked{{/if}} /> I've checked this signature</label>
+    </div>
+  </details>
+
   <details class="ncsoa-fx-fold">
     <summary><i class="fas fa-coins"></i> Money and armour <span class="ncsoa-fx-count">what their kit costs</span></summary>
     <div class="ncsoa-fx-row">

@@ -2604,6 +2604,27 @@ export const FACTIONS = {
       // ── Edgerunner ──
       afterlife_regulars: {
         label: "Afterlife Regulars",
+        signature: {
+          motifs: [
+            "afterlife",
+            "skull"
+          ],
+          pieces: [
+            {
+              garment: "jacket",
+              style: "urbanFlash",
+              note: "worn armoured jacket"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "combat_chrome"
+          ],
+          uniform: null,
+          notes: "Working gear that's seen use, and the calm of people who've been shot at. Nothing to wear on purpose; you're known by who you drink with.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "edgerunner_freelance",
         rivals: [],
         allies: ["data_runners", "edgerunners_local"],
@@ -2614,6 +2635,22 @@ export const FACTIONS = {
       },
       edgerunners_local: {
         label: "Local Gig Workers",
+        signature: {
+          motifs: [],
+          pieces: [
+            {
+              garment: "jacket",
+              style: "genericChic",
+              note: "practical layers"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "Neighbourhood freelancers. No look of their own: the street knows them by name, not by clothes.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "edgerunner_freelance",
         rivals: ["scavvers"],
         allies: ["afterlife_regulars", "data_runners"],
@@ -2626,6 +2663,29 @@ export const FACTIONS = {
       // ── Chromer ──
       chrome_scene: {
         label: "Chrome Scene",
+        signature: {
+          motifs: [
+            "chrome",
+            "custom",
+            "polished"
+          ],
+          pieces: [
+            {
+              garment: "vest",
+              style: "urbanFlash",
+              note: "cut to show the chrome"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "display_chrome",
+            "visible_chrome"
+          ],
+          uniform: null,
+          notes: "Clothes cut away to show the work: polished limbs, display chrome, the newest mods out in the open.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "chromer_junkie",
         rivals: ["inquisitors"],
         allies: ["maelstrom"],
@@ -2638,6 +2698,18 @@ export const FACTIONS = {
       // ── Operative ──
       grey_ops: {
         label: "Grey Operatives",
+        signature: {
+          motifs: [],
+          pieces: [],
+          brands: [],
+          chrome: [
+            "hidden_chrome"
+          ],
+          uniform: null,
+          notes: "Deliberately nothing to see. If you can spot them, they've failed.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "operative_sleeper",
         rivals: [],
         allies: [],
@@ -2668,6 +2740,32 @@ export const FACTIONS = {
       },
       church_resurrection: {
         label: "Church of the Resurrection",
+        palette: ["#f4f1e8","#c9a227"],
+        signature: {
+          motifs: [
+            "resurrection",
+            "rising sun",
+            "dove"
+          ],
+          pieces: [
+            {
+              garment: "tie",
+              style: "businesswear",
+              note: "white collar"
+            },
+            {
+              garment: "pin",
+              style: null,
+              note: "rising-sun pin"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "White collars and the rising-sun pin; storefront clergy in clean, plain clothes.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "clergy_street",
         rivals: ["inquisitors", "reckoners"],
         allies: [],
@@ -2678,6 +2776,25 @@ export const FACTIONS = {
       },
       night_market_guild: {
         label: "Night Market Guild",
+        signature: {
+          motifs: [
+            "night market",
+            "vendor"
+          ],
+          pieces: [
+            {
+              garment: "vest",
+              style: "genericChic",
+              note: "apron or money vest"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "Aprons, money vests and a stall to stand behind. Read by where they are as much as what they wear.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "civilian_vendor",
         rivals: ["scavvers"],
         allies: [],
@@ -2688,6 +2805,33 @@ export const FACTIONS = {
       },
       redline_arena: {
         label: "Redline Arena Circuit",
+        signature: {
+          motifs: [
+            "redline",
+            "arena",
+            "fight"
+          ],
+          pieces: [
+            {
+              garment: "shorts",
+              style: "leisurewear",
+              note: "fight shorts"
+            },
+            {
+              garment: "wristband",
+              style: null,
+              note: "taped wrists"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "combat_chrome"
+          ],
+          uniform: null,
+          notes: "Taped hands, fight shorts or a sponsor jacket, and the bruises to match.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "athlete_competitor",
         rivals: [],
         allies: ["wild_things"],
@@ -2698,6 +2842,32 @@ export const FACTIONS = {
       },
       data_runners: {
         label: "Data Runners",
+        palette: ["#e8ff00","#111111"],
+        signature: {
+          motifs: [
+            "courier",
+            "runner",
+            "chip"
+          ],
+          pieces: [
+            {
+              garment: "backpack",
+              style: "urbanFlash",
+              note: "messenger bag"
+            },
+            {
+              garment: "shoes",
+              style: "leisurewear",
+              note: "runners"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "Hi-vis and black, a messenger bag across the chest, always moving.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "courier_runner",
         rivals: ["scavvers", "maelstrom"],
         allies: ["edgerunners_inc", "shroomers"],
@@ -2711,6 +2881,25 @@ export const FACTIONS = {
 
       corpo_black_ops: {
         label: "Corporate Black Operations",
+        signature: {
+          motifs: [],
+          pieces: [
+            {
+              garment: "coat",
+              style: "businesswear",
+              note: "plain dark coat"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "hidden_chrome",
+            "combat_chrome"
+          ],
+          uniform: null,
+          notes: "Plain dark clothes over hardware they don't show. No insignia, by design.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "solo_corpo",
         rivals: ["afterlife_regulars", "edgerunners_local"],
         allies: ["culper_ring", "arasaka", "lazarus"], // was "arasaka_covert": the arasaka entry IS "Arasaka (Covert Operations)" (fixed 2026-11-11)
@@ -2722,6 +2911,27 @@ export const FACTIONS = {
 
       corpo_netops: {
         label: "Corporate Cyber-Operations",
+        signature: {
+          motifs: [
+            "badge",
+            "access"
+          ],
+          pieces: [
+            {
+              garment: "badge",
+              style: null,
+              note: "corporate access badge"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "hidden_chrome"
+          ],
+          uniform: null,
+          notes: "Office wear, an access badge and interface plugs; the corporate netrunner never leaves the building in costume.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "techie_corponet",
         rivals: ["chrome_scene", "shroomers"],
         allies: ["culper_ring", "grey_ops"],
@@ -2733,6 +2943,29 @@ export const FACTIONS = {
 
       corpo_hr: {
         label: "Corporate Asset Management",
+        signature: {
+          motifs: [
+            "badge"
+          ],
+          pieces: [
+            {
+              garment: "jacket",
+              style: "businesswear",
+              note: "good suit"
+            },
+            {
+              garment: "badge",
+              style: null,
+              note: "corporate badge"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "A good suit, a corporate badge, a tablet. The friendliest person in the room.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "fixer_corpo",
         rivals: [],
         allies: ["grey_ops", "culper_ring"],
@@ -2744,6 +2977,32 @@ export const FACTIONS = {
 
       corpo_fleet: {
         label: "Corporate Fleet Services",
+        palette: ["#ff7a00","#4a4f55"],
+        signature: {
+          motifs: [
+            "logo",
+            "fleet",
+            "convoy"
+          ],
+          pieces: [
+            {
+              garment: "bodysuit",
+              style: "nomadLeathers",
+              note: "company coveralls"
+            },
+            {
+              garment: "patch",
+              style: null,
+              note: "corporate logo patch"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "Company coveralls in safety orange and grey, a corporate patch where the clan patch used to be.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "nomad_corpo",
         rivals: ["raffen_shiv", "toecutters"],
         allies: ["petrochem", "militech"],
@@ -2755,6 +3014,33 @@ export const FACTIONS = {
 
       junkyard_collective: {
         label: "Junkyard Collective",
+        signature: {
+          motifs: [
+            "scrap",
+            "salvage",
+            "wrench"
+          ],
+          pieces: [
+            {
+              garment: "glasses",
+              style: null,
+              note: "welding goggles"
+            },
+            {
+              garment: "gloves",
+              style: null,
+              note: "work gloves"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "visible_chrome"
+          ],
+          uniform: null,
+          notes: "Welding goggles, burnt gloves, tool belts and homemade chrome.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "techie_scrapper",
         rivals: ["scavvers"],
         allies: ["dirty_hippies", "shroomers"],
@@ -2766,6 +3052,28 @@ export const FACTIONS = {
 
       net_underground: {
         label: "NET Underground",
+        signature: {
+          motifs: [
+            "skull",
+            "glitch",
+            "ice"
+          ],
+          pieces: [
+            {
+              garment: "overshirt",
+              style: "urbanFlash",
+              note: "hoodie"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "hidden_chrome"
+          ],
+          uniform: null,
+          notes: "Hoods up, cables coiled, a deck bag. Inside jokes printed on their tees.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "techie_hacker",
         rivals: ["corpo_netops", "ncpd"],
         allies: ["chrome_scene", "shroomers", "afterlife_regulars"],
@@ -2777,6 +3085,29 @@ export const FACTIONS = {
 
       syndicate_bosses: {
         label: "Syndicate Leadership",
+        signature: {
+          motifs: [
+            "gold"
+          ],
+          pieces: [
+            {
+              garment: "jacket",
+              style: "businesswear",
+              note: "tailored suit"
+            },
+            {
+              garment: "ring",
+              style: null,
+              note: "heavy gold ring"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "Tailored suits, heavy gold and a bodyguard; the gang colours worn as an accent, not a uniform.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "gang_boss",
         rivals: ["ncpd", "lazarus"],
         allies: ["tyger_claws", "gold_dragons", "kanzaki_family"],
@@ -2788,6 +3119,31 @@ export const FACTIONS = {
 
       protest_circuit: {
         label: "Protest Circuit",
+        signature: {
+          motifs: [
+            "protest",
+            "slogan",
+            "anti-corpo"
+          ],
+          pieces: [
+            {
+              garment: "patch",
+              style: null,
+              note: "slogan patches"
+            },
+            {
+              garment: "jacket",
+              style: "bohemian",
+              note: "painted jacket"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "Painted jackets and slogan patches; the message is the outfit.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "rocker_activist",
         rivals: ["ncpd", "grey_ops"],
         allies: ["zoners", "undertow"],
@@ -2799,6 +3155,27 @@ export const FACTIONS = {
 
       brand_circuit: {
         label: "Brand Circuit",
+        signature: {
+          motifs: [
+            "sponsor",
+            "logo"
+          ],
+          pieces: [
+            {
+              garment: "jacket",
+              style: "urbanFlash",
+              note: "sponsor jacket"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "fashionware"
+          ],
+          uniform: null,
+          notes: "Head-to-toe sponsor logos and the season's drop before anyone else has it.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "rocker_corporate",
         rivals: ["protest_circuit", "undertow"],
         allies: ["network54", "continental_brands"],
@@ -2810,6 +3187,30 @@ export const FACTIONS = {
 
       street_hustlers: {
         label: "Street Hustlers",
+        signature: {
+          motifs: [
+            "knockoff",
+            "fake"
+          ],
+          pieces: [
+            {
+              garment: "chain",
+              style: null,
+              note: "fake gold chain"
+            },
+            {
+              garment: "glasses",
+              style: null,
+              note: "knockoff shades"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "Knockoff labels, fake gold and a little too much shine for the budget.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "streetrat_hustler",
         rivals: ["scavvers"],
         allies: ["edgerunners_local"],

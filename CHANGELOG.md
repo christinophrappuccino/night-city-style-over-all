@@ -6,6 +6,19 @@ Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Fou
 GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). Licensed MIT (`LICENSE`, shipped in the release zip). **Still owed before tagging:** a player-to-GM Tailor request tried with a real
 player login.
 
+### Archetype rework, phase A2: faction signatures
+- **Every faction can have a signature**: how the street spots one of them besides their general type. Its colours
+  (`palette`, as before) plus `signature`: motifs (words on their gear), up to four typical pieces (garment, style,
+  note), brands, chrome they show, a linked uniform, a note. Pure shape and cleaning in `engine/signature.mjs`
+  (4 checks). Phase A3 will read them: a faction only when its colours plus one other sign show.
+- **Faction editor: "How the street spots them"** with searchable pickers for garments, styles, brands, chrome and
+  uniform. Drafts carry the fields they guessed; a **Reviewed** box clears the warning, and the Factions tab marks
+  every faction whose signature still needs checking.
+- **The module's own 18 factions ship with signatures** (original content; colours only for the three with a real
+  dress code: the Church of the Resurrection, Data Runners, Corporate Fleet). Book factions' signatures are drafted
+  into the GM's private pack, never the module.
+- Signatures travel in content packs and the CSV export (round trip checked on all 122 factions).
+
 ### Archetype rework, phase A1 (the GM accepted the proposal 2026-11-12)
 - **Look-alike archetypes told apart.** Built from its own profile, every archetype now wins its own read: 74 of 74
   (before: 65 of 71). Each change follows the archetype's description: the Corporate Chaplain dresses modest and
