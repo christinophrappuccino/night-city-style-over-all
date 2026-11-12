@@ -20,6 +20,7 @@ import affiliationChecks from "./checks/affiliation.mjs";
 import cardWordsDoorChecks from "./checks/card-words-door.mjs";
 import garmentTextureChecks from "./checks/garment-texture.mjs";
 import autoToneChecks from "./checks/auto-tone.mjs";
+import bundledPackChecks from "./checks/bundled-pack.mjs";
 import profileChecks from "./checks/profile.mjs";
 import heatChecks from "./checks/heat.mjs";
 import dangerChecks from "./checks/danger.mjs";
@@ -124,6 +125,7 @@ const AGGREGATE_MODULES = [
   cardWordsDoorChecks,
   garmentTextureChecks,
   autoToneChecks,
+  bundledPackChecks,
 ];
 
 // ── Syntax gate ──────────────────────────────────────────────────────────────

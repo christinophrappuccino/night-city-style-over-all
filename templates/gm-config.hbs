@@ -146,18 +146,7 @@
         <label class="ncsoa-cfg-keep"><input type="checkbox" data-control="pack-keep" {{#if keepMine}}checked{{/if}} /> Keep my own changes</label>
         <button type="button" class="soa-cut soa-btn" data-action="pack-export" title="Download your own factions, districts, venues, brands, shops, trends and uniforms as a pack"><i class="fas fa-file-export"></i> Export my homebrew</button>
       </div>
-    </section>
-    <section class="ncsoa-wb-section">
-      <div class="ncsoa-wb-section-title">Spreadsheets <span class="ncsoa-wb-section-meta">edit a whole list in Excel or Google Sheets, then bring it back</span></div>
-      <div class="ncsoa-cfg-fxbar">
-        <select data-control="csv-set" data-search="Which list?" data-icon="fa-table" data-search-width="220px">
-          {{#each csvSets}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}} ({{this.count}})</option>{{/each}}
-        </select>
-        <button type="button" class="soa-cut soa-btn" data-action="csv-export" title="Download the whole list as a CSV file: one row each, one column per field"><i class="fas fa-file-csv"></i> Export CSV</button>
-        <button type="button" class="soa-cut soa-btn primary" data-action="csv-import" title="Bring a CSV back: changed rows are saved as yours, new rows are added, unchanged rows are left alone"><i class="fas fa-file-import"></i> Import CSV…</button>
-        <input type="file" accept=".csv,text/csv" data-control="csv-file" hidden />
-      </div>
-      <p class="soa-note">One row per entry. Lists sit in one cell split by semicolons (columns ending in []); the _status column is for reading only. Blank cells clear a field; a column you delete is left as it is.</p>
+      <p class="soa-sub">Imported</p>
       {{#if packs.length}}
         <div class="soa-list">
           {{#each packs}}
@@ -171,6 +160,30 @@
       {{else}}
         <div class="ncsoa-wb-empty">No packs imported.</div>
       {{/if}}
+      {{#if bundledPacks.length}}
+        <p class="soa-sub">Comes with the module</p>
+        <div class="soa-list">
+          {{#each bundledPacks}}
+            <div class="soa-cut soa-tile">
+              <div class="soa-cut soa-av"><i class="fas fa-city"></i></div>
+              <div class="soa-who"><b>{{this.name}}</b><small>{{this.note}}</small></div>
+              <div class="soa-right"><button type="button" class="soa-cut soa-btn {{#if this.imported}}ghost{{else}}primary{{/if}}" data-action="pack-bundled" data-pack="{{this.id}}"><i class="fas fa-file-import"></i> {{#if this.imported}}Import again{{else}}Import{{/if}}</button></div>
+            </div>
+          {{/each}}
+        </div>
+      {{/if}}
+    </section>
+    <section class="ncsoa-wb-section">
+      <div class="ncsoa-wb-section-title">Spreadsheets <span class="ncsoa-wb-section-meta">edit a whole list in Excel or Google Sheets, then bring it back</span></div>
+      <div class="ncsoa-cfg-fxbar">
+        <select data-control="csv-set" data-search="Which list?" data-icon="fa-table" data-search-width="220px">
+          {{#each csvSets}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}} ({{this.count}})</option>{{/each}}
+        </select>
+        <button type="button" class="soa-cut soa-btn" data-action="csv-export" title="Download the whole list as a CSV file: one row each, one column per field"><i class="fas fa-file-csv"></i> Export CSV</button>
+        <button type="button" class="soa-cut soa-btn primary" data-action="csv-import" title="Bring a CSV back: changed rows are saved as yours, new rows are added, unchanged rows are left alone"><i class="fas fa-file-import"></i> Import CSV…</button>
+        <input type="file" accept=".csv,text/csv" data-control="csv-file" hidden />
+      </div>
+      <p class="soa-note">One row per entry. Lists sit in one cell split by semicolons (columns ending in []); the _status column is for reading only. Blank cells clear a field; a column you delete is left as it is.</p>
     </section>
     <p class="soa-sub">Saved settings</p>
     <div class="soa-list">

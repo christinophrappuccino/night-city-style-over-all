@@ -60,6 +60,11 @@ import { getUniforms } from "../services/uniforms.mjs";
 import { LIBRARY, fieldsOf, wearers } from "./components/library-kinds.mjs";
 import { openRecordEditor } from "./components/record-editor.mjs";
 
+/** Content packs that come with the module (2026-11-13): off until a GM imports one from Config Data. */
+const BUNDLED_PACKS = [
+  { id: "nc2045-public", file: "content/streets-of-2045.json", name: "Streets of 2045", note: "Night City in 2045: 104 factions, 27 districts, 411 venues, 12 brands, shops, trends, uniforms and 15 pieces of clothing, written in our own words. Unofficial fan content for use with Cyberpunk RED." },
+];
+
 /** The editable lists: what each tab shows, its words and its buttons (2026-11-13). */
 const SUBTABS = {
   clothing: [["items", "Clothing", "fa-shirt"], ["brands", "Brands", "fa-tag"], ["shops", "Shops", "fa-store"], ["trends", "Trends", "fa-fire"]],
@@ -207,6 +212,7 @@ export class GMConfigApp extends FormApplication {
       yours: this.currentTab === "factions" ? this._yourFactionsData() : null,
       packs: this.currentTab === "data" ? importedPacks().map((p) => ({ ...p, summary: Object.entries(p.counts ?? {}).filter(([, n]) => n).map(([k, n]) => `${n} ${k}`).join(" · ") })) : null,
       keepMine: this.packKeepMine !== false,
+      bundledPacks: this.currentTab === "data" ? BUNDLED_PACKS.map((b) => ({ ...b, imported: importedPacks().some((p) => p.id === b.id) })) : null,
       iconCheck: this.iconCheck ?? "",
       garmentCheck: this.garmentCheck ?? null,
       badges: (() => { let on = {}; try { on = game.settings.get(MODULE_ID, SETTINGS.GARMENT_BADGES) ?? {}; } catch { on = {}; } const L = { condition: "Worn, damaged, bloodied", tailored: "Tailored", brand: "Brand piece", faction: "Faction gear", armor: "Armour" }; return Object.keys(L).map((k) => ({ key: k, label: L[k], on: on[k] !== false })); })(),
@@ -992,6 +998,15 @@ export class GMConfigApp extends FormApplication {
     html.find("[data-control='pack-file']").on("change", (e) => this._importPackFile(e.currentTarget.files?.[0]));
     html.find("[data-control='pack-keep']").on("change", (e) => { this.packKeepMine = e.currentTarget.checked; });
     html.find("[data-action='pack-remove']").on("click", (e) => this._removePack(e.currentTarget.dataset.pack));
+    html.find("[data-action='pack-bundled']").on("click", async (e) => {
+      const b = BUNDLED_PACKS.find((x) => x.id === e.currentTarget.dataset.pack);
+      if (!b) return;
+      try {
+        const res = await fetch(`modules/${MODULE_ID}/${b.file}`);
+        if (!res.ok) throw new Error(`${res.status}`);
+        await this._importPackFile(new File([await res.text()], b.file.split("/").pop(), { type: "application/json" }));
+      } catch (err) { ui.notifications?.error(`Couldn't load ${b.name}: ${err.message}`); }
+    });
     html.find("[data-action='pack-export']").on("click", () => this._exportHomebrew());
     html.find("[data-control='csv-set']").on("change", (e) => { this.csvSet = e.currentTarget.value; });
     html.find("[data-action='csv-export']").on("click", () => this._exportCsv());

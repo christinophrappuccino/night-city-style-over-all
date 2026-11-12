@@ -217,7 +217,9 @@ Additions keep `api.apiVersion`; renames/removals bump it.
 
 ## A note on intellectual property
 
-*Cyberpunk* and *Cyberpunk RED* are the property of R. Talsorian Games and CD Projekt. This is an unofficial, fan-made module and is **not** affiliated with or endorsed by either company. It ships only original content and tooling — it does not include or redistribute copyrighted sourcebook material. Canonical setting data is something a GM imports for their own table from books they own. Please support the official releases.
+Night City: Style Over All is unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees. Names from Cyberpunk 2077 belong to CD PROJEKT RED; this is non-commercial fan content under the CD PROJEKT RED Fan Content Guidelines.
+
+It ships only original writing and tooling and does not reproduce sourcebook text, rules, art or logos. The optional **Streets of 2045** pack (GM Config → Config Data → Content packs → *Comes with the module*) describes Night City's places, gangs and fashion in our own words, for use with Cyberpunk RED; it is free, and nothing in it replaces the books. Please support the official releases.
 
 ## Links
 

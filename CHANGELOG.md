@@ -28,6 +28,16 @@ player login.
   import (new spreadsheets: clothing items, types); pack entries without a built-in say "Remove", not "Undo".
 - Migration is no longer in the window; `api.migration.migrateScItems` still runs it. GM Config opens wider (760).
 
+### Streets of 2045: a public Night City pack that ships with the module (GM 2026-11-13: bundled)
+- `content/streets-of-2045.json`: 104 factions, 27 districts, 411 venues, 12 brands, 15 shops, 6 trends, 8 uniforms and
+  15 clothing items, with the private pack's mechanics and every description, note, street rule and item text
+  rewritten in our own words for R. Talsorian's Homebrew Content Policy (no page refs, no book prices, no book title in
+  its name). Off until a GM imports it: GM Config → Config Data → Content packs → *Comes with the module*.
+- README: the RTG and CD PROJEKT RED fan-content disclaimers.
+- Config Data: the imported packs list moved from under Spreadsheets to Content packs.
+- Parity check: the bundled pack validates, keeps its counts, carries the disclaimer, has no page refs (410/410).
+- The release zip must include `content/`.
+
 ### Fix: changing one thing on an item no longer wipes its other style data (2026-11-13)
 - The Wardrobe's wear toggle (zip a coat, raise a hood), Wash, the Garment check's fix and the icon recolour wrote
   only the field they changed through the whole-blob write, so everything else on the item (brand, colours, tones…)
