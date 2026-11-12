@@ -21,6 +21,7 @@
 
 import { result, component } from "./explain.mjs";
 import { getTunables, RED_PRICE_CATEGORIES } from "../config/tunables.mjs";
+import { defenderHolds } from "./perception.mjs";
 
 /** Social skills the fit complements (RED core, Complementary Skills). Rules text, not a dial. */
 export const FIT_SKILLS = Object.freeze(["Persuasion", "Bribery", "Trading", "Conversation"]);
@@ -291,6 +292,12 @@ export function disguiseRoll({ actor = {}, observer = null, uniformGrade = null,
     asLabel,
     optionalComplements: optional,
     observer: obs,
+    // RED: the observer must BEAT your Acting roll (ties go to you). Odds against each of their checks.
+    odds: obs ? {
+      identity: defenderHolds(actingBase + complement, obs.identity),
+      costume: defenderHolds(actingBase + complement, obs.costume),
+      worst: Math.min(defenderHolds(actingBase + complement, obs.identity), defenderHolds(actingBase + complement, obs.costume)),
+    } : null,
   };
 }
 
@@ -314,6 +321,7 @@ export function concealment({ concealed = [], worn = [], carrier = {} }, tunable
   const status = closed.length ? "hidden" : covers.length ? "prints" : "exposed";
   const base = (carrier.int ?? 0) + (carrier.concealReveal ?? 0);
   const items = concealed.map((c) => ({ id: c.id, name: c.name, status }));
+  const openCovers = covers.filter((w) => !closed.includes(w) && w.wearMode === "open").map((w) => ({ id: w.id, name: w.name }));
   const label = !items.length ? "Nothing concealed" : status === "hidden" ? "Hidden under clothes" : status === "prints" ? "Prints through an open layer" : "Nothing covering it";
   return {
     ...result({
@@ -334,6 +342,7 @@ export function concealment({ concealed = [], worn = [], carrier = {} }, tunable
     }),
     status: items.length ? status : "none",
     items,
+    openCovers, // open layers that would hide it if closed (Wardrobe: "Close the …")
     carrierBase: base,
   };
 }

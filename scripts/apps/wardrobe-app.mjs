@@ -21,7 +21,7 @@
  * Spec: SC-Module-Architecture-Guide.md §7.2–7.3, §6 M6, §19, §4.1 (Layer Rule)
  */
 
-import { MODULE_ID, SETTINGS, WEAR_MODE_TOGGLE } from "../constants.mjs";
+import { MODULE_ID, SETTINGS, WEAR_MODE_TOGGLE, VERDICTS } from "../constants.mjs";
 import * as cpr from "../data/cpr-adapter.mjs";
 import { dualReadStyleData } from "../data/sc-keys.mjs";
 import { updateStyleData, getStyleData, activeSceneStyle } from "../data/flags.mjs";
@@ -38,6 +38,7 @@ import { computeFit, computeDisguiseRoll } from "../services/red-context.mjs";
 import { buildStyleSummary, sceneContext } from "../engine/summary.mjs";
 import { BODY_ZONES, zoneOf, withSlotDefaults } from "../engine/slot-defaults.mjs";
 import { bindFolds } from "./components/folds.mjs";
+import { enhancePickers } from "./components/picker.mjs";
 
 /** A CPR clothing slot or scSlot → the body zone it opens (for api.openWardrobe(actor, { slot })). */
 function zoneForSlot(slot) {
@@ -431,7 +432,7 @@ export class WardrobeApp extends Application {
     if (!byZone.has(this.zone)) this.zone = "torso";
 
     const status = (w) => ((w.visibility ?? 1) >= 0.99 ? "shows" : (w.visibility ?? 1) <= 0 ? "covered" : "partly");
-    const STATUS_WORD = { shows: "SHOWS", partly: "PARTLY SHOWS", covered: "COVERED" };
+    const STATUS_STAMP = { shows: VERDICTS.shows, partly: VERDICTS.partly, covered: VERDICTS.covered };
     const COV_N = { none: 0, partial: 1, major: 2, full: 3 };
     const rail = BODY_ZONES.map((z) => {
       const list = byZone.get(z.key) ?? [];
@@ -450,7 +451,7 @@ export class WardrobeApp extends Application {
         layerWord: zoneList.length < 2 ? "" : i === 0 ? "OUTER" : i === zoneList.length - 1 ? "BASE" : "LAYER",
         pips: [0, 1, 2].map((k) => ({ on: k < (COV_N[w.coverage] ?? 0) })),
         coverage: w.coverage,
-        status: st, statusWord: STATUS_WORD[st],
+        status: st, stamp: { ...STATUS_STAMP[st], sm: true },
         coveredBy: w.coveredBy?.join(", ") || null,
         wear: toggleTo ? { mode: w.wearMode, next: toggleTo, label: humanize(w.wearMode).toUpperCase() } : null,
         staged: item ? stagingKey(item) in this.staged : false,
@@ -493,13 +494,23 @@ export class WardrobeApp extends Application {
       .sort((a, b) => a.group.localeCompare(b.group) || a.label.localeCompare(b.label));
 
     return {
-      observer: {
+      observer: (() => {
+        const all = observerOptions(config, { actors: room, selfId: actorKey(this.actor) });
+        const factions = config.factions?.FACTIONS ?? {};
+        const isFaction = this.observerSel.startsWith("faction:");
+        return {
         label: observer.label, kind: observer.kind,
-        options: observerOptions(config, { actors: room, selfId: actorKey(this.actor) })
-          .map((o) => ({ ...o, selected: o.value === this.observerSel })),
+        chips: all.filter((o) => !o.value.startsWith("faction:")).map((o) => ({ ...o, short: o.value === "street" ? "The street" : o.label, on: o.value === this.observerSel })),
+        factionOptions: [{ value: "", label: "A faction…", group: "", selected: !isFaction },
+          ...all.filter((o) => o.value.startsWith("faction:")).map((o) => ({
+            ...o, selected: o.value === this.observerSel,
+            swatch: (factions[o.value.slice(8)]?.palette ?? []).slice(0, 3).join(","),
+          }))],
+        factionOn: isFaction,
         readsWord: observer.kind === "street" ? "THE STREET READS" : `${String(observer.label).toUpperCase()} READS`,
         tierWord: { failed: "no read", minimal: "a passing glance", partial: "a good look", full: "a studied look" }[lens.tier],
-      },
+        };
+      })(),
       readAs: { label: sum.readAs.label, why, confidence: sum.readAs.confidence, vibe: sum.vibeLine },
       fit: { ...fitV, where: [sum.context.district?.name, sum.context.venue?.name].filter(Boolean).join(" · ") || null },
       // R4: the place you're in, from content packs (security code, street rules, the venue's door).
@@ -522,13 +533,23 @@ export class WardrobeApp extends Application {
       zone: { key: this.zone, label: BODY_ZONES.find((z) => z.key === this.zone)?.label, count: stack.length, how: ZONE_HOW[this.zone] ?? "What you wear here, and what it says." },
       stack,
       conceal: ["torso", "waist"].includes(this.zone) && concealed?.items?.length
-        ? { status: concealed.status, label: concealed.label, blurb: concealed.blurb, items: concealed.items.map((x) => x.name).join(", ") }
+        ? {
+            status: concealed.status, label: concealed.label, blurb: concealed.blurb,
+            items: concealed.items.map((x) => x.name).join(", "),
+            close: concealed.openCovers?.[0] ?? null, // "Close the blazer": flips that layer to closed
+          }
         : null,
       closet,
       pass: {
         options: passOptions,
         active: !!disguise,
-        roll: disguise ? { as: disguise.asLabel, total: disguise.total, complement: disguise.complement, fullSet: disguise.fullSet, observer: disguise.observer } : null,
+        roll: disguise ? {
+          as: disguise.asLabel, total: disguise.total, complement: disguise.complement, fullSet: disguise.fullSet, observer: disguise.observer,
+          base: disguise.actingBase,
+          holdPct: Math.round((disguise.odds?.worst ?? 0) * 100),
+          seenPct: 100 - Math.round((disguise.odds?.worst ?? 0) * 100),
+          observerLabel: observer.kind === "street" ? "The street" : observer.label,
+        } : null,
       },
     };
   }
@@ -826,6 +847,8 @@ export class WardrobeApp extends Application {
 
   activateListeners(html) {
     bindFolds(this, html); // R3: folds keep their state across live refreshes
+    enhancePickers(html); // design pass 2: searchable pickers for long lists
+    html.find("[data-action='seen-by']").on("click", (e) => { this.observerSel = e.currentTarget.dataset.value; this.lens = "observed"; this.render(false); });
     super.activateListeners(html);
     this._applyRecoloredIcons(html);
     html.find("[data-action='refresh']").on("click", () => this.render(false));

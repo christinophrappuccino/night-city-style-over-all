@@ -1,0 +1,224 @@
+/*
+ * soa-design.css — design pass 2 (2026-11-11): one visual language for every Style Over All surface.
+ * Approved mockup: 05 - Dev/Style Over All - Design/design-pass-2-mockup.html (campaign folder).
+ *
+ * Anatomy borrowed from the Wardrobe's body rail: every person, faction and venue is a TILE (mark · name · one line
+ * of content · the number or verdict that matters). One VERDICT STAMP means the same thing on every screen.
+ * Construction from the Demiurge v8 reference: cut-corner boxes WITH the diagonal edge drawn (::before = edge,
+ * ::after = fill, both clipped), header strips, big condensed numerals for anything you roll against.
+ *
+ * Specificity: Cyberpunk RED paints `.window-app .window-content button` (0,2,1); interactive pieces here use
+ * `.ncsoa .window-content` (0,2,0)+class so they win. Tokens only — a theme restyles all of it.
+ */
+
+.ncsoa, .ncsoa-chat-card {
+  --ncsoa-void: #070a10;
+  --ncsoa-panel2: #121a27;
+  --ncsoa-line: #1e3442;
+  --ncsoa-line2: #2c5266;
+  --ncsoa-amber: #f2b134;
+  --ncsoa-hot: #ff3a5c;
+  --ncsoa-ok: #6fd39b;
+  --ncsoa-font-num: "Saira Extra Condensed", "Bahnschrift SemiBold Condensed", "Bahnschrift Condensed", "Arial Narrow", Impact, sans-serif;
+  --ncsoa-font-ui: "Chakra Petch", "Bahnschrift", "Segoe UI", sans-serif;
+  --ncsoa-font-body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --soa-c: 10px;
+}
+
+/* ── the cut-corner box ─────────────────────────────────────────────── */
+/* Zero specificity on purpose: any component class (.soa-ro.out, .soa-hidden …) overrides these defaults
+   whatever order the stylesheets load in. */
+:where(.ncsoa, .ncsoa-chat-card) :where(.soa-cut) {
+  position: relative; isolation: isolate;
+  --soa-edge: var(--ncsoa-line); --soa-fill: var(--ncsoa-panel); --soa-bw: 1px;
+}
+.ncsoa .soa-cut::before, .ncsoa .soa-cut::after,
+.ncsoa-chat-card .soa-cut::before, .ncsoa-chat-card .soa-cut::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+}
+.ncsoa .soa-cut::before, .ncsoa-chat-card .soa-cut::before {
+  inset: 0; background: var(--soa-edge);
+  clip-path: polygon(var(--soa-c) 0, 100% 0, 100% calc(100% - var(--soa-c)), calc(100% - var(--soa-c)) 100%, 0 100%, 0 var(--soa-c));
+}
+.ncsoa .soa-cut::after, .ncsoa-chat-card .soa-cut::after {
+  inset: var(--soa-bw); background: var(--soa-fill);
+  clip-path: polygon(calc(var(--soa-c) - .41px) 0, 100% 0, 100% calc(100% - var(--soa-c) + .41px), calc(100% - var(--soa-c) + .41px) 100%, 0 100%, 0 calc(var(--soa-c) - .41px));
+}
+
+/* ── the verdict stamp ──────────────────────────────────────────────── */
+.ncsoa .soa-stamp, .ncsoa-chat-card .soa-stamp {
+  --soa-c: 7px; --soa-edge: currentColor; --soa-fill: color-mix(in srgb, currentColor 14%, var(--ncsoa-void));
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 2px 11px;
+  font: 800 16px/1.1 var(--ncsoa-font-num); letter-spacing: 1.2px; white-space: nowrap; color: var(--ncsoa-muted);
+}
+.ncsoa .soa-stamp.sm, .ncsoa-chat-card .soa-stamp.sm { font-size: 14px; padding: 2px 8px 1px 9px; --soa-c: 6px; }
+.ncsoa .soa-stamp.ok, .ncsoa-chat-card .soa-stamp.ok { color: var(--ncsoa-ok); }
+.ncsoa .soa-stamp.hot, .ncsoa-chat-card .soa-stamp.hot { color: var(--ncsoa-hot); }
+.ncsoa .soa-stamp.amber, .ncsoa-chat-card .soa-stamp.amber { color: var(--ncsoa-amber); }
+.ncsoa .soa-stamp.cy, .ncsoa-chat-card .soa-stamp.cy { color: var(--ncsoa-cyan); }
+
+/* ── buttons ────────────────────────────────────────────────────────── */
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-btn, .ncsoa-chat-card .soa-btn {
+  --soa-c: 8px; --soa-edge: var(--ncsoa-line2); --soa-fill: var(--ncsoa-panel2);
+  display: inline-flex; align-items: center; gap: 7px; width: auto; padding: 6px 13px 5px;
+  font: 600 13.5px/1.2 var(--ncsoa-font-ui); color: var(--ncsoa-text);
+  background: none; border: 0; box-shadow: none; cursor: pointer; white-space: nowrap;
+}
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-btn:hover, .ncsoa-chat-card .soa-btn:hover { --soa-edge: var(--ncsoa-cyan); color: var(--ncsoa-cyan); background: none; box-shadow: none; }
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-btn.primary, .ncsoa-chat-card .soa-btn.primary {
+  --soa-edge: var(--ncsoa-cyan); --soa-fill: color-mix(in srgb, var(--ncsoa-cyan) 16%, var(--ncsoa-panel)); color: var(--ncsoa-cyan);
+}
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-btn.ghost { --soa-edge: transparent; --soa-fill: transparent; color: var(--ncsoa-muted); }
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-btn.ghost:hover { color: var(--ncsoa-cyan); }
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-btn.danger:hover { --soa-edge: var(--ncsoa-hot); color: var(--ncsoa-hot); }
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-btn.icon { padding: 5px 7px; }
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-btn i, .ncsoa-chat-card .soa-btn i { font-size: 0.95em; }
+
+/* ── tabs ───────────────────────────────────────────────────────────── */
+.ncsoa .soa-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--ncsoa-line); margin: 0 0 12px; }
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-tab {
+  display: flex; align-items: center; gap: 8px; width: auto; padding: 9px 16px 8px; margin-bottom: -1px;
+  font: 600 15px var(--ncsoa-font-ui); color: var(--ncsoa-muted);
+  background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; box-shadow: none;
+}
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-tab:hover { color: var(--ncsoa-text); background: none; box-shadow: none; }
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-tab.on { color: var(--ncsoa-cyan); border-bottom-color: var(--ncsoa-cyan); }
+.ncsoa .soa-tab .n { font: 12px var(--ncsoa-font-display); color: var(--ncsoa-muted); }
+
+/* ── header strip ───────────────────────────────────────────────────── */
+.ncsoa .soa-strip, .ncsoa-chat-card .soa-strip {
+  display: flex; align-items: center; gap: 10px; padding: 7px 12px 6px;
+  background: color-mix(in srgb, var(--ncsoa-cyan) 10%, var(--ncsoa-panel)); border-bottom: 1px solid var(--ncsoa-line);
+}
+.ncsoa .soa-strip > b, .ncsoa-chat-card .soa-strip > b { font: 700 18px/1 var(--ncsoa-font-num); letter-spacing: .5px; color: var(--ncsoa-text); }
+.ncsoa .soa-strip .meta { margin-left: auto; font: 12px var(--ncsoa-font-display); color: var(--ncsoa-muted); }
+.ncsoa .soa-strip.amber { background: color-mix(in srgb, var(--ncsoa-amber) 12%, var(--ncsoa-panel)); }
+.ncsoa .soa-strip.hot { background: color-mix(in srgb, var(--ncsoa-hot) 12%, var(--ncsoa-panel)); }
+
+/* ── the subject tile ───────────────────────────────────────────────── */
+.ncsoa .soa-list { display: grid; gap: 6px; }
+.ncsoa .soa-tile { --soa-c: 10px; display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 8px 12px 8px 10px; }
+.ncsoa .soa-tile:hover { --soa-edge: var(--ncsoa-line2); }
+.ncsoa .soa-tile.sel { --soa-edge: var(--ncsoa-cyan); --soa-fill: color-mix(in srgb, var(--ncsoa-cyan) 8%, var(--ncsoa-panel)); }
+.ncsoa .soa-tile.dim { opacity: 0.55; }
+.ncsoa .soa-av, .ncsoa-chat-card .soa-av {
+  --soa-c: 7px; --soa-edge: var(--ncsoa-line2); --soa-fill: #17202e;
+  width: 44px; height: 44px; display: grid; place-items: center; overflow: hidden;
+  font: 800 22px/1 var(--ncsoa-font-num); color: var(--ncsoa-text);
+}
+.ncsoa .soa-av img, .ncsoa-chat-card .soa-av img { width: 100%; height: 100%; object-fit: cover; border: 0; position: relative; z-index: 0; clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); }
+.ncsoa .soa-av.pc { --soa-edge: var(--ncsoa-cyan); }
+.ncsoa .soa-av .tag { position: absolute; left: 0; bottom: 0; z-index: 1; font: 10px var(--ncsoa-font-display); padding: 0 3px; background: var(--ncsoa-cyan); color: var(--ncsoa-void); }
+.ncsoa .soa-av .tag.npc { background: var(--ncsoa-amber); }
+.ncsoa .soa-who { min-width: 0; }
+.ncsoa .soa-who > b { display: block; font: 600 15.5px/1.15 var(--ncsoa-font-ui); color: var(--ncsoa-text); }
+.ncsoa .soa-who > small { display: block; color: var(--ncsoa-muted); font: 13.5px/1.3 var(--ncsoa-font-body); }
+.ncsoa .soa-who > small em { font-style: normal; color: var(--ncsoa-text); }
+.ncsoa .soa-right { display: flex; align-items: center; gap: 14px; }
+.ncsoa .soa-num, .ncsoa-chat-card .soa-num { text-align: right; line-height: 1; min-width: 40px; }
+.ncsoa .soa-num > b, .ncsoa-chat-card .soa-num > b { display: block; font: 800 28px/0.9 var(--ncsoa-font-num); color: var(--ncsoa-text); }
+.ncsoa .soa-num > span { font: 12px var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+.ncsoa .soa-num.amber > b { color: var(--ncsoa-amber); }
+.ncsoa .soa-num.hot > b { color: var(--ncsoa-hot); }
+.ncsoa .soa-num.cy > b { color: var(--ncsoa-cyan); }
+.ncsoa .soa-num.ok > b { color: var(--ncsoa-ok); }
+.ncsoa .soa-issues { margin: 3px 0 0; padding: 0; list-style: none; font: 13px/1.35 var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+.ncsoa .soa-issues li::before, .ncsoa-chat-card .soa-issues li::before { content: "› "; color: var(--ncsoa-hot); }
+.ncsoa .soa-issues li.amb::before, .ncsoa-chat-card .soa-issues li.amb::before { color: var(--ncsoa-amber); }
+.ncsoa .soa-swatches { display: flex; gap: 3px; }
+.ncsoa .soa-swatches i { width: 14px; height: 14px; display: block; }
+
+/* ── venue / district card ──────────────────────────────────────────── */
+.ncsoa .soa-venue { --soa-c: 12px; overflow: hidden; margin-bottom: 10px; }
+.ncsoa .soa-venue .vb { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 10px 14px 12px; align-items: start; }
+.ncsoa .soa-venue p { margin: 0; color: var(--ncsoa-muted); font: 14px/1.4 var(--ncsoa-font-body); max-width: 62ch; }
+.ncsoa .soa-rules { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ncsoa .soa-rule { --soa-c: 6px; --soa-fill: var(--ncsoa-panel2); padding: 3px 9px 2px; font: 500 13px var(--ncsoa-font-body); color: var(--ncsoa-text); display: inline-flex; gap: 6px; align-items: center; }
+.ncsoa .soa-rule.no { color: var(--ncsoa-hot); } .ncsoa .soa-rule.yes { color: var(--ncsoa-ok); } .ncsoa .soa-rule.amb { color: var(--ncsoa-amber); }
+.ncsoa .soa-code { text-align: center; min-width: 80px; }
+.ncsoa .soa-code b { display: block; font: 800 46px/0.9 var(--ncsoa-font-num); color: var(--ncsoa-amber); }
+.ncsoa .soa-code span { font: 11.5px/1.3 var(--ncsoa-font-display); color: var(--ncsoa-muted); }
+
+/* ── fold ───────────────────────────────────────────────────────────── */
+.ncsoa details.soa-fold { --soa-c: 9px; margin-top: 8px; }
+.ncsoa details.soa-fold > summary { display: flex; align-items: center; gap: 10px; padding: 8px 12px; font: 600 15px var(--ncsoa-font-ui); color: var(--ncsoa-text); list-style: none; cursor: pointer; }
+.ncsoa details.soa-fold > summary::-webkit-details-marker { display: none; }
+.ncsoa details.soa-fold > summary > i:first-child { color: var(--ncsoa-dim); width: 18px; text-align: center; }
+.ncsoa details.soa-fold > summary .meta { color: var(--ncsoa-muted); font: 500 13px var(--ncsoa-font-body); }
+.ncsoa details.soa-fold > summary::after { content: "\f078"; font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free", "Font Awesome 5 Free"; font-weight: 900; margin-left: auto; color: var(--ncsoa-muted); font-size: 11px; transition: transform var(--ncsoa-fast); }
+.ncsoa details.soa-fold[open] > summary::after { transform: rotate(180deg); }
+.ncsoa details.soa-fold[open] > summary { border-bottom: 1px solid var(--ncsoa-line); }
+.ncsoa details.soa-fold > .fb { padding: 12px; }
+
+/* ── roll card (pass as, disguise) ──────────────────────────────────── */
+.ncsoa .soa-roll { --soa-c: 12px; overflow: hidden; }
+.ncsoa .soa-roll .rb { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; padding: 12px 14px 8px; }
+.ncsoa .soa-roll .side .l { font: 12px var(--ncsoa-font-display); color: var(--ncsoa-muted); }
+.ncsoa .soa-roll .side > b { display: block; font: 800 38px/0.95 var(--ncsoa-font-num); color: var(--ncsoa-text); }
+.ncsoa .soa-roll .side small { color: var(--ncsoa-muted); font: 13px/1.3 var(--ncsoa-font-body); }
+.ncsoa .soa-roll .side.r { text-align: right; }
+.ncsoa .soa-roll .vs { font: 700 18px var(--ncsoa-font-num); color: var(--ncsoa-muted); }
+.ncsoa .soa-odds { height: 8px; background: color-mix(in srgb, var(--ncsoa-hot) 55%, var(--ncsoa-panel)); position: relative; margin: 2px 14px 4px; }
+.ncsoa .soa-odds > i { position: absolute; inset: 0 auto 0 0; background: var(--ncsoa-ok); }
+.ncsoa .soa-oddsl { display: flex; justify-content: space-between; margin: 0 14px 10px; font: 12px var(--ncsoa-font-display); color: var(--ncsoa-muted); }
+.ncsoa .soa-roll .acts { display: flex; gap: 8px; padding: 0 14px 12px; flex-wrap: wrap; }
+
+/* ── dial (tuning) ──────────────────────────────────────────────────── */
+.ncsoa .soa-dials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.ncsoa .soa-dial { --soa-c: 8px; display: grid; grid-template-columns: 1fr 92px; gap: 10px; align-items: center; padding: 7px 10px; }
+.ncsoa .soa-dial b { display: block; font: 600 13.5px/1.2 var(--ncsoa-font-ui); color: var(--ncsoa-text); }
+.ncsoa .soa-dial small { color: var(--ncsoa-muted); font: 12px var(--ncsoa-font-display); }
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-dial input {
+  width: 100%; text-align: right; padding: 4px 8px; font: 700 19px/1 var(--ncsoa-font-num);
+  background: #0a1018; color: var(--ncsoa-text); border: 1px solid var(--ncsoa-line2); border-radius: 0;
+}
+.ncsoa .soa-dial .def { font: 11px var(--ncsoa-font-display); color: var(--ncsoa-muted); text-align: right; display: block; margin-top: 2px; }
+.ncsoa .soa-dial.changed { --soa-edge: var(--ncsoa-amber); }
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-dial.changed input { border-color: var(--ncsoa-amber); color: var(--ncsoa-amber); }
+
+/* ── searchable picker (replaces long <select>s; the select stays as the value store) ── */
+.ncsoa select.soa-picked { display: none !important; }
+.ncsoa .soa-pick { position: relative; display: inline-flex; min-width: 220px; max-width: 100%; }
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-pick > button {
+  --soa-c: 8px; --soa-edge: var(--ncsoa-line2); --soa-fill: var(--ncsoa-panel2);
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 12px; text-align: left;
+  font: 600 14px var(--ncsoa-font-ui); color: var(--ncsoa-text); background: none; border: 0; box-shadow: none;
+}
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-pick > button:hover, .ncsoa .soa-pick.open > button { --soa-edge: var(--ncsoa-cyan); color: var(--ncsoa-text); background: none; }
+.ncsoa .soa-pick > button .v { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ncsoa .soa-pick > button .k { font: 12px var(--ncsoa-font-display); color: var(--ncsoa-muted); }
+.ncsoa .soa-pick > button > i { color: var(--ncsoa-dim); }
+.ncsoa .soa-menu {
+  --soa-c: 10px; --soa-edge: var(--ncsoa-cyan); --soa-fill: #0b111b;
+  position: absolute; z-index: 50; top: calc(100% + 4px); left: 0; width: max(100%, 300px); padding: 8px; display: none;
+}
+.ncsoa .soa-pick.open .soa-menu { display: block; }
+.ncsoa .soa-menu .q { display: flex; align-items: center; gap: 8px; padding: 2px 6px 6px; border-bottom: 1px solid var(--ncsoa-line); margin-bottom: 4px; }
+.ncsoa .soa-menu .q > i { color: var(--ncsoa-cyan); }
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-menu .q input { flex: 1; background: transparent; border: 0; box-shadow: none; color: var(--ncsoa-text); font: 500 14px var(--ncsoa-font-body); padding: 3px 0; }
+.ncsoa .soa-menu .scroll { max-height: 260px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--ncsoa-line2) transparent; }
+.ncsoa .soa-menu .grp { font: 12px var(--ncsoa-font-display); color: var(--ncsoa-muted); padding: 7px 8px 3px; }
+.ncsoa .soa-menu .opt { display: flex; align-items: center; gap: 8px; padding: 5px 8px; font: 500 14px var(--ncsoa-font-body); color: var(--ncsoa-text); cursor: pointer; }
+.ncsoa .soa-menu .opt:hover, .ncsoa .soa-menu .opt.hl { background: color-mix(in srgb, var(--ncsoa-cyan) 12%, transparent); color: var(--ncsoa-cyan); }
+.ncsoa .soa-menu .opt.cur { color: var(--ncsoa-cyan); }
+.ncsoa .soa-menu .opt .sw { display: flex; gap: 2px; margin-left: auto; }
+.ncsoa .soa-menu .opt .sw i { width: 9px; height: 9px; display: block; }
+.ncsoa .soa-menu .none { padding: 8px; color: var(--ncsoa-muted); font: 13px var(--ncsoa-font-body); }
+
+/* ── chips (Seen by quick choices) ──────────────────────────────────── */
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-chip {
+  --soa-c: 6px; --soa-fill: var(--ncsoa-panel2); width: auto; padding: 4px 10px 3px;
+  font: 600 13px var(--ncsoa-font-ui); color: var(--ncsoa-muted); background: none; border: 0; box-shadow: none;
+}
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-chip:hover { color: var(--ncsoa-text); background: none; }
+:is(.ncsoa .window-content, .window-content .ncsoa) .soa-chip.on { --soa-edge: var(--ncsoa-cyan); --soa-fill: color-mix(in srgb, var(--ncsoa-cyan) 12%, var(--ncsoa-panel)); color: var(--ncsoa-cyan); }
+
+/* micro system label in window bars */
+.ncsoa .soa-sys { font: 12px var(--ncsoa-font-display); color: var(--ncsoa-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ncsoa details.soa-fold > summary::after { transition: none; }
+}
+
+/* Scrolling tab bodies are flex columns: a child with overflow:hidden (the cut cards) would shrink to nothing. */
+.ncsoa .ncsoa-sc-content > * { flex-shrink: 0; }

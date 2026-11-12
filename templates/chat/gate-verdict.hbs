@@ -1,21 +1,15 @@
-{{!-- gate-verdict.hbs — scene-gate result card (M7.5, §14.8). Whispered. --}}
-<div class="ncsoa-chat-card ncsoa-gate-card {{status}}">
-  <header class="ncsoa-cc-head">
-    <img class="ncsoa-cc-img" src="{{actorImg}}" alt="" />
-    <div class="ncsoa-cc-title">
-      <span class="ncsoa-cc-name">{{actorName}}</span>
-      <span class="ncsoa-cc-sub"><i class="fas fa-door-open"></i> {{gateName}}</span>
-    </div>
-    <span class="ncsoa-cc-verdict {{status}}">{{label}}</span>
-  </header>
+{{!-- gate-verdict.hbs — a door's verdict (M7.5; design pass 2). Whispered to the owner and the GM. --}}
+<div class="ncsoa-chat-card soa-cc {{status}}">
+  <div class="soa-cc-strip"><i class="fas fa-door-open"></i><b>{{gateName}}</b><span>at the door</span></div>
+  <div class="soa-cc-who">
+    <div class="soa-cut soa-av"><img src="{{actorImg}}" alt="" /></div>
+    <div class="soa-cc-name"><b>{{actorName}}</b><small>{{#if hasIssues}}{{issueLine}}{{else}}The look passes. Walk on in.{{/if}}</small></div>
+    {{> ncsoa-stamp stamp}}
+  </div>
   {{#if hasIssues}}
-    <ul class="ncsoa-cc-issues">
-      {{#each issues}}
-        <li class="{{this.severity}}"><i class="fas {{#if (eq this.severity "red")}}fa-ban{{else}}fa-triangle-exclamation{{/if}}"></i> {{this.msg}}</li>
-      {{/each}}
+    <ul class="soa-cc-issues">
+      {{#each issues}}<li class="{{#if (eq this.severity "yellow")}}amb{{/if}}">{{this.msg}}</li>{{/each}}
     </ul>
-  {{else}}
-    <div class="ncsoa-cc-clean">The look passes. Walk on in.</div>
   {{/if}}
-  {{#if gateNotes}}<div class="ncsoa-cc-notes">{{gateNotes}}</div>{{/if}}
+  {{#if gateNotes}}<p class="soa-cc-note">{{gateNotes}}</p>{{/if}}
 </div>

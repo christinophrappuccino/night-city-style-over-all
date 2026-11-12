@@ -6,71 +6,77 @@
 {{else}}
 <div class="ncsoa-wardrobe-body ncsoa-wd">
 
-  {{!-- ───── header ───── --}}
-  <header class="ncsoa-wb-header">
-    <img class="ncsoa-wb-portrait" src="{{actorImg}}" alt="{{actorName}}" />
-    <div class="ncsoa-wb-id">
+  {{!-- ───── header (design pass 2) ───── --}}
+  <header class="soa-wd-head">
+    <div class="soa-cut soa-av pc"><img src="{{actorImg}}" alt="" /></div>
+    <div class="soa-wd-id">
       <h2>{{actorName}}</h2>
-      <div class="ncsoa-wb-sub">
-        {{#if v22.drip}}{{v22.drip.label}}{{/if}}{{#if v22.recognised.onSight}} · <span title="Your Reputation precedes you: people know your face.">known on sight</span>{{/if}}
-        {{#if isDirty}} · <span class="ncsoa-wb-dirtytag"><i class="fas fa-pen"></i> trying on</span>{{/if}}
+      <div class="sub">
+        {{#if v22.drip}}<span>{{v22.drip.label}} wardrobe</span>{{/if}}
+        {{#if v22.recognised.onSight}}<span class="known"><i class="fas fa-star"></i> Known on sight</span>{{/if}}
+        {{#if isDirty}}<span class="trying"><i class="fas fa-pen"></i> Trying on</span>{{/if}}
       </div>
     </div>
-    <button type="button" class="ncsoa-wb-refresh" data-action="help" title="What do these mean?"><i class="fas fa-circle-question"></i></button>
-    <button type="button" class="ncsoa-wb-refresh" data-action="share-lookbook" title="Share your look in chat (shares what you're wearing now; Apply first to share a new look)"><i class="fas fa-camera"></i></button>
-    <button type="button" class="ncsoa-wb-refresh" data-action="refresh" title="Recompute"><i class="fas fa-rotate-right"></i></button>
+    <div class="soa-wd-tools">
+      <button type="button" class="soa-cut soa-btn ghost" data-action="help" title="What these mean"><i class="fas fa-circle-question"></i> Help</button>
+      <button type="button" class="soa-cut soa-btn" data-action="share-lookbook" title="Post what you're wearing now to chat"><i class="fas fa-camera"></i> Share look</button>
+      <button type="button" class="soa-cut soa-btn icon ghost" data-action="refresh" title="Recompute"><i class="fas fa-rotate-right"></i></button>
+    </div>
   </header>
 
-  {{!-- ───── who's looking + the readouts ───── --}}
-  <section class="ncsoa-wd-top">
-    <div class="ncsoa-wd-seenby">
-      <span class="ncsoa-wd-xl">SEEN BY</span>
-      <select data-control="observer" title="See your look through someone's eyes">
-        {{#each v22.observer.options}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{#if this.group}}{{this.group}} · {{/if}}{{this.label}}</option>{{/each}}
-      </select>
-      <span class="ncsoa-wd-tier">{{v22.observer.tierWord}}</span>
-    </div>
-
-    <div class="ncsoa-wd-readouts">
-      <div class="ncsoa-wd-as">
-        <span class="ncsoa-wd-xl">{{v22.observer.readsWord}}</span>
-        <b>{{v22.readAs.label}}</b>
-        <small>{{v22.readAs.why}}{{#if v22.readAs.vibe}} · {{v22.readAs.vibe}}{{/if}}</small>
-        {{#if v22.was.readAs}}<small class="was">was: {{v22.was.readAs}}</small>{{/if}}
-      </div>
-      <div class="ncsoa-wd-pill {{v22.fit.cls}}" title="{{#if v22.fit.where}}Here: {{v22.fit.where}}{{else}}Tag the scene with a district or venue for a sharper call{{/if}}">
-        <span class="ncsoa-wd-xl">FIT</span>
-        <b>{{v22.fit.word}}</b>
-        <small>{{v22.fit.line}}</small>
-        {{#if v22.was.fit}}<small class="was">was: {{v22.was.fit}}</small>{{/if}}
-      </div>
-      <div class="ncsoa-wd-pill {{#if v22.spot.prints}}out{{/if}}" title="The Perception DV to pick you out of a crowd">
-        <span class="ncsoa-wd-xl">SPOTTED</span>
-        <b>DV {{v22.spot.dv}}</b>
-        <small>{{#if v22.spot.prints}}Something you're hiding shows{{else}}to pick you out ({{v22.spot.band}}){{/if}}</small>
-        {{#if v22.was.spot}}<small class="was">was: DV {{v22.was.spot}}</small>{{/if}}
-      </div>
-      <div class="ncsoa-wd-pill {{#if v22.threat.plus}}warn{{/if}}" title="Facedown is COOL + Rep + 1d10 = {{v22.threat.facedown}} + 1d10">
-        <span class="ncsoa-wd-xl">THREAT</span>
-        <b>{{v22.threat.band}}</b>
-        <small>{{#if v22.threat.plus}}+{{v22.threat.plus}} to Facedown{{else}}no Facedown edge{{/if}}</small>
-        {{#if v22.was.threat}}<small class="was">was: {{v22.was.threat}}</small>{{/if}}
-      </div>
-      <div class="ncsoa-wd-pill {{#if v22.face.hidden}}ok{{/if}}" title="{{#if v22.face.hidden}}Hidden by your {{v22.face.by}}{{else}}Your face shows{{/if}}">
-        <span class="ncsoa-wd-xl">FACE</span>
-        <b>{{#if v22.face.hidden}}HIDDEN{{else}}SHOWING{{/if}}</b>
-        <small>{{#if v22.face.hidden}}They can't place you{{else}}Recognisable{{/if}}</small>
-      </div>
-    </div>
+  {{!-- ───── who's looking ───── --}}
+  <section class="soa-seen">
+    <span class="lbl">Seen by</span>
+    {{#each v22.observer.chips}}
+      <button type="button" class="soa-cut soa-chip {{#if this.on}}on{{/if}}" data-action="seen-by" data-value="{{this.value}}">{{this.short}}</button>
+    {{/each}}
+    <select data-control="observer" data-search="Find a faction…" data-icon="fa-users" data-search-width="230px">
+      {{#each v22.observer.factionOptions}}<option value="{{this.value}}" data-group="{{this.group}}" {{#if this.swatch}}data-swatch="{{this.swatch}}"{{/if}} {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+    </select>
+    <span class="tier">{{v22.observer.tierWord}}</span>
   </section>
 
+  {{!-- ───── the readouts ───── --}}
+  <div class="soa-readouts">
+    <div class="soa-cut soa-ro read">
+      <span class="l">{{#if (eq v22.observer.kind "street")}}The street reads{{else}}{{v22.observer.label}} reads{{/if}}</span>
+      <span class="big">{{v22.readAs.label}}</span>
+      <span class="why">{{v22.readAs.why}}{{#if v22.readAs.vibe}} · {{v22.readAs.vibe}}{{/if}}</span>
+      {{#if v22.was.readAs}}<span class="was">was {{v22.was.readAs}}</span>{{/if}}
+    </div>
+    <div class="soa-cut soa-ro {{v22.fit.cls}}" title="{{#if v22.fit.where}}Here: {{v22.fit.where}}{{else}}Tag the scene with a district or venue for a sharper call{{/if}}">
+      <span class="l">Fit here</span>
+      <span class="big">{{#if (eq v22.fit.cls "ok")}}Fits{{else}}{{#if (eq v22.fit.cls "out")}}Stands out{{else}}Even{{/if}}{{/if}}</span>
+      <span class="why">{{v22.fit.line}}</span>
+      {{#if v22.was.fit}}<span class="was">was {{v22.was.fit}}</span>{{/if}}
+    </div>
+    <div class="soa-cut soa-ro {{#if v22.spot.prints}}out{{/if}}" title="The Perception DV to pick you out of a crowd">
+      <span class="l">Spotted</span>
+      <span class="big">DV {{v22.spot.dv}}</span>
+      <span class="why">{{#if v22.spot.prints}}Something you're hiding shows{{else}}to pick you out · {{v22.spot.band}}{{/if}}</span>
+      {{#if v22.was.spot}}<span class="was">was DV {{v22.was.spot}}</span>{{/if}}
+    </div>
+    <div class="soa-cut soa-ro {{#if v22.threat.plus}}amb{{/if}}">
+      <span class="l">Threat</span>
+      <span class="big cap">{{v22.threat.band}}</span>
+      <span class="why">Facedown {{v22.threat.facedown}} + 1d10{{#if v22.threat.plus}}, +{{v22.threat.plus}} for looking like trouble{{/if}}</span>
+      {{#if v22.was.threat}}<span class="was">was {{v22.was.threat}}</span>{{/if}}
+    </div>
+    <div class="soa-cut soa-ro {{#if v22.face.hidden}}ok{{/if}}">
+      <span class="l">Face</span>
+      <span class="big">{{#if v22.face.hidden}}Hidden{{else}}Showing{{/if}}</span>
+      <span class="why">{{#if v22.face.hidden}}Your {{v22.face.by}} hides it{{else}}Recognisable{{/if}}</span>
+    </div>
+  </div>
+
   {{#with v22.place}}
-    <details class="ncsoa-wd-fold" data-fold="place">
-      <summary><i class="fas fa-map-location-dot"></i> Where you are
-        <span class="meta">{{#if this.district}}{{this.district}}{{/if}}{{#if this.code}} · Security Code {{this.code.level}}{{#if this.code.responder}} ({{this.code.responder}}{{#if this.code.intensity}}, {{this.code.intensity}}{{/if}}){{/if}}{{/if}}{{#if this.venue}} · {{this.venue}}{{/if}}</span></summary>
-      <div class="ncsoa-wd-pass">
-        {{#if this.door}}<p><b>At the door:</b> {{this.door}}</p>{{/if}}
-        {{#if this.rules.length}}<ul class="ncsoa-wd-rules">{{#each this.rules}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+    <details class="soa-cut soa-fold" data-fold="place">
+      <summary><i class="fas fa-map-location-dot"></i>Where you are
+        <span class="meta">{{#if this.district}}{{this.district}}{{/if}}{{#if this.code}} · Security Code {{this.code.level}}{{/if}}{{#if this.venue}} · {{this.venue}}{{/if}}</span></summary>
+      <div class="fb">
+        {{#if this.code}}<p class="soa-note">Security Code <b>{{this.code.level}}</b>{{#if this.code.responder}}: {{this.code.responder}}{{#if this.code.intensity}}, {{this.code.intensity}}{{/if}}{{/if}}</p>{{/if}}
+        {{#if this.door}}<p class="soa-note"><b>At the door:</b> {{this.door}}</p>{{/if}}
+        {{#if this.rules.length}}<div class="soa-rules">{{#each this.rules}}<span class="soa-cut soa-rule">{{this}}</span>{{/each}}</div>{{/if}}
       </div>
     </details>
   {{/with}}
@@ -88,50 +94,51 @@
     </nav>
 
     <section class="ncsoa-wd-pane">
-      <div class="ncsoa-wd-pane-h"><b>{{v22.zone.label}}</b><small>{{v22.zone.count}} worn{{#if v22.stack.length}} · outer first{{/if}}</small></div>
-      <p class="ncsoa-wd-how"><b>HOW</b> {{v22.zone.how}}</p>
+      <div class="soa-pane-h"><b>{{v22.zone.label}}</b><small>{{v22.zone.count}} worn{{#if v22.stack.length}}, outer first{{/if}}</small></div>
+      <p class="soa-how">{{v22.zone.how}}</p>
 
       {{#if v22.stack.length}}
-        <div class="ncsoa-wd-stack">
+        <div class="soa-list">
           {{#each v22.stack}}
-            <div class="ncsoa-wd-layer {{this.status}} {{#if this.staged}}staged{{/if}}">
-              <span class="ly">{{this.layerWord}}</span>
+            <div class="soa-cut soa-layer {{this.status}} {{#if this.staged}}staged{{/if}}">
+              <span class="ly">{{#if this.layerWord}}{{this.layerWord}}{{/if}}</span>
               <img src="{{this.img}}" alt="" data-recolor="{{this.id}}" />
               <span class="t">
                 <b>{{this.name}}</b>
                 <small>{{this.slotLabel}}{{#if this.chip}} · {{this.chip}}{{/if}}{{#if this.coveredBy}} · under {{this.coveredBy}}{{/if}}</small>
               </span>
-              <span class="cov" title="Covers what's under it: {{this.coverage}}">{{#each this.pips}}<i class="{{#if this.on}}on{{/if}}"></i>{{/each}}</span>
+              <span class="soa-pips" title="Covers what's under it: {{this.coverage}}">{{#each this.pips}}<i class="{{#if this.on}}on{{/if}}"></i>{{/each}}</span>
               {{#if this.wear}}
-                <button type="button" class="ncsoa-wd-tog" data-action="toggle-wear" data-item="{{this.id}}" data-next="{{this.wear.next}}" title="Switch to {{this.wear.next}} (changes the read right away)">{{this.wear.label}}</button>
+                <button type="button" class="soa-cut soa-btn" data-action="toggle-wear" data-item="{{this.id}}" data-next="{{this.wear.next}}" title="Switch to {{this.wear.next}}">{{this.wear.label}}</button>
               {{else}}<span></span>{{/if}}
-              <em>{{this.statusWord}}</em>
+              {{> ncsoa-stamp this.stamp}}
               <span class="btns">
-                <button type="button" data-action="tailor" data-item="{{this.id}}" title="Tailor this piece"><i class="fas fa-scissors"></i></button>
-                <button type="button" data-action="take-off" data-item="{{this.id}}" title="Take it off (try-on until you Apply)"><i class="fas fa-xmark"></i></button>
+                <button type="button" class="soa-cut soa-btn icon ghost" data-action="tailor" data-item="{{this.id}}" title="Tailor this piece"><i class="fas fa-scissors"></i></button>
+                <button type="button" class="soa-cut soa-btn icon ghost" data-action="take-off" data-item="{{this.id}}" title="Take it off (try-on until you Apply)"><i class="fas fa-xmark"></i></button>
               </span>
             </div>
           {{/each}}
         </div>
       {{else}}
-        <p class="ncsoa-wb-empty">Nothing worn here.</p>
+        <p class="ncsoa-wb-empty">Nothing worn here. Pick something from your closet below.</p>
       {{/if}}
 
       {{#with v22.conceal}}
-        <div class="ncsoa-wd-hidden {{this.status}}">
+        <div class="soa-cut soa-hidden {{this.status}}">
           <i class="fas fa-gun"></i>
-          <span><b>{{this.items}} (hidden on you)</b><small>{{this.blurb}}</small></span>
+          <span><b>{{this.items}}, hidden on you</b><small>{{this.blurb}}</small></span>
+          {{#if this.close}}<button type="button" class="soa-cut soa-btn" data-action="toggle-wear" data-item="{{this.close.id}}" data-next="closed"><i class="fas fa-lock"></i> Close the {{this.close.name}}</button>{{/if}}
         </div>
       {{/with}}
 
       <div class="ncsoa-wd-closet">
-        <div class="ncsoa-wd-closet-h"><span class="ncsoa-wd-xl">FROM YOUR CLOSET</span>
+        <div class="ncsoa-wd-closet-h"><span class="lbl">From your closet</span>
           <input type="text" class="ncsoa-wb-search" data-control="closet-search" placeholder="Search…" value="{{closetSearch}}" /></div>
         {{#each v22.closet}}
           <button type="button" class="ncsoa-wd-ci" data-action="stage" data-item="{{this.id}}" data-closet-name="{{this.nameLower}}">
             <img src="{{this.img}}" alt="" data-recolor="{{this.id}}" />
             <span><b>{{this.name}}</b><small>{{this.slotLabel}}{{#if this.styleLabel}} · {{this.styleLabel}}{{/if}}{{#if this.chip}} · {{this.chip}}{{/if}} · {{this.cost}}eb</small></span>
-            <em>WEAR</em>
+            <em>Wear</em>
           </button>
         {{else}}
           <p class="ncsoa-wb-empty">Nothing else for {{v22.zone.label}} in your closet.</p>
@@ -141,126 +148,113 @@
   </div>
 
   {{!-- ───── pass as ───── --}}
-  <details class="ncsoa-wd-fold" data-fold="pass" {{#if v22.pass.active}}open{{/if}}>
-    <summary><i class="fas fa-user-secret"></i> Pass as someone {{#if v22.pass.roll}}<span class="meta">as {{v22.pass.roll.as}}</span>{{/if}}</summary>
-    <div class="ncsoa-wd-pass">
-      <select data-control="pass-as">
-        <option value="">Nobody (be yourself)</option>
-        {{#each v22.pass.options}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.group}} · {{this.label}}</option>{{/each}}
+  <details class="soa-cut soa-fold" data-fold="pass" {{#if v22.pass.active}}open{{/if}}>
+    <summary><i class="fas fa-user-secret"></i>Pass as someone {{#if v22.pass.roll}}<span class="meta">as {{v22.pass.roll.as}}</span>{{/if}}</summary>
+    <div class="fb">
+      <select data-control="pass-as" data-search="Who are you passing as?" data-icon="fa-user-secret" data-search-width="280px">
+        <option value="" data-group="">Nobody: be yourself</option>
+        {{#each v22.pass.options}}<option value="{{this.value}}" data-group="{{this.group}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
       </select>
       {{#with v22.pass.roll}}
-        <p>Roll <b>Acting</b>: COOL + Acting{{#if this.complement}} + {{this.complement}} (a full set of their pieces){{/if}} = <b>{{this.total}} + 1d10</b>. The result is the DV to see through you.</p>
-        <p>They roll <b>Human Perception</b> to know who you really are ({{this.observer.identity}} + 1d10), or <b>Perception</b> to see through the costume ({{this.observer.costume}} + 1d10).</p>
-        <p><button type="button" data-action="roll-disguise"><i class="fas fa-dice-d10"></i> Roll Acting</button></p>
-        {{#unless this.fullSet}}<p class="hint">Wear the full set of their look for +1 (it complements; it doesn't stack with other bonuses).</p>{{/unless}}
+        <div class="soa-cut soa-roll" style="margin-top:10px">
+          <div class="soa-strip"><b>Passing as {{this.as}}</b><span class="meta">{{#if this.fullSet}}full set of their look: +1{{else}}not their full look yet{{/if}}</span></div>
+          <div class="rb">
+            <div class="side"><span class="l">You roll Acting</span><b>{{this.total}} + 1d10</b><small>COOL + Acting {{this.base}}{{#if this.complement}}, +{{this.complement}} full set{{/if}}</small></div>
+            <span class="vs">vs</span>
+            <div class="side r"><span class="l">{{this.observerLabel}} rolls</span><b>{{this.observer.identity}} · {{this.observer.costume}}</b><small>Human Perception · Perception</small></div>
+          </div>
+          <div class="soa-odds"><i style="width:{{this.holdPct}}%"></i></div>
+          <div class="soa-oddsl"><span>Holds about {{this.holdPct}}% of the time</span><span>Seen through {{this.seenPct}}%</span></div>
+          <div class="acts"><button type="button" class="soa-cut soa-btn primary" data-action="roll-disguise"><i class="fas fa-dice-d10"></i> Roll Acting</button></div>
+        </div>
       {{/with}}
     </div>
   </details>
 
   {{!-- ───── outfits ───── --}}
-  <details class="ncsoa-wd-fold" data-fold="outfits">
-    <summary><i class="fas fa-floppy-disk"></i> Outfits <span class="meta">{{outfits.length}} saved</span></summary>
-    <div class="ncsoa-wb-outfits-title">
-      <button type="button" class="ncsoa-wb-outfit-save" data-action="save-outfit" title="Save what you're trying on as an outfit"><i class="fas fa-floppy-disk"></i> Save look</button>
-    </div>
-    {{#if hasOutfits}}
-      <div class="ncsoa-wb-outfits">
-        {{#each outfits}}
-          <div class="ncsoa-wb-outfit {{#if this.isWorn}}worn{{/if}}" data-action="tryon-outfit" data-outfit="{{this.id}}"
-               title="{{#if this.note}}{{this.note}} — {{/if}}Try it on (Apply to wear)">
-            <div class="of-info">
-              <span class="of-name">{{this.name}}{{#if this.isWorn}} <i class="fas fa-check" title="Wearing it"></i>{{/if}}</span>
-              <span class="of-meta">{{this.count}} piece(s){{#if this.hasMissing}} · <span class="of-missing"><i class="fas fa-triangle-exclamation"></i> {{this.missing}} missing</span>{{/if}}</span>
+  <details class="soa-cut soa-fold" data-fold="outfits">
+    <summary><i class="fas fa-floppy-disk"></i>Outfits <span class="meta">{{outfits.length}} saved</span></summary>
+    <div class="fb">
+      <div class="soa-fold-tools"><button type="button" class="soa-cut soa-btn" data-action="save-outfit"><i class="fas fa-floppy-disk"></i> Save this look</button></div>
+      {{#if hasOutfits}}
+        <div class="soa-list">
+          {{#each outfits}}
+            <div class="soa-cut soa-tile {{#if this.isWorn}}sel{{/if}}" data-action="tryon-outfit" data-outfit="{{this.id}}" title="Try it on (Apply to wear)">
+              <div class="soa-cut soa-av"><i class="fas fa-shirt"></i></div>
+              <div class="soa-who"><b>{{this.name}}</b><small>{{this.count}} piece(s){{#if this.hasMissing}} · <em>{{this.missing}} missing</em>{{/if}}{{#if this.note}} · {{this.note}}{{/if}}</small></div>
+              <div class="soa-right">
+                {{#if this.isWorn}}<span class="soa-cut soa-stamp sm ok">WEARING</span>{{/if}}
+                <button type="button" class="soa-cut soa-btn icon ghost" data-action="rename-outfit" data-outfit="{{this.id}}" title="Rename"><i class="fas fa-pen"></i></button>
+                <button type="button" class="soa-cut soa-btn icon ghost danger" data-action="delete-outfit" data-outfit="{{this.id}}" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
             </div>
-            <span class="of-actions">
-              <button type="button" data-action="rename-outfit" data-outfit="{{this.id}}" title="Rename"><i class="fas fa-pen"></i></button>
-              <button type="button" data-action="delete-outfit" data-outfit="{{this.id}}" title="Delete"><i class="fas fa-trash"></i></button>
-            </span>
-          </div>
-        {{/each}}
-      </div>
-    {{else}}
-      <div class="ncsoa-wb-empty">No saved outfits yet. Dress up and hit Save look.</div>
-    {{/if}}
+          {{/each}}
+        </div>
+      {{else}}
+        <p class="ncsoa-wb-empty">No saved outfits yet. Dress up, then Save this look.</p>
+      {{/if}}
+    </div>
   </details>
 
   {{#if isGM}}
-    <details class="ncsoa-wd-fold gm" data-fold="gm">
-      <summary><i class="fas fa-stamp"></i> GM: templates and uniforms <span class="meta">{{templates.length}} · {{uniforms.length}}</span></summary>
-      <div class="ncsoa-wb-outfits-title">
-        QUICK-DRESS TEMPLATES
-        <button type="button" class="ncsoa-wb-outfit-save" data-action="save-template" title="Save this look as a world quick-dress template"><i class="fas fa-stamp"></i> Save as template</button>
-      </div>
-      {{#if hasTemplates}}
-        <div class="ncsoa-wb-outfits">
+    <details class="soa-cut soa-fold" data-fold="gm">
+      <summary><i class="fas fa-stamp"></i>GM: templates and uniforms <span class="meta">{{templates.length}} templates · {{uniforms.length}} uniforms</span></summary>
+      <div class="fb">
+        <div class="soa-fold-tools">
+          <button type="button" class="soa-cut soa-btn" data-action="save-template"><i class="fas fa-stamp"></i> Save as template</button>
+          <button type="button" class="soa-cut soa-btn" data-action="save-uniform"><i class="fas fa-user-tie"></i> Save as uniform</button>
+        </div>
+        <div class="soa-list">
           {{#each templates}}
-            <div class="ncsoa-wb-outfit template" data-action="apply-template" data-template="{{this.id}}" title="{{#if this.note}}{{this.note}} — {{/if}}Dress {{../actorName}} (imports the pieces, writes right away)">
-              <div class="of-info"><span class="of-name"><i class="fas fa-stamp"></i> {{this.name}}</span><span class="of-meta">{{this.count}} piece(s)</span></div>
-              <span class="of-actions"><button type="button" data-action="delete-template" data-template="{{this.id}}" title="Delete for the whole world"><i class="fas fa-trash"></i></button></span>
+            <div class="soa-cut soa-tile" data-action="apply-template" data-template="{{this.id}}" title="Dress {{../actorName}} in this (imports the pieces, writes right away)">
+              <div class="soa-cut soa-av"><i class="fas fa-stamp"></i></div>
+              <div class="soa-who"><b>{{this.name}}</b><small>Quick-dress template · {{this.count}} piece(s){{#if this.note}} · {{this.note}}{{/if}}</small></div>
+              <div class="soa-right"><button type="button" class="soa-cut soa-btn icon ghost danger" data-action="delete-template" data-template="{{this.id}}" title="Delete for the whole world"><i class="fas fa-trash"></i></button></div>
             </div>
           {{/each}}
-        </div>
-      {{else}}
-        <div class="ncsoa-wb-empty">No templates yet. Style an NPC and save the look.</div>
-      {{/if}}
-      <div class="ncsoa-wb-outfits-title">
-        UNIFORMS
-        <button type="button" class="ncsoa-wb-outfit-save" data-action="save-uniform" title="Save this look as a crew or faction uniform"><i class="fas fa-user-tie"></i> Save as uniform</button>
-      </div>
-      {{#if hasUniforms}}
-        <div class="ncsoa-wb-outfits">
           {{#each uniforms}}
-            <div class="ncsoa-wb-outfit uniform-row" data-action="wear-uniform" data-uniform="{{this.id}}" title="Put the uniform on {{../actorName}} (imports the pieces, writes right away)">
-              <div class="of-info"><span class="of-name"><i class="fas fa-user-tie"></i> {{this.name}}</span><span class="of-meta">{{this.count}} piece(s){{#if this.groupLabel}} · reads as {{this.groupLabel}}{{/if}}</span></div>
-              <span class="of-actions"><button type="button" data-action="delete-uniform" data-uniform="{{this.id}}" title="Delete for the whole world"><i class="fas fa-trash"></i></button></span>
+            <div class="soa-cut soa-tile" data-action="wear-uniform" data-uniform="{{this.id}}" title="Put {{../actorName}} in this uniform (imports the pieces, writes right away)">
+              <div class="soa-cut soa-av"><i class="fas fa-user-tie"></i></div>
+              <div class="soa-who"><b>{{this.name}}</b><small>Uniform · {{this.count}} piece(s){{#if this.groupLabel}} · reads as <em>{{this.groupLabel}}</em>{{/if}}</small></div>
+              <div class="soa-right"><button type="button" class="soa-cut soa-btn icon ghost danger" data-action="delete-uniform" data-uniform="{{this.id}}" title="Delete for the whole world"><i class="fas fa-trash"></i></button></div>
             </div>
           {{/each}}
         </div>
-      {{else}}
-        <div class="ncsoa-wb-empty">No uniforms yet. Dress a model and save the look.</div>
-      {{/if}}
+        {{#unless hasTemplates}}{{#unless hasUniforms}}<p class="ncsoa-wb-empty">No templates or uniforms yet. Style an NPC, then save the look.</p>{{/unless}}{{/unless}}
+      </div>
     </details>
   {{/if}}
 
-  {{!-- ───── the full read (the old cards, folded) ───── --}}
-  <details class="ncsoa-wd-fold" data-fold="full">
-    <summary><i class="fas fa-chart-simple"></i> The full read <span class="meta">style {{style.total}} · heat {{heat.value}} · danger {{danger.value}}</span></summary>
-    <section class="ncsoa-wb-cards">
-      <div class="ncsoa-wb-card style">
-        <div class="ncsoa-wb-card-label">STYLE</div>
-        <div class="ncsoa-wb-card-value">{{style.total}}{{#with style.delta}}<span class="ncsoa-wb-delta {{this.cls}}">{{this.text}}</span>{{/with}}</div>
-        <div class="ncsoa-wb-card-tag">{{style.tierName}} <span class="grade">{{style.tierGrade}}</span></div>
+  {{!-- ───── the full read ───── --}}
+  <details class="soa-cut soa-fold" data-fold="full">
+    <summary><i class="fas fa-chart-simple"></i>The full read <span class="meta">style {{style.total}} · heat {{heat.value}} · danger {{danger.value}}</span></summary>
+    <div class="fb">
+      <div class="soa-trio">
+        <div class="soa-cut soa-num-card"><span class="l">Style</span><b>{{style.total}}</b><small>{{style.tierName}} {{style.tierGrade}}{{#with style.delta}} · <span class="{{this.cls}}">{{this.text}}</span>{{/with}}</small></div>
+        <div class="soa-cut soa-num-card"><span class="l">Heat</span><b>{{heat.value}}</b><small>{{heat.level}}{{#with heat.delta}} · <span class="{{this.cls}}">{{this.text}}</span>{{/with}}</small></div>
+        <div class="soa-cut soa-num-card"><span class="l">Danger</span><b>{{danger.value}}</b><small>{{danger.tier}}{{#with danger.delta}} · <span class="{{this.cls}}">{{this.text}}</span>{{/with}}</small></div>
       </div>
-      <div class="ncsoa-wb-card heat {{heat.cls}}">
-        <div class="ncsoa-wb-card-label">HEAT</div>
-        <div class="ncsoa-wb-card-value">{{heat.value}}{{#with heat.delta}}<span class="ncsoa-wb-delta {{this.cls}}">{{this.text}}</span>{{/with}}</div>
-        <div class="ncsoa-wb-card-tag">{{heat.level}}</div>
+      <p class="soa-sub">Also reads as</p>
+      <div class="soa-rules">
+        {{#each archetypes}}<span class="soa-cut soa-rule {{#if @first}}yes{{/if}}">{{this.label}} <b>{{this.confidence}}</b></span>{{/each}}
+        {{#with uniformRead}}<span class="soa-cut soa-rule yes"><i class="fas fa-user-tie"></i> {{this.name}} <b>{{this.value}}%</b></span>{{/with}}
       </div>
-      <div class="ncsoa-wb-card danger">
-        <div class="ncsoa-wb-card-label">DANGER</div>
-        <div class="ncsoa-wb-card-value">{{danger.value}}{{#with danger.delta}}<span class="ncsoa-wb-delta {{this.cls}}">{{this.text}}</span>{{/with}}</div>
-        <div class="ncsoa-wb-card-tag">{{danger.tier}}</div>
-      </div>
-    </section>
-    <div class="ncsoa-wb-section-title">ALSO READS AS</div>
-    <div class="ncsoa-wb-archetypes">
-      {{#each archetypes}}<div class="ncsoa-wb-arch {{#if @first}}primary{{/if}}"><span class="name">{{this.label}}</span><span class="conf">{{this.confidence}}</span></div>{{/each}}
-      {{#with uniformRead}}<div class="ncsoa-wb-arch uniform {{#if this.isFull}}full{{/if}}" title="This look matches the group's uniform."><span class="name"><i class="fas fa-user-tie"></i> {{this.name}}</span><span class="conf">{{this.value}}%</span></div>{{/with}}
+      <p class="soa-sub">Chrome <span class="meta">{{chrome.totalCount}} installed · {{chrome.humanityPercent}}% Humanity</span></p>
+      {{#if chrome.items.length}}
+        <div class="soa-rules">{{#each chrome.items}}<span class="soa-cut soa-rule">{{this.name}} <small>{{this.category}}</small></span>{{/each}}</div>
+      {{else}}
+        <p class="ncsoa-wb-empty">All meat. No chrome installed.</p>
+      {{/if}}
     </div>
-    <div class="ncsoa-wb-section-title">CHROME <span class="ncsoa-wb-section-meta">{{chrome.totalCount}} installed · {{chrome.humanityPercent}}% Humanity</span></div>
-    {{#if chrome.items.length}}
-      <div class="ncsoa-wb-chrome">{{#each chrome.items}}<div class="ncsoa-wb-chip"><span class="cname">{{this.name}}</span><span class="ccat">{{this.category}}</span></div>{{/each}}</div>
-    {{else}}
-      <div class="ncsoa-wb-empty">All meat. No chrome installed.</div>
-    {{/if}}
   </details>
 
   {{!-- ───── try-on bar ───── --}}
   {{#if isDirty}}
-    <footer class="ncsoa-wb-dirtybar">
-      <span class="ncsoa-wb-dirtymsg"><i class="fas fa-pen"></i> Trying on {{stagedCount}} change(s). Nothing is worn until you Apply.</span>
-      <button type="button" data-action="revert"><i class="fas fa-rotate-left"></i> Revert</button>
-      <button type="button" class="primary" data-action="apply"><i class="fas fa-check"></i> Apply outfit</button>
+    <footer class="soa-cut soa-dirty">
+      <i class="fas fa-pen"></i>
+      <span>Trying on {{stagedCount}} change(s). Nothing is worn until you apply.</span>
+      <button type="button" class="soa-cut soa-btn ghost" data-action="revert"><i class="fas fa-rotate-left"></i> Revert</button>
+      <button type="button" class="soa-cut soa-btn primary" data-action="apply"><i class="fas fa-check"></i> Apply outfit</button>
     </footer>
   {{/if}}
 

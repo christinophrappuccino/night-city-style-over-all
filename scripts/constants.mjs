@@ -116,6 +116,24 @@ export const SC_SLOTS = [
 /** How much a garment hides (modulated by wearMode); §27.6. */
 export const COVERAGE = ["none", "partial", "major", "full"];
 
+/**
+ * Design pass 2: the verdict stamp vocabulary — one word per answer, the same on every screen.
+ * kind = the stamp's colour class (ok · hot · amber · cy · even).
+ */
+export const VERDICTS = Object.freeze({
+  fits: { word: "FITS", kind: "ok" },
+  even: { word: "EVEN", kind: "even" },
+  out: { word: "STANDS OUT", kind: "hot" },
+  holds: { word: "HOLDS", kind: "ok" },
+  seenThrough: { word: "SEEN THROUGH", kind: "hot" },
+  letIn: { word: "LET IN", kind: "ok" },
+  flagged: { word: "FLAGGED", kind: "amber" },
+  turnedAway: { word: "TURNED AWAY", kind: "hot" },
+  shows: { word: "SHOWS", kind: "ok" },
+  partly: { word: "PARTLY", kind: "amber" },
+  covered: { word: "COVERED", kind: "even" },
+});
+
 /** Player-facing names of CPR's clothing slots (system.type), for summaries and lists. */
 export const SLOT_LABELS = Object.freeze({
   top: "Top", bottoms: "Bottoms", jacket: "Jacket", footwear: "Footwear", hats: "Hat",

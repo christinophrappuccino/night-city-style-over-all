@@ -11,7 +11,38 @@
  * Spec: SC-Module-Architecture-Guide.md §6 (M3), §14.8, §16.5, §29.1, §4.1
  */
 
-import { MODULE_ID } from "../constants.mjs";
+import { MODULE_ID, VERDICTS } from "../constants.mjs";
+import { enhancePickers } from "./components/picker.mjs";
+import { formatStyleName } from "../engine/recommendations.mjs";
+
+const FIT_STAMP = { fits: VERDICTS.fits, even: VERDICTS.even, out: VERDICTS.out };
+const DOOR_STAMP = { green: VERDICTS.letIn, yellow: VERDICTS.flagged, red: VERDICTS.turnedAway };
+const initial = (name) => String(name ?? "?").trim().charAt(0).toUpperCase() || "?";
+
+/** A venue's door rules as short readable tags (kind: no = refused, yes = welcome, amb = noticed). */
+function doorRules(c = {}) {
+  const out = [];
+  if (c.minStyleScore) out.push({ text: `Style ${c.minStyleScore}+` });
+  if (c.maxStyleScore) out.push({ text: `Style under ${c.maxStyleScore}`, kind: "amb" });
+  if (c.minTier) out.push({ text: `Tier ${c.minTier}+` });
+  if (c.minRep) out.push({ text: `Rep ${c.minRep}+` });
+  if (c.maxRep != null) out.push({ text: `Rep ${c.maxRep} or less`, kind: "amb" });
+  if (c.minCool) out.push({ text: `COOL ${c.minCool}+` });
+  if (c.minGrooming) out.push({ text: `Grooming ${c.minGrooming}+` });
+  if (c.minWS) out.push({ text: `Wardrobe & Style ${c.minWS}+` });
+  if (c.dressCode) out.push({ text: `Dress: ${c.dressCode}` });
+  for (const st of c.requiredStyles ?? []) out.push({ text: `Wear ${formatStyleName(st)}`, kind: "yes" });
+  for (const st of c.bannedStyles ?? []) out.push({ text: `No ${formatStyleName(st)}`, kind: "no" });
+  const pol = { banned: ["no", "No"], tolerated: [null, null], allowed: [null, null], preferred: ["yes", "welcome"], required: ["yes", "required"] };
+  if (c.visibleWeaponsPolicy === "banned") out.push({ text: "No visible weapons", kind: "no" });
+  if (c.concealedWeaponsPolicy === "banned") out.push({ text: "No hidden weapons either", kind: "no" });
+  if (c.visibleChromePolicy === "banned") out.push({ text: "No visible chrome", kind: "no" });
+  if (c.visibleChromePolicy === "preferred") out.push({ text: "Chrome welcome", kind: "yes" });
+  if (c.visibleChromePolicy === "required") out.push({ text: "Chrome expected", kind: "yes" });
+  if (c.minVisibleChrome) out.push({ text: `${c.minVisibleChrome}+ visible chrome`, kind: "yes" });
+  void pol;
+  return out;
+}
 import { evaluateGate } from "../engine/scene-gate.mjs";
 import { scanFactionTensions } from "../engine/faction-tension.mjs";
 import { confidence as disguiseConfidence, dc as disguiseDC, disguiseDetection, applyScModsToDisguise, applyUniformToDisguise } from "../engine/disguise.mjs";
@@ -121,7 +152,7 @@ export class GMDashboardApp extends Application {
                 code: c.securityCode, rules: c.streetRules, door: c.venueNotes,
               };
             })(),
-            people: tokens.map((t) => this._sceneRow(t, tags, gate, config)),
+            people: tokens.map((t) => this._sceneRow(t, tags, gate, config)).sort((a, b) => b.sortKey - a.sortKey),
             heatmap: heatmapView(tokens),
             overrides: this._overridesData(tokens, config),
             tension: this._tensionOn() ? this._tensionData(tokens, config) : null,
@@ -151,13 +182,17 @@ export class GMDashboardApp extends Application {
       : null;
     const red = t.red ?? {};
     return {
+      initial: initial(t.name),
+      stamp: fit ? { ...FIT_STAMP[fit.verdict], sm: true } : null,
+      sortKey: (fit?.verdict === "out" ? 1000 : fit?.verdict === "even" ? 500 : 0) + (t.heat?.value ?? 0),
       name: t.name, img: t.img, isPC: t.isPC,
       arch: t.topArch?.label || "—", archManual: !!t.topArch?.pinned,
       fit: fit ? { verdict: fit.verdict, label: fit.label, why: fit.components.map((c) => `${c.term}: ${c.source}`).join("; ") } : null,
       spot: red.spot?.dv ?? null,
       threat: red.threat ? { band: red.threat.band, cls: THREAT_CLASS[red.threat.band] ?? "low", plus: red.threat.plus } : null,
       heat: { value: t.heat.value, cls: HEAT_CLASS[t.heat.level] || "cold", manual: !!t.heat.overridden },
-      conceal: red.conceal?.status && red.conceal.status !== "none" ? red.conceal.status : null,
+      conceal: { hidden: "carries a hidden weapon", prints: "hidden weapon prints", exposed: "weapon in plain view" }[red.conceal?.status] ?? null,
+      concealBad: red.conceal?.status === "prints" || red.conceal?.status === "exposed",
       recognised: red.recognised?.onSight ?? false,
       drip: red.drip?.label ?? null,
     };
@@ -229,9 +264,15 @@ export class GMDashboardApp extends Application {
     const factions = config.factions.FACTIONS;
     const results = tokens.map((t) => {
       const { status, issues } = evaluateGate({ tokenData: t, criteria: gate.criteria, factions });
-      return { name: t.name, img: t.img, isPC: t.isPC, status, issues };
+      return {
+        name: t.name, img: t.img, isPC: t.isPC, initial: initial(t.name), status,
+        stamp: { ...DOOR_STAMP[status], sm: true },
+        issues: issues.map((i) => ({ ...i, amb: i.severity === "yellow" })),
+      };
     });
     return {
+      rules: doorRules(gate.criteria),
+      icon: gate.icon ?? "fa-door-open",
       options: keys.map((k) => ({ key: k, name: gates[k].name, selected: k === selected })),
       selectedName: gate.name,
       description: gate.description,
@@ -277,6 +318,11 @@ export class GMDashboardApp extends Application {
       const roll = computeDisguiseRoll(t, { factionKey: selected, config });
       return {
         roll: { total: roll.total, complement: roll.complement, identity: roll.observer?.identity, costume: roll.observer?.costume },
+        holdPct: Math.round((roll.odds?.worst ?? 0) * 100),
+        initial: initial(t.name),
+        duelStamp: forced
+          ? { ...(forced === "blown" ? VERDICTS.seenThrough : VERDICTS.holds), sm: true }
+          : { ...((roll.odds?.worst ?? 0) >= 0.5 ? VERDICTS.holds : VERDICTS.seenThrough), sm: true },
         name: t.name, img: t.img, readsAs: t.topArch?.label, ring,
         confidence: uni.confidence, label: uni.label, forced: !!forced,
         dc: inj.dcTarget, detected: forced ? forced === "blown" : det.detected,
@@ -367,6 +413,7 @@ export class GMDashboardApp extends Application {
   activateListeners(html) {
     super.activateListeners(html);
     bindFolds(this, html); // R3: folds keep their state across live refreshes
+    enhancePickers(html); // design pass 2: searchable venue / faction / archetype lists
     html.find("[data-action='help']").on("click", () => openGlossaryDialog());
     html.find("[data-action='run-gate']").on("click", () => this._runGate());
     html.find("[data-tab]").on("click", (e) => { this.currentTab = e.currentTarget.dataset.tab; this.render(false); });

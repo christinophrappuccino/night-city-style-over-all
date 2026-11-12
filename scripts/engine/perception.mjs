@@ -52,3 +52,28 @@ export function scanTier(rollTotal, thresholds) {
   if (rollTotal >= thresholds.minimal) return "minimal";
   return "failed";
 }
+
+/**
+ * The exact distribution of one RED d10 (a natural 10 adds a second d10; a natural 1 subtracts one).
+ * @returns {Map<number, number>} total → probability
+ */
+export function redD10Distribution() {
+  const dist = new Map();
+  const add = (v, p) => dist.set(v, (dist.get(v) ?? 0) + p);
+  for (let f = 2; f <= 9; f++) add(f, 0.1);
+  for (let s = 1; s <= 10; s++) { add(10 + s, 0.01); add(1 - s, 0.01); }
+  return dist;
+}
+
+/**
+ * Opposed check odds (RED core: the attacker must BEAT the defender; ties go to the defender).
+ * @param {number} defenderBase  STAT + skill (+ bonuses) of the side that wins ties
+ * @param {number} attackerBase
+ * @returns {number} probability the defender holds (0–1)
+ */
+export function defenderHolds(defenderBase, attackerBase) {
+  const d = [...redD10Distribution()];
+  let p = 0;
+  for (const [a, pa] of d) for (const [b, pb] of d) if (defenderBase + a >= attackerBase + b) p += pa * pb;
+  return Math.round(p * 1000) / 1000;
+}

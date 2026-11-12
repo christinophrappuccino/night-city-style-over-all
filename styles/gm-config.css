@@ -148,3 +148,25 @@
 .ncsoa .window-content .ncsoa-cfg-fxbar > button { width: auto; flex: 0 0 auto; white-space: nowrap; }
 .ncsoa .window-content .ncsoa-cfg-fxbar > select { flex: 1 1 auto; }
 .ncsoa .window-content .ncsoa-cfg-keep { white-space: nowrap; }
+
+/* ── Design pass 2: GM Config in the shared language (soa-design.css) ─────────── */
+.ncsoa .soa-cfg .soa-pad { padding: 10px 12px; }
+.ncsoa .soa-cfg .soa-dialgroup { margin-top: 10px; }
+.ncsoa .soa-cfg .soa-dials.full .soa-dial b { font-family: var(--ncsoa-font-display); font-size: 12px; }
+.ncsoa .soa-tile.slim { padding-top: 5px; padding-bottom: 5px; }
+.ncsoa .soa-tile.slim .soa-av { width: 34px; height: 34px; font-size: 14px; }
+.ncsoa .soa-cfg .soa-tile { grid-template-columns: 44px minmax(0, 1fr) auto; }
+.ncsoa .soa-cfg .soa-tile.slim { grid-template-columns: 34px minmax(0, 1fr) auto; }
+.ncsoa .soa-cfg .soa-av { font-size: 18px; }
+.ncsoa .soa-cfg .soa-av > i { color: var(--ncsoa-dim); font-size: 16px; }
+.ncsoa .soa-cfg .ncsoa-cfg-intro { font-family: var(--ncsoa-font-body); font-size: 13.5px; }
+.ncsoa .soa-cfg .soa-dial small { font: 12.5px/1.3 var(--ncsoa-font-body); letter-spacing: 0; }
+/* the older section heads, brought into the shared language */
+.ncsoa .soa-cfg .ncsoa-wb-section { border: 0; background: none; padding: 0; margin: 12px 0 6px; }
+.ncsoa .soa-cfg .ncsoa-wb-section-title {
+  display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; padding: 0 0 5px; border-bottom: 1px solid var(--ncsoa-line);
+  font: 700 18px/1 var(--ncsoa-font-num); letter-spacing: .4px; text-transform: none; color: var(--ncsoa-text); text-shadow: none;
+}
+.ncsoa .soa-cfg .ncsoa-wb-section-title::before, .ncsoa .soa-cfg .ncsoa-wb-section-title::after { content: none; }
+.ncsoa .soa-cfg .ncsoa-wb-section-meta { font: 12.5px var(--ncsoa-font-body); }
+.ncsoa .soa-cfg .ncsoa-cfg-intro { color: var(--ncsoa-muted); line-height: 1.45; max-width: 80ch; }

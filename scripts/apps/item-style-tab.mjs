@@ -25,6 +25,7 @@ import { getEngineConfig } from "../services/engine-config.mjs";
 import { previewItemCascade } from "../services/item-preview.mjs";
 import { openTailorDialog } from "./tailor-dialog.mjs";
 import { renderTpl } from "../compat.mjs";
+import { enhancePickers } from "./components/picker.mjs";
 
 const TAB_KEY = "ncsoa-style";
 const TEMPLATE = `modules/${MODULE_ID}/templates/item-style-tab.hbs`;
@@ -250,6 +251,11 @@ class ItemStyleTabController {
       this._persist();
       this._refreshPreview();
     });
+
+    // Design pass 2: long lists (styles, brands, archetypes) get the searchable picker.
+    enhancePickers(root);
+    // Multi-select chips light up as they're ticked.
+    root.find("[data-multipath] input[type=checkbox]").on("change", (ev) => ev.currentTarget.closest("label")?.classList.toggle("on", ev.currentTarget.checked));
 
     // Convert sc.* → flags (read-through mode, §8.4).
     root.find('[data-action="convert"]').on("click", () => this._onConvert());

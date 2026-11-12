@@ -151,3 +151,22 @@
 .ncsoa-gm-people .tc-name i.fa-star { color: var(--ncsoa-yellow); font-size: 0.8em; }
 .ncsoa-gm .ncsoa-wd-fold { margin-top: 6px; }
 .ncsoa-gm-header .ncsoa-wb-refresh { margin-left: auto; }
+
+/* ── Design pass 2: the dashboard in the shared language (soa-design.css) ─────────── */
+.ncsoa .soa-gm-head { display: flex; align-items: center; gap: 12px; padding: 2px 0 6px; }
+.ncsoa .soa-gm-title { display: flex; align-items: baseline; gap: 12px; }
+.ncsoa .soa-gm-title b { font: 800 28px/1 var(--ncsoa-font-num); color: var(--ncsoa-text); letter-spacing: .5px; }
+.ncsoa .soa-gm-head .soa-btn { margin-left: auto; }
+.ncsoa .soa-known { color: var(--ncsoa-amber); font-size: 0.8em; }
+.ncsoa .soa-warn { color: var(--ncsoa-hot); }
+.ncsoa .soa-odds.mini { height: 5px; margin: 6px 0 0; max-width: 360px; }
+.ncsoa .soa-pinrow { --soa-c: 10px; padding: 8px 10px; display: grid; gap: 8px; }
+.ncsoa .soa-pinrow.pinned { --soa-edge: var(--ncsoa-amber); }
+.ncsoa .soa-pinwho { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; }
+.ncsoa .soa-pinctl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ncsoa .soa-pinctl label { display: flex; flex-direction: column; gap: 3px; font: 12px var(--ncsoa-font-display); color: var(--ncsoa-muted); }
+.ncsoa .soa-pinctl label > span { font: 12px var(--ncsoa-font-display); }
+.ncsoa .soa-pinctl .soa-pick { min-width: 0; width: 100%; }
+.ncsoa .soa-pinctl select, .ncsoa .soa-pinctl input { width: 100%; }
+.ncsoa .soa-gm .ncsoa-sc-content { padding-top: 0; }
+@media (max-width: 760px) { .ncsoa .soa-pinctl { grid-template-columns: 1fr 1fr; } }

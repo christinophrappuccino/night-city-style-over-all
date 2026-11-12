@@ -38,6 +38,7 @@ export const PARTIALS = {
   "ncsoa-breakdown": P("breakdown"),
   "ncsoa-info": P("info-affordance"),
   "ncsoa-glossary": P("help-glossary"),
+  "ncsoa-stamp": P("stamp"), // design pass 2: the verdict stamp
 };
 
 /**

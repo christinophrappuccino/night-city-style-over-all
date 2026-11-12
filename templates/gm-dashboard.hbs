@@ -1,188 +1,190 @@
-<div class="ncsoa-gm-body">
+<div class="ncsoa-gm-body soa-gm">
 
-  <header class="ncsoa-gm-header">
-    <div class="ncsoa-gm-title"><i class="fas fa-chess-king"></i> GM DASHBOARD</div>
-    <div class="ncsoa-gm-counts">{{counts.pcs}} PC · {{counts.npcs}} NPC on scene</div>
-    <button type="button" class="ncsoa-wb-refresh" data-action="help" title="What do these mean?"><i class="fas fa-circle-question"></i></button>
+  <header class="soa-gm-head">
+    <div class="soa-gm-title"><b>GM Dashboard</b><span class="soa-sys">SOA//{{#if isScene}}SCENE{{/if}}{{#if isGate}}DOOR{{/if}}{{#if isDisguise}}DISGUISE{{/if}} · {{counts.pcs}} PC · {{counts.npcs}} NPC</span></div>
+    <button type="button" class="soa-cut soa-btn ghost" data-action="help" title="What these mean"><i class="fas fa-circle-question"></i> Help</button>
   </header>
 
-  <nav class="ncsoa-sc-tabs">
+  <nav class="soa-tabs">
     {{#each tabs}}
-      <button type="button" class="ncsoa-sc-tab {{#if this.active}}active{{/if}}" data-tab="{{this.id}}">
-        <i class="fas {{this.icon}}"></i><span>{{this.label}}</span>
-      </button>
+      <button type="button" class="soa-tab {{#if this.active}}on{{/if}}" data-tab="{{this.id}}"><i class="fas {{this.icon}}"></i>{{this.label}}</button>
     {{/each}}
   </nav>
 
   <div class="ncsoa-sc-content">
 
-  {{#if error}}<div class="ncsoa-sc-error"><i class="fas fa-triangle-exclamation"></i> Compute failed — see console.</div>{{/if}}
-  {{#if empty}}<div class="ncsoa-wb-empty">No tokens on the scene.</div>{{/if}}
+  {{#if error}}<div class="ncsoa-sc-error"><i class="fas fa-triangle-exclamation"></i> Couldn't read the scene. The console has the details.</div>{{/if}}
+  {{#if empty}}<p class="ncsoa-wb-empty">Nobody on the scene yet. Drop some tokens on the map.</p>{{/if}}
 
-  {{!-- ───── SCENE (R3): everyone's table answers, in RED's numbers ───── --}}
+  {{!-- ───── SCENE: the room, sorted by who stands out ───── --}}
   {{#if isScene}}
-    <div class="ncsoa-gm-gatehead">
-      {{#if sceneTags.district}}District: <strong>{{sceneTags.district}}</strong>{{/if}}
-      {{#if sceneTags.code}} · Security Code <strong>{{sceneTags.code.level}}</strong>{{#if sceneTags.code.responder}} ({{sceneTags.code.responder}}{{#if sceneTags.code.intensity}}, {{sceneTags.code.intensity}}{{/if}}){{/if}}{{/if}}
-      {{#if sceneTags.gate}} · Venue: <strong>{{sceneTags.gate}}</strong>{{/if}}
-      {{#if sceneTags.door}}<div class="ncsoa-gm-notes">{{sceneTags.door}}</div>{{/if}}
-      {{#if sceneTags.rules.length}}<ul class="ncsoa-gm-rules">{{#each sceneTags.rules}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
-      {{#unless sceneTags.district}}{{#unless sceneTags.gate}}Tag this scene with a district or venue (scene config) to see who fits.{{/unless}}{{/unless}}
+    <div class="soa-cut soa-venue">
+      <div class="soa-strip"><b>{{#if sceneTags.district}}{{sceneTags.district}}{{else}}This scene{{/if}}</b><span class="meta">{{#if sceneTags.gate}}Venue: {{sceneTags.gate}}{{else}}no venue tagged{{/if}}</span></div>
+      <div class="vb">
+        <div>
+          {{#if sceneTags.door}}<p>{{sceneTags.door}}</p>{{else}}{{#unless sceneTags.district}}<p>Tag this scene with a district or venue (Scenes sidebar, right-click, Style: Tag District / Gate) to see who fits.</p>{{/unless}}{{/if}}
+          {{#if sceneTags.rules.length}}<div class="soa-rules">{{#each sceneTags.rules}}<span class="soa-cut soa-rule">{{this}}</span>{{/each}}</div>{{/if}}
+        </div>
+        {{#if sceneTags.code}}<div class="soa-code"><b>{{sceneTags.code.level}}</b><span>Security Code<br>{{sceneTags.code.responder}}{{#if sceneTags.code.intensity}}, {{sceneTags.code.intensity}}{{/if}}</span></div>{{/if}}
+      </div>
     </div>
-    <div class="ncsoa-gm-table ncsoa-gm-people">
-      <div class="ncsoa-gm-trow head"><span>Character</span><span>Reads as</span><span>Fit</span><span>Spot DV</span><span>Threat</span><span>Heat</span></div>
+
+    <div class="soa-list">
       {{#each people}}
-        <div class="ncsoa-gm-trow">
-          <span class="tc-name"><img src="{{this.img}}" alt="" />{{this.name}}{{#unless this.isPC}} <span class="npc">NPC</span>{{/unless}}{{#if this.recognised}} <i class="fas fa-star" title="Known on sight (Reputation)"></i>{{/if}}</span>
-          <span class="tc-arch">{{this.arch}}{{#if this.archManual}} <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i>{{/if}}{{#if this.drip}} <small>{{this.drip}}</small>{{/if}}</span>
-          <span class="tc-fit {{this.fit.verdict}}" title="{{this.fit.why}}">{{#if this.fit}}{{this.fit.label}}{{else}}—{{/if}}</span>
-          <span class="tc-spot">{{this.spot}}{{#if this.conceal}} <i class="fas fa-gun {{this.conceal}}" title="Hidden weapon: {{this.conceal}}"></i>{{/if}}</span>
-          <span class="tc-threat {{this.threat.cls}}">{{this.threat.band}}{{#if this.threat.plus}} <small>+{{this.threat.plus}} Facedown</small>{{/if}}</span>
-          <span class="tc-heat {{this.heat.cls}}">{{this.heat.value}}{{#if this.heat.manual}} <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i>{{/if}}</span>
+        <div class="soa-cut soa-tile">
+          <div class="soa-cut soa-av {{#if this.isPC}}pc{{/if}}">{{#if this.img}}<img src="{{this.img}}" alt="" />{{else}}{{this.initial}}{{/if}}<span class="tag {{#unless this.isPC}}npc{{/unless}}">{{#if this.isPC}}PC{{else}}NPC{{/if}}</span></div>
+          <div class="soa-who">
+            <b>{{this.name}}{{#if this.recognised}} <i class="fas fa-star soa-known" title="Known on sight"></i>{{/if}}</b>
+            <small>Reads as <em>{{this.arch}}</em>{{#if this.archManual}} <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i>{{/if}} · heat {{this.heat.value}}{{#if this.heat.manual}} <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i>{{/if}}{{#if this.drip}} · {{this.drip}}{{/if}}{{#if this.conceal}} · <span class="{{#if this.concealBad}}soa-warn{{/if}}"><i class="fas fa-gun"></i> {{this.conceal}}</span>{{/if}}</small>
+          </div>
+          <div class="soa-right">
+            <div class="soa-num {{#if (eq this.spot 9)}}hot{{/if}}{{#if (eq this.spot 13)}}amber{{/if}}"><b>{{this.spot}}</b><span>Spot DV</span></div>
+            <div class="soa-num {{#if this.threat.plus}}amber{{/if}}"><b>{{#if this.threat.plus}}+{{this.threat.plus}}{{else}}—{{/if}}</b><span>Facedown</span></div>
+            {{#if this.stamp}}{{> ncsoa-stamp this.stamp}}{{/if}}
+          </div>
         </div>
       {{/each}}
     </div>
 
-    <details class="ncsoa-wd-fold" data-fold="glance">
-      <summary><i class="fas fa-table-cells"></i> At a glance <span class="meta">heat map</span></summary>
-      {{> ncsoa-heatmap heatmap}}
+    <details class="soa-cut soa-fold" data-fold="glance">
+      <summary><i class="fas fa-table-cells"></i>At a glance <span class="meta">heat map of the room</span></summary>
+      <div class="fb">{{> ncsoa-heatmap heatmap}}</div>
     </details>
+
+    <details class="soa-cut soa-fold" data-fold="pins">
+      <summary><i class="fas fa-thumbtack"></i>Pins <span class="meta">fix a read by hand</span></summary>
+      <div class="fb">
+        <p class="soa-note">A pin overrides the gear: pinned values carry a <i class="fas fa-thumbtack manual"></i> wherever they show. Set a control back to "computed" to hand it back.</p>
+        <div class="soa-list">
+          {{#each overrides.rows}}
+            <div class="soa-cut soa-pinrow {{#if this.any}}pinned{{/if}}" data-override-actor="{{this.actorId}}">
+              <div class="soa-pinwho">
+                <div class="soa-cut soa-av"><img src="{{this.img}}" alt="" /></div>
+                <div class="soa-who"><b>{{this.name}}</b><small>Computes {{this.computed.arch}} · heat {{this.computed.heat}}</small></div>
+                {{#if this.any}}<button type="button" class="soa-cut soa-btn ghost" data-action="clear-overrides" data-actor="{{this.actorId}}"><i class="fas fa-rotate-left"></i> Clear pins</button>{{/if}}
+              </div>
+              <div class="soa-pinctl">
+                <label><span>Reads as</span>
+                  <select data-override="archetype" data-search="Find an archetype…" data-search-width="200px">
+                    <option value="">Computed</option>
+                    {{#each this.archOptions}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+                  </select>
+                </label>
+                <label><span>Heat</span>
+                  <select data-override="heat-mode">
+                    <option value="">Computed</option>
+                    <option value="offset" {{#if (eq this.heatMode "offset")}}selected{{/if}}>Offset by</option>
+                    <option value="force" {{#if (eq this.heatMode "force")}}selected{{/if}}>Force to</option>
+                  </select>
+                  <input type="number" data-override="heat-value" value="{{this.heatValue}}" min="-100" max="100" />
+                </label>
+                <label><span>Disguise</span>
+                  <select data-override="disguise">
+                    <option value="">Computed</option>
+                    <option value="holds" {{#if (eq this.disguise "holds")}}selected{{/if}}>Always holds</option>
+                    <option value="blown" {{#if (eq this.disguise "blown")}}selected{{/if}}>Always seen through</option>
+                  </select>
+                </label>
+                <label><span>Brand tier</span>
+                  <select data-override="brand-tier">
+                    <option value="">Computed</option>
+                    {{#each this.tierOptions}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+                  </select>
+                </label>
+              </div>
+            </div>
+          {{/each}}
+        </div>
+      </div>
+    </details>
+
+    {{#if tension}}
+      <details class="soa-cut soa-fold" data-fold="tension">
+        <summary><i class="fas fa-bolt"></i>Faction tension <span class="meta">{{tension.tensions.length}} rival pair(s) in the room</span></summary>
+        <div class="fb">
+          <div class="soa-fold-tools" style="justify-content:flex-start">
+            <select data-control="district" data-search="Which district?" data-icon="fa-map" data-search-width="220px">
+              {{#each tension.options}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>{{/each}}
+            </select>
+          </div>
+          {{#if tension.clear}}<p class="soa-note"><i class="fas fa-circle-check" style="color:var(--ncsoa-ok)"></i> No rivals or district hostility on the scene.</p>{{/if}}
+          <div class="soa-list">
+            {{#each tension.tensions}}
+              <div class="soa-cut soa-tile">
+                <div class="soa-cut soa-av"><i class="fas fa-bolt" style="color:var(--ncsoa-hot)"></i></div>
+                <div class="soa-who"><b>{{this.tokenA.name}} and {{this.tokenB.name}}</b><small>{{this.tokenA.arch}} vs {{this.tokenB.arch}} · {{#each this.rivalPairs}}{{this.a}} vs {{this.b}}{{#unless @last}}; {{/unless}}{{/each}}</small></div>
+                <div class="soa-right"><span class="soa-cut soa-stamp sm {{#if (eq this.severity "high")}}hot{{else}}amber{{/if}}">{{this.severity}}</span></div>
+              </div>
+            {{/each}}
+            {{#each tension.warnings}}
+              <div class="soa-cut soa-tile">
+                <div class="soa-cut soa-av"><i class="fas fa-map" style="color:var(--ncsoa-amber)"></i></div>
+                <div class="soa-who"><b>{{this.name}}</b><small>{{this.arch}} in {{../tension.districtName}} · {{this.controlling}}{{#if this.roleTension}} · role: {{this.roleTension.level}}{{/if}}</small></div>
+                <div class="soa-right"><span class="soa-cut soa-stamp sm amber">{{this.level}}</span></div>
+              </div>
+            {{/each}}
+          </div>
+        </div>
+      </details>
+    {{/if}}
   {{/if}}
 
-  {{!-- ───── SCENE GATE ───── --}}
+  {{!-- ───── DOOR ───── --}}
   {{#if isGate}}
-    <div class="ncsoa-gm-controls">
-      <label>Venue</label>
-      <select data-control="gate">
+    <div class="soa-fold-tools" style="justify-content:flex-start; align-items:center">
+      <span class="soa-sys">Venue</span>
+      <select data-control="gate" data-search="Which venue?" data-icon="fa-door-open" data-search-width="260px">
         {{#each gate.options}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>{{/each}}
       </select>
-      <button type="button" class="ncsoa-gm-rungate" data-action="run-gate" title="Deliver each player their verdict — whispered card + live ping">
-        <i class="fas fa-bullhorn"></i> Run gate check
-      </button>
     </div>
-    <div class="ncsoa-gm-gatehead"><strong>{{gate.selectedName}}</strong> — {{gate.description}}</div>
-    {{#if gate.notes}}<div class="ncsoa-gm-notes">{{gate.notes}}</div>{{/if}}
-    <div class="ncsoa-gm-gatelist">
+    <div class="soa-cut soa-venue">
+      <div class="soa-strip amber"><b><i class="fas {{gate.icon}}"></i> {{gate.selectedName}}</b><span class="meta">{{gate.rules.length}} door rule(s)</span></div>
+      <div class="vb">
+        <div>
+          <p>{{gate.description}}</p>
+          {{#if gate.notes}}<p class="soa-note" style="margin-top:4px">{{gate.notes}}</p>{{/if}}
+          {{#if gate.rules.length}}<div class="soa-rules">{{#each gate.rules}}<span class="soa-cut soa-rule {{this.kind}}">{{this.text}}</span>{{/each}}</div>{{/if}}
+        </div>
+        <button type="button" class="soa-cut soa-btn primary" data-action="run-gate" title="Whisper each player their result and ping them"><i class="fas fa-door-open"></i> Run the door</button>
+      </div>
+    </div>
+    <div class="soa-list">
       {{#each gate.results}}
-        <div class="ncsoa-gm-gaterow status-{{this.status}}">
-          <img src="{{this.img}}" alt="{{this.name}}" />
-          <div class="grname">{{this.name}} {{#unless this.isPC}}<span class="npc">NPC</span>{{/unless}}</div>
-          <div class="grstatus">{{this.status}}</div>
-          <ul class="grissues">
-            {{#each this.issues}}<li class="sev-{{this.severity}}">{{this.msg}}</li>{{/each}}
-          </ul>
+        <div class="soa-cut soa-tile">
+          <div class="soa-cut soa-av {{#if this.isPC}}pc{{/if}}">{{#if this.img}}<img src="{{this.img}}" alt="" />{{else}}{{this.initial}}{{/if}}<span class="tag {{#unless this.isPC}}npc{{/unless}}">{{#if this.isPC}}PC{{else}}NPC{{/if}}</span></div>
+          <div class="soa-who"><b>{{this.name}}</b>
+            {{#if this.issues.length}}<ul class="soa-issues">{{#each this.issues}}<li class="{{#if this.amb}}amb{{/if}}">{{this.msg}}</li>{{/each}}</ul>{{else}}<small>The look passes.</small>{{/if}}
+          </div>
+          <div class="soa-right">{{> ncsoa-stamp this.stamp}}</div>
         </div>
       {{/each}}
     </div>
   {{/if}}
 
-  {{!-- ───── DISGUISE DETECTOR ───── --}}
+  {{!-- ───── DISGUISE ───── --}}
   {{#if isDisguise}}
-    <div class="ncsoa-gm-controls">
-      <label>NPC faction</label>
-      <select data-control="faction">
+    <div class="soa-fold-tools" style="justify-content:flex-start; align-items:center">
+      <span class="soa-sys">Passing as</span>
+      <select data-control="faction" data-search="Which faction?" data-icon="fa-user-secret" data-search-width="260px">
         {{#each disguise.options}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>{{/each}}
       </select>
-      <label>Viewer perception</label>
-      <input type="number" data-control="perception" value="{{disguise.perception}}" min="0" max="30" />
     </div>
-    <div class="ncsoa-gm-gatehead">Can a <strong>{{disguise.selectedName}}</strong> NPC (PER {{disguise.perception}}) see through the disguise?</div>
-    <div class="ncsoa-gm-dislist">
+    <div class="soa-list">
       {{#each disguise.results}}
-        <div class="ncsoa-gm-disrow {{#if this.detected}}blown{{else}}holds{{/if}}">
-          <div class="dring">{{> ncsoa-ring this.ring}}</div>
-          <div class="dname">{{this.name}}</div>
-          <div class="dreads">reads as {{this.readsAs}}</div>
-          <div class="dconf">{{#if this.gearDisguise}}<i class="fas fa-mask" title="Gear disguise active (sc.faction / sc.disguise.dc modifiers applied)"></i>{{/if}}{{#with this.uniform}} <i class="fas fa-user-tie" title="Wearing {{this.name}} — {{this.grade}} uniform match (+{{this.bonus}})"></i>{{/with}}</div>
-          <div class="ddc" title="Acting (COOL + Acting{{#if this.roll.complement}} + full set{{/if}}) + 1d10 sets the DV; they roll Human Perception ({{this.roll.identity}}) or Perception ({{this.roll.costume}}) + 1d10">Acting {{this.roll.total}}+1d10</div>
-          <div class="dverdict">{{#if this.detected}}<i class="fas fa-eye"></i> BLOWN{{#unless this.forced}} (+{{this.margin}}){{/unless}}{{else}}<i class="fas fa-user-secret"></i> HOLDS{{#unless this.forced}} ({{this.margin}}){{/unless}}{{/if}}{{#if this.forced}} <i class="fas fa-thumbtack manual" title="GM override — the verdict is pinned"></i>{{/if}}{{#if this.familiar}} <span class="fam">familiar</span>{{/if}}</div>
-        </div>
-      {{/each}}
-    </div>
-  {{/if}}
-
-  {{!-- ───── PINS (GM overrides), folded into Scene ───── --}}
-  {{#if isScene}}
-    <details class="ncsoa-wd-fold" data-fold="pins">
-    <summary><i class="fas fa-thumbtack"></i> Pins <span class="meta">fix a read by hand</span></summary>
-    <div class="ncsoa-gm-gatehead">Pin a read on an actor <strong>regardless of gear</strong> — narrative control. Pinned values wear a <i class="fas fa-thumbtack manual"></i> everywhere they surface; clear a control to hand the read back to the engine.</div>
-    <div class="ncsoa-gm-ovlist">
-      {{#each overrides.rows}}
-        <div class="ncsoa-gm-ovrow {{#if this.any}}pinned{{/if}}" data-override-actor="{{this.actorId}}">
-          <div class="ov-id">
-            <img src="{{this.img}}" alt="" />
-            <div class="ov-name">{{this.name}}{{#unless this.isPC}} <span class="npc">NPC</span>{{/unless}}
-              <div class="ov-computed">computes: {{this.computed.arch}} · heat {{this.computed.heat}}</div>
-            </div>
-            {{#if this.any}}<button type="button" class="ov-clear" data-action="clear-overrides" data-actor="{{this.actorId}}" title="Clear every pin — back to computed reads"><i class="fas fa-rotate-left"></i></button>{{/if}}
+        <div class="soa-cut soa-tile">
+          <div class="soa-cut soa-av pc">{{#if this.img}}<img src="{{this.img}}" alt="" />{{else}}{{this.initial}}{{/if}}</div>
+          <div class="soa-who">
+            <b>{{this.name}} as {{../disguise.selectedName}}</b>
+            <small>Acting <em>{{this.roll.total}} + 1d10</em> vs their Human Perception {{this.roll.identity}} · Perception {{this.roll.costume}}{{#if this.uniform}} · wearing {{this.uniform.name}}{{/if}}{{#if this.forced}} · <i class="fas fa-thumbtack manual" title="Pinned by the GM"></i> pinned{{/if}}</small>
+            <div class="soa-odds mini"><i style="width:{{this.holdPct}}%"></i></div>
           </div>
-          <label>Reads as
-            <select data-override="archetype">
-              <option value="">— computed —</option>
-              {{#each this.archOptions}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
-            </select>
-          </label>
-          <label>Heat
-            <select data-override="heat-mode">
-              <option value="">— computed —</option>
-              <option value="offset" {{#if (eq this.heatMode "offset")}}selected{{/if}}>offset by</option>
-              <option value="force" {{#if (eq this.heatMode "force")}}selected{{/if}}>force to</option>
-            </select>
-            <input type="number" data-override="heat-value" value="{{this.heatValue}}" min="-100" max="100" />
-          </label>
-          <label>Disguise
-            <select data-override="disguise">
-              <option value="">— computed —</option>
-              <option value="holds" {{#if (eq this.disguise "holds")}}selected{{/if}}>always HOLDS</option>
-              <option value="blown" {{#if (eq this.disguise "blown")}}selected{{/if}}>always BLOWN</option>
-            </select>
-          </label>
-          <label>Brand tier
-            <select data-override="brand-tier">
-              <option value="">— computed —</option>
-              {{#each this.tierOptions}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
-            </select>
-          </label>
+          <div class="soa-right">
+            <div class="soa-num {{#if (gte this.holdPct 50)}}ok{{else}}hot{{/if}}"><b>{{this.holdPct}}%</b><span>holds</span></div>
+            {{> ncsoa-stamp this.duelStamp}}
+          </div>
         </div>
       {{/each}}
     </div>
-    </details>
-  {{/if}}
-
-
-  {{!-- ───── FACTION TENSIONS, folded into Scene (setting) ───── --}}
-  {{#if tension}}
-    <details class="ncsoa-wd-fold" data-fold="tension">
-    <summary><i class="fas fa-bolt"></i> Faction tension <span class="meta">rivals on the scene</span></summary>
-    <div class="ncsoa-gm-controls">
-      <label>District</label>
-      <select data-control="district">
-        {{#each tension.options}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>{{/each}}
-      </select>
-    </div>
-    {{#if tension.clear}}
-      <div class="ncsoa-gm-clear"><i class="fas fa-circle-check"></i> No rival factions or district hostility detected on the scene.</div>
-    {{/if}}
-    {{#if tension.tensions.length}}
-      <div class="ncsoa-wb-section-title">RIVAL PAIRS</div>
-      {{#each tension.tensions}}
-        <div class="ncsoa-gm-tension sev-{{this.severity}}">
-          <span class="tsev">{{this.severity}}</span>
-          <span class="tpair">{{this.tokenA.name}} ({{this.tokenA.arch}}) ⚔ {{this.tokenB.name}} ({{this.tokenB.arch}})</span>
-          <span class="trivals">{{#each this.rivalPairs}}<span class="rp">{{this.a}} vs {{this.b}}</span>{{/each}}</span>
-        </div>
-      {{/each}}
-    {{/if}}
-    {{#if tension.warnings.length}}
-      <div class="ncsoa-wb-section-title">DISTRICT HOSTILITY <span class="ncsoa-wb-section-meta">{{tension.districtName}}</span></div>
-      {{#each tension.warnings}}
-        <div class="ncsoa-gm-warn level-{{this.level}}">
-          <strong>{{this.name}}</strong> ({{this.arch}}) — {{this.level}} in {{this.controlling}}
-          {{#if this.roleTension}}<div class="rtension">Role: {{this.roleTension.level}}</div>{{/if}}
-        </div>
-      {{/each}}
-    {{/if}}
-    </details>
   {{/if}}
 
   </div>

@@ -32,6 +32,7 @@ import { getCustomContent, saveEntries, revertEntry, builtInMap, newKeyFor } fro
 import { importPack, removePack, exportHomebrew, importedPacks } from "../services/content-pack-io.mjs";
 import { validatePack, packCounts } from "../services/content-pack.mjs";
 import { humanize } from "../config/style-tab-schema.mjs";
+import { enhancePickers } from "./components/picker.mjs";
 import { formatStyleName } from "../engine/recommendations.mjs";
 import { STYLE_KEYS } from "../constants.mjs";
 
@@ -52,6 +53,21 @@ import { renderTpl, saveFile } from "../compat.mjs";
 
 // Curated dials. group → knobs[{path, label, step}]. path is a dot-path into tunables.
 const TUNING_SCHEMA = [
+  // Design pass 2: the RED-rules dials first, in plain words.
+  { group: "Spotting and threat", knobs: [
+    { path: "red.spotDv.COLD", label: "Spot DV when cold", hint: "Picking out someone with no heat" },
+    { path: "red.spotDv.WARM", label: "Spot DV when warm", hint: "A little heat" },
+    { path: "red.spotDv.HOT", label: "Spot DV when hot", hint: "Drawing eyes" },
+    { path: "red.spotDv.BLAZING", label: "Spot DV when blazing", hint: "The hottest look in the room" },
+    { path: "red.threat.facedownFromBand", label: "Facedown bonus from band", hint: "0 low · 1 moderate · 2 high · 3 extreme" },
+    { path: "red.recognised.onSightRep", label: "Known on sight from Rep", hint: "RED core p.193 says 7" },
+  ] },
+  { group: "Fit", knobs: [
+    { path: "red.fit.styleFitsAt", label: "Style fits the street at", hint: "District style score for a +1" },
+    { path: "red.fit.styleOutAt", label: "Style stands out at", hint: "District style score that sticks out" },
+    { path: "red.fit.standsOutPenalty", label: "Stands-out penalty", hint: "Only when the setting is 'flat penalty'" },
+    { path: "red.fit.dvStep", label: "Stands-out DV step", hint: "Only when the setting is 'DV step'" },
+  ] },
   { group: "Heat", knobs: [
     { path: "heat.styleOutlierMultiplier", label: "Style outlier × " },
     { path: "heat.chrome.threshold", label: "Chrome heat starts at %" },
@@ -170,7 +186,7 @@ export class GMConfigApp extends FormApplication {
       knobs: g.knobs.map((k) => {
         const value = getByPath(effective, k.path);
         const def = getByPath(TUNABLES_DEFAULTS, k.path);
-        return { path: k.path, label: k.label, step: k.step || 1, value, modified: value !== def, def };
+        return { path: k.path, label: k.label, hint: k.hint ?? null, step: k.step || 1, value, modified: value !== def, def };
       }),
     }));
   }
@@ -282,8 +298,17 @@ export class GMConfigApp extends FormApplication {
     const custom = getCustomContent().factions ?? {};
     const rows = Object.entries(custom).map(([key, v]) => {
       const status = v === null ? "hidden" : builtIns[key] ? "edited" : "homebrew";
+      const f = live[key] ?? builtIns[key] ?? {};
       return {
         key, status,
+        initials: String(v?.label || builtIns[key]?.label || key).split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase(),
+        palette: (f.palette ?? []).slice(0, 3),
+        avColor: f.palette?.[0] ?? null,
+        identifiers: f.identifiers ?? null,
+        stamp: v?._pack
+          ? { word: "PACK", kind: "cy", sm: true }
+          : status === "homebrew" ? { word: "YOURS", kind: "ok", sm: true }
+            : status === "hidden" ? { word: "HIDDEN", kind: "even", sm: true } : { word: "CHANGED", kind: "amber", sm: true },
         label: v?.label || builtIns[key]?.label || key,
         isHomebrew: status === "homebrew", isEdited: status === "edited", isHidden: status === "hidden",
         changed: status === "edited" ? Object.keys(v).map((k) => FIELD_WORDS[k] ?? humanize(k)).join(", ") : null,
@@ -629,6 +654,7 @@ export class GMConfigApp extends FormApplication {
     html.find("[data-control='knob-search']").on("input", (e) => applyKnobSearch(e.currentTarget.value));
     if (this.tuningView === "full" && this.tuningSearch) applyKnobSearch(this.tuningSearch);
     html.find("[data-action='reset-config']").on("click", (e) => this._resetConfig(e.currentTarget.dataset.key));
+    enhancePickers(html); // design pass 2: searchable faction lists
     // R4: content packs.
     html.find("[data-action='pack-import']").on("click", () => html.find("[data-control='pack-file']").trigger("click"));
     html.find("[data-control='pack-file']").on("change", (e) => this._importPackFile(e.currentTarget.files?.[0]));

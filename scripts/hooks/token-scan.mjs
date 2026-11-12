@@ -23,7 +23,7 @@ export function registerTokenScan() {
     // v13's Token HUD uses <button> controls; v12 uses <div>.
     const btn = $(isV13()
       ? `<button type="button" class="control-icon ncsoa-scan" data-tooltip="${tip}" aria-label="${tip}"><i class="fas fa-eye"></i></button>`
-      : `<div class="control-icon ncsoa-scan" title="${tip}"><i class="fas fa-eye"></i></div>`);
+      : `<div class="control-icon ncsoa-scan" data-tooltip="${tip}" aria-label="${tip}"><i class="fas fa-eye"></i></div>`);
     btn.on("click", () => scanTargetFrom(token));
     $html.find(".col.right").append(btn);
   });

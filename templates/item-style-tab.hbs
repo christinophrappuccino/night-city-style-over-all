@@ -16,23 +16,23 @@
           <li><code>{{this.key}}</code> <span class="ncsoa-ist-rt-val">{{this.value}}</span>{{#if this.effectName}} <em>{{this.effectName}}</em>{{/if}}</li>
         {{/each}}
       </ul>
-      <button type="button" class="ncsoa-ist-convert" data-action="convert">
+      <button type="button" class="soa-cut soa-btn primary" data-action="convert">
         <i class="fas fa-wand-magic-sparkles"></i> Convert to Style Data
       </button>
     </div>
   {{else}}
 
     <div class="ncsoa-ist-toolbar">
-      <button type="button" class="ncsoa-ist-convert" data-action="open-tailor" title="Recolor · retailor · modify · distress · counterfeit (§15.1)">
+      <button type="button" class="soa-cut soa-btn" data-action="open-tailor" title="Recolour, retailor, modify, distress or counterfeit this piece">
         <i class="fas fa-scissors"></i> Tailor…
       </button>
     </div>
 
     {{#each sections}}
-      <section class="ncsoa-ist-section">
-        <header class="ncsoa-ist-section-head">
-          <span class="ncsoa-ist-section-title">{{this.label}}</span>
-          {{#if this.hint}}<span class="ncsoa-ist-section-hint">{{this.hint}}</span>{{/if}}
+      <section class="soa-cut ncsoa-ist-section">
+        <header class="soa-strip ncsoa-ist-section-head">
+          <b>{{this.label}}</b>
+          {{#if this.hint}}<span class="meta">{{this.hint}}</span>{{/if}}
         </header>
 
         <div class="ncsoa-ist-fields">
@@ -53,7 +53,7 @@
                     </div>
                   {{/each}}
                   <div class="ncsoa-ist-mapadd">
-                    <select class="ncsoa-ist-addsel" data-path="{{this.path}}">
+                    <select class="ncsoa-ist-addsel" data-path="{{this.path}}" {{#if (gt this.options.length 12)}}data-search="Find one to add…" data-icon="fa-plus"{{/if}}>
                       <option value="">— add —</option>
                       {{#each this.options}}<option value="{{this.value}}">{{this.label}}</option>{{/each}}
                     </select>
@@ -67,7 +67,7 @@
                   {{#if this.hasMin}}min="{{this.min}}"{{/if}} {{#if this.hasMax}}max="{{this.max}}"{{/if}} placeholder="{{this.placeholder}}" />
 
               {{else if this.isSelect}}
-                <select data-path="{{this.path}}" data-control="select">
+                <select data-path="{{this.path}}" data-control="select" {{#if (gt this.options.length 12)}}data-search="Find…"{{/if}}>
                   {{#if this.allowBlank}}<option value="">—</option>{{/if}}
                   {{#each this.options}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
                 </select>
@@ -75,7 +75,7 @@
               {{else if this.isMultiSelect}}
                 <div class="ncsoa-ist-multi" data-multipath="{{this.path}}">
                   {{#each this.options}}
-                    <label class="ncsoa-ist-chip"><input type="checkbox" value="{{this.value}}" {{#if this.selected}}checked{{/if}} /> {{this.label}}</label>
+                    <label class="soa-cut ncsoa-ist-chip {{#if this.selected}}on{{/if}}"><input type="checkbox" value="{{this.value}}" {{#if this.selected}}checked{{/if}} /> {{this.label}}</label>
                   {{/each}}
                 </div>
 
@@ -98,10 +98,10 @@
   {{/if}}
 
   {{!-- ───── Live cascade preview (§8.3) — refreshed in place ───── --}}
-  <section class="ncsoa-ist-preview">
-    <header class="ncsoa-ist-section-head">
-      <span class="ncsoa-ist-section-title"><i class="fas fa-wave-square"></i> Live Read</span>
-      <span class="ncsoa-ist-preview-label">{{preview.label}}</span>
+  <section class="soa-cut ncsoa-ist-preview">
+    <header class="soa-strip ncsoa-ist-section-head">
+      <b>How it reads</b>
+      {{#if preview.label}}<span class="soa-cut soa-stamp sm cy">{{preview.label}}</span>{{/if}}
     </header>
     <p class="ncsoa-ist-preview-blurb">{{preview.blurb}}</p>
 
@@ -118,7 +118,7 @@
       </div>
     {{/if}}
 
-    {{#if source}}<div class="ncsoa-ist-source">source: {{source}}</div>{{/if}}
+    {{#if source}}<div class="ncsoa-ist-source">Set by {{source}}</div>{{/if}}
   </section>
 
 </div>
