@@ -292,3 +292,8 @@
 .soa-door-checks li.no { font-weight: 700; }
 .soa-door-checks li i { width: 14px; text-align: center; }
 .ncsoa .soa-door-why { display: block; color: var(--ncsoa-muted); }
+/* picker options with a picture (data-img): the garment icons; shown grey (the raw icons use the recolour colours) */
+.ncsoa .soa-menu .opt .oi, .ncsoa .soa-pick .vi { flex: none; width: 30px; height: 30px; object-fit: contain; border: 0; filter: grayscale(1) contrast(1.15); }
+.ncsoa .soa-menu .opt.has-img { padding: 3px 8px; }
+.ncsoa .soa-menu .opt.cur .oi, .ncsoa .soa-menu .opt:hover .oi, .ncsoa .soa-menu .opt.hl .oi { filter: none; }
+.ncsoa .soa-pick .vi { width: 22px; height: 22px; margin: -2px 0; }

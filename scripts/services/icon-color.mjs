@@ -25,6 +25,7 @@ import * as cpr from "../data/cpr-adapter.mjs";
 import { MODULE_ID } from "../constants.mjs";
 import { getTunables } from "../config/tunables.mjs";
 import { withSlotDefaults } from "../engine/slot-defaults.mjs";
+import { GARMENT_ICON_KINDS } from "../engine/garment-icon-list.mjs";
 import { garmentKind, garmentColors, isGenericIcon, shade, GARMENT_ICON_LOOKS, stateKind, armorKind } from "../engine/garment-color.mjs";
 import { textureFor, composeIcon, iconTag } from "../engine/garment-texture.mjs";
 import { SETTINGS } from "../constants.mjs";
@@ -204,7 +205,9 @@ export function garmentIconSpec(item, { factions = {} } = {}) {
   const sd0 = dualReadStyleData(item).styleData ?? {};
   const T = getTunables().slots ?? {};
   const sd = isArmor ? sd0 : withSlotDefaults(sd0, { name: item.name, cprType: cpr.getClothingSlot(item) }, T);
-  const base = isArmor ? armorKind({ name: item.name, img: item.getFlag?.(MODULE_ID, "bakedIcon")?.original ?? item.img, location: item.system?.location ?? "" }) : garmentKind(sd.scSlot, item.name);
+  // An icon the item picked for itself (Style tab → Icon) wins over the one its garment and name would give.
+  const own = GARMENT_ICON_KINDS.includes(sd0.iconKind) ? sd0.iconKind : null;
+  const base = own ?? (isArmor ? armorKind({ name: item.name, img: item.getFlag?.(MODULE_ID, "bakedIcon")?.original ?? item.img, location: item.system?.location ?? "" }) : garmentKind(sd.scSlot, item.name));
   if (!base) return null;
   const wear = sd.wearMode ?? (T.defaultWearMode ?? {})[sd.scSlot] ?? null;
   const kind = stateKind(base, wear);

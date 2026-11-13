@@ -35,6 +35,21 @@ import { openTailorDialog } from "./tailor-dialog.mjs";
 import { applyTailorOps, removeModification } from "../services/tailor.mjs";
 import { renderTpl } from "../compat.mjs";
 import { enhancePickers } from "./components/picker.mjs";
+import { GARMENT_ICON_KINDS } from "../engine/garment-icon-list.mjs";
+
+/** Every garment icon as a choice (with its picture), the automatic one first. Grouped by family ("coat-duster" → Coat). */
+function iconOpts(item, eff, current) {
+  let look = "detailed"; try { look = game.settings.get("night-city-style-over-all", "garmentIconStyle") || "detailed"; } catch { /* default */ }
+  const dir = `modules/night-city-style-over-all/${GARMENT_ICON_LOOKS[look] ?? GARMENT_ICON_LOOKS.detailed}`;
+  const auto = item?.type === "armor" ? armorKind({ name: item.name, img: item.img }) : garmentKind(eff.scSlot, item?.name ?? "");
+  const name = (k) => { const [fam, ...rest] = k.split("-"); return rest.length ? humanize(rest.join(" ")) : humanize(fam); };
+  const group = (k) => (k.includes("-") ? humanize(k.split("-")[0]) : "Basics");
+  return [
+    { value: "", label: auto ? `Auto: ${name(auto)}` : "Auto", group: "", img: auto ? `${dir}/${auto}.svg` : "", selected: !current },
+    ...GARMENT_ICON_KINDS.map((k) => ({ value: k, label: name(k), group: group(k), img: `${dir}/${k}.svg`, selected: k === current })),
+  ];
+}
+import { garmentKind, armorKind, GARMENT_ICON_LOOKS } from "../engine/garment-color.mjs";
 
 const TAB_KEY = "ncsoa-style";
 const TEMPLATE = `modules/${MODULE_ID}/templates/item-style-tab.hbs`;
@@ -223,6 +238,7 @@ function buildContext(state) {
     where: {
       zones,
       garment: selectOpts("scSlot", working.scSlot, { blank: eff.scSlot && defaulted.has("scSlot") ? `${humanize(eff.scSlot)} (guessed)` : "—" }),
+      icon: iconOpts(item, eff, working.iconKind),
       layers: seg("layer", working.layer, LAYERS, { auto: defaulted.has("layer") ? eff.layer : null }),
       wear: seg("wearMode", working.wearMode, wearPair.map((m) => [humanize(m), m])),
       wearOther: working.wearMode && !wearPair.includes(working.wearMode) ? humanize(working.wearMode) : null,

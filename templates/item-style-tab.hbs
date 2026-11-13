@@ -51,6 +51,11 @@
           {{#each where.garment}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
         </select>
       </div>
+      <div class="ist-row"><span class="ist-l">Icon</span>
+        <select data-path="iconKind" data-control="select" data-search="Find an icon…" data-icon="fa-image" data-search-width="320px" {{#unless canEdit}}disabled{{/unless}}>
+          {{#each where.icon}}<option value="{{this.value}}" data-group="{{this.group}}" data-img="{{this.img}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+        </select>
+      </div>
       <div class="ist-row"><span class="ist-l">Layer</span>{{> ist-seg where.layers}}</div>
       <div class="ist-row"><span class="ist-l">Worn</span><span class="ist-inline">{{> ist-seg where.wear}}{{#if where.wearOther}}<span class="ist-note">now {{where.wearOther}}</span>{{/if}}</span></div>
       {{#if canEdit}}<p class="ist-hint">Click a zone to add it. The filled one is the main zone; click an outlined one to make it the main zone, or the main one to clear it. Tinted zones and dashed buttons are the garment's usual settings; click to make them your own.</p>{{/if}}

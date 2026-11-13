@@ -5,7 +5,8 @@
  * module window or dialog is upgraded in place (2026-11-12: "anything with a dropdown"; `data-native` opts out;
  * `data-search="Placeholder"` sets the search text). A `<select multiple>` becomes a filterable checklist. Single ones get a cut-corner button showing the current choice,
  * and a menu with a search box and options grouped by each option's `data-group` (falls back to <optgroup> labels).
- * Options may carry `data-swatch="#hex,#hex"` (colour chips) and `data-key` (a short tag shown on the button).
+ * Options may carry `data-swatch="#hex,#hex"` (colour chips), `data-key` (a short tag shown on the button) and
+ * `data-img` (a small picture beside the option and on the button, e.g. the garment icons).
  *
  * The <select> stays in the DOM (hidden) as the value store: choosing an option sets select.value and dispatches a
  * real `change` event, so every existing listener keeps working unchanged.
@@ -26,6 +27,7 @@ function readOptions(select) {
     group: o.dataset.group ?? (o.parentElement?.tagName === "OPTGROUP" ? o.parentElement.label : ""),
     swatch: (o.dataset.swatch ?? "").split(",").map((s) => s.trim()).filter(Boolean),
     key: o.dataset.key ?? "",
+    img: o.dataset.img ?? "",
     disabled: o.disabled,
   }));
 }
@@ -40,7 +42,8 @@ function renderList(menu, options, current, query) {
   for (const o of hits) {
     if (o.group !== lastGroup) { if (o.group) html += `<div class="grp">${escHtml(o.group)}</div>`; lastGroup = o.group; }
     const sw = o.swatch.length ? `<span class="sw">${o.swatch.map((c) => `<i style="background:${escHtml(c)}"></i>`).join("")}</span>` : "";
-    html += `<div class="opt${o.value === current ? " cur" : ""}" data-value="${escHtml(o.value)}" role="option">${escHtml(o.label)}${sw}</div>`;
+    const im = o.img ? `<img class="oi" src="${escHtml(o.img)}" alt="" loading="lazy">` : "";
+    html += `<div class="opt${o.value === current ? " cur" : ""}${o.img ? " has-img" : ""}" data-value="${escHtml(o.value)}" role="option">${im}${escHtml(o.label)}${sw}</div>`;
   }
   scroll.innerHTML = html;
   return hits;
@@ -61,7 +64,7 @@ export function enhancePickers(root) {
     const cur = () => options.find((o) => o.value === select.value) ?? options[0];
     const placeholder = select.dataset.search && select.dataset.search !== "true" ? select.dataset.search : "Search…";
     wrap.innerHTML = `
-      <button type="button" class="soa-cut" aria-haspopup="listbox"><i class="fas ${escHtml(select.dataset.icon ?? "fa-magnifying-glass")}"></i><span class="v"></span><span class="k"></span><i class="fas fa-chevron-down"></i></button>
+      <button type="button" class="soa-cut" aria-haspopup="listbox"><i class="fas ${escHtml(select.dataset.icon ?? "fa-magnifying-glass")}"></i><img class="vi" alt="" hidden><span class="v"></span><span class="k"></span><i class="fas fa-chevron-down"></i></button>
       <div class="soa-menu soa-cut" role="listbox"><div class="q"><i class="fas fa-magnifying-glass"></i><input type="text" placeholder="${escHtml(placeholder)}" aria-label="${escHtml(placeholder)}" /></div><div class="scroll"></div></div>`;
     if (/100%/.test(select.style.width)) wrap.classList.add("full");
     select.after(wrap);
@@ -76,6 +79,7 @@ export function enhancePickers(root) {
     const paint = () => {
       const c = cur();
       wrap.querySelector(".v").textContent = c?.label ?? "";
+      const vi = wrap.querySelector(".vi"); if (vi) { vi.hidden = !c?.img; if (c?.img) vi.src = c.img; }
       wrap.querySelector(".k").textContent = c?.key || c?.group || "";
     };
     const highlight = (i) => {

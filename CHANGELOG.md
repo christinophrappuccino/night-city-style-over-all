@@ -6,6 +6,13 @@ Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Fou
 GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). Licensed MIT (`LICENSE`, shipped in the release zip). **Still owed before tagging:** a player-to-GM Tailor request tried with a real
 player login.
 
+### Every garment icon, pickable (GM 2026-11-12: "we made a ton more… put them in the garment selection")
+- **Icon** on the item Style tab, under Garment: all 202 garment icons (icons/garments, the worn-state versions aside),
+  grouped by family (Jacket, Coat, Top, Armor…) and searchable, each with its picture; **Auto** (the default) shows the
+  icon the garment and name pick now. A pick is kept as `styleData.iconKind` and wins over the automatic one; the icon
+  re-bakes on change. The searchable picker now takes `data-img` (a picture per option and on its button).
+  `engine/garment-icon-list.mjs` lists the icons (regenerate when icons are added). Parity 410/410.
+
 ### Everything the GM can see, edit, import and export (GM 2026-11-12: "a Clothing tab… and anything else that isn't present for the GM")
 - **Clothing tab** (replaces Migration): every clothing item in the world, in the sidebar and on characters, with
   search, filters (worn, carried, sidebar, branded, nothing set yet; who has it, garment, brand) and sort. Each row
