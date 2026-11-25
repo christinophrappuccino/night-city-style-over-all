@@ -37,6 +37,7 @@ import { observerOptions } from "./services/observers.mjs";
 import { metricScale } from "./engine/metrics.mjs";
 import { getStyleData, patchStyleData } from "./data/flags.mjs";
 import { WEAR_MODE_TOGGLE } from "./constants.mjs";
+import { careOpen, careClosedReason, setCareWindow, swapLayers } from "./services/care.mjs";
 
 /** R2 theme hook: skins restyle the module's windows with `:root[data-ncsoa-theme="<name>"] .ncsoa { --ncsoa-*: … }`. */
 function setTheme(theme) {
@@ -134,14 +135,28 @@ export function buildApi() {
       await patchStyleData(item, { wearMode: next });
       return next;
     },
-    /** Wash a bloodied piece: back to what it was before the blood, or worn. */
-    wash: async (item) => {
+    /** Wash a bloodied piece: back to what it was before the blood, or worn. Refused (null) while care is closed,
+     *  unless opts.force (a GM, or a skin that has already checked). */
+    wash: async (item, opts = {}) => {
+      if (!opts.force && !careOpen()) return null;
       const sd = getStyleData(item) ?? {};
       if (sd.condition !== "bloodied") return null;
       const to = sd.conditionBeforeBlood || "worn";
       await patchStyleData(item, { condition: to, conditionBeforeBlood: null });
       return to;
     },
+    // 2026-11-25: care in downtime, and Over / Under.
+    /** Can the current user wash, tailor or swap layers right now? */
+    careOpen: () => careOpen(),
+    /** Why not, for a tooltip (null when care is open). */
+    careClosedReason: () => careClosedReason(),
+    /** Open or close the care window: a skin calls this when downtime starts and ends (GM only). */
+    setCareWindow: (open) => setCareWindow(open),
+    /**
+     * Over / Under: wear one piece over another by swapping their layers (styleData.layer). It re-fits the pieces, so
+     * it's care: refused while care is closed unless opts.force. Returns [layerA, layerB] after the swap, or null.
+     */
+    swapLayers: (a, b, opts) => swapLayers(a, b, opts),
     /** The factions someone could pass as: [{ key, label, family }]. */
     passOptions: () => {
       const c = getEngineConfig();

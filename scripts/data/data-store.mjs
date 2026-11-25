@@ -133,6 +133,15 @@ export const DataStore = {
         scope: "world", config: true, type: Boolean, default: def, requiresReload: req,
       });
     }
+    // 2026-11-25: caring for clothes (wash, tailor, Over / Under) only in downtime, and the window that allows it.
+    game.settings.register(MODULE_ID, SETTINGS.CARE_IN_DOWNTIME, {
+      name: "NCSOA.Settings.CareInDowntime.Name", hint: "NCSOA.Settings.CareInDowntime.Hint",
+      scope: "world", config: true, type: Boolean, default: false,
+    });
+    game.settings.register(MODULE_ID, SETTINGS.CARE_WINDOW, {
+      name: "Care window open", scope: "world", config: false, type: Boolean, default: false,
+      onChange: () => { for (const app of Object.values(ui.windows ?? {})) if (app?.constructor?.name === "WardrobeApp") app.render(false); },
+    });
     // Garment icons, two looks (2026-11-12): detailed (shadow side, seams, stitching) or flat (the original).
     game.settings.register(MODULE_ID, SETTINGS.GARMENT_ICON_STYLE, {
       name: "NCSOA.Settings.GarmentIconStyle.Name", hint: "NCSOA.Settings.GarmentIconStyle.Hint",

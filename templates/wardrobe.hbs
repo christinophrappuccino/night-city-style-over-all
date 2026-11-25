@@ -98,21 +98,22 @@
     <nav class="ncsoa-wd-rail" aria-label="Body zones">
       {{#each v22.rail}}
         <button type="button" class="ncsoa-wd-zone {{#if this.on}}on{{/if}}" data-action="zone" data-zone="{{this.key}}">
-          <i class="fas {{this.icon}}"></i>
+          {{{this.svg}}}
           <span><b>{{this.label}}</b><small>{{this.top}}</small></span>
           <em>{{#if this.count}}{{this.count}}{{else}}–{{/if}}</em>
         </button>
       {{/each}}
     </nav>
 
-    <section class="ncsoa-wd-pane">
+    <section class="ncsoa-wd-pane" data-drop="wear">
       <div class="soa-pane-h"><b>{{v22.zone.label}}</b><small>{{v22.zone.count}} worn{{#if v22.stack.length}}, outer first{{/if}}</small></div>
       <p class="soa-how">{{v22.zone.how}}</p>
 
       {{#if v22.stack.length}}
         <div class="soa-list">
           {{#each v22.stack}}
-            <div class="soa-cut soa-layer {{this.status}} {{#if this.staged}}staged{{/if}}">
+            {{#if this.swap}}<div class="soa-swap">{{#if ../v22.care.open}}<button type="button" class="soa-cut soa-btn ghost" data-action="swap-layer" data-a="{{this.swap.a}}" data-b="{{this.swap.b}}" title="Wear {{this.swap.label}}: a tailor re-fits them"><i class="fas fa-arrows-up-down"></i> {{this.swap.label}}</button>{{else}}<span class="soa-locked" title="{{../v22.care.why}}"><i class="fas fa-arrows-up-down"></i> Over / under · in downtime</span>{{/if}}</div>{{/if}}
+            <div class="soa-cut soa-layer {{this.status}} {{#if this.staged}}staged{{/if}}" draggable="true" data-drag-off="{{this.id}}" title="Drag onto your closet to take it off">
               <span class="ly">{{#if this.layerWord}}{{this.layerWord}}{{/if}}</span>
               <img src="{{this.img}}" alt="" data-recolor="{{this.id}}" />
               <span class="t">
@@ -125,8 +126,8 @@
               {{else}}<span></span>{{/if}}
               {{> ncsoa-stamp this.stamp}}
               <span class="btns">
-                {{#if this.bloodied}}<button type="button" class="soa-cut soa-btn icon ghost" data-action="wash" data-item="{{this.id}}" title="Wash the blood out"><i class="fas fa-soap"></i></button>{{/if}}
-                <button type="button" class="soa-cut soa-btn icon ghost" data-action="tailor" data-item="{{this.id}}" title="Tailor this piece"><i class="fas fa-scissors"></i></button>
+                {{#if this.bloodied}}{{#if ../v22.care.open}}<button type="button" class="soa-cut soa-btn icon ghost" data-action="wash" data-item="{{this.id}}" title="Wash the blood out"><i class="fas fa-soap"></i></button>{{else}}<span class="soa-locked" title="{{../v22.care.why}}"><i class="fas fa-lock"></i> wash in downtime</span>{{/if}}{{/if}}
+                {{#if ../v22.care.open}}<button type="button" class="soa-cut soa-btn icon ghost" data-action="tailor" data-item="{{this.id}}" title="Tailor this piece"><i class="fas fa-scissors"></i></button>{{else}}<button type="button" class="soa-cut soa-btn icon ghost" disabled title="{{../v22.care.why}}"><i class="fas fa-scissors"></i></button>{{/if}}
                 <button type="button" class="soa-cut soa-btn icon ghost" data-action="take-off" data-item="{{this.id}}" title="Take it off (try-on until you Apply)"><i class="fas fa-xmark"></i></button>
               </span>
             </div>
@@ -144,11 +145,11 @@
         </div>
       {{/with}}
 
-      <div class="ncsoa-wd-closet">
+      <div class="ncsoa-wd-closet" data-drop="off">
         <div class="ncsoa-wd-closet-h"><span class="lbl">From your closet</span>
           <input type="text" class="ncsoa-wb-search" data-control="closet-search" placeholder="Search…" value="{{closetSearch}}" /></div>
         {{#each v22.closet}}
-          <button type="button" class="ncsoa-wd-ci" data-action="stage" data-item="{{this.id}}" data-closet-name="{{this.nameLower}}">
+          <button type="button" class="ncsoa-wd-ci" data-action="stage" data-item="{{this.id}}" data-closet-name="{{this.nameLower}}" draggable="true" data-drag-on="{{this.id}}" title="Click or drag onto what you're wearing">
             <img src="{{this.img}}" alt="" data-recolor="{{this.id}}" />
             <span><b>{{this.name}}</b><small>{{this.slotLabel}}{{#if this.styleLabel}} · {{this.styleLabel}}{{/if}}{{#if this.chip}} · {{this.chip}}{{/if}} · {{this.cost}}eb</small></span>
             <em>Wear</em>

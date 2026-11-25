@@ -54,7 +54,9 @@ export const SETTINGS = {
   GARMENT_ICON_STYLE:   "garmentIconStyle",
   GARMENT_ICONS_ON_ITEMS: "garmentIconsOnItems",
   GARMENT_BADGES: "garmentBadges",       // 2026-11-12: which corner badges show (condition, tailored, brand, faction, armour) // 2026-11-12: the icon becomes the item's own image (GM's client saves it)  // 2026-11-12: "detailed" (default) or "flat" garment icons
-  GARMENT_ICONS:        "garmentIcons",      // R3 / plan §13: coloured garment icons for generic CPR clothing — on
+  GARMENT_ICONS:        "garmentIcons",
+  CARE_IN_DOWNTIME:     "careInDowntime",    // 2026-11-25: washing, the tailor and Over / Under only while the care window is open (downtime)
+  CARE_WINDOW:          "careWindow",        // 2026-11-25: the care window (a skin or the GM opens it when downtime starts)      // R3 / plan §13: coloured garment icons for generic CPR clothing — on
 };
 
 // Bump on every migration (see §5.4). Schema 3 is the current target.

@@ -381,3 +381,15 @@
 
 /* Pass as (2026-11-13, GM: "Your look as…" pressed against the edges): the same side padding as the roll above it. */
 .ncsoa .soa-roll .soa-look { margin: 6px 0 8px; padding: 8px 14px; border-top: 1px solid color-mix(in srgb, var(--ncsoa-text) 14%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--ncsoa-text) 14%, transparent); }
+
+/* 2026-11-25: our own body-zone icons; care in downtime; Over / Under; drag to wear */
+.ncsoa .window-content .ncsoa-wd-zone .ncsoa-zi { width: 14px; height: 21px; justify-self: center; overflow: visible; }
+.ncsoa-zi .base > * { fill: none; stroke: color-mix(in srgb, var(--ncsoa-text) 35%, transparent); stroke-width: .9; }
+.ncsoa-zi .lit > * { fill: var(--ncsoa-cyan); stroke: var(--ncsoa-cyan); stroke-width: .9; } .ncsoa-zi .lit .ln { fill: none; stroke-width: 1.8; }
+.ncsoa .window-content .ncsoa-wd-zone.on .ncsoa-zi .base > * { stroke: color-mix(in srgb, var(--ncsoa-text) 60%, transparent); }
+.ncsoa .window-content .soa-locked { display: inline-flex; align-items: center; gap: 4px; font-size: .72em; letter-spacing: .06em; text-transform: uppercase; color: var(--ncsoa-muted); white-space: nowrap; }
+.ncsoa .window-content .soa-swap { display: flex; justify-content: center; margin: -2px 0; }
+.ncsoa .window-content .soa-swap .soa-btn { font-size: .72em; padding: 1px 8px; text-transform: uppercase; letter-spacing: .06em; }
+.ncsoa .window-content .soa-layer[draggable="true"] { cursor: grab; } .ncsoa .window-content .ncsoa-wd-ci[draggable="true"] { cursor: grab; }
+.ncsoa .window-content.ncsoa-drag-on .ncsoa-wd-pane, .ncsoa-drag-on .ncsoa-wd-pane { outline: 2px dashed var(--ncsoa-cyan); outline-offset: 2px; }
+.ncsoa .window-content.ncsoa-drag-off .ncsoa-wd-closet, .ncsoa-drag-off .ncsoa-wd-closet { outline: 2px dashed var(--ncsoa-magenta, #ff4fd8); outline-offset: 2px; }

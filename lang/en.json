@@ -28,6 +28,8 @@
   "NCSOA.Settings.GarmentIconStyle.Flat": "Flat",
   "NCSOA.Settings.GarmentIconsOnItems.Name": "Garment icons on the items themselves",
   "NCSOA.Settings.GarmentIconsOnItems.Hint": "The coloured garment icon becomes the item's real image, so it shows in inventories, shops and chat too. Only CPR's generic icons are replaced, never art you chose. The GM's Foundry saves the icons (small SVG files in ncsoa-icons); GM Config → Config Data → Garment icons does every item at once or puts the originals back.",
+  "NCSOA.Settings.CareInDowntime.Name": "Care for clothes only in downtime",
+  "NCSOA.Settings.CareInDowntime.Hint": "Players can wash, take a piece to the tailor, or wear one piece over another only while the care window is open: a skin opens it when downtime starts (api.setCareWindow), or the GM does. In play, the Wardrobe shows what needs care, locked. The GM can always care for clothes.",
   "NCSOA.Settings.GarmentIcons.Name": "Coloured garment icons",
   "NCSOA.Settings.GarmentIcons.Hint": "Show clothing with the generic CPR icon as a garment icon in its own colour (from the item's name, style or faction; set exact colours in the item's Style tab). Custom item art is never replaced.",
   "NCSOA.Settings.Tension.Name": "Faction tension",

@@ -6,6 +6,21 @@ Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Fou
 GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). Licensed MIT (`LICENSE`, shipped in the release zip). **Still owed before tagging:** a player-to-GM Tailor request tried with a real
 player login.
 
+### Care in downtime, Over / Under, drag to wear, our own zone icons (GM 2026-11-25: "Maybe we can only wash/tailor/etc in downtime?", then "put those concepts in the style over all module somehow too")
+- **Care for clothes only in downtime** (world setting, off by default).
+  - With it on, players can wash, take a piece to the tailor, or wear one piece over another only while the **care window** is open.
+  - `api.setCareWindow(open)` opens or closes it (GM only). The Demiurge Skin opens it when downtime starts and closes it when downtime ends.
+  - `api.careOpen()` and `api.careClosedReason()` let a skin show the lock. `api.wash(item, { force })` now refuses while care is closed unless forced. The GM can always care for clothes.
+  - In the Wardrobe, while care is closed: Wash becomes "wash in downtime", Tailor is dimmed, and Over / Under shows "in downtime". Open Wardrobes re-render when the window opens or closes.
+  - Checked live: as Player3 with the window closed, and again after the GM opened it.
+- **Over / Under:** between two neighbouring worn layers (not a base layer), a button wears the lower one over the upper.
+  - `api.swapLayers(a, b, { force })` reads the layer each piece is worn on now (its own, or its slot default) and writes both into `styleData.layer`.
+  - It is care, so it follows the care window.
+  - Checked live: Brandino's tank over his vest flips the vest to "partly"; swapping back restores it.
+- **Drag to wear:** a closet piece dragged onto the worn pane is staged, as a click is; a worn piece dragged onto the closet is taken off (try-on, until Apply). Pieces land on their own layer: the order comes from the garment, not where it is dropped. Not yet tried by hand in Foundry.
+- **Body-zone icons:** the zone rail uses one drawn figure with its zone lit (`apps/components/zone-figure.mjs`), the same drawing as the Demiurge sheet's Style tab, in place of assorted Font Awesome icons.
+- New file: `services/care.mjs`. Parity 410/410.
+
 ### Every garment icon, pickable (GM 2026-11-12: "we made a ton more… put them in the garment selection")
 - **Icon** on the item Style tab, under Garment: all 202 garment icons (icons/garments, the worn-state versions aside),
   grouped by family (Jacket, Coat, Top, Armor…) and searchable, each with its picture; **Auto** (the default) shows the

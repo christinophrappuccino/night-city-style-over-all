@@ -56,6 +56,8 @@ import { getUniforms, setUniforms, buildUniformFromReads, wearUniform } from "..
 import { bestUniformMatch } from "../engine/uniforms.mjs";
 import { getOutfits, setOutfits } from "../data/flags.mjs";
 import { openTailorDialog } from "./tailor-dialog.mjs";
+import { careOpen, careClosedReason, swapLayers } from "../services/care.mjs";
+import { zoneFigure } from "./components/zone-figure.mjs";
 import { humanize } from "../config/style-tab-schema.mjs";
 import { NCSOA_DIALOG, openGlossaryDialog } from "./components/register.mjs";
 import { esc } from "../compat.mjs";
@@ -478,7 +480,7 @@ export class WardrobeApp extends Application {
     const rail = BODY_ZONES.map((z) => {
       const list = byZone.get(z.key) ?? [];
       const top = list.find((w) => status(w) !== "covered") ?? list[0];
-      return { key: z.key, label: z.label, icon: z.icon, count: list.length, top: top?.name ?? "nothing", on: z.key === this.zone };
+      return { key: z.key, label: z.label, icon: z.icon, svg: zoneFigure(z.key), count: list.length, top: top?.name ?? "nothing", on: z.key === this.zone };
     }).filter((z) => z.key !== "other" || z.count);
 
     const zoneList = byZone.get(this.zone) ?? [];
@@ -499,8 +501,12 @@ export class WardrobeApp extends Application {
         chip: item ? headlineChip(item, config.factions) : null,
         defaulted: (w.defaulted ?? []).length > 0,
         bloodied: item ? dualReadStyleData(item).styleData?.condition === "bloodied" : false,
+        layer: w.layer ?? 0,
       };
     });
+    // 2026-11-25 Over / Under: between two neighbouring layers (not a base layer), wear the lower one over the upper.
+    const short = (n) => String(n ?? "").split(" ").slice(0, 2).join(" ");
+    for (let i = 1; i < stack.length; i++) if (stack[i].layer > 0 && stack[i - 1].layer > 0) stack[i].swap = { a: stack[i].id, b: stack[i - 1].id, label: `${short(stack[i].name)} over ${short(stack[i - 1].name)}` };
 
     const occupied = new Set(wornClothing.map((w) => w.id));
     const T = getTunables().slots ?? {};
@@ -573,6 +579,7 @@ export class WardrobeApp extends Application {
       drip: sum.drip,
       was,
       rail,
+      care: { open: careOpen(), why: careClosedReason() },
       zone: { key: this.zone, label: BODY_ZONES.find((z) => z.key === this.zone)?.label, count: stack.length, how: ZONE_HOW[this.zone] ?? "What you wear here, and what it says." },
       stack,
       conceal: ["torso", "waist"].includes(this.zone) && concealed?.items?.length
@@ -1062,6 +1069,7 @@ export class WardrobeApp extends Application {
     html.find("[data-action='wash']").on("click", async (e) => {
       const item = this.actor.items?.get?.(e.currentTarget.dataset.item);
       if (!item) return;
+      if (!careOpen()) { ui.notifications?.warn(careClosedReason()); return; }
       const sd = dualReadStyleData(item).styleData ?? {};
       await patchStyleData(item, { condition: sd.conditionBeforeBlood || "worn", conditionBeforeBlood: null });
       ui.notifications?.info(`${item.name}: washed.`);
@@ -1103,7 +1111,33 @@ export class WardrobeApp extends Application {
     html.find("[data-action='tailor']").on("click", (e) => {
       e.stopPropagation();
       const item = this.actor.items?.get?.(e.currentTarget.dataset.item);
+      if (!careOpen()) { ui.notifications?.warn(careClosedReason()); return; }
       if (item) openTailorDialog(item, { onApplied: () => this.render(false) });
+    });
+    // 2026-11-25 Over / Under (care: it re-fits the pieces).
+    html.find("[data-action='swap-layer']").on("click", async (e) => {
+      const a = this.actor.items?.get?.(e.currentTarget.dataset.a), b = this.actor.items?.get?.(e.currentTarget.dataset.b);
+      const r = await swapLayers(a, b);
+      if (!r) { ui.notifications?.warn(careClosedReason() ?? "Those two can't swap."); return; }
+      ui.notifications?.info(`${a.name} now over ${b.name}.`);
+      this.render(false);
+    });
+    // 2026-11-25 drag to wear: a closet piece onto the worn stack puts it on (staged, as a click does); a worn piece onto
+    // the closet takes it off. Each lands on its own layer: order comes from the garment, not where it's dropped.
+    const root = html[0] ?? html;
+    root.querySelectorAll?.("[data-drag-on], [data-drag-off]").forEach((el) => el.addEventListener("dragstart", (ev) => {
+      ev.dataTransfer?.setData("text/plain", JSON.stringify(el.dataset.dragOn ? { on: el.dataset.dragOn } : { off: el.dataset.dragOff }));
+      root.classList.add(el.dataset.dragOn ? "ncsoa-drag-on" : "ncsoa-drag-off");
+    }));
+    root.querySelectorAll?.("[data-drag-on], [data-drag-off]").forEach((el) => el.addEventListener("dragend", () => root.classList.remove("ncsoa-drag-on", "ncsoa-drag-off")));
+    root.querySelectorAll?.("[data-drop]").forEach((zone) => {
+      zone.addEventListener("dragover", (ev) => ev.preventDefault());
+      zone.addEventListener("drop", (ev) => {
+        ev.preventDefault(); root.classList.remove("ncsoa-drag-on", "ncsoa-drag-off");
+        let d = {}; try { d = JSON.parse(ev.dataTransfer?.getData("text/plain") || "{}"); } catch { d = {}; }
+        if (d.on && zone.dataset.drop === "wear") this._stage(d.on);
+        else if (d.off && zone.dataset.drop === "off") this._takeOff(d.off);
+      });
     });
 
     // Closet search: DOM-level filter (no re-render → the input keeps focus).
