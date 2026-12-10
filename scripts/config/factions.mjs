@@ -3502,7 +3502,7 @@ export const FACTIONS = {
         costOverride: { floor: 800, sweet: 2500 },
         armorMod: +15,
         disguiseDifficulty: 3,
-        description: "NorCal's statewide police: Highway Patrol marshals on the roads, Ranger fugitive hunters, and inspectors for big cross-jurisdiction cases. They work alone or in pairs, so they gear up heavy, with real armor, big guns and bikes as good as any nomad's."
+        description: "NorCal's statewide law: Highway Patrol marshals on the roads, Rangers who track runaways across the state, and inspectors on cases no single town can hold. Backup is hours away, so they kit up heavy: real armor, big guns, and bikes that can keep up with any nomad's."
       },
       slo_county_sheriff: { // NC2045 pp.51, 294
         label: "San Luis Obispo County Sheriff",
@@ -3582,7 +3582,7 @@ export const FACTIONS = {
         allies: ["consortium"],
         styleModifiers: { nomadLeathers: +0.10, genericChic: +0.05, asiaPop: -0.05 },
         disguiseDifficulty: 3,
-        description: "Russian sea nomads outside the Seven Nations whose ships cross the Pacific without Thelas routes. Their partnership with the Consortium makes them a major smuggling pipeline through the Port."
+        description: "Russian sea nomads who answer to none of the Seven Nations. Their boats find their own way over the Pacific, off the Thelas lanes, and their deal with the Consortium makes them one of the busiest smuggling lines into the Port."
       },
       pochinko_clan: { // NC2045 pp.193, 196
         label: "Pochinko Clan",
@@ -3592,7 +3592,7 @@ export const FACTIONS = {
         styleModifiers: { bohemian: +0.10, urbanFlash: +0.08, businesswear: -0.10 },
         costOverride: { floor: 200, sweet: 800 },
         disguiseDifficulty: 2,
-        description: "A Blood Nation nomad clan running a carnival in Watson whose headline act is classically trained mask-and-clown performers. They despise the Bozos and pay a bounty for genuine Bozo noses."
+        description: "A Blood Nation nomad clan with a travelling carnival parked in Watson. The star turn is a troupe of masked clowns schooled in the old stage traditions. They loathe the Bozos and will pay good eddies for a real Bozo nose."
       },
       dorado_clan: { // NC2045 pp.13, 158
         label: "Dorado Clan",
