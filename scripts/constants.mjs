@@ -49,7 +49,6 @@ export const SETTINGS = {
   PLAYERS_EDIT_STYLE:   "playersEditStyle",  // design pass 2: players see a read-only Style tab unless this is on
   ITEM_TAB_LOOK:        "itemTabLook",       // design pass 3: the whole module's look — CPR's light/dark theme (cpr) or Night City (key kept from pass 2)
   CLASSIC_STYLE_CHECKER: "classicStyleChecker", // R3: the old 6-tab Style Checker (Garden, Crew) — parked, off
-  SHOPS_ENABLED:        "shopsEnabled",      // R3: the shop browser button — parked, off
   TENSION_ENABLED:      "tensionEnabled",    // R3: faction tension on the GM Dashboard — on
   GARMENT_ICON_STYLE:   "garmentIconStyle",
   GARMENT_ICONS_ON_ITEMS: "garmentIconsOnItems",

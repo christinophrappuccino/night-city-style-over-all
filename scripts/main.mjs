@@ -16,7 +16,6 @@ import { buildApi } from "./api.mjs";
 import { WardrobeApp } from "./apps/wardrobe-app.mjs";
 import { StyleCheckerApp } from "./apps/style-checker-app.mjs";
 import { GMDashboardApp } from "./apps/gm-dashboard-app.mjs";
-import { ShopApp } from "./apps/shop-app.mjs";
 import { injectItemStyleTab } from "./apps/item-style-tab.mjs";
 import { registerLiveRefresh } from "./hooks/live-refresh.mjs";
 import { registerSceneStyle } from "./hooks/scene-style.mjs";
@@ -86,13 +85,6 @@ Hooks.on("getSceneControlButtons", (controls) => {
       onClick: () => GMDashboardApp.open(),
     });
   }
-  if (setting(SETTINGS.SHOPS_ENABLED)) add({
-    name: "ncsoa-shops",
-    title: "Night City Shops",
-    icon: "fas fa-bag-shopping",
-    button: true,
-    onClick: () => ShopApp.open(),
-  });
 });
 
 // Actor-sheet launch points (guide §6 M3): header buttons that open the full Style

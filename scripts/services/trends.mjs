@@ -3,7 +3,7 @@
  *
  * Pure core: which trends are live and what multiplier they put on a style.
  * Active trends MULTIPLY (kabuki-glam hot ×1.25 during a silk shortage ×1.1 →
- * ×1.375); styles no trend mentions stay at ×1. The shop browser applies this
+ * ×1.375); styles no trend mentions stay at ×1. Stocking a shop applies this
  * per item (services/shops.mjs); toggling a trend ON announces it in-world as a
  * fashion post (chat card — the social-feed surface until The Garden lands).
  *

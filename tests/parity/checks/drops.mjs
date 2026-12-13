@@ -52,7 +52,7 @@ export default function dropChecks() {
       },
     },
     {
-      name: "drops — items carry style data and their own coloured icon; the content pack imports",
+      name: "drops — items carry style data and their own coloured icon; the content pack imports; a roll table points at the items",
       actual: {
         styleData: out.items.every((i) => i.flags[MOD].styleData._source === "drop" && i.flags[MOD].styleData.drop === "hollow-saint-01"),
         iconKind: out.items[0].flags[MOD].styleData.iconKind,
@@ -62,11 +62,15 @@ export default function dropChecks() {
         brandBadge: out.icons.every((i) => i.svg.length > 200),
         packOk: pc.ok, packBrands: Object.keys(out.contentPack.custom.brands), packRelease: out.contentPack.release,
         packItems: out.contentPack.items === undefined,
+        table: [out.table.formula, out.table.results.length, out.table._key.startsWith("!tables!")],
+        tableResults: out.table.results.every((r, i) => r.type === 2 && r.documentCollection === "night-city-style-over-all-drops.clothing-drops"
+          && r.documentId === out.items[i]._id && r.range[0] === i + 1 && r._key === `!tables.results!${out.table._id}.${r._id}`),
       },
       expected: {
         styleData: true, iconKind: "hoodie",
         img: "modules/night-city-style-over-all-drops/ncsoa-icons/hollow-saint-01/vigil-hoodie.svg",
         icons: 5, tinted: true, brandBadge: true, packOk: true, packBrands: ["hollow_saint"], packRelease: "1.0.0", packItems: true,
+        table: ["1d5", 5, true], tableResults: true,
       },
     },
     {

@@ -77,6 +77,19 @@ export function addTokenTool(controls, { name, title, icon, onClick }) {
 }
 
 /** Escape text for HTML (names typed by GMs and players go into dialog markup). */
+/**
+ * A roll-table result pointing at a document (v12: type 1/2 + documentCollection/documentId + text; v13: type
+ * "document" + documentUuid + name). range is [low, high].
+ */
+export function documentTableResult(doc, range) {
+  if (isV13()) return { type: "document", documentUuid: doc.uuid, name: doc.name, img: doc.img, range, weight: 1, drawn: false };
+  const types = globalThis.CONST?.TABLE_RESULT_TYPES ?? { DOCUMENT: 1, COMPENDIUM: 2 };
+  return {
+    type: doc.pack ? types.COMPENDIUM : types.DOCUMENT, documentCollection: doc.pack || doc.documentName || "Item",
+    documentId: doc.id, text: doc.name, img: doc.img, range, weight: 1, drawn: false,
+  };
+}
+
 export function esc(value) {
   const s = String(value ?? "");
   const f = ns("foundry.utils.escapeHTML");

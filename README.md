@@ -37,7 +37,10 @@ in Cyberpunk RED's own numbers. Plus: dress for someone, and pass as someone.
 - **Factions, districts, venues and brands** you can edit, hide or add to (homebrew), and **content packs** to share
   them or import a setting.
 - **An API** (`getStyleSummary`) other modules and HUDs use to show the readouts.
-- Parked behind settings: the classic Style Checker with The Garden social feed, and Shops.
+- **Shops are Cyberpunk RED's own:** save a shop recipe in GM Config → Clothing → Shops (where its items come from,
+  brands, garments, styles, price band, price ×, how many) and **stock a Cyberpunk RED shop** with it, or **make a roll
+  table** from it for restocks, loot or another shop module.
+- Parked behind a setting: the classic Style Checker with The Garden social feed.
 
 ### The GM Dashboard
 
@@ -150,7 +153,7 @@ api.getEngineConfig();      // factions / districts / brands / …
 // App openers (they focus a window that's already open)
 api.openStyleChecker(actor, { tab: "profile", observer: "faction:tyger_claws" });
 api.openWardrobe(actor, { observer: "street", slot: "jacket" });
-api.openGMDashboard(); api.openShops(); api.openConfig();
+api.openGMDashboard(); api.openConfig();
 ```
 
 #### Content packs (share homebrew, import setting packs)

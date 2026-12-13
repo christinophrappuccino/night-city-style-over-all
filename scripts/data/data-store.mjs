@@ -123,11 +123,10 @@ export const DataStore = {
     // R3: the parked extras. Off by default except tension; flip on to bring them back.
     for (const [key, def, req] of [
       [SETTINGS.CLASSIC_STYLE_CHECKER, false, true],
-      [SETTINGS.SHOPS_ENABLED, false, true],
       [SETTINGS.TENSION_ENABLED, true, false],
       [SETTINGS.GARMENT_ICONS, true, false],
     ]) {
-      const n = { classicStyleChecker: "ClassicStyleChecker", shopsEnabled: "Shops", tensionEnabled: "Tension", garmentIcons: "GarmentIcons" }[key];
+      const n = { classicStyleChecker: "ClassicStyleChecker", tensionEnabled: "Tension", garmentIcons: "GarmentIcons" }[key];
       game.settings.register(MODULE_ID, key, {
         name: `NCSOA.Settings.${n}.Name`, hint: `NCSOA.Settings.${n}.Hint`,
         scope: "world", config: true, type: Boolean, default: def, requiresReload: req,

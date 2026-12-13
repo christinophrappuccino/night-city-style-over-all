@@ -49,8 +49,10 @@ export const DROP_FORMAT = "ncsoa-drop";
 export const DROP_VERSION = 1;
 /** The add-on module the drops are released in (its own repository). */
 export const DROPS_MODULE_ID = "night-city-style-over-all-drops";
-/** Its one compendium; each drop is a folder inside it. */
+/** Its clothing compendium; each drop is a folder inside it. */
 export const DROPS_PACK = "clothing-drops";
+/** Its roll-table compendium: one table per drop, each result pointing at the drop's item in DROPS_PACK. */
+export const DROPS_TABLES_PACK = "clothing-drop-tables";
 
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 const KEY_RE = /^[a-z0-9][a-z0-9-]*$/;
@@ -165,7 +167,7 @@ export const iconPath = (drop, it) => `modules/${DROPS_MODULE_ID}/ncsoa-icons/${
  * @param {object} drop
  * @param {{ iconSvg: (fileKind: string) => string, knownBrands?: object, sort?: number }} opts
  *   iconSvg reads the module's sentinel-coloured garment icon for a kind (icons/garments-detailed/<kind>.svg)
- * @returns {{ folder: object, items: object[], icons: {file: string, svg: string}[], contentPack: object }}
+ * @returns {{ folder: object, items: object[], table: object, icons: {file: string, svg: string}[], contentPack: object }}
  */
 export function buildDrop(drop, { iconSvg, knownBrands = {}, sort = 0 } = {}) {
   const folderId = stableId(drop.id, "folder");
@@ -195,6 +197,22 @@ export function buildDrop(drop, { iconSvg, knownBrands = {}, sort = 0 } = {}) {
       flags: { [MODULE_ID]: { styleData: itemStyleData(drop, it) } },
     });
   }
+  // The drop's roll table, for shops, loot and other shop modules. Results use the v12 shape (type 2 = compendium,
+  // documentCollection + documentId); v13 converts it on load to a document result with a uuid.
+  const tableId = stableId(drop.id, "table");
+  const table = {
+    _id: tableId, _key: `!tables!${tableId}`, name: drop.name, img: items[0]?.img ?? null,
+    description: drop.note ?? "", formula: `1d${items.length}`, replacement: true, displayRoll: true,
+    folder: null, sort, ownership: { default: 0 }, flags: { [MODULE_ID]: { drop: drop.id, release: drop.release } },
+    results: items.map((doc, i) => {
+      const rid = stableId(drop.id, "table", doc._id);
+      return {
+        _id: rid, _key: `!tables.results!${tableId}.${rid}`, type: 2, text: doc.name, img: doc.img,
+        documentCollection: `${DROPS_MODULE_ID}.${DROPS_PACK}`, documentId: doc._id,
+        weight: 1, range: [i + 1, i + 1], drawn: false, flags: {},
+      };
+    }),
+  };
   const contentPack = {
     format: PACK_FORMAT, version: PACK_VERSION, id: drop.id, name: drop.name, release: drop.release,
     note: drop.note ?? "", custom: { brands: structuredClone(drop.brands ?? {}) },
@@ -202,7 +220,7 @@ export function buildDrop(drop, { iconSvg, knownBrands = {}, sort = 0 } = {}) {
     ...(drop.trends?.length ? { trends: structuredClone(drop.trends) } : {}),
     ...(drop.uniforms?.length ? { uniforms: structuredClone(drop.uniforms) } : {}),
   };
-  return { folder, items, icons, contentPack };
+  return { folder, items, table, icons, contentPack };
 }
 
 /** Check a built content pack with the module's own importer rules. */

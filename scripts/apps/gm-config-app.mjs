@@ -59,6 +59,9 @@ import { cleanSignature, signatureSummary, SIGNATURE_CHROME } from "../engine/si
 import { SC_SLOTS } from "../constants.mjs";
 import { getUniforms } from "../services/uniforms.mjs";
 import { LIBRARY, fieldsOf, wearers } from "./components/library-kinds.mjs";
+import { getShops, stockCprShop, shopRollTable } from "../services/shops.mjs";
+import { getTrends } from "../services/trends.mjs";
+import { cprShops } from "../data/cpr-adapter.mjs";
 import { openRecordEditor } from "./components/record-editor.mjs";
 
 /** Content packs on offer: the module's own and those add-on modules register (services/content-pack-registry.mjs). */
@@ -662,6 +665,43 @@ export class GMConfigApp extends FormApplication {
     this.render(false);
   }
 
+  /** Stock a Cyberpunk RED shop (a container set to Shop) from a shop recipe: a new shop or one the world has. */
+  async _shopStock(key) {
+    const shop = getShops().find((s) => s.id === key);
+    if (!shop) return;
+    const existing = cprShops().sort((a, b) => a.name.localeCompare(b.name));
+    const opts = [`<option value="">A new shop: ${esc(shop.name)}</option>`, ...existing.map((a) => `<option value="${a.id}">${esc(a.name)}</option>`)].join("");
+    const content = `<form class="ncsoa-form">
+      <p>Copies of the items that match <b>${esc(shop.name)}</b> go on the shelves at its prices. Players buy and sell there
+      by Cyberpunk RED's own shop rules.</p>
+      <div class="form-group"><label>Into</label><select name="target">${opts}</select></div>
+      <div class="form-group"><label>How many</label><input type="number" name="count" min="1" value="${shop.stock?.count ?? ""}" placeholder="all that match"></div>
+    </form>`;
+    const picked = await Dialog.prompt({
+      title: "Stock a Cyberpunk RED shop", content, label: "Stock it", rejectClose: false, options: NCSOA_DIALOG,
+      callback: (html) => {
+        const f = (html[0] ?? html).querySelector("form");
+        return { target: f.target.value || null, count: f.count.value ? Number(f.count.value) : null };
+      },
+    });
+    if (!picked) return;
+    const target = picked.target ? game.actors.get(picked.target) : null;
+    const { actor, added, matched } = await stockCprShop(shop, { target, count: picked.count, trends: getTrends() });
+    if (!added) { ui.notifications?.warn(`Nothing matches ${shop.name}. Check where its items come from and its filters.`); return; }
+    ui.notifications?.info(`${actor.name}: ${added} item${added === 1 ? "" : "s"} on the shelves${added < matched ? ` (of ${matched} that match)` : ""}.`);
+    actor.sheet?.render(true);
+  }
+
+  /** A world roll table from a shop recipe, each result pointing at the real item. */
+  async _shopTable(key) {
+    const shop = getShops().find((s) => s.id === key);
+    if (!shop) return;
+    const { table, count } = await shopRollTable(shop, { trends: getTrends() });
+    if (!table) { ui.notifications?.warn(`Nothing matches ${shop.name}. Check where its items come from and its filters.`); return; }
+    ui.notifications?.info(`Roll table "${table.name}": ${count} result${count === 1 ? "" : "s"}.`);
+    table.sheet?.render(true);
+  }
+
   /** Any settings blob as JSON: see it, change it, save it back (Config Data). */
   async _jsonEdit(key) {
     let data;
@@ -1038,6 +1078,8 @@ export class GMConfigApp extends FormApplication {
     html.find("[data-action='lib-edit']").on("click", (e) => this._libraryEdit(e.currentTarget.dataset.lib, e.currentTarget.dataset.key));
     html.find("[data-action='lib-hide'], [data-action='lib-revert'], [data-action='lib-delete']").on("click", (e) => this._libraryConfirm(e.currentTarget.dataset.lib, e.currentTarget.dataset.key, e.currentTarget.dataset.action));
     html.find("[data-action='lib-sheet']").on("click", async (e) => { const it = await fromUuid(e.currentTarget.dataset.key); it?.sheet?.render(true); });
+    html.find("[data-action='lib-stock']").on("click", (e) => this._shopStock(e.currentTarget.dataset.key));
+    html.find("[data-action='lib-table']").on("click", (e) => this._shopTable(e.currentTarget.dataset.key));
     html.find("[data-action='lib-bulk']").on("click", (e) => this._libraryBulk(e.currentTarget.dataset.lib));
     html.find("[data-action='lib-pick-shown']").on("click", (e) => {
       const id = e.currentTarget.dataset.lib;

@@ -2,6 +2,18 @@
 
 ## 0.2.0 — not yet released (the rework, R0–R5)
 
+### Shops are Cyberpunk RED's own (GM 2026-12-13: "We're not making our own shops… take out this module's shop window")
+- **The shop window is gone** (its token-controls button, the Shops setting, `api.openShops`, the brand house pages in it).
+  Brands stay editable in GM Config → Clothing → Brands.
+- **A saved shop is now a recipe** (GM Config → Clothing → Shops): where its items come from (this world's items and/or
+  any Item compendium, a drop's included), brands, garments, styles, item types, price band, price × and how many
+  (empty = everything that matches, a number = that many at random). Each has two buttons:
+  - **Stock a Cyberpunk RED shop** — a new container set up through Cyberpunk RED's own Shop type, or one the world
+    has; copies of the matching items go on its shelves at the recipe's price (× any active trend). Players buy and
+    sell there by Cyberpunk RED's rules.
+  - **Make a roll table** — a world roll table whose results point at the real items (works with any shop module).
+- **Every clothing drop also gets a roll table** in the add-on's new *Clothing Drop Tables* compendium.
+
 ### Clothing drops (GM 2026-12-13: "periodically add clothing expansion packs… so they don't have to make their own")
 - **A drop is one source file,** `drops-src/<id>.json`: its brand(s) and its clothes (name, slot, style, price, brand,
   garment icon, colours, tones, register, fit, pattern, material, description), kept in the add-on's own repository

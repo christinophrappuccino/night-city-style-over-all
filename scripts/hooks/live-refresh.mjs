@@ -3,8 +3,8 @@
  *
  * Equip something on the CPR sheet and every open Style window updates: item
  * create/update/delete, actor updates, and Active Effect changes re-render the
- * affected Wardrobe/StyleChecker windows (actor-matched) and the GM Dashboard /
- * Shop browser (scene/wealth-wide). Renders are debounced per window so a batched
+ * affected Wardrobe/StyleChecker windows (actor-matched) and the GM Dashboard
+ * (scene-wide). Renders are debounced per window so a batched
  * `updateEmbeddedDocuments` (Wardrobe commit, quick-dress) repaints once, not once
  * per document.
  *
@@ -30,7 +30,6 @@ import { bumpActor, bumpWorld, queueSummaryHook, queueSummaryHookForScene } from
 import { WardrobeApp } from "../apps/wardrobe-app.mjs";
 import { StyleCheckerApp } from "../apps/style-checker-app.mjs";
 import { GMDashboardApp } from "../apps/gm-dashboard-app.mjs";
-import { ShopApp } from "../apps/shop-app.mjs";
 import { openWindows, appKey } from "../compat.mjs";
 
 const RENDER_DEBOUNCE_MS = 150;
@@ -70,8 +69,6 @@ function refreshFor(actor) {
   for (const app of openWindows()) {
     if (app instanceof WardrobeApp || app instanceof StyleCheckerApp) {
       if (app.actor?.id === actor.id) queueRender(app);
-    } else if (app instanceof ShopApp) {
-      queueRender(app); // buyer wealth — any actor change matters
     } else if (app instanceof GMDashboardApp) {
       scenePresence ??= onScene(actor);
       if (scenePresence) queueRender(app); // scene readouts only change for people on the scene

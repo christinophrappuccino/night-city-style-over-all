@@ -111,6 +111,42 @@ export const clothingItemData = ({ name, img, cprType, style, price, brand = nul
   },
 });
 
+// ---- shops (2026-12-13: shops are CPR's own container actors) ----------------
+
+/** CPR's container actor type, and the container-type flag its sheet sets ("shop" | "loot" | "stash" | "custom"). */
+export const CONTAINER_TYPE = "container";
+const CONTAINER_KIND_FLAG = "container-type";
+
+/** Is this actor a CPR container set up as a shop? */
+export const isCprShop = (actor) =>
+  actor?.type === CONTAINER_TYPE && (actor.getFlag?.(game.system.id, CONTAINER_KIND_FLAG) ?? actor.flags?.[game.system.id]?.[CONTAINER_KIND_FLAG]) === "shop";
+
+/** The world's CPR shops. */
+export const cprShops = () => (game.actors?.contents ?? []).filter(isCprShop);
+
+/**
+ * Make a new CPR shop: a container actor set up through CPR's own setContainerType("shop"), so CPR's shop rules
+ * (players buy and sell, its ownership and token defaults) stay CPR's. CPR's container create() doesn't return the
+ * actor, so it is made with a known id and looked up.
+ */
+export async function createCprShop(name, { img = null, folder = null } = {}) {
+  const id = foundry.utils.randomID();
+  const ActorClass = getDocumentClass("Actor");
+  await ActorClass.create({ _id: id, name, type: CONTAINER_TYPE, ...(img ? { img } : {}), ...(folder ? { folder } : {}) }, { keepId: true });
+  const actor = game.actors.get(id);
+  if (actor && !isCprShop(actor)) await actor.setContainerType?.("shop");
+  return actor ?? null;
+}
+
+/** An item's document data for a shop shelf: a copy, owned not equipped, at the given price. */
+export function shelfItemData(item, price) {
+  const data = item.toObject();
+  delete data._id;
+  data.system = { ...data.system, equipped: EQUIP.OWNED, price: { ...(data.system?.price ?? {}), market: price } };
+  if (item.pack) data._stats = { ...(data._stats ?? {}), compendiumSource: item.uuid }; // "where it came from"
+  return data;
+}
+
 // ---- cyberware -------------------------------------------------------------
 
 /** Installed state. CPR default is true; treat only explicit false as not-installed. */

@@ -41,5 +41,4 @@
 | Coloured garment icons | On | generic CPR clothing icons become coloured garments |
 | Faction tension | On | the Scene tab's rival list |
 | Classic Style Checker | Off | the old six-tab window, with The Garden and Crew |
-| Shops | Off | the shop button |
 | Live style refresh | On | windows update as gear changes |

@@ -27,7 +27,6 @@ import { glossary } from "./engine/metrics.mjs";
 import { WardrobeApp } from "./apps/wardrobe-app.mjs";
 import { StyleCheckerApp } from "./apps/style-checker-app.mjs";
 import { GMDashboardApp } from "./apps/gm-dashboard-app.mjs";
-import { ShopApp } from "./apps/shop-app.mjs";
 import { GMConfigApp } from "./apps/gm-config-app.mjs";
 import { API_HOOKS, fireApiHook } from "./api-hooks.mjs";
 import { getStyleSummary } from "./services/style-summary.mjs";
@@ -126,7 +125,6 @@ export function buildApi() {
     /** Opens or focuses. opts: { observer, slot } — observer turns on the "as they see it" lens. */
     openWardrobe: (actor, opts) => WardrobeApp.openForActor(actor, opts),
     openGMDashboard: (tab) => GMDashboardApp.open(tab),
-    openShops: () => ShopApp.open(),
     openConfig: () => new GMConfigApp().render(true),
     // 2026-11-13 (Demiurge Skin): change what you're wearing from a skin's own panels.
     /** Zip a coat, raise a hood…: set (or flip) an item's wear state. */

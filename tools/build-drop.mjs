@@ -10,7 +10,8 @@
  *
  * For each <src>/<id>.json (files starting with "_" are skipped): validate it (tools/drops/drop-lib.mjs), draw
  * each item's icon, and write into the add-on folder
- *   packs/clothing-drops     the compendium (one folder per drop)
+ *   packs/clothing-drops     the clothing compendium (one folder per drop)
+ *   packs/clothing-drop-tables  one roll table per drop (results point at the drop's items)
  *   ncsoa-icons/<id>/*.svg   the items' icons
  *   content/<id>.json        the drop's brands (and any shops, trends, uniforms) as a content pack
  *   drops.json               the list the add-on registers with Style Over All
@@ -24,7 +25,7 @@ import { fileURLToPath } from "node:url";
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
 import BRANDS_SEED from "../scripts/config/brands.mjs";
 import FACTIONS_SEED from "../scripts/config/factions.mjs";
-import { validateDrop, buildDrop, checkContentPack, registration, DROPS_PACK } from "./drops/drop-lib.mjs";
+import { validateDrop, buildDrop, checkContentPack, registration, DROPS_PACK, DROPS_TABLES_PACK } from "./drops/drop-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
@@ -99,11 +100,14 @@ if (checkOnly) process.exit(0);
 
 // Write everything fresh, so a removed item or drop leaves nothing behind.
 const stage = join(OUT, ".build", DROPS_PACK);
+const tableStage = join(OUT, ".build", DROPS_TABLES_PACK);
 for (const dir of [join(OUT, ".build"), join(OUT, "ncsoa-icons"), join(OUT, "content")]) rmSync(dir, { recursive: true, force: true });
 mkdirSync(stage, { recursive: true });
+mkdirSync(tableStage, { recursive: true });
 for (const { drop, out } of built) {
   writeFileSync(join(stage, `_folder-${drop.id}.json`), JSON.stringify(out.folder, null, 2));
   for (const doc of out.items) writeFileSync(join(stage, `${drop.id}-${doc._id}.json`), JSON.stringify(doc, null, 2));
+  writeFileSync(join(tableStage, `${drop.id}.json`), JSON.stringify(out.table, null, 2));
   for (const icon of out.icons) {
     const path = join(OUT, "ncsoa-icons", icon.file);
     mkdirSync(dirname(path), { recursive: true });
@@ -116,13 +120,15 @@ const regs = built.map(({ drop }) => registration(drop));
 writeFileSync(join(OUT, "drops.json"), JSON.stringify(regs, null, 2));
 writeFileSync(join(OUT, "scripts", "drops.mjs"), `// Written by npm run build:drops (tools/build-drop.mjs). Don't edit.\nexport default ${JSON.stringify(regs, null, 2)};\n`);
 
-const packOut = join(OUT, "packs", DROPS_PACK);
-try {
-  rmSync(packOut, { recursive: true, force: true });
-} catch (e) {
-  console.error(`✗ Couldn't replace ${packOut} (${e.code}). Close Foundry, then build again.`);
-  process.exit(1);
+const packs = [[stage, join(OUT, "packs", DROPS_PACK)], [tableStage, join(OUT, "packs", DROPS_TABLES_PACK)]];
+for (const [, packOut] of packs) {
+  try {
+    rmSync(packOut, { recursive: true, force: true });
+  } catch (e) {
+    console.error(`✗ Couldn't replace ${packOut} (${e.code}). Close Foundry, then build again.`);
+    process.exit(1);
+  }
 }
-await compilePack(stage, packOut, { log: false });
+for (const [src, packOut] of packs) await compilePack(src, packOut, { log: false });
 rmSync(join(OUT, ".build"), { recursive: true, force: true });
-console.log(`Built ${built.length} drop(s) → ${OUT} (packs/${DROPS_PACK}, ncsoa-icons/, content/, drops.json)`);
+console.log(`Built ${built.length} drop(s) → ${OUT} (packs/${DROPS_PACK}, packs/${DROPS_TABLES_PACK}, ncsoa-icons/, content/, drops.json)`);

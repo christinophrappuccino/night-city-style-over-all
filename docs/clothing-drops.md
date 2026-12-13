@@ -7,9 +7,12 @@ this module. The builder stays here, because it draws with this module's engine 
 
 ## What players and GMs get
 
+- A **Clothing Drop Tables** compendium with one roll table per drop, each result pointing at the real item: for
+  restocks, loot, or any shop module that rolls on tables.
 - A **Clothing Drops** compendium with one folder per drop. Every piece is a normal Cyberpunk RED clothing item with
   its Style Over All data already filled in and an icon drawn in its own colours. Drag a piece onto a sheet, or
-  stock it in a shop. On Foundry v13, Cyberpunk RED's own item browser and shopping cart find it too.
+  stock a shop with it: in GM Config → Clothing → Shops, a shop recipe whose *Items from* includes Clothing Drops
+  (optionally limited to the drop's brand) stocks a Cyberpunk RED shop in one click. On Foundry v13, Cyberpunk RED's own item browser and shopping cart find it too.
 - The drop's **brands**, offered in GM Config → Config Data → Content packs under *Ready to import*. A GM is told
   once when a new drop or a newer release is waiting. Importing adds the brands to the world, so the clothes read
   with their brand; **Update** appears when a newer release ships.

@@ -19,7 +19,7 @@
 import { MODULE_ID, SETTINGS, CURRENT_SCHEMA, STYLE_KEYS, VIBE_TAGS, SC_SLOTS, CONDITIONS, GARMENT_PATTERNS, GARMENT_MATERIALS, FITS, FIT_LABELS, FORMALITY_LABELS, BRAND_TIERS, BRAND_RECOGNITION } from "../../constants.mjs";
 import { getEngineConfig } from "../../services/engine-config.mjs";
 import { getCustomContent, saveEntries, revertEntry, builtInMap, newKeyFor } from "../../services/custom-content.mjs";
-import { getShops, setShops } from "../../services/shops.mjs";
+import { getShops, setShops, itemCompendiums, WORLD_SOURCE } from "../../services/shops.mjs";
 import { getTrends, setTrends } from "../../services/trends.mjs";
 import { getUniforms, setUniforms } from "../../services/uniforms.mjs";
 import { DataStore } from "../../data/data-store.mjs";
@@ -268,7 +268,7 @@ brands.rows = function () {
 };
 
 // ── Clothing: shops and trends (plain lists) ─────────────────────────────────
-function listKind({ id, csv, get, set, title, sub, avatar, search, fields, blank, filters = [["all", "All"]], rowFilter = {}, rowData = () => ({}) }) {
+function listKind({ id, csv, get, set, title, sub, avatar, search, fields, blank, filters = [["all", "All"]], rowFilter = {}, rowData = () => ({}), extraButtons = [] }) {
   return {
     id, csv, filters, rowFilter, sorts: [["name", "Name"]], selects: [],
     rows() {
@@ -276,7 +276,7 @@ function listKind({ id, csv, get, set, title, sub, avatar, search, fields, blank
         key: e.id, title: title(e), sub: sub(e), avatar: avatar(e), kind: e._pack ? "pack" : "yours",
         stamp: e._pack ? { word: "PACK", kind: "cy", sm: true } : null,
         search: lower(title(e), search(e)),
-        buttons: [{ action: "lib-edit", icon: "fa-pen-to-square", title: "Edit" }, { action: "lib-delete", icon: "fa-trash", title: "Delete", danger: true }],
+        buttons: [...extraButtons, { action: "lib-edit", icon: "fa-pen-to-square", title: "Edit" }, { action: "lib-delete", icon: "fa-trash", title: "Delete", danger: true }],
         data: { name: title(e), ...rowData(e) },
       }));
     },
@@ -297,21 +297,33 @@ function listKind({ id, csv, get, set, title, sub, avatar, search, fields, blank
     async remove(key) { await set((get() ?? []).filter((e) => e.id !== key)); },
   };
 }
+// A shop here is a recipe: what to put on the shelves of a Cyberpunk RED shop (a container set to Shop), or in a
+// roll table for any shop module. The module has no shop window of its own (2026-12-13).
+const sourceOpts = () => [[WORLD_SOURCE, "This world's items"], ...itemCompendiums()];
 const shops = listKind({
   id: "shops", csv: "shops", get: getShops, set: setShops,
-  title: (s) => s.name || "Shop", sub: (s) => [s.priceModifier && s.priceModifier !== 1 ? `prices ×${s.priceModifier}` : null, s.note].filter(Boolean).join(" · "),
-  avatar: () => ({ icon: "fa-store" }), search: (s) => lower(s.note, ...(s.stock?.query?.styles ?? [])),
+  title: (s) => s.name || "Shop",
+  sub: (s) => [s.priceModifier && s.priceModifier !== 1 ? `prices ×${s.priceModifier}` : null, s.stock?.count ? `${s.stock.count} at random` : null, s.note].filter(Boolean).join(" · "),
+  avatar: () => ({ icon: "fa-store" }), search: (s) => lower(s.note, ...(s.stock?.query?.styles ?? []), ...(s.stock?.query?.brands ?? [])),
+  extraButtons: [
+    { action: "lib-stock", icon: "fa-cart-flatbed", title: "Stock a Cyberpunk RED shop" },
+    { action: "lib-table", icon: "fa-dice", title: "Make a roll table" },
+  ],
   fields: [
     { section: "The shop", path: "name", label: "Name", type: "text" },
     { section: "The shop", path: "note", label: "Note", type: "textarea" },
     { section: "The shop", path: "priceModifier", label: "Price ×", type: "number", step: 0.05, hint: "1 = list price" },
+    { section: "The shop", path: "stock.count", label: "How many", type: "number", hint: "empty = everything that matches; a number = that many at random" },
+    { section: "Where from", path: "stock.query.sources", label: "Items from", type: "multi", options: sourceOpts, hint: "empty = this world's items" },
+    { section: "What it sells", path: "stock.query.brands", label: "Brands", type: "multi", options: brandOpts },
+    { section: "What it sells", path: "stock.query.slots", label: "Garments", type: "multi", options: garmentOpts },
     { section: "What it sells", path: "stock.query.styles", label: "Styles", type: "multi", options: STYLES },
     { section: "What it sells", path: "stock.query.types", label: "Item types", type: "multi", options: [["clothing", "Clothing"], ["weapon", "Weapons"], ["armor", "Armour"], ["cyberware", "Cyberware"], ["gear", "Gear"], ["ammo", "Ammo"]] },
     { section: "What it sells", path: "stock.query.priceMin", label: "Cheapest", type: "number" },
     { section: "What it sells", path: "stock.query.priceMax", label: "Dearest", type: "number" },
     { section: "What it sells", path: "stock.query.nameContains", label: "Name contains", type: "text" },
   ],
-  blank: () => ({ name: "", note: "", priceModifier: 1, stock: { manual: [], query: { types: ["clothing"], styles: [], priceMin: null, priceMax: null, nameContains: "" } } }),
+  blank: () => ({ name: "", note: "", priceModifier: 1, stock: { count: null, manual: [], query: { sources: [WORLD_SOURCE], types: ["clothing"], styles: [], brands: [], slots: [], priceMin: null, priceMax: null, nameContains: "" } } }),
 });
 const trends = listKind({
   id: "trends", csv: "trends", get: getTrends, set: setTrends,
