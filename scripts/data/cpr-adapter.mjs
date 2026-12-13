@@ -75,6 +75,42 @@ export const getClothingSlot = (item) => item?.system?.type ?? null;
 /** Market price in eurobucks (system.price.market). */
 export const getPrice = (item) => item?.system?.price?.market ?? 0;
 
+/** CPR clothing types (system.type on a clothing item). */
+export const CLOTHING_TYPES = Object.freeze(["top", "jacket", "bottoms", "footwear", "hats", "glasses", "mirrorshades", "contactLenses", "jewelry"]);
+
+/**
+ * The CPR clothing type a piece files under when its author didn't name one (clothing drops, 2026-12-13). CPR has
+ * nine types; anything without its own (gloves, belts, bags, scarves…) is an accessory, which CPR calls jewelry.
+ */
+export const SLOT_CPR_TYPE = Object.freeze({
+  hat: "hats", hood: "hats", veil: "hats", mask: "hats", respirator: "hats",
+  glasses: "glasses", eyepatch: "glasses", mirrorshades: "mirrorshades", contacts: "contactLenses",
+  undershirt: "top", shirt: "top", overshirt: "top", bra: "top", bodysuit: "top", dress: "top", robe: "top", sari: "top",
+  vest: "jacket", jacket: "jacket", coat: "jacket", cloak: "jacket", cape: "jacket",
+  pants: "bottoms", skirt: "bottoms", kilt: "bottoms", shorts: "bottoms", leggings: "bottoms", legwarmers: "bottoms",
+  hakama: "bottoms", underwear: "bottoms",
+  socks: "footwear", shoes: "footwear", boots: "footwear",
+});
+export const cprTypeForSlot = (scSlot) => SLOT_CPR_TYPE[scSlot] ?? "jewelry";
+
+/**
+ * A new CPR clothing item's document data (clothing drops, 2026-12-13). Only the fields this module sets; CPR's data
+ * model fills in the rest when the item loads.
+ */
+export const clothingItemData = ({ name, img, cprType, style, price, brand = null, description = "" }) => ({
+  name,
+  type: ITEM_TYPE.CLOTHING,
+  img,
+  system: {
+    description: { value: description },
+    type: cprType,
+    style,
+    ...(brand ? { brand } : {}),
+    price: { market: price },
+    equipped: EQUIP.OWNED,
+  },
+});
+
 // ---- cyberware -------------------------------------------------------------
 
 /** Installed state. CPR default is true; treat only explicit false as not-installed. */

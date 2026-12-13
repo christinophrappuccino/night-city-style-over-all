@@ -6,7 +6,7 @@ A Foundry VTT module for the **Cyberpunk RED** system. Pick who's looking, and i
 for, whether your look fits where you are, how easy you are to pick out of a crowd, and whether you look like trouble —
 in Cyberpunk RED's own numbers. Plus: dress for someone, and pass as someone.
 
-> **Status:** 0.2.0 in development (the rework). Verified on Foundry v12; prepared for v13.
+> **Status:** 0.2.0 in development (the rework). Verified on Foundry v12 (Cyberpunk RED 0.92) and v13 (Cyberpunk RED 0.93).
 
 ## What it does
 
@@ -53,7 +53,7 @@ in Cyberpunk RED's own numbers. Plus: dress for someone, and pass as someone.
 
 ## Requirements
 
-- Foundry VTT **v12** (v13-ready: the v13 changes are handled in `scripts/compat.mjs`, not yet verified on v13)
+- Foundry VTT **v12** with Cyberpunk RED 0.92, or **v13** with Cyberpunk RED 0.93. One download covers both; the differences are handled in `scripts/compat.mjs`.
 - The **Cyberpunk RED** system (`cyberpunk-red-core`)
 
 ## Installation
@@ -72,7 +72,11 @@ Updates arrive through Foundry's module updater (the manifest always points at t
 npm install        # dev tooling (the Foundry CLI)
 npm test           # the engine parity gate
 npm run build:packs  # compile packs-src/ → packs/ (LevelDB compendia)
+npm run build:drops  # build the clothing drops add-on (its own repo, beside this one in Data/modules)
 ```
+
+Clothing drops (new clothes and brands, released over time in a separate add-on module) are described in
+[docs/clothing-drops.md](docs/clothing-drops.md).
 
 Releases are cut by tagging `vX.Y.Z` — GitHub Actions runs the gate, builds the packs, pins the version, and attaches `module.json` + `module.zip`.
 
@@ -116,7 +120,7 @@ Faction cascades are **never baked in** at conversion — the flag stores the ra
 - **AI-assist instructions:** [`CLAUDE.md`](./CLAUDE.md) — operating rules for development with Claude Code.
 - **Reference implementation:** `stylechecker2_0_Phase82.js` — the original macro this module ports.
 
-Built as ES modules for Foundry V12, prepared for V13 (`scripts/compat.mjs`). Pure-engine core, CPR-adapter isolation, settings-backed storage with versioned migrations.
+Built as ES modules for Foundry V12 and V13 (`scripts/compat.mjs`). Pure-engine core, CPR-adapter isolation, settings-backed storage with versioned migrations.
 
 ### Roadmap (high level)
 
@@ -166,6 +170,18 @@ pack's id: re-importing a newer version replaces it, and **Remove** takes out ex
 own changes* ticked, anything you made or edited yourself is left alone. Clothing items go into a world Item folder
 named after the pack. **Export my homebrew** downloads your own work as a pack to share.
 
+**Offering a pack from your own module.** Register it and it shows under *Ready to import*, with **Update** when you
+ship a newer `release`:
+
+```js
+Hooks.once("styleCheckerRegisterPacks", (api) => api.registerContentPack({
+  id: "my-pack", module: "my-module", file: "content/my-pack.json", name: "My pack", release: "1.0.0", note: "…",
+}));
+```
+
+`api.contentPacks()` lists every offered pack with `imported`, `importedRelease` and `update`. A pack may carry
+`"release": "x.y.z"`; the world remembers which release it imported.
+
 Districts can carry `securityCode: { level, responder, intensity }` and `streetRules: [ … ]`, and factions can carry
 `identifiers` (their street look). The Wardrobe's *Where you are* fold and the GM Dashboard show them.
 
@@ -206,6 +222,7 @@ Custom hooks fire at the natural seams (names on `api.HOOKS`):
 | `styleCheckerLookbookShared` | a lookbook card is shared | `{ actor }` |
 | `styleSummaryChanged` | an actor's summary changed (debounced; only computed while something listens) | `{ actorId, actorUuid, observer, summary, changed }` |
 | `styleCheckerThemeChanged` | `api.setTheme` was called | `{ theme }` |
+| `styleCheckerRegisterPacks` | once at setup: the time to `api.registerContentPack(…)` | the api |
 
 ```js
 Hooks.on("styleCheckerScanComplete", ({ scanner, target, tier }) => {

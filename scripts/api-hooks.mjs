@@ -26,6 +26,9 @@ export const API_HOOKS = {
   SUMMARY_CHANGED: "styleSummaryChanged",
   /** R2: the theme the module's windows wear changed (api.setTheme). payload: { theme } */
   THEME_CHANGED: "styleCheckerThemeChanged",
+  /** 2026-12-13: register content packs (clothing drops) now. Fired once at setup. payload: the api
+   *  (call api.registerContentPack({ id, module, file, name, release, note })). */
+  REGISTER_PACKS: "styleCheckerRegisterPacks",
 };
 
 /** Fire a custom hook, never letting a subscriber's error break the caller. */

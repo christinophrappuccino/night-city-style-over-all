@@ -38,6 +38,8 @@ import { metricScale } from "./engine/metrics.mjs";
 import { getStyleData, patchStyleData } from "./data/flags.mjs";
 import { WEAR_MODE_TOGGLE } from "./constants.mjs";
 import { careOpen, careClosedReason, setCareWindow, swapLayers } from "./services/care.mjs";
+import { registerContentPack, packOffers } from "./services/content-pack-registry.mjs";
+import { importedPacks } from "./services/content-pack-io.mjs";
 
 /** R2 theme hook: skins restyle the module's windows with `:root[data-ncsoa-theme="<name>"] .ncsoa { --ncsoa-*: … }`. */
 function setTheme(theme) {
@@ -171,6 +173,12 @@ export function buildApi() {
         districts: Object.entries(c.districts ?? {}).map(([key, d]) => ({ key, name: d.name ?? key })).sort((a, b) => a.name.localeCompare(b.name)),
       };
     },
+
+    // ── content packs other modules offer (clothing drops, 2026-12-13) ─────
+    /** List a content pack in GM Config → Config Data → Content packs: { id, module, file, name, release?, note? }. */
+    registerContentPack,
+    /** Every offered pack, with whether this world imported it and whether a newer release is waiting. */
+    contentPacks: () => packOffers(importedPacks(), (id) => game.modules.get(id)?.title ?? null),
 
     // ── custom hooks (subscribe with Hooks.on(api.HOOKS.…)) ─────────────────
     HOOKS: API_HOOKS,

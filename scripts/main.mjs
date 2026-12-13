@@ -31,6 +31,9 @@ import { addTokenTool } from "./compat.mjs";
 import { registerDialogPickers } from "./apps/components/picker.mjs";
 import { computeActorReads } from "./services/style-reads.mjs";
 import { registerIconBaking } from "./services/icon-bake.mjs";
+import { registerContentPack, packOffers } from "./services/content-pack-registry.mjs";
+import { importedPacks } from "./services/content-pack-io.mjs";
+import { API_HOOKS, fireApiHook } from "./api-hooks.mjs";
 
 /** Namespaced console logging so module output is easy to filter. */
 const LOG_PREFIX = "Night City: Style Over All |";
@@ -149,12 +152,34 @@ Hooks.once("setup", () => {
   let look = "cpr";
   try { look = game.settings.get(MODULE_ID, SETTINGS.ITEM_TAB_LOOK); } catch { /* not registered yet */ }
   document.body.classList.toggle("ncsoa-cpr-look", look !== "nightCity");
+  // Content packs on offer in GM Config (2026-12-13): ours first, then whatever add-on modules (clothing drops) register.
+  registerContentPack({
+    id: "nc2045-public", module: MODULE_ID, file: "content/streets-of-2045.json", name: "Streets of 2045", icon: "fa-city",
+    note: "Night City in 2045: 104 factions, 27 districts, 411 venues, 12 brands, shops, trends, uniforms and 15 pieces of clothing, written in our own words. Unofficial fan content for use with Cyberpunk RED.",
+  });
+  const api = game.modules.get(MODULE_ID)?.api;
+  if (api) fireApiHook(API_HOOKS.REGISTER_PACKS, api);
 });
+
+/** Tell a GM once when an add-on module offers a content pack this world hasn't imported, or a newer release of one. */
+function announceNewPacks() {
+  if (!game.user?.isGM) return;
+  const key = `ncsoa.packsSeen.${game.world?.id ?? "world"}`;
+  let seen = {};
+  try { seen = JSON.parse(localStorage.getItem(key) ?? "{}") ?? {}; } catch { seen = {}; }
+  const fresh = packOffers(importedPacks()).filter((p) => p.module !== MODULE_ID && (!p.imported || p.update) && seen[p.id] !== (p.release ?? "-"));
+  if (!fresh.length) return;
+  const names = fresh.map((p) => (p.update ? `${p.name} (${p.release})` : p.name)).join(", ");
+  ui.notifications?.info(`Style Over All: new content to import: ${names}. GM Config → Config Data → Content packs.`);
+  for (const p of fresh) seen[p.id] = p.release ?? "-";
+  try { localStorage.setItem(key, JSON.stringify(seen)); } catch { /* private mode */ }
+}
 
 Hooks.once("ready", async () => {
   // Socket layer (M7): typed GM→player pushes ride module.<id>.
   registerSocket();
   registerIconBaking(); // garment icons as the items' own images (2026-11-12; primary GM only)
+  announceNewPacks();
   onSocket(MESSAGE.GATE_VERDICT, ({ actorName, gateName, status }) => {
     // The whispered chat card is the durable record; this is the live ping.
     const notify = status === "green" ? "info" : status === "yellow" ? "warn" : "error";

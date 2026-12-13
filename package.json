@@ -7,7 +7,8 @@
   "type": "module",
   "scripts": {
     "test": "node tests/parity/run.mjs",
-    "build:packs": "node tools/build-packs.mjs"
+    "build:packs": "node tools/build-packs.mjs",
+    "build:drops": "node tools/build-drop.mjs"
   },
   "devDependencies": {
     "@foundryvtt/foundryvtt-cli": "^3.0.0"

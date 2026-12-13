@@ -1,0 +1,93 @@
+{
+  "format": "ncsoa-drop",
+  "version": 1,
+  "id": "hollow-saint-01",
+  "name": "Hollow Saint: First Mass",
+  "release": "1.0.0",
+  "note": "Church-surplus streetwear out of Heywood: the first, small drop.",
+  "brands": {
+    "hollow_saint": {
+      "label": "Hollow Saint",
+      "tier": "street",
+      "styleAffinity": { "bohemian": 6, "urbanFlash": 4 },
+      "heatProfile": 2,
+      "recognition": "niche",
+      "counterfeit": { "exists": false },
+      "vibe": { "eerie": 3, "rebel": 2 },
+      "motto": "Pray loud.",
+      "lore": "A two-person label sewing out of a deconsecrated chapel in Heywood. Altar cloth, choir robes and hymnal paper get cut into streetwear and sold through the confessional grille.",
+      "signaturePieces": ["the Vigil hoodie", "the Censer chain"]
+    }
+  },
+  "items": [
+    {
+      "key": "vigil-hoodie",
+      "name": "Hollow Saint Vigil Hoodie",
+      "slot": "jacket",
+      "icon": "hoodie",
+      "style": "bohemian",
+      "price": 50,
+      "brand": "hollow_saint",
+      "colors": { "primary": "#1b1b22", "accent": "#c9a227" },
+      "vibe": { "eerie": 2, "rebel": 1 },
+      "formality": 1,
+      "fit": "oversized",
+      "pattern": "graphic",
+      "material": "knit",
+      "description": "<p>Heavy black knit with a hymn printed down the spine in gold, one verse per vertebra. The hood is cut deep enough to lose a face in a crowd or a pew. Hollow Saint never prints the same hymn twice.</p>"
+    },
+    {
+      "key": "cassock-coat",
+      "name": "Hollow Saint Cassock Coat",
+      "slot": "coat",
+      "icon": "coat-duster",
+      "style": "bohemian",
+      "price": 500,
+      "brand": "hollow_saint",
+      "colors": { "primary": "#0e0e12", "accent": "#7a1f2b" },
+      "vibe": { "eerie": 2, "elegant": 1 },
+      "formality": 3,
+      "fit": "tailored",
+      "description": "<p>A floor-length cassock re-cut for walking fast: thirty-three buttons down the front, split at the back for kicking, and a hidden pocket where the prayer book used to go. In a downpour it looks like a priest is coming for you.</p>"
+    },
+    {
+      "key": "censer-chain",
+      "name": "Hollow Saint Censer Chain",
+      "slot": "chain",
+      "icon": "chain",
+      "style": "urbanFlash",
+      "price": 100,
+      "brand": "hollow_saint",
+      "colors": { "primary": "#8c8c8c", "accent": "#c9a227" },
+      "vibe": { "eerie": 1, "flashy": 1 },
+      "material": "chrome",
+      "description": "<p>A belt chain hung with a thumb-sized brass censer that still holds a pinch of incense. Swing it and the street smells like a funeral for a block.</p>"
+    },
+    {
+      "key": "rosary-gloves",
+      "name": "Hollow Saint Rosary Gloves",
+      "slot": "gloves",
+      "icon": "gloves-fingerless",
+      "style": "bohemian",
+      "price": 20,
+      "brand": "hollow_saint",
+      "colors": { "primary": "#1b1b22", "accent": "#e6dccb" },
+      "vibe": { "rebel": 1 },
+      "material": "leather",
+      "description": "<p>Fingerless leather gloves with a rosary sewn across the knuckles, bead by bead. Good grip, better punch, and the first thing anyone notices when you raise a hand.</p>"
+    },
+    {
+      "key": "pilgrim-boots",
+      "name": "Hollow Saint Pilgrim Boots",
+      "slot": "boots",
+      "icon": "boots",
+      "style": "bohemian",
+      "price": 100,
+      "brand": "hollow_saint",
+      "colors": { "primary": "#2a2420", "accent": "#9b7b4b" },
+      "vibe": { "rugged": 1, "eerie": 1 },
+      "material": "leather",
+      "description": "<p>Resoled work boots with a cross cut into each heel, so every step leaves a mark in the dust. Built to walk to the edge of the city and back.</p>"
+    }
+  ]
+}

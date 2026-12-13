@@ -91,7 +91,7 @@ export function mergePackIntoCustom(custom = {}, pack, { keepMine = true } = {})
       out[r][key] = { ...entry, _pack: pack.id };
     }
   }
-  out._packs = { ...(out._packs ?? {}), [pack.id]: { name: pack.name ?? pack.id, note: pack.note ?? "", counts: packCounts(pack) } };
+  out._packs = { ...(out._packs ?? {}), [pack.id]: { name: pack.name ?? pack.id, note: pack.note ?? "", release: pack.release ?? null, counts: packCounts(pack) } };
   return { custom: out, added, updated, skipped };
 }
 

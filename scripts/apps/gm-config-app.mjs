@@ -29,6 +29,7 @@ import { getEngineConfig } from "../services/engine-config.mjs";
 import { rivalryPairs, areRivals, setRivalry } from "../services/faction-matrix.mjs";
 import { getCustomContent, saveEntries, revertEntry, builtInMap, newKeyFor } from "../services/custom-content.mjs";
 import { importPack, removePack, exportHomebrew, importedPacks } from "../services/content-pack-io.mjs";
+import { packOffers } from "../services/content-pack-registry.mjs";
 import { validatePack, packCounts } from "../services/content-pack.mjs";
 import { humanize } from "../config/style-tab-schema.mjs";
 import { enhancePickers } from "./components/picker.mjs";
@@ -60,10 +61,8 @@ import { getUniforms } from "../services/uniforms.mjs";
 import { LIBRARY, fieldsOf, wearers } from "./components/library-kinds.mjs";
 import { openRecordEditor } from "./components/record-editor.mjs";
 
-/** Content packs that come with the module (2026-11-13): off until a GM imports one from Config Data. */
-const BUNDLED_PACKS = [
-  { id: "nc2045-public", file: "content/streets-of-2045.json", name: "Streets of 2045", note: "Night City in 2045: 104 factions, 27 districts, 411 venues, 12 brands, shops, trends, uniforms and 15 pieces of clothing, written in our own words. Unofficial fan content for use with Cyberpunk RED." },
-];
+/** Content packs on offer: the module's own and those add-on modules register (services/content-pack-registry.mjs). */
+const packsOnOffer = () => packOffers(importedPacks(), (id) => (id === MODULE_ID ? null : game.modules.get(id)?.title ?? id));
 
 /** The editable lists: what each tab shows, its words and its buttons (2026-11-13). */
 const SUBTABS = {
@@ -212,7 +211,7 @@ export class GMConfigApp extends FormApplication {
       yours: this.currentTab === "factions" ? this._yourFactionsData() : null,
       packs: this.currentTab === "data" ? importedPacks().map((p) => ({ ...p, summary: Object.entries(p.counts ?? {}).filter(([, n]) => n).map(([k, n]) => `${n} ${k}`).join(" · ") })) : null,
       keepMine: this.packKeepMine !== false,
-      bundledPacks: this.currentTab === "data" ? BUNDLED_PACKS.map((b) => ({ ...b, imported: importedPacks().some((p) => p.id === b.id) })) : null,
+      bundledPacks: this.currentTab === "data" ? packsOnOffer() : null,
       iconCheck: this.iconCheck ?? "",
       garmentCheck: this.garmentCheck ?? null,
       badges: (() => { let on = {}; try { on = game.settings.get(MODULE_ID, SETTINGS.GARMENT_BADGES) ?? {}; } catch { on = {}; } const L = { condition: "Worn, damaged, bloodied", tailored: "Tailored", brand: "Brand piece", faction: "Faction gear", armor: "Armour" }; return Object.keys(L).map((k) => ({ key: k, label: L[k], on: on[k] !== false })); })(),
@@ -823,7 +822,9 @@ export class GMConfigApp extends FormApplication {
     try { pack = JSON.parse(await file.text()); } catch { ui.notifications?.error("That file isn't valid JSON."); return; }
     const check = validatePack(pack, { factions: getEngineConfig().factions?.FACTIONS ?? {} });
     if (!check.ok) { ui.notifications?.error(`Can't import: ${check.errors.join(" ")}`); return; }
-    const counts = Object.entries(packCounts(pack)).filter(([, n]) => n).map(([k, n]) => `<li>${n} ${k}</li>`).join("");
+    const pc = packCounts(pack);
+    // "1 brand", not "1 brands" (2026-12-13).
+    const counts = Object.entries(pc).filter(([, n]) => n).map(([k, n]) => `<li>${n} ${n === 1 ? k.replace(/s$/, "") : k}</li>`).join("");
     const again = importedPacks().some((p) => p.id === pack.id);
     const keepMine = this.packKeepMine !== false;
     const ok = await Dialog.confirm({
@@ -831,12 +832,12 @@ export class GMConfigApp extends FormApplication {
       title: `${again ? "Update" : "Import"} ${esc(pack.name ?? pack.id)}?`,
       content: `<p>${esc(pack.note ?? "")}</p><ul>${counts}</ul>
         <p>${keepMine ? "Anything you made or changed yourself is kept; the pack skips those." : "The pack overwrites matching entries, including your own changes."}
-        ${again ? " This replaces what the earlier version of this pack brought." : ""} Clothing goes into a world Item folder named after the pack.</p>
+        ${again ? " This replaces what the earlier version of this pack brought." : ""}${pc.items ? " Clothing goes into a world Item folder named after the pack." : ""}</p>
         ${check.warnings.length ? `<details><summary>${check.warnings.length} warning(s)</summary><ul>${check.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details>` : ""}`,
     });
     if (!ok) return;
     const r = await importPack(pack, { keepMine });
-    ui.notifications?.info(`Imported ${pack.name ?? pack.id}: ${r.added} added, ${r.updated} updated${r.skipped.length ? `, ${r.skipped.length} kept as yours` : ""}; items ${r.items.created} new, ${r.items.updated} updated.`);
+    ui.notifications?.info(`Imported ${pack.name ?? pack.id}: ${r.added} added, ${r.updated} updated${r.skipped.length ? `, ${r.skipped.length} kept as yours` : ""}${pc.items ? `; items ${r.items.created} new, ${r.items.updated} updated` : ""}.`);
     this.render(false);
   }
 
@@ -999,10 +1000,10 @@ export class GMConfigApp extends FormApplication {
     html.find("[data-control='pack-keep']").on("change", (e) => { this.packKeepMine = e.currentTarget.checked; });
     html.find("[data-action='pack-remove']").on("click", (e) => this._removePack(e.currentTarget.dataset.pack));
     html.find("[data-action='pack-bundled']").on("click", async (e) => {
-      const b = BUNDLED_PACKS.find((x) => x.id === e.currentTarget.dataset.pack);
+      const b = packsOnOffer().find((x) => x.id === e.currentTarget.dataset.pack);
       if (!b) return;
       try {
-        const res = await fetch(`modules/${MODULE_ID}/${b.file}`);
+        const res = await fetch(b.path);
         if (!res.ok) throw new Error(`${res.status}`);
         await this._importPackFile(new File([await res.text()], b.file.split("/").pop(), { type: "application/json" }));
       } catch (err) { ui.notifications?.error(`Couldn't load ${b.name}: ${err.message}`); }

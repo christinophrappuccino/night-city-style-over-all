@@ -2,6 +2,32 @@
 
 ## 0.2.0 — not yet released (the rework, R0–R5)
 
+### Clothing drops (GM 2026-12-13: "periodically add clothing expansion packs… so they don't have to make their own")
+- **A drop is one source file,** `drops-src/<id>.json`: its brand(s) and its clothes (name, slot, style, price, brand,
+  garment icon, colours, tones, register, fit, pattern, material, description), kept in the add-on's own repository
+  (*Night City: Style Over All - Clothing Drops*, `night-city-style-over-all-drops`, beside this module in
+  `Data/modules`). `npm run build:drops` here checks it and builds the add-on: one **Clothing Drops**
+  compendium with a folder per drop, each piece's icon drawn in its own colours with the brand badge, and a content
+  pack holding the drop's brands. Item ids come from the drop id and each item's key, so a new release updates items
+  instead of duplicating them. How-to: `docs/clothing-drops.md`.
+- **Packs other modules offer:** `api.registerContentPack({ id, module, file, name, release, note })`, the
+  `styleCheckerRegisterPacks` hook (fired at setup) and `api.contentPacks()`. GM Config → Config Data → Content packs
+  lists them under *Ready to import* with where they come from, their release and an **Update** button when a newer
+  release is out; a GM is told once per release when one is waiting. Streets of 2045 registers the same way. A pack
+  can carry `release`; the world keeps the release it imported.
+- The import dialog says "1 brand" and mentions clothing folders only when the pack has clothing.
+- The first drop: **Hollow Saint: First Mass** (5 pieces, the Hollow Saint brand), to test the pipeline.
+- Checked in the v13 test world (Cyberpunk RED 0.93): the compendium shows the folder and 5 items with their icons,
+  GM Config offers the drop, importing it adds the brand to the engine, no console errors. Gate 414/414 (new:
+  checks/drops.mjs, checks/pack-registry.mjs).
+
+### Verified on Foundry v13 (2026-12-10)
+- Cyberpunk RED 0.93.0 runs on Foundry 13 only, and the 0.92 line on Foundry 12 only. One download of this module covers both:
+  `module.json` is now minimum 12, verified 13.
+- Checked by the GM in a separate v13 test world with Cyberpunk RED 0.93.0: the item Style tab on the new ApplicationV2 sheets,
+  the Wardrobe and the other windows work. The windows are still ApplicationV1, which v13 supports and Foundry removes
+  in v16; the swap is planned in `docs/appv2-migration.md`.
+
 Everything below marked *Unreleased* ships as 0.2.0. Checked in the GM's own Foundry v12 world (R0–R4 tested by the
 GM; both design passes checked live). The GM's private pack imports cleanly (checked 2026-11-11). Licensed MIT (`LICENSE`, shipped in the release zip). **Still owed before tagging:** a player-to-GM Tailor request tried with a real
 player login.
@@ -425,7 +451,7 @@ player login.
 - `scripts/compat.mjs` handles the v13 changes that would break the module (namespaced globals, the chat-card hook
   rename, scene controls as objects, the AppV2 Token HUD, AppV2 actor and item sheets, AppV2 windows in live refresh).
   The window classes stay V1 (still supported on v13) until the in-world test; the order is in `docs/appv2-migration.md`.
-- `module.json` stays `verified: "12"` until it's run on v13 (Cyberpunk RED isn't there yet).
+- `module.json` stays `verified: "12"` until it's run on v13 (Cyberpunk RED isn't there yet). *Done 2026-12-10: verified 13.*
 
 ## [Unreleased] — R4: content packs
 
