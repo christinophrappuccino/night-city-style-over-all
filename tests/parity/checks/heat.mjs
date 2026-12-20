@@ -2,7 +2,7 @@
  * checks/heat.mjs — parity for engine/heat.mjs (heatIndex, ammoHeat).
  */
 
-import FACTIONS from "../../../scripts/config/factions.mjs";
+import FACTIONS from "../../fixtures/legacy-seeds/factions.mjs";
 import { heatIndex, ammoHeat } from "../../../scripts/engine/heat.mjs";
 
 export default function heatChecks(fix) {

@@ -17,19 +17,31 @@
   font-display: swap;
 }
 
+/* Design pass 2 faces (all SIL OFL 1.1, bundled in fonts/ with their licences — OFL-*.txt):
+   Saira Extra Condensed = numbers and verdict stamps · Chakra Petch = names, buttons, tabs · Barlow = reading text.
+   Only the weights the design uses ship; the browser picks the nearest for anything else. */
+@font-face { font-family: "Saira Extra Condensed"; src: url("../fonts/SairaExtraCondensed-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Saira Extra Condensed"; src: url("../fonts/SairaExtraCondensed-ExtraBold.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("../fonts/ChakraPetch-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("../fonts/ChakraPetch-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+
 /* Chat cards render in Foundry's chat log, outside any .ncsoa window —
    scoping the tokens to .ncsoa-chat-card too lets them share the palette. */
 .ncsoa,
 .ncsoa-chat-card {
   --ncsoa-bg: #0a0e16;
   --ncsoa-panel: #111726;
-  --ncsoa-edge: rgba(0, 217, 255, 0.22);
+  --ncsoa-edge: color-mix(in srgb, var(--ncsoa-cyan) 22%, transparent);
   --ncsoa-cyan: #00d9ff;
-  --ncsoa-dim: rgba(0, 217, 255, 0.6);
+  --ncsoa-dim: color-mix(in srgb, var(--ncsoa-cyan) 60%, transparent);
   --ncsoa-text: #d7e6f2;
-  --ncsoa-muted: rgba(215, 230, 242, 0.45);
+  /* contrast pass (2026-12-13): secondary text clears 4.5:1 on every panel and header strip (was 45%, about 3.8:1) */
+  --ncsoa-muted: color-mix(in srgb, var(--ncsoa-text) 62%, transparent);
   --ncsoa-yellow: #ffc107;
-  --ncsoa-red: #dc3545;
+  --ncsoa-red: #ff4d5e;        /* was #dc3545 (3.9:1 as text on the panel); now 5.5:1 */
   --ncsoa-green: #28a745;
   --ncsoa-magenta: #ff00ff;
 
@@ -41,8 +53,25 @@
   --ncsoa-worn: #28e07b;       /* outfit currently on the body */
   --ncsoa-template: #e040fb;   /* GM quick-dress template */
   --ncsoa-brand: #e040fb;      /* branded gear / house pages (same hue, own meaning) */
-  --ncsoa-trend-hot: #ff6b00;
+  --ncsoa-orange: #ff6b00;     /* GM accent (dashboard) */
+  --ncsoa-trend-hot: var(--ncsoa-orange);
   --ncsoa-trend-cold: #4fc3f7;
+  /* Grade letters S–D as text (Full read). One name per grade; each look sets values that read on its panel. */
+  --ncsoa-grade-s: #e8c547;
+  --ncsoa-grade-a: var(--ncsoa-ok);
+  --ncsoa-grade-b: var(--ncsoa-heat-cold);
+  --ncsoa-grade-c: var(--ncsoa-orange);
+  --ncsoa-grade-d: var(--ncsoa-hot);
+  /* The accent has two jobs. --ncsoa-cyan is the accent as TEXT (and focus rings); --ncsoa-accent-fill is the accent
+     as a SURFACE: fills, tints, edges, bars, underlines. Same colour in Night City; the CPR look keeps its system red
+     for surfaces and a lighter red for text where the system red would not read (dark mode). */
+  --ncsoa-accent-fill: var(--ncsoa-cyan);
+  /* Text on a solid accent: --ncsoa-on-accent on the text accent (heatmap top band), --ncsoa-on-accent-fill on the
+     surface accent (avatar tags, the chosen body zone). The CPR look sets its own. */
+  --ncsoa-on-accent: var(--ncsoa-bg);
+  --ncsoa-on-accent-fill: var(--ncsoa-on-accent);
+  /* Borders of controls (buttons, inputs, selects): 3:1 against the window in every look. Dividers keep --ncsoa-line. */
+  --ncsoa-control-edge: var(--ncsoa-line2);
 
   /* Rhythm — spacing on a 4px grid, three radii, one clock */
   --ncsoa-sp-1: 4px;
@@ -58,8 +87,8 @@
      terminal, content stays quiet sans) */
   --ncsoa-font-display: "Share Tech Mono", "Consolas", monospace;
   --ncsoa-bracket: #ffed4e;                       /* [SECTION] bracket accent */
-  --ncsoa-glow-cyan: 0 0 10px rgba(0, 217, 255, 0.55);
-  --ncsoa-glow-soft: 0 0 6px rgba(0, 217, 255, 0.35);
+  --ncsoa-glow-cyan: 0 0 10px color-mix(in srgb, var(--ncsoa-cyan) 55%, transparent);
+  --ncsoa-glow-soft: 0 0 6px color-mix(in srgb, var(--ncsoa-cyan) 35%, transparent);
 }
 
 /* ── Motion kit (macro keyframes, rebuilt) ────────────────────────────────── */
@@ -72,8 +101,8 @@
   to   { opacity: 1; transform: none; }
 }
 @keyframes ncsoa-box-pulse {
-  0%, 100% { box-shadow: 0 0 8px var(--ncsoa-pulse-color, rgba(220, 53, 69, 0.55)); }
-  50%      { box-shadow: 0 0 18px var(--ncsoa-pulse-color, rgba(220, 53, 69, 0.85)); }
+  0%, 100% { box-shadow: 0 0 8px var(--ncsoa-pulse-color, color-mix(in srgb, var(--ncsoa-red) 55%, transparent)); }
+  50%      { box-shadow: 0 0 18px var(--ncsoa-pulse-color, color-mix(in srgb, var(--ncsoa-red) 85%, transparent)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ncsoa, .ncsoa *, .ncsoa-chat-card, .ncsoa-chat-card * { animation: none !important; transition: none !important; }
@@ -94,7 +123,7 @@
 .ncsoa :where(button) {
   background: var(--ncsoa-panel);
   color: var(--ncsoa-text);
-  border: 1px solid var(--ncsoa-edge);
+  border: 1px solid var(--ncsoa-control-edge);
   border-radius: var(--ncsoa-r-btn);
   padding: 5px 10px;
   font: inherit;
@@ -105,20 +134,19 @@
 }
 .ncsoa :where(button:hover) {
   color: var(--ncsoa-cyan);
-  border-color: var(--ncsoa-cyan);
+  border-color: var(--ncsoa-accent-fill);
   box-shadow: 0 0 6px var(--ncsoa-edge);
 }
-.ncsoa :where(button:focus-visible) { outline: 1px solid var(--ncsoa-cyan); outline-offset: 1px; }
-.ncsoa :where(button:disabled) { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.ncsoa :where(button:disabled) { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
 .ncsoa :where(button.primary) {
-  background: rgba(0, 217, 255, 0.14);
+  background: color-mix(in srgb, var(--ncsoa-accent-fill) 14%, transparent);
   color: var(--ncsoa-cyan);
-  border-color: var(--ncsoa-cyan);
+  border-color: var(--ncsoa-accent-fill);
 }
 .ncsoa :where(select, textarea, input[type="text"], input[type="number"], input[type="search"], input[type="password"]) {
   background: var(--ncsoa-panel);
   color: var(--ncsoa-text);
-  border: 1px solid var(--ncsoa-edge);
+  border: 1px solid var(--ncsoa-control-edge);
   border-radius: var(--ncsoa-r-btn);
   padding: 4px 8px;
   font: inherit;
@@ -126,11 +154,66 @@
   transition: border-color var(--ncsoa-fast), box-shadow var(--ncsoa-fast);
 }
 .ncsoa :where(select:focus, textarea:focus, input:focus) {
-  border-color: var(--ncsoa-cyan);
+  border-color: var(--ncsoa-accent-fill);
   box-shadow: 0 0 4px var(--ncsoa-dim);
   outline: none;
 }
+/* Placeholders: the browser's grey is about 3:1 on these panels; the muted token clears 4.5:1 in every look. */
+.ncsoa ::placeholder, .ncsoa-chat-card ::placeholder { color: var(--ncsoa-muted); opacity: 1; }
+
+/*
+ * Focus ring (contrast pass, 2026-12-13): keyboard focus shows a 2px ring in the accent on every control, in both
+ * looks. Real selectors, not :where(), because Cyberpunk RED and Foundry v13 set their own focus styles. The cut-corner
+ * pieces draw their box in clipped ::before/::after, so the outline around the element stays visible.
+ */
+.ncsoa :is(button, a, summary, [tabindex], .opt):focus-visible,
+.ncsoa-chat-card :is(button, a, summary, [tabindex]):focus-visible { outline: 2px solid var(--ncsoa-cyan); outline-offset: 2px; }
+.ncsoa :is(select, textarea, input):focus-visible { outline: 2px solid var(--ncsoa-cyan); outline-offset: 0; }
+.ncsoa .soa-menu .q input:focus-visible { outline: none; }
 .ncsoa :where(select option) { background: var(--ncsoa-panel); color: var(--ncsoa-text); }
+
+/*
+ * Design pass 1 (2026-11-11): controls Foundry otherwise skins its own way (light or dark, by version/theme).
+ * Checkboxes and radios: Foundry's own `input[type=checkbox]` rule (0,1,1) beats a :where() baseline, so these use
+ * a real (0,2,1) selector. Colour pickers had no skin at all. Chat-card buttons sit outside any .ncsoa window.
+ */
+.ncsoa input[type="checkbox"], .ncsoa input[type="radio"] {
+  accent-color: var(--ncsoa-cyan);
+  width: 14px; height: 14px; margin: 0 4px 0 0; vertical-align: middle;
+  flex: 0 0 auto;
+}
+.ncsoa .window-content input[type="color"] {
+  inline-size: 36px; block-size: 24px; padding: 2px; cursor: pointer;
+  background: var(--ncsoa-panel); border: 1px solid var(--ncsoa-control-edge); border-radius: var(--ncsoa-r-btn);
+}
+
+/*
+ * Design pass 1: the Cyberpunk RED system paints every window's buttons, inputs and selects through its own
+ * variables (.window-app .window-content button { background-color: var(--cpr-background-foundry-input) } and
+ * friends, light grey with black text and a red hover). Inside the module's windows and chat cards those variables
+ * now point at the module's palette, so CPR's rules paint our colours. Rules that set their own accent (a selected
+ * zone, an active tab) are prefixed `.ncsoa .window-content` so they outrank CPR's (0,2,1).
+ */
+.ncsoa, .ncsoa-chat-card {
+  /* Native controls (unchecked checkboxes, number spinners, colour pickers, scrollbars) draw dark. */
+  color-scheme: dark;
+  --cpr-text-foundry-input: var(--ncsoa-text);
+  --cpr-background-foundry-input: var(--ncsoa-panel);
+  --cpr-background-foundry-button: var(--ncsoa-panel);
+  --cpr-background-foundry-hover: color-mix(in srgb, var(--ncsoa-accent-fill) 14%, var(--ncsoa-panel));
+  --cpr-text-foundry-hover: var(--ncsoa-cyan);
+  --cpr-text-foundry-hint: var(--ncsoa-muted);
+  --cpr-text-normal: var(--ncsoa-text);
+  --cpr-background-window: var(--ncsoa-panel);
+}
+.ncsoa input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.ncsoa input[type="color"]::-webkit-color-swatch { border: none; border-radius: 2px; }
+.ncsoa-chat-card :where(button) {
+  background: var(--ncsoa-panel); color: var(--ncsoa-text);
+  border: 1px solid var(--ncsoa-control-edge); border-radius: var(--ncsoa-r-btn);
+  padding: 4px 10px; font: inherit; font-size: 0.86em; line-height: 1.2; cursor: pointer;
+}
+.ncsoa-chat-card :where(button:hover) { color: var(--ncsoa-cyan); border-color: var(--ncsoa-accent-fill); }
 
 /* Window/dialog canvas — keeps spawned Dialogs (classes ["dialog","ncsoa"])
    readable: dark content behind the light text instead of core parchment. */
@@ -141,7 +224,7 @@
    Every app window and NCSOA_DIALOG carries .ncsoa on the outer element. */
 .ncsoa.window-app { background: var(--ncsoa-bg); border: 1px solid var(--ncsoa-edge); box-shadow: 0 0 18px rgba(0, 0, 0, 0.65); }
 .ncsoa .window-header {
-  background: linear-gradient(to bottom, rgba(0, 217, 255, 0.10), rgba(0, 217, 255, 0.02));
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--ncsoa-accent-fill) 10%, transparent), color-mix(in srgb, var(--ncsoa-accent-fill) 2%, transparent));
   border-bottom: 1px solid var(--ncsoa-edge);
   color: var(--ncsoa-text);
 }
@@ -159,11 +242,11 @@
 .ncsoa ::-webkit-scrollbar { width: 7px; height: 7px; }
 .ncsoa ::-webkit-scrollbar-track { background: transparent; box-shadow: none; }
 .ncsoa ::-webkit-scrollbar-thumb {
-  background: rgba(0, 217, 255, 0.22);
+  background: color-mix(in srgb, var(--ncsoa-accent-fill) 22%, transparent);
   border: none;
   border-radius: var(--ncsoa-r-btn);
 }
-.ncsoa ::-webkit-scrollbar-thumb:hover { background: rgba(0, 217, 255, 0.4); }
+.ncsoa ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--ncsoa-accent-fill) 40%, transparent); }
 
 /* Disclosure baseline — every <details> fold opens with the same soft reveal.
    (max-height can't transition on details without JS; a fade+rise reads smooth.)

@@ -1,0 +1,133 @@
+{
+  "format": "ncsoa-drop",
+  "version": 1,
+  "id": "hollow-saint-01",
+  "name": "Hollow Saint: First Mass",
+  "release": "1.0.0",
+  "note": "Church-surplus streetwear out of Heywood: the first, small drop.",
+  "brands": {
+    "hollow_saint": {
+      "label": "Hollow Saint",
+      "tier": "street",
+      "styleAffinity": {
+        "bohemian": 6,
+        "urbanFlash": 4
+      },
+      "heatProfile": 2,
+      "recognition": "niche",
+      "counterfeit": {
+        "exists": false
+      },
+      "vibe": {
+        "eerie": 3,
+        "rebel": 2
+      },
+      "motto": "Pray loud.",
+      "lore": "A two-person label sewing out of a deconsecrated chapel in Heywood. Altar cloth, choir robes and hymnal paper get cut into streetwear and sold through the confessional grille.",
+      "signaturePieces": [
+        "the Vigil hoodie",
+        "the Censer chain"
+      ]
+    }
+  },
+  "items": [
+    {
+      "key": "vigil-hoodie",
+      "name": "Hollow Saint Vigil Hoodie",
+      "slot": "jacket",
+      "icon": "hoodie",
+      "style": "bohemian",
+      "price": 50,
+      "brand": "hollow_saint",
+      "colors": {
+        "primary": "#1b1b22",
+        "accent": "#c9a227"
+      },
+      "vibe": {
+        "eerie": 2,
+        "rebel": 1
+      },
+      "formality": 1,
+      "fit": "oversized",
+      "pattern": "graphic",
+      "material": "knit",
+      "description": "<p>Heavy black knit with a hymn printed down the spine in gold, a line for each vertebra. The hood is deep enough to lose your face in a crowd. No two have the same hymn, and some of the hymns are made up.</p>"
+    },
+    {
+      "key": "cassock-coat",
+      "name": "Hollow Saint Cassock Coat",
+      "slot": "coat",
+      "icon": "coat-duster",
+      "style": "bohemian",
+      "price": 500,
+      "brand": "hollow_saint",
+      "colors": {
+        "primary": "#0e0e12",
+        "accent": "#7a1f2b"
+      },
+      "vibe": {
+        "eerie": 2,
+        "elegant": 1
+      },
+      "formality": 3,
+      "fit": "tailored",
+      "description": "<p>A real cassock, recut for walking fast: thirty-three buttons, a split up the back and a pocket where the prayer book went. In the rain it looks like a priest is coming for you, and not to forgive anything.</p>"
+    },
+    {
+      "key": "censer-chain",
+      "name": "Hollow Saint Censer Chain",
+      "slot": "chain",
+      "icon": "chain",
+      "style": "urbanFlash",
+      "price": 100,
+      "brand": "hollow_saint",
+      "colors": {
+        "primary": "#8c8c8c",
+        "accent": "#c9a227"
+      },
+      "vibe": {
+        "eerie": 1,
+        "flashy": 1
+      },
+      "material": "chrome",
+      "description": "<p>A belt chain with a thumb-sized brass censer on it, still loaded with a pinch of incense. Swing it and the whole block smells like a funeral.</p>"
+    },
+    {
+      "key": "rosary-gloves",
+      "name": "Hollow Saint Rosary Gloves",
+      "slot": "gloves",
+      "icon": "gloves-fingerless",
+      "style": "bohemian",
+      "price": 20,
+      "brand": "hollow_saint",
+      "colors": {
+        "primary": "#1b1b22",
+        "accent": "#e6dccb"
+      },
+      "vibe": {
+        "rebel": 1
+      },
+      "material": "leather",
+      "description": "<p>Fingerless leather with a rosary sewn across the knuckles, one bead at a time. Raise a hand to say hello and people see the beads first. Raise it for anything else and they feel them.</p>"
+    },
+    {
+      "key": "pilgrim-boots",
+      "name": "Hollow Saint Pilgrim Boots",
+      "slot": "boots",
+      "icon": "boots",
+      "style": "bohemian",
+      "price": 100,
+      "brand": "hollow_saint",
+      "colors": {
+        "primary": "#2a2420",
+        "accent": "#9b7b4b"
+      },
+      "vibe": {
+        "rugged": 1,
+        "eerie": 1
+      },
+      "material": "leather",
+      "description": "<p>Old work boots resoled with a cross cut into each heel, so you leave a trail of them in the dust. Made for walking to the edge of the city, and for being followed.</p>"
+    }
+  ]
+}

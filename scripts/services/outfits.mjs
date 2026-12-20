@@ -22,6 +22,7 @@
 
 import * as cpr from "../data/cpr-adapter.mjs";
 import { CLOTHING_SLOTS } from "../engine/collect.mjs";
+import { stagingKey } from "./wardrobe-staging.mjs";
 
 /**
  * Snapshot the equipped clothing of an item list (real or staged view) into
@@ -60,19 +61,29 @@ export function makePreset({ id, name, items, icon = null, note = "" }) {
  */
 export function outfitToStaged(preset, items) {
   const byId = new Map(items.map((i) => [i.id, i]));
+  // Complete look: every body slot the actor has clothing for starts empty (stackable pieces each their own key),
+  // then the preset's pieces go in. Entries still record the CPR type, so presets saved earlier keep working.
   const stagedBySlot = {};
-  for (const slot of CLOTHING_SLOTS) stagedBySlot[slot] = null;
+  for (const i of items) if (i.type === cpr.ITEM_TYPE.CLOTHING) stagedBySlot[stagingKey(i)] = null;
 
   const missing = [];
   for (const entry of preset?.items ?? []) {
     const item = byId.get(entry.itemId);
     const resolvable =
       item && item.type === cpr.ITEM_TYPE.CLOTHING && cpr.getClothingSlot(item) === entry.slot;
-    if (resolvable) stagedBySlot[entry.slot] = entry.itemId;
+    if (resolvable) stagedBySlot[stagingKey(item)] = entry.itemId;
     else missing.push(entry);
   }
   return { stagedBySlot, missing };
 }
+
+/** Replace a preset's pieces (keeps its id, name, icon and note). */
+export const updateOutfitItems = (outfits, id, items) => (outfits ?? []).map((o) => (o.id === id ? { ...o, items } : o));
+/** A copy of a preset under a new id and name, to use as a template. */
+export const duplicateOutfit = (outfits, id, newId, name) => {
+  const o = (outfits ?? []).find((x) => x.id === id);
+  return o ? [...outfits, { ...o, id: newId, name: name ?? `${o.name} (copy)`, items: (o.items ?? []).map((e) => ({ ...e })) }] : outfits ?? [];
+};
 
 /** List helpers — pure array ops the app persists via setOutfits. */
 export const addOutfit = (outfits, preset) => [...(outfits ?? []), preset];

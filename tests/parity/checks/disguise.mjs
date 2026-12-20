@@ -3,7 +3,7 @@
  * across the 4 target factions captured per actor (nccs, militech, arasaka, biotechnica).
  */
 
-import FACTIONS from "../../../scripts/config/factions.mjs";
+import FACTIONS from "../../fixtures/legacy-seeds/factions.mjs";
 import { confidence, dc } from "../../../scripts/engine/disguise.mjs";
 
 export default function disguiseChecks(fix) {

@@ -13,7 +13,7 @@
  * Active trends multiply into shop prices per item style (services/shops.mjs
  * computedPrice trend hook) and are ANNOUNCED in-world as fashion posts when
  * toggled on. Read-weight shifts join the Garden's trending surface (M7.10/M9).
- * Ships empty — trends are table-authored (Shop browser → GM trend tools).
+ * Ships empty — trends are table-authored (GM Config → Clothing → Trends).
  */
 
 export default {

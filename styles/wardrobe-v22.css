@@ -1,0 +1,403 @@
+/*
+ * wardrobe-v22.css — the R3 Wardrobe (design mockup v22): who's looking, the readouts, a body-zone rail and
+ * the open zone's layer stack. Tokens only (--ncsoa-*), mixed with color-mix, so a theme
+ * (:root[data-ncsoa-theme="…"] .ncsoa { --ncsoa-*: … }) restyles all of it.
+ */
+
+.ncsoa-wardrobe .window-content { overflow-y: auto; }
+.ncsoa-wd { display: flex; flex-direction: column; gap: var(--ncsoa-sp-2, 8px); padding-bottom: 8px; }
+.ncsoa-wd-xl {
+  display: block; font-family: var(--ncsoa-font-display); font-size: 0.66em; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--ncsoa-muted);
+}
+
+/* ── who's looking ───────────────────────────────────────────────────── */
+.ncsoa-wd-top { display: flex; flex-direction: column; gap: 6px; }
+.ncsoa-wd-seenby { display: flex; align-items: center; gap: 8px; }
+.ncsoa-wd-seenby .ncsoa-wd-xl { display: inline; }
+.ncsoa-wd-seenby select { flex: 1; max-width: 360px; }
+.ncsoa-wd-tier { font-size: 0.8em; color: var(--ncsoa-muted); font-style: italic; }
+
+/* ── readouts ────────────────────────────────────────────────────────── */
+.ncsoa-wd-readouts { display: grid; grid-template-columns: minmax(180px, 2fr) repeat(4, minmax(96px, 1fr)); gap: 6px; }
+.ncsoa-wd-as, .ncsoa-wd-pill {
+  display: flex; flex-direction: column; gap: 2px; padding: 6px 8px;
+  background: var(--ncsoa-panel); border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-card);
+}
+.ncsoa-wd-as { border-color: var(--ncsoa-accent-fill); background: color-mix(in srgb, var(--ncsoa-accent-fill) 8%, var(--ncsoa-panel)); }
+.ncsoa-wd-as b { font-size: 1.1em; color: var(--ncsoa-cyan); }
+.ncsoa-wd-pill b { font-family: var(--ncsoa-font-display); font-size: 1.05em; letter-spacing: 1px; text-transform: uppercase; color: var(--ncsoa-text); }
+.ncsoa-wd-as small, .ncsoa-wd-pill small { font-size: 0.74em; color: var(--ncsoa-muted); line-height: 1.3; }
+.ncsoa-wd-readouts small.was { color: var(--ncsoa-yellow); }
+.ncsoa-wd-pill.ok { border-color: var(--ncsoa-green); }
+.ncsoa-wd-pill.ok b { color: var(--ncsoa-green); }
+.ncsoa-wd-pill.out { border-color: var(--ncsoa-red); }
+.ncsoa-wd-pill.out b { color: var(--ncsoa-red); }
+.ncsoa-wd-pill.warn { border-color: var(--ncsoa-yellow); }
+.ncsoa-wd-pill.warn b { color: var(--ncsoa-yellow); }
+.ncsoa-wd-pill.even b { color: var(--ncsoa-text); }
+
+/* ── body: rail + pane ───────────────────────────────────────────────── */
+.ncsoa-wd-main { display: grid; grid-template-columns: 200px 1fr; gap: 8px; align-items: start; }
+.ncsoa-wd-rail { display: flex; flex-direction: column; gap: 3px; }
+.ncsoa .window-content .ncsoa-wd-zone {
+  display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 6px; text-align: left;
+  padding: 5px 7px; background: var(--ncsoa-panel); border: 1px solid transparent; border-radius: var(--ncsoa-r-btn);
+  color: var(--ncsoa-text); line-height: 1.2;
+}
+.ncsoa .window-content .ncsoa-wd-zone:hover { border-color: var(--ncsoa-edge); }
+.ncsoa .window-content .ncsoa-wd-zone.on { border-color: var(--ncsoa-accent-fill); background: color-mix(in srgb, var(--ncsoa-accent-fill) 12%, var(--ncsoa-panel)); }
+.ncsoa .window-content .ncsoa-wd-zone i { color: var(--ncsoa-dim); text-align: center; }
+.ncsoa .window-content .ncsoa-wd-zone span { display: flex; flex-direction: column; min-width: 0; }
+.ncsoa .window-content .ncsoa-wd-zone b { font-size: 0.86em; }
+.ncsoa .window-content .ncsoa-wd-zone small { font-size: 0.72em; color: var(--ncsoa-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ncsoa .window-content .ncsoa-wd-zone em { font-style: normal; font-family: var(--ncsoa-font-display); color: var(--ncsoa-muted); font-size: 0.8em; }
+
+.ncsoa-wd-pane { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ncsoa-wd-pane-h { display: flex; align-items: baseline; gap: 8px; }
+.ncsoa-wd-pane-h b { font-family: var(--ncsoa-font-display); letter-spacing: 1.5px; text-transform: uppercase; color: var(--ncsoa-cyan); }
+.ncsoa-wd-pane-h small { color: var(--ncsoa-muted); font-size: 0.78em; }
+.ncsoa-wd-how { margin: 0; font-size: 0.8em; color: var(--ncsoa-muted); line-height: 1.4; }
+.ncsoa-wd-how b { font-family: var(--ncsoa-font-display); letter-spacing: 1.5px; color: var(--ncsoa-dim); margin-right: 4px; }
+
+/* the layer stack, outer first */
+.ncsoa-wd-stack { display: flex; flex-direction: column; gap: 3px; }
+.ncsoa-wd-layer {
+  display: grid; grid-template-columns: 46px 28px 1fr auto auto auto auto; align-items: center; gap: 6px;
+  padding: 4px 6px; background: var(--ncsoa-panel); border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-card);
+}
+.ncsoa-wd-layer img, .ncsoa-wd-layer > i { width: 28px; height: 28px; object-fit: contain; border: none; text-align: center; line-height: 28px; color: var(--ncsoa-dim); }
+.ncsoa-wd-layer .ly { font-family: var(--ncsoa-font-display); font-size: 0.64em; letter-spacing: 1.5px; color: var(--ncsoa-dim); }
+.ncsoa-wd-layer .t { display: flex; flex-direction: column; min-width: 0; }
+.ncsoa-wd-layer .t b { font-size: 0.88em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ncsoa-wd-layer .t small { font-size: 0.72em; color: var(--ncsoa-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ncsoa-wd-layer .cov { display: flex; gap: 2px; }
+.ncsoa-wd-layer .cov i { width: 6px; height: 10px; border: 1px solid var(--ncsoa-edge); border-radius: 1px; }
+.ncsoa-wd-layer .cov i.on { background: var(--ncsoa-dim); }
+.ncsoa-wd-layer em { font-style: normal; font-family: var(--ncsoa-font-display); font-size: 0.66em; letter-spacing: 1px; color: var(--ncsoa-green); min-width: 70px; text-align: right; }
+.ncsoa-wd-layer.partly em { color: var(--ncsoa-yellow); }
+.ncsoa-wd-layer.covered { opacity: 0.55; }
+.ncsoa-wd-layer.covered .t b { text-decoration: line-through; }
+.ncsoa-wd-layer.covered em { color: var(--ncsoa-muted); }
+.ncsoa-wd-layer.staged { border-color: var(--ncsoa-yellow); }
+.ncsoa-wd-layer .btns { display: flex; gap: 2px; }
+.ncsoa-wd-layer .btns button { width: 24px; padding: 1px 0; font-size: 0.8em; }
+.ncsoa-wd-tog { font-family: var(--ncsoa-font-display); font-size: 0.68em; letter-spacing: 1px; padding: 2px 6px; white-space: nowrap; }
+
+/* something hidden on you */
+.ncsoa-wd-hidden {
+  display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; padding: 6px 8px;
+  border: 1px solid var(--ncsoa-green); border-radius: var(--ncsoa-r-card);
+  background: color-mix(in srgb, var(--ncsoa-green) 8%, var(--ncsoa-panel));
+}
+.ncsoa-wd-hidden.prints, .ncsoa-wd-hidden.exposed { border-color: var(--ncsoa-red); background: color-mix(in srgb, var(--ncsoa-red) 8%, var(--ncsoa-panel)); }
+.ncsoa-wd-hidden span { display: flex; flex-direction: column; }
+.ncsoa-wd-hidden b { font-size: 0.86em; }
+.ncsoa-wd-hidden small { font-size: 0.76em; color: var(--ncsoa-muted); line-height: 1.35; }
+
+/* closet for this zone */
+.ncsoa-wd-closet { display: flex; flex-direction: column; gap: 3px; }
+.ncsoa-wd-closet-h { display: flex; align-items: center; gap: 8px; }
+.ncsoa-wd-closet-h .ncsoa-wb-search { flex: 1; max-width: 220px; margin-left: auto; }
+.ncsoa .window-content .ncsoa-wd-ci {
+  display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; text-align: left;
+  padding: 4px 6px; background: transparent; border: 1px dashed var(--ncsoa-edge); border-radius: var(--ncsoa-r-card); color: var(--ncsoa-text);
+}
+.ncsoa .window-content .ncsoa-wd-ci:hover { border-style: solid; border-color: var(--ncsoa-accent-fill); }
+.ncsoa .window-content .ncsoa-wd-ci img, .ncsoa .window-content .ncsoa-wd-ci > i { width: 28px; height: 28px; object-fit: contain; border: none; color: var(--ncsoa-dim); text-align: center; line-height: 28px; }
+.ncsoa .window-content .ncsoa-wd-ci span { display: flex; flex-direction: column; min-width: 0; }
+.ncsoa .window-content .ncsoa-wd-ci b { font-size: 0.86em; }
+.ncsoa .window-content .ncsoa-wd-ci small { font-size: 0.72em; color: var(--ncsoa-muted); }
+.ncsoa .window-content .ncsoa-wd-ci em { font-style: normal; font-family: var(--ncsoa-font-display); font-size: 0.7em; letter-spacing: 1.5px; color: var(--ncsoa-cyan); }
+
+/* folds */
+.ncsoa-wd-fold { border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-card); padding: 4px 8px; background: var(--ncsoa-panel); }
+.ncsoa-wd-fold > summary { cursor: pointer; padding: 3px 0; font-size: 0.88em; color: var(--ncsoa-text); }
+.ncsoa-wd-fold > summary i { color: var(--ncsoa-dim); margin-right: 4px; }
+.ncsoa-wd-fold > summary .meta { color: var(--ncsoa-muted); font-size: 0.86em; margin-left: 6px; }
+.ncsoa-wd-fold[open] > summary { margin-bottom: 6px; }
+.ncsoa-wd-fold.gm > summary i { color: var(--ncsoa-template); }
+.ncsoa-wd-pass { display: flex; flex-direction: column; gap: 4px; font-size: 0.86em; }
+.ncsoa-wd-pass select { max-width: 360px; }
+.ncsoa-wd-pass p { margin: 0; line-height: 1.4; }
+.ncsoa-wd-pass p.hint { color: var(--ncsoa-muted); font-style: italic; }
+
+@media (max-width: 760px) {
+  .ncsoa-wd-readouts { grid-template-columns: 1fr 1fr; }
+  .ncsoa-wd-main { grid-template-columns: 1fr; }
+  .ncsoa-wd-rail { flex-direction: row; flex-wrap: wrap; }
+}
+
+/* R4 — where you are (content-pack district and venue detail) */
+.ncsoa-wd-rules { margin: 2px 0 0 18px; padding: 0; font-size: 0.92em; color: var(--ncsoa-muted); }
+.ncsoa-gm-rules { margin: 4px 0 0 18px; padding: 0; font-size: 0.82em; color: var(--ncsoa-muted); }
+
+/* Design pass 1: Foundry core sets `button { width: 100% }`. Wardrobe buttons keep their natural width
+   (rail and closet rows still fill their column: those are column flex items, stretched by the layout). */
+.ncsoa .window-content .ncsoa-wd :where(button) { width: auto; }
+.ncsoa .window-content .ncsoa-wd .ncsoa-wd-zone, .ncsoa .window-content .ncsoa-wd .ncsoa-wd-ci { width: 100%; }
+.ncsoa .window-content .ncsoa-wd .ncsoa-wb-outfits-title { display: flex; align-items: center; gap: 8px; }
+.ncsoa .window-content .ncsoa-wd .ncsoa-wb-outfits-title button { margin-left: auto; }
+
+/* ── Design pass 2: the Wardrobe in the shared language (soa-design.css) ─────────── */
+.ncsoa .soa-wd-head { display: flex; align-items: center; gap: 14px; padding: 2px 0 4px; }
+.ncsoa .soa-wd-head .soa-av { width: 56px; height: 56px; }
+.ncsoa .soa-wd-id h2 { margin: 0; border: 0; font: 800 30px/1 var(--ncsoa-font-num); letter-spacing: .5px; color: var(--ncsoa-text); }
+.ncsoa .soa-wd-id .sub { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 3px; font: 13px var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+.ncsoa .soa-wd-id .sub .known { color: var(--ncsoa-amber); }
+.ncsoa .soa-wd-id .sub .trying { color: var(--ncsoa-amber); }
+.ncsoa .soa-wd-tools { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+
+.ncsoa .soa-seen { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ncsoa .soa-seen .lbl, .ncsoa .ncsoa-wd-closet-h .lbl { font: 12px var(--ncsoa-font-display); color: var(--ncsoa-muted); }
+.ncsoa .soa-seen .tier { font: italic 13px var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+
+.ncsoa .soa-readouts { display: grid; grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ncsoa .soa-ro { --soa-c: 10px; padding: 8px 12px 10px; min-height: 102px; display: flex; flex-direction: column; gap: 3px; }
+.ncsoa .soa-ro .l { font: 12px var(--ncsoa-font-display); color: var(--ncsoa-muted); }
+.ncsoa .soa-ro .big { font: 800 31px/0.95 var(--ncsoa-font-num); color: var(--ncsoa-text); }
+.ncsoa .soa-ro .big.cap { text-transform: capitalize; }
+.ncsoa .soa-ro .why { margin-top: auto; font: 13px/1.3 var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+.ncsoa .soa-ro .was { font: 12px var(--ncsoa-font-display); color: var(--ncsoa-amber); }
+.ncsoa .soa-ro.read { --soa-edge: var(--ncsoa-accent-fill); --soa-fill: color-mix(in srgb, var(--ncsoa-accent-fill) 7%, var(--ncsoa-panel)); }
+.ncsoa .soa-ro.read .big { color: var(--ncsoa-cyan); font-size: 28px; }
+.ncsoa .soa-ro.ok { --soa-edge: var(--ncsoa-ok); } .ncsoa .soa-ro.ok .big { color: var(--ncsoa-ok); }
+.ncsoa .soa-ro.out { --soa-edge: var(--ncsoa-hot); } .ncsoa .soa-ro.out .big { color: var(--ncsoa-hot); }
+.ncsoa .soa-ro.amb { --soa-edge: var(--ncsoa-amber); } .ncsoa .soa-ro.amb .big { color: var(--ncsoa-amber); }
+.ncsoa .soa-ro.even .big { color: var(--ncsoa-muted); }
+
+.ncsoa .soa-pane-h { display: flex; align-items: baseline; gap: 10px; }
+.ncsoa .soa-pane-h b { font: 800 24px/1 var(--ncsoa-font-num); color: var(--ncsoa-cyan); letter-spacing: .5px; }
+.ncsoa .soa-pane-h small { font: 13px var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+.ncsoa .soa-how, .ncsoa .soa-note { margin: 0; font: 13.5px/1.4 var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+.ncsoa .soa-note b { color: var(--ncsoa-text); }
+.ncsoa .soa-sub { margin: 12px 0 6px; font: 600 14px var(--ncsoa-font-ui); color: var(--ncsoa-text); }
+.ncsoa .soa-sub .meta { font: 12px var(--ncsoa-font-display); color: var(--ncsoa-muted); margin-left: 6px; }
+
+.ncsoa .soa-layer { --soa-c: 9px; display: grid; grid-template-columns: 52px 36px minmax(0, 1fr) auto auto auto auto; gap: 10px; align-items: center; padding: 6px 10px; }
+.ncsoa .soa-layer .ly { font: 12px var(--ncsoa-font-display); color: var(--ncsoa-cyan); }
+.ncsoa .soa-layer img { width: 36px; height: 36px; object-fit: contain; border: 0; }
+.ncsoa .soa-layer .t { min-width: 0; }
+.ncsoa .soa-layer .t b { display: block; font: 600 15px/1.15 var(--ncsoa-font-ui); color: var(--ncsoa-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ncsoa .soa-layer .t small { display: block; font: 12.5px var(--ncsoa-font-body); color: var(--ncsoa-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ncsoa .soa-layer.covered { opacity: 0.55; }
+.ncsoa .soa-layer.covered .t b { text-decoration: line-through; }
+.ncsoa .soa-layer.staged { --soa-edge: var(--ncsoa-amber); }
+.ncsoa .soa-layer .btns { display: flex; gap: 2px; }
+.ncsoa .soa-pips { display: flex; gap: 3px; }
+.ncsoa .soa-pips i { width: 7px; height: 12px; display: block; border: 1px solid var(--ncsoa-line2); }
+.ncsoa .soa-pips i.on { background: var(--ncsoa-accent-fill); border-color: var(--ncsoa-accent-fill); }
+
+.ncsoa .soa-hidden { --soa-c: 9px; --soa-edge: var(--ncsoa-ok); --soa-fill: color-mix(in srgb, var(--ncsoa-ok) 7%, var(--ncsoa-panel));
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 12px; margin-top: 6px; }
+.ncsoa .soa-hidden > i { color: var(--ncsoa-ok); }
+.ncsoa .soa-hidden.prints, .ncsoa .soa-hidden.exposed { --soa-edge: var(--ncsoa-hot); --soa-fill: color-mix(in srgb, var(--ncsoa-hot) 8%, var(--ncsoa-panel)); }
+.ncsoa .soa-hidden.prints > i, .ncsoa .soa-hidden.exposed > i { color: var(--ncsoa-hot); }
+.ncsoa .soa-hidden b { display: block; font: 600 15px var(--ncsoa-font-ui); color: var(--ncsoa-text); }
+.ncsoa .soa-hidden small { display: block; font: 13px/1.35 var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+
+.ncsoa .soa-fold-tools { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 8px; flex-wrap: wrap; }
+.ncsoa .soa-tile .soa-av > i { font-size: 18px; color: var(--ncsoa-dim); }
+.ncsoa .soa-tile[data-action] { cursor: pointer; }
+.ncsoa .soa-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ncsoa .soa-num-card { --soa-c: 10px; padding: 8px 12px 10px; }
+.ncsoa .soa-num-card .l { display: block; font: 12px var(--ncsoa-font-display); color: var(--ncsoa-muted); }
+.ncsoa .soa-num-card b { display: block; font: 800 36px/1 var(--ncsoa-font-num); color: var(--ncsoa-text); }
+.ncsoa .soa-num-card small { font: 13px var(--ncsoa-font-body); color: var(--ncsoa-muted); }
+.ncsoa .soa-num-card .good { color: var(--ncsoa-ok); } .ncsoa .soa-num-card .bad { color: var(--ncsoa-hot); }
+.ncsoa .soa-rule b { font: 700 15px var(--ncsoa-font-num); margin-left: 2px; }
+.ncsoa .soa-rule small { color: var(--ncsoa-muted); font-size: 11.5px; }
+
+.ncsoa .soa-dirty { --soa-c: 10px; --soa-edge: var(--ncsoa-amber); --soa-fill: color-mix(in srgb, var(--ncsoa-amber) 9%, var(--ncsoa-panel));
+  position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 8px 12px; margin-top: 8px; }
+.ncsoa .soa-dirty > i { color: var(--ncsoa-amber); }
+.ncsoa .soa-dirty > span { flex: 1; font: 14px var(--ncsoa-font-body); color: var(--ncsoa-text); }
+
+/* closet rows and the rail headline in the new faces */
+.ncsoa .ncsoa-wd-zone b, .ncsoa .ncsoa-wd-ci b { font-family: var(--ncsoa-font-ui); }
+.ncsoa .ncsoa-wd-zone small, .ncsoa .ncsoa-wd-ci small { font-family: var(--ncsoa-font-body); }
+.ncsoa .ncsoa-wd-ci em { font: 700 14px var(--ncsoa-font-num); letter-spacing: 1px; }
+
+@media (max-width: 760px) {
+  .ncsoa .soa-readouts { grid-template-columns: 1fr 1fr; }
+  .ncsoa .soa-trio { grid-template-columns: 1fr; }
+  .ncsoa .soa-layer { grid-template-columns: 36px minmax(0, 1fr) auto auto; }
+  .ncsoa .soa-layer .ly, .ncsoa .soa-layer .soa-pips { display: none; }
+}
+
+/* ── readability floor (2026-11-12) ──────────────────────────────────────────────────
+   Nested em sizes shrank the slot list's item names to under 9px. Nothing in the Wardrobe goes below 11px now. */
+.ncsoa .window-content :is(.ncsoa-wd-zone small, .ncsoa-wd-zone em, .ncsoa-wd-layer .t small, .ncsoa-wd-layer .ly, .ncsoa-wd-layer em,
+  .ncsoa-wd-tog, .ncsoa-wd-ci small, .ncsoa-wd-ci em, .ncsoa-wd-hidden small, .ncsoa-wd-pane-h small, .ncsoa-wd-how,
+  .ncsoa-wd-as small, .ncsoa-wd-pill small, .ncsoa-wd-tier, .ncsoa-gm-rules) { font-size: max(11px, 1em * 0.8); }
+.ncsoa .window-content :is(.ncsoa-wd-zone b, .ncsoa-wd-layer .t b, .ncsoa-wd-ci b, .ncsoa-wd-hidden b) { font-size: max(12.5px, 0.86em); }
+.ncsoa .window-content .ncsoa-wd-zone small { color: var(--ncsoa-text); opacity: .82; }
+/* The look line under a disguise roll. */
+.ncsoa .soa-look { margin: 8px 0 2px; font-size: 13px; line-height: 1.45; color: var(--ncsoa-text); }
+.ncsoa .soa-look b { font-weight: 700; }
+.ncsoa .soa-look.hot b { color: var(--ncsoa-hot); }
+.ncsoa .soa-look.ok b { color: var(--ncsoa-ok); }
+.ncsoa .soa-look .meta { color: var(--ncsoa-muted); }
+
+/* ── tabs (2026-11-12) ───────────────────────────────────────────────────────────────── */
+.ncsoa .soa-wtabs { display: flex; flex-wrap: wrap; gap: 2px; margin: 10px 0 10px; border-bottom: 2px solid var(--ncsoa-text); }
+.ncsoa .window-content .soa-wtabs button {
+  flex: none; width: auto; height: auto; display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 7px 14px;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--ncsoa-text); font: 600 14px var(--ncsoa-font-ui); cursor: pointer;
+}
+.ncsoa .window-content .soa-wtabs button:hover { background: color-mix(in srgb, var(--ncsoa-text) 10%, transparent); }
+.ncsoa .window-content .soa-wtabs button.on { background: var(--ncsoa-text); color: var(--ncsoa-panel); }
+.ncsoa .soa-wtabs .badge { font: 500 12px var(--ncsoa-font-body); padding: 0 6px; border: 1px solid currentColor; opacity: .9; }
+.ncsoa .soa-wtab-panel[hidden] { display: none !important; }
+.ncsoa .soa-wtab-panel > .fb { padding: 0; }
+
+/* ── the full read ─────────────────────────────────────────────────────────────────── */
+.ncsoa .soa-fr { display: flex; flex-direction: column; gap: 8px; }
+.ncsoa .soa-fr-h { display: flex; align-items: center; gap: 8px; margin: 10px 0 2px; padding: 6px 10px; border: 0; background: var(--ncsoa-text); color: var(--ncsoa-panel); font: 700 14px var(--ncsoa-font-ui); }
+.ncsoa .soa-fr-h .meta { font: 500 12px var(--ncsoa-font-body); opacity: .8; margin-left: auto; }
+.ncsoa .soa-fr-type, .ncsoa .soa-fr-fx { padding: 8px 12px; }
+.ncsoa .soa-fr-type.top { --soa-edge: var(--ncsoa-text); --soa-bw: 2px; }
+.ncsoa .soa-fr-row { display: flex; align-items: center; gap: 10px; }
+.ncsoa .soa-fr-row b { font-size: 15px; }
+.ncsoa .soa-fr-num { margin-left: auto; font: 800 22px var(--ncsoa-font-num); }
+.ncsoa .soa-fr-state { margin-left: auto; font: 600 13px var(--ncsoa-font-ui); }
+.ncsoa .soa-fr-fx.read .soa-fr-state { color: var(--ncsoa-hot); }
+.ncsoa .soa-fr-fx.off .soa-fr-state { color: var(--ncsoa-amber); }
+.ncsoa .soa-fr-fx.hint .soa-fr-state { color: var(--ncsoa-muted); }
+.ncsoa .soa-fr-parts { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
+.ncsoa .soa-fr-part { display: grid; grid-template-columns: 120px 110px 1fr; align-items: center; gap: 8px; font-size: 13px; }
+.ncsoa .soa-fr-part .n { font-weight: 600; }
+.ncsoa .soa-fr-part .bar { height: 8px; background: color-mix(in srgb, var(--ncsoa-text) 14%, transparent); }
+.ncsoa .soa-fr-part .bar i { display: block; height: 100%; background: var(--ncsoa-text); }
+.ncsoa .soa-fr-part small { color: var(--ncsoa-text); opacity: .85; font-size: 12.5px; }
+.ncsoa .soa-fr-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.ncsoa .soa-fr-list li i { color: var(--ncsoa-ok); width: 14px; }
+.ncsoa .soa-fr-list.comps li { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; border-bottom: 1px solid var(--ncsoa-line); }
+.ncsoa .soa-fr-list.comps li small { color: var(--ncsoa-muted); }
+.ncsoa .soa-fr-list.comps li b { margin-left: auto; font-family: var(--ncsoa-font-num); font-size: 15px; }
+.ncsoa .soa-fr-miss { margin: 4px 0 0; font-size: 13px; color: var(--ncsoa-text); }
+.ncsoa .soa-fr-miss i { color: var(--ncsoa-amber); }
+.ncsoa .soa-fr-blurb { margin: 0; font-size: 13px; }
+
+/* Breathing room under the "Where you are" fold (GM 2026-11-12: "Legs, 1 worn" sat flush against it). */
+.ncsoa .soa-wtab-panel[data-wtab="dress"] > .soa-fold { margin-bottom: 12px; }
+.ncsoa .ncsoa-wd-pane { padding-top: 4px; }
+.ncsoa .ncsoa-wd-pane > .soa-pane-h { padding: 2px 0 4px; }
+
+/* Full read, second pass (2026-11-12): a summary on top, red bars by strength, a colour per section, descriptions. */
+.ncsoa .soa-fr-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2px; padding: 0; --soa-edge: var(--ncsoa-hot); --soa-bw: 2px; }
+.ncsoa .soa-fr-sum > div { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; background: color-mix(in srgb, var(--ncsoa-hot) 10%, transparent); }
+.ncsoa .soa-fr-sum small { font: 700 10px var(--ncsoa-font-ui); letter-spacing: 1px; text-transform: uppercase; color: var(--ncsoa-hot); }
+.ncsoa .soa-fr-sum b { font: 800 17px var(--ncsoa-font-ui); line-height: 1.15; }
+.ncsoa .soa-fr-sum em { font: 800 13px var(--ncsoa-font-num); font-style: normal; color: var(--ncsoa-hot); }
+.ncsoa .soa-fr-h[data-sec] { border-left: 4px solid var(--sec, var(--ncsoa-hot)) !important; }
+.ncsoa .soa-fr-h[data-sec="type"] { --sec: var(--ncsoa-hot); }
+.ncsoa .soa-fr-h[data-sec="faction"] { --sec: var(--ncsoa-accent-fill); }
+.ncsoa .soa-fr-h[data-sec="detail"] { --sec: var(--ncsoa-amber); margin-top: 6px; }
+.ncsoa .soa-fr-h[data-sec="chrome"] { --sec: #b07cff; }
+.ncsoa .soa-fr-type.top { --soa-edge: var(--ncsoa-hot); --soa-bw: 2px; }
+.ncsoa .soa-fr-type.top .soa-fr-row b { font-size: 18px; }
+.ncsoa .soa-fr-type.top .soa-fr-num { color: var(--ncsoa-hot); font-size: 26px; }
+.ncsoa .soa-fr-type.alt { opacity: .9; }
+.ncsoa .soa-fr-type.alt .soa-fr-num { font-size: 18px; }
+.ncsoa .soa-fr-fam { font: 600 11px var(--ncsoa-font-ui); letter-spacing: .6px; text-transform: uppercase; color: var(--ncsoa-muted); }
+.ncsoa .soa-fr-desc { margin: 4px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--ncsoa-text); opacity: .82; }
+.ncsoa .soa-fr-desc.id { opacity: .95; }
+.ncsoa .soa-fr-desc.id i { color: var(--ncsoa-cyan); }
+.ncsoa .soa-fr-fx.read { --soa-edge: var(--ncsoa-accent-fill); --soa-bw: 2px; }
+.ncsoa .soa-fr-part .bar { height: 9px; background: color-mix(in srgb, var(--ncsoa-hot) 16%, transparent); }
+.ncsoa .soa-fr-part .bar i { background: var(--ncsoa-hot); }
+.ncsoa .soa-fr-part .bar.mid i { background: color-mix(in srgb, var(--ncsoa-hot) 72%, var(--ncsoa-panel)); }
+.ncsoa .soa-fr-part .bar.lo i { background: color-mix(in srgb, var(--ncsoa-hot) 45%, var(--ncsoa-panel)); }
+
+/* Outfits like Dress (2026-11-12): the list on the left, the picked outfit's pieces and read on the right. */
+.ncsoa .soa-of { display: grid; grid-template-columns: minmax(200px, 260px) 1fr; gap: 12px; align-items: start; margin-top: 10px; }
+@media (max-width: 760px) { .ncsoa .soa-of { grid-template-columns: 1fr; } }
+.ncsoa .soa-of-list .soa-tile { cursor: pointer; }
+.ncsoa .soa-of-view { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; }
+.ncsoa .soa-of-h { display: flex; align-items: center; gap: 8px; }
+.ncsoa .soa-of-h b { font: 800 18px var(--ncsoa-font-ui); }
+.ncsoa .soa-of-h .btns { margin-left: auto; display: flex; gap: 4px; }
+.ncsoa .soa-of-read { display: flex; flex-wrap: wrap; gap: 2px; }
+.ncsoa .soa-of-read span { display: flex; flex-direction: column; padding: 6px 10px; background: color-mix(in srgb, var(--ncsoa-hot) 10%, transparent); min-width: 110px; }
+.ncsoa .soa-of-read small { font: 700 10px var(--ncsoa-font-ui); letter-spacing: 1px; text-transform: uppercase; color: var(--ncsoa-hot); }
+.ncsoa .soa-of-read b { font-size: 14px; }
+.ncsoa .soa-of-piece { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; padding: 5px 8px; }
+.ncsoa .soa-of-piece img { width: 36px; height: 36px; border: 0; object-fit: contain; }
+.ncsoa .soa-of-piece .t { display: flex; flex-direction: column; min-width: 0; }
+.ncsoa .soa-of-piece .t small { color: var(--ncsoa-muted); }
+.ncsoa .soa-of-piece.missing { opacity: .6; }
+.ncsoa .soa-of-state { font: 700 11px var(--ncsoa-font-ui); letter-spacing: .6px; text-transform: uppercase; }
+.ncsoa .soa-of-state.wearing { color: var(--ncsoa-ok); }
+.ncsoa .soa-of-state.owned { color: var(--ncsoa-cyan); }
+.ncsoa .soa-of-state.missing { color: var(--ncsoa-hot); }
+.ncsoa .soa-of-actions { flex-wrap: wrap; gap: 6px; }
+/* Section stripes in fixed colours: CPR's look remaps the theme's cyan and amber, which made them all red (2026-11-12). */
+.ncsoa .soa-fr-h[data-sec="type"] { --sec: #e0262f; }
+.ncsoa .soa-fr-h[data-sec="faction"] { --sec: #18a8bf; }
+.ncsoa .soa-fr-h[data-sec="detail"] { --sec: #e0a21a; }
+.ncsoa .soa-fr-h[data-sec="chrome"] { --sec: #9b6cff; }
+
+/* Full read numbers (2026-11-12): every number a chip you can read at a glance. Fixed colours (CPR's look remaps the
+   theme's). Plus green, minus red; confidence and part scores by strength; style by grade; heat and danger by level. */
+.ncsoa .soa-num-chip, .ncsoa .soa-fr-num, .ncsoa .soa-fr-part .pct { display: inline-block; min-width: 30px; padding: 2px 7px; text-align: center; font: 800 14px var(--ncsoa-font-num); font-style: normal; color: #ffffff; background: #4b5563; letter-spacing: .3px; }
+.ncsoa .soa-num-chip.pos { background: #17803d; }
+.ncsoa .soa-num-chip.neg { background: #c81e3a; }
+.ncsoa .soa-num-chip.zero { background: #6b7280; }
+.ncsoa .soa-num-chip.val { background: #1d4ed8; }
+.ncsoa .soa-num-chip.txt { background: transparent; color: var(--ncsoa-text); padding: 0; min-width: 0; }
+.ncsoa .soa-fr-num { margin-left: auto; font-size: 18px; padding: 3px 9px; }
+.ncsoa .soa-fr-type.top .soa-fr-num { font-size: 24px; padding: 4px 12px; color: #ffffff !important; }
+.ncsoa .lvl-hi { background: #e0262f !important; }
+.ncsoa .lvl-mid { background: #a16207 !important; }   /* white text 4.9:1 (was #c27c0e, 3.4:1) */
+.ncsoa .lvl-lo { background: #6b7280 !important; }
+.ncsoa .soa-fr-part { grid-template-columns: 120px 110px 38px 1fr; }
+.ncsoa .soa-fr-part .pct { font-size: 12px; padding: 1px 4px; min-width: 32px; }
+.ncsoa .soa-fr-sum em.soa-num-chip { background: #e0262f; color: #fff; font-size: 13px; vertical-align: middle; }
+.ncsoa .soa-fr-list.comps li b.soa-num-chip { margin-left: auto; font-size: 15px; }
+.ncsoa .soa-fr-trio .soa-num-card b { font-size: 34px; line-height: 1; }
+.ncsoa .soa-fr-trio .soa-num-card .l { font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+/* contrast pass (2026-12-13): these were fixed hexes tuned for no panel in particular (1.5–4.4:1 depending on look);
+   now per-look tokens from base.css / cpr-look.css, 4.5:1 or better on the panel. The grade letter beside the number
+   and the heat word keep the meaning without the colour. */
+.ncsoa .soa-fr-trio .grade-s b, .ncsoa .soa-fr-trio .grade-s .soa-grade { color: var(--ncsoa-grade-s); }
+.ncsoa .soa-fr-trio .grade-a b, .ncsoa .soa-fr-trio .grade-a .soa-grade { color: var(--ncsoa-grade-a); }
+.ncsoa .soa-fr-trio .grade-b b, .ncsoa .soa-fr-trio .grade-b .soa-grade { color: var(--ncsoa-grade-b); }
+.ncsoa .soa-fr-trio .grade-c b, .ncsoa .soa-fr-trio .grade-c .soa-grade { color: var(--ncsoa-grade-c); }
+.ncsoa .soa-fr-trio .grade-d b, .ncsoa .soa-fr-trio .grade-d .soa-grade { color: var(--ncsoa-grade-d); }
+.ncsoa .soa-fr-trio .soa-grade { font-style: normal; font-weight: 900; font-size: 15px; }
+.ncsoa .soa-fr-trio .heat-blazing b { color: var(--ncsoa-heat-blazing); }
+.ncsoa .soa-fr-trio .heat-hot b { color: var(--ncsoa-heat-hot); }
+.ncsoa .soa-fr-trio .heat-warm b { color: var(--ncsoa-heat-warm); }
+.ncsoa .soa-fr-trio .heat-cold b, .ncsoa .soa-fr-trio .heat-cool b { color: var(--ncsoa-heat-cold); }
+.ncsoa .soa-fr-trio .danger b { color: var(--num, var(--ncsoa-hot)); }
+/* the engine hands over its Phase 82 tier colour (#28a745 …: 2:1 on the CPR light panel); known tiers use the look's tokens */
+.ncsoa .soa-fr-trio .danger[data-tier="low" i] b { color: var(--ncsoa-ok); }
+.ncsoa .soa-fr-trio .danger[data-tier="moderate" i] b { color: var(--ncsoa-heat-warm); }
+.ncsoa .soa-fr-trio .danger[data-tier="high" i] b { color: var(--ncsoa-heat-hot); }
+.ncsoa .soa-fr-trio .danger[data-tier="extreme" i] b { color: var(--ncsoa-heat-blazing); }
+
+/* Full read, Tone and Dress register (2026-11-12). Tone points are a lean, not a plus: violet. Register levels in a
+   ramp from bare to black tie. */
+.ncsoa .soa-num-chip.tone { background: #7c3aed; }
+.ncsoa .soa-num-chip.reg { min-width: 84px; font-size: 13px; }
+.ncsoa .soa-num-chip.reg-0 { background: #be185d; }
+.ncsoa .soa-num-chip.reg-1 { background: #0f766e; }
+.ncsoa .soa-num-chip.reg-2 { background: #4b5563; }
+.ncsoa .soa-num-chip.reg-3 { background: #1d4ed8; }
+.ncsoa .soa-num-chip.reg-4 { background: #a16207; }
+
+/* Pass as (2026-11-13, GM: "Your look as…" pressed against the edges): the same side padding as the roll above it. */
+.ncsoa .soa-roll .soa-look { margin: 6px 0 8px; padding: 8px 14px; border-top: 1px solid color-mix(in srgb, var(--ncsoa-text) 14%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--ncsoa-text) 14%, transparent); }
+
+/* 2026-11-25: our own body-zone icons; care in downtime; Over / Under; drag to wear */
+.ncsoa .window-content .ncsoa-wd-zone .ncsoa-zi { width: 14px; height: 21px; justify-self: center; overflow: visible; }
+.ncsoa-zi .base > * { fill: none; stroke: color-mix(in srgb, var(--ncsoa-text) 35%, transparent); stroke-width: .9; }
+.ncsoa-zi .lit > * { fill: var(--ncsoa-accent-fill); stroke: var(--ncsoa-accent-fill); stroke-width: .9; } .ncsoa-zi .lit .ln { fill: none; stroke-width: 1.8; }
+.ncsoa .window-content .ncsoa-wd-zone.on .ncsoa-zi .base > * { stroke: color-mix(in srgb, var(--ncsoa-text) 60%, transparent); }
+.ncsoa .window-content .soa-locked { display: inline-flex; align-items: center; gap: 4px; font-size: .72em; letter-spacing: .06em; text-transform: uppercase; color: var(--ncsoa-muted); white-space: nowrap; }
+.ncsoa .window-content .soa-swap { display: flex; justify-content: center; margin: -2px 0; }
+.ncsoa .window-content .soa-swap .soa-btn { font-size: .72em; padding: 1px 8px; text-transform: uppercase; letter-spacing: .06em; }
+.ncsoa .window-content .soa-layer[draggable="true"] { cursor: grab; } .ncsoa .window-content .ncsoa-wd-ci[draggable="true"] { cursor: grab; }
+.ncsoa .window-content.ncsoa-drag-on .ncsoa-wd-pane, .ncsoa-drag-on .ncsoa-wd-pane { outline: 2px dashed var(--ncsoa-cyan); outline-offset: 2px; }
+.ncsoa .window-content.ncsoa-drag-off .ncsoa-wd-closet, .ncsoa-drag-off .ncsoa-wd-closet { outline: 2px dashed var(--ncsoa-magenta, #ff4fd8); outline-offset: 2px; }

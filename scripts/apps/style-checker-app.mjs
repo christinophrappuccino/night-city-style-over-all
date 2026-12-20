@@ -23,6 +23,7 @@ import { getTunables } from "../config/tunables.mjs";
 import * as cpr from "../data/cpr-adapter.mjs";
 import { analyzeCrew } from "../engine/crew.mjs";
 import { computeActorReads, buildCrewMemberInput } from "../services/style-reads.mjs";
+import { sceneActors, actorKey, domKey } from "../services/scene-actors.mjs";
 import { getEngineConfig } from "../services/engine-config.mjs";
 import { buildGardenView, addEventPost } from "../services/garden.mjs";
 import { radarView, gaugeView, fingerprintView, sparklineView, ringView } from "./components/charts.mjs";
@@ -32,6 +33,8 @@ import { composeHeadline } from "../engine/headline.mjs";
 import { observerOptions, resolveObserver, applyObserverLens } from "../services/observers.mjs";
 import { getKnownFor } from "../services/known-for.mjs";
 import { postLookbook } from "../services/chat-cards.mjs";
+import { esc } from "../compat.mjs";
+import { enhancePickers } from "./components/picker.mjs";
 
 const TABS = [
   { id: "profile", label: "Style Profile", icon: "fa-id-card" },
@@ -62,7 +65,7 @@ export class StyleCheckerApp extends Application {
     // §24 lens state: which view leads ("self" | "observed") and who's looking.
     this.lens = "self";
     this.observerSel = "street";
-    this.options.id = `ncsoa-sc-${actor?.id ?? "none"}`;
+    this.options.id = `ncsoa-sc-${domKey(actor)}`;
   }
 
   static get defaultOptions() {
@@ -81,18 +84,35 @@ export class StyleCheckerApp extends Application {
     return `Style Checker — ${this.actor?.name ?? "Unknown"}`;
   }
 
-  static openForActor(actor, tab) {
+  /** One window per actor: re-opening focuses the open one (and switches tab if asked) instead of
+   *  rendering a second copy into the same DOM id. Keyed by UUID so unlinked tokens get their own. */
+  static _instances = new Map();
+
+  static openForActor(actor, opts) {
     if (!actor) return null;
-    return new StyleCheckerApp(actor, tab ? { tab } : {}).render(true);
+    const { tab = null, observer = null } = typeof opts === "string" ? { tab: opts } : (opts ?? {});
+    const key = actorKey(actor);
+    let app = this._instances.get(key);
+    if (!app) {
+      app = new StyleCheckerApp(actor, tab ? { tab } : {});
+      this._instances.set(key, app);
+    } else if (tab) {
+      app.currentTab = tab;
+    }
+    if (observer) { app.observerSel = observer; app.lens = "observed"; }
+    app.render(true);
+    if (app.rendered) app.bringToTop();
+    return app;
   }
 
-  /** Unique actors behind the placed tokens (multiple tokens → one actor). */
+  async close(options) {
+    StyleCheckerApp._instances.delete(actorKey(this.actor));
+    return super.close(options);
+  }
+
+  /** The people on the scene, this actor first (services/scene-actors.mjs: people only, no hidden tokens). */
   _party() {
-    const placed = canvas?.tokens?.placeables ?? [];
-    const seen = new Map();
-    for (const t of placed) if (t.actor && !seen.has(t.actor.id)) seen.set(t.actor.id, t.actor);
-    if (!seen.has(this.actor.id)) seen.set(this.actor.id, this.actor);
-    return [...seen.values()];
+    return sceneActors({ self: this.actor });
   }
 
   getData() {
@@ -136,7 +156,7 @@ export class StyleCheckerApp extends Application {
       const observedReads = computeActorReads(this.actor, { sceneActors: party, config, view: "observed" });
       const lensBar = {
         observed: this.lens === "observed",
-        options: observerOptions(config, { actors: party, selfId: this.actor.id })
+        options: observerOptions(config, { actors: party, selfId: actorKey(this.actor) })
           .map((o) => ({ ...o, selected: o.value === this.observerSel })),
       };
       if (this.lens === "observed") {
@@ -371,7 +391,7 @@ export class StyleCheckerApp extends Application {
       content:
         `<p><label>Post</label><textarea name="g-text" rows="3" style="width:100%" placeholder="The city saw something…"></textarea></p>` +
         `<p><label>About (actor name; empty = the whole table sees it on every profile)</label>` +
-        `<input type="text" name="g-about" value="${this.actor.name}" style="width:100%"/></p>`,
+        `<input type="text" name="g-about" value="${esc(this.actor.name)}" style="width:100%"/></p>`,
       label: "Post",
       rejectClose: false,
       callback: (html) => ({
@@ -386,6 +406,7 @@ export class StyleCheckerApp extends Application {
 
   activateListeners(html) {
     super.activateListeners(html);
+    enhancePickers(html); // every dropdown searchable (2026-11-12)
     html.find("[data-tab]").on("click", (e) => {
       this.currentTab = e.currentTarget.dataset.tab;
       this.render(false);

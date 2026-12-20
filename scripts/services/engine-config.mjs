@@ -23,6 +23,9 @@ import CYBERWARE_SEED from "../config/cyberware.mjs";
 import DISTRICTS_SEED from "../config/districts.mjs";
 import SCENE_GATES_SEED from "../config/scene-gates.mjs";
 import BRANDS_SEED from "../config/brands.mjs";
+import { buildRegistries, canonicalJson } from "./registry-overlay.mjs";
+import { getTunables } from "../config/tunables.mjs";
+import { districtTone } from "../engine/auto-tone.mjs";
 
 /** DataStore.get(key) with a hard seed fallback (settings unregistered / absent). */
 function live(key, seed) {
@@ -47,10 +50,57 @@ function live(key, seed) {
 export function getEngineConfig() {
   return {
     ratings: live(SETTINGS.CONFIG_RATINGS, RATINGS_SEED),
-    factions: live(SETTINGS.CONFIG_FACTIONS, FACTIONS_SEED),
     cyberware: live(SETTINGS.CONFIG_CYBERWARE, CYBERWARE_SEED),
-    districts: live(SETTINGS.CONFIG_DISTRICTS, DISTRICTS_SEED),
-    sceneGates: live(SETTINGS.CONFIG_SCENE_GATES, SCENE_GATES_SEED),
-    brands: live(SETTINGS.CONFIG_BRANDS, BRANDS_SEED),
+    ...registries(),
   };
+}
+
+/**
+ * Schema 3: factions, districts, venues (scene gates) and brands = the built-in seed + the GM's custom content
+ * (homebrew, edits, hidden entries). Cached on the custom content so a render doesn't re-merge 90+ factions.
+ * Callers must treat the result as read-only (deepClone before editing, as the faction matrix does).
+ */
+/** The built-in seed of each overlaid registry (custom-content.mjs diffs edits against these). */
+export const REGISTRY_SEEDS = Object.freeze({
+  factions: FACTIONS_SEED, districts: DISTRICTS_SEED, gates: SCENE_GATES_SEED, brands: BRANDS_SEED, archetypes: FACTIONS_SEED,
+});
+
+let _regCache = null;
+let _regSig = null;
+function registries() {
+  const custom = live(SETTINGS.CUSTOM_CONTENT, null);
+  let toneT = {};
+  try { toneT = getTunables().tone ?? {}; } catch { toneT = {}; }
+  const sig = (custom ? canonicalJson(custom) : "") + "|" + canonicalJson(toneT.districtTypes ?? {});
+  if (_regCache && sig === _regSig) return _regCache;
+  _regCache = withVenueTastes(buildRegistries(
+    { factions: FACTIONS_SEED, districts: DISTRICTS_SEED, sceneGates: SCENE_GATES_SEED, brands: BRANDS_SEED },
+    custom ?? undefined
+  ), toneT);
+  _regSig = sig;
+  return _regCache;
+}
+
+/**
+ * Venues without their own tone taste (2026-11-12): the built-in venue of the same key lends its taste (an imported
+ * pack may replace a venue's rules wholesale), else the venue's district does (engine/auto-tone districtTone). The
+ * borrowed taste is marked `tasteFrom` so editors can tell it from one the GM set. New objects; seeds untouched.
+ */
+function withVenueTastes(reg, toneT) {
+  const gates = reg?.sceneGates?.gates;
+  if (!gates) return reg;
+  const seedGates = SCENE_GATES_SEED.gates ?? {};
+  const out = {};
+  for (const [key, g] of Object.entries(gates)) {
+    const c = g?.criteria ?? {};
+    if (Array.isArray(c.likesVibe) || Array.isArray(c.dislikesVibe)) { out[key] = g; continue; }
+    const seed = seedGates[key]?.criteria;
+    const d = g?.district ? reg.districts?.[g.district] : null;
+    const taste = seed?.likesVibe ? { likes: seed.likesVibe, dislikes: seed.dislikesVibe ?? [], from: "built-in" }
+      : d ? { ...districtTone(d, toneT), from: "district" } : null;
+    out[key] = taste
+      ? { ...g, criteria: { ...c, likesVibe: [...taste.likes], dislikesVibe: [...taste.dislikes], tasteFrom: taste.from } }
+      : g;
+  }
+  return { ...reg, sceneGates: { ...reg.sceneGates, gates: out } };
 }

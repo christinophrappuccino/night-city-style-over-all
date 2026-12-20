@@ -14,6 +14,7 @@ import { DataStore } from "../data-store.mjs";
 import { backupSettings } from "../backup.mjs";
 import { migration001 } from "./001-journals-to-settings.mjs";
 import { migration002 } from "./002-sc-effects-to-flags.mjs";
+import { migration003 } from "./003-registries-to-custom-content.mjs";
 
 const LOG = "Night City: Style Over All | migrations |";
 
@@ -25,6 +26,7 @@ const LOG = "Night City: Style Over All | migrations |";
 const MIGRATIONS = [
   { version: 1, label: "journals-to-settings", run: migration001 },
   { version: 2, label: "sc-effects-to-flags", run: migration002 },
+  { version: 3, label: "registries-to-custom-content", run: migration003 },
 ];
 
 /**

@@ -5,6 +5,12 @@
  * StyleDataManager.getDefaultFactionsData(). Do not hand-edit — regenerate via
  * tools/extract-config.mjs if the reference macro changes.
  *
+ * 2045 PASS (2026-11-11; re-apply if regenerated): 2077-only text removed ("Valentino captains" → El Norte,
+ * Trauma Team "Platinum" → Executive, 6th Street's Arroyo home → The Armory in North Heywood, "Japantown" →
+ * Old Japantown, "Lazarus Group" → Lazarus, "University City" → University District); 20 missing Night City 2045
+ * groups added (marked "2045 ADDITIONS", book pages in comments; descriptions are original summaries); a few
+ * ally links added for them. Plus the R0 key fixes (andersons, arasaka_covert, the duplicate culper_ring).
+ *
  * M9.1 EXCEPTION: `palette` fields (§9.2 faction colorways — signature colors
  * read as soft affiliation) are a post-macro schema extension authored by hand
  * on select factions. If this file is ever regenerated, re-apply them (git
@@ -123,9 +129,9 @@ export const FACTIONS = {
           parent: "exec",
           description: "Board members, majority shareholders, the names on the buildings. They don't need to dress flashy — everyone already knows who they are. Tailored businesswear, discreet chrome, Lazarus on speed-dial.",
           styleProfile: {
-            businesswear: 0.45,
-            highFashion: 0.40,
-            leisurewear: 0.15
+            highFashion: 0.50,
+            businesswear: 0.40,
+            leisurewear: 0.10
           },
           antiStyles: {
             bagLadyChic: -40,
@@ -301,7 +307,7 @@ export const FACTIONS = {
         gang_boss: {
           label: "Crime Lord",
           parent: "gang",
-          description: "The top of the food chain. Tyger Claw oyabun in tailored silk with clan tattoos visible at the collar, Valentino captain in a custom suit with gold-plated iron, Maelstrom boss who cleaned up enough to negotiate territory deals over expensive whiskey. Gang colors meet corporate money — the outfit says 'I own this block and I can afford to prove it.'",
+          description: "The top of the food chain. Tyger Claw oyabun in tailored silk with clan tattoos visible at the collar, El Norte lieutenant in a custom suit with gold-plated iron, Maelstrom boss who cleaned up enough to negotiate territory deals over expensive whiskey. Gang colors meet corporate money — the outfit says 'I own this block and I can afford to prove it.'",
           styleProfile: {
             gangColors: 0.30,
             highFashion: 0.30,
@@ -467,10 +473,10 @@ export const FACTIONS = {
           parent: "techie",
           description: "R&D labs, corporate server farms, the people who keep Night Corp's reconstruction algorithms running or Raven Microcybernetics' prototypes on schedule. Technical skill wrapped in business-casual packaging.",
           styleProfile: {
-            businesswear: 0.35,
             genericChic: 0.35,
-            urbanFlash: 0.15,
-            leisurewear: 0.15
+            urbanFlash: 0.25,
+            businesswear: 0.20,
+            leisurewear: 0.20
           },
           antiStyles: {
             gangColors: -20,
@@ -478,8 +484,8 @@ export const FACTIONS = {
             nomadLeathers: -10,
             bohemian: -10
           },
-          chromeProfile: "hidden_chrome",
-          chromeWeight: 0.20,
+          chromeProfile: "visible_chrome",
+          chromeWeight: 0.3,
           costExpectation: { floor: 500, sweet: 1500, ceiling: 4000 },
           armorTolerance: -15
         },
@@ -653,10 +659,11 @@ export const FACTIONS = {
           parent: "solo",
           description: "Corporate protection details, exec escorts, VIP security. They need to look professional enough to stand next to a boardroom and lethal enough that nobody tests them. Business-adjacent wardrobe with combat chrome underneath.",
           styleProfile: {
-            businesswear: 0.35,
-            genericChic: 0.25,
-            urbanFlash: 0.25,
-            nomadLeathers: 0.15
+            businesswear: 0.45,
+            genericChic: 0.20,
+            urbanFlash: 0.15,
+            highFashion: 0.10,
+            nomadLeathers: 0.10
           },
           antiStyles: {
             bagLadyChic: -25,
@@ -696,10 +703,10 @@ export const FACTIONS = {
           parent: "solo",
           description: "The high-end contractor. Arasaka sends them when they want deniability and elegance in the same package. They blend into a cocktail party, leave through the kitchen, and the target doesn't make the morning news. Expensive taste, hidden chrome, and the kind of calm that makes Fixers nervous.",
           styleProfile: {
-            businesswear: 0.30,
-            highFashion: 0.25,
-            genericChic: 0.25,
-            urbanFlash: 0.20
+            genericChic: 0.35,
+            businesswear: 0.25,
+            urbanFlash: 0.20,
+            highFashion: 0.20
           },
           antiStyles: {
             bagLadyChic: -30,
@@ -709,19 +716,19 @@ export const FACTIONS = {
           },
           chromeProfile: "hidden_chrome",
           chromeWeight: 0.30,
-          costExpectation: { floor: 2000, sweet: 3500, ceiling: 8000 },
+          costExpectation: { floor: 1000, sweet: 2500, ceiling: 6000 },
           armorTolerance: -5
         },
 
         solo_corpo: {
           label: "Corporate Operative",
           parent: "solo",
-          description: "Arasaka wet-work specialists, Militech counter-terrorism agents, Lazarus Group extraction teams. Not security guards — those are corpo_security. Not freelance muscle — those are solo_merc. These are the corporate killers who arrive in tailored suits with suppressed weapons and leave before anyone realizes what happened. The person corpo_agent calls when negotiation fails.",
+          description: "Arasaka wet-work specialists, Militech counter-terrorism agents, Lazarus extraction teams. Not security guards — those are corpo_security. Not freelance muscle — those are solo_merc. These are the corporate killers who arrive in tailored suits with suppressed weapons and leave before anyone realizes what happened. The person corpo_agent calls when negotiation fails.",
           styleProfile: {
             businesswear: 0.40,
-            highFashion: 0.25,
             genericChic: 0.20,
-            urbanFlash: 0.15
+            highFashion: 0.20,
+            urbanFlash: 0.20
           },
           antiStyles: {
             bagLadyChic: -35,
@@ -732,7 +739,7 @@ export const FACTIONS = {
           chromeProfile: "hidden_chrome",
           chromeWeight: 0.35,
           costExpectation: { floor: 2500, sweet: 6000, ceiling: null },
-          armorTolerance: -10
+          armorTolerance: 5
         },
 
         // ═══════════════════════════════════════
@@ -746,10 +753,11 @@ export const FACTIONS = {
           parent: "fixer",
           description: "Afterlife regulars, high-end deal makers, the ones who move contracts worth more than most districts. Expensive enough to be trusted, connected enough to be feared. They dress like execs but carry themselves like predators.",
           styleProfile: {
-            highFashion: 0.30,
-            businesswear: 0.30,
-            genericChic: 0.20,
-            leisurewear: 0.20
+            highFashion: 0.35,
+            businesswear: 0.25,
+            leisurewear: 0.15,
+            urbanFlash: 0.15,
+            genericChic: 0.10
           },
           antiStyles: {
             bagLadyChic: -30,
@@ -758,7 +766,7 @@ export const FACTIONS = {
           },
           chromeProfile: "hidden_chrome",
           chromeWeight: 0.10,
-          costExpectation: { floor: 2000, sweet: 5000, ceiling: 10000 },
+          costExpectation: { floor: 1500, sweet: 4000, ceiling: 6000 },
           armorTolerance: -20
         },
 
@@ -830,10 +838,10 @@ export const FACTIONS = {
           parent: "fixer",
           description: "The internal fixer who never left the tower. Corporate headhunters, asset managers, the people who 'arrange things' inside the machine. They don't make deals in bars — they make them in conference rooms with NDAs and armed security outside the door. HR meets espionage meets logistics. Different from an Exec who commands — Handlers connect, facilitate, and take their cut.",
           styleProfile: {
-            businesswear: 0.40,
+            businesswear: 0.45,
             highFashion: 0.30,
-            genericChic: 0.15,
-            leisurewear: 0.15
+            leisurewear: 0.15,
+            genericChic: 0.10
           },
           antiStyles: {
             bagLadyChic: -35,
@@ -842,8 +850,8 @@ export const FACTIONS = {
             bohemian: -15
           },
           chromeProfile: "hidden_chrome",
-          chromeWeight: 0.10,
-          costExpectation: { floor: 3000, sweet: 7000, ceiling: null },
+          chromeWeight: 0.05,
+          costExpectation: { floor: 3000, sweet: 7000, ceiling: 12000 },
           armorTolerance: -20
         },
 
@@ -879,8 +887,8 @@ export const FACTIONS = {
           parent: "rockerboy",
           description: "Manufactured stars, club headliners, the faces on billboards and braindance ads. High fashion meets stage presence — Asia Pop influence, cutting-edge fashionware, and a look designed to sell records and break hearts.",
           styleProfile: {
-            highFashion: 0.35,
-            asiaPop: 0.30,
+            asiaPop: 0.35,
+            highFashion: 0.30,
             urbanFlash: 0.20,
             leisurewear: 0.15
           },
@@ -942,10 +950,10 @@ export const FACTIONS = {
           parent: "rockerboy",
           description: "The rockerboy who took the corpo deal. Energy drink sponsorships, branded concert tours, corpo event appearances. High fashion meets stage presence, every outfit worth more than a Combat Zone apartment. Hated by the underground, loved by the mainstream, visible everywhere. The tension between art and commerce is their entire identity.",
           styleProfile: {
-            highFashion: 0.35,
-            urbanFlash: 0.30,
-            leisurewear: 0.20,
-            asiaPop: 0.15
+            urbanFlash: 0.35,
+            highFashion: 0.30,
+            leisurewear: 0.25,
+            asiaPop: 0.10
           },
           antiStyles: {
             bagLadyChic: -35,
@@ -969,10 +977,10 @@ export const FACTIONS = {
           parent: "lawman",
           description: "Standard Night City Police Department patrol officers. Underpaid, undermanned, and covering the districts that can't afford better. Practical gear, standard-issue chrome, and a strong preference for not dying before pension kicks in.",
           styleProfile: {
-            genericChic: 0.40,
-            businesswear: 0.30,
-            urbanFlash: 0.15,
-            nomadLeathers: 0.15
+            genericChic: 0.45,
+            nomadLeathers: 0.20,
+            businesswear: 0.20,
+            urbanFlash: 0.15
           },
           antiStyles: {
             gangColors: -30,
@@ -983,7 +991,7 @@ export const FACTIONS = {
           chromeProfile: "hidden_chrome",
           chromeWeight: 0.15,
           costExpectation: { floor: 300, sweet: 1200, ceiling: 3500 },
-          armorTolerance: 20
+          armorTolerance: 30
         },
 
         lawman_deputy: {
@@ -991,8 +999,8 @@ export const FACTIONS = {
           parent: "lawman",
           description: "Kimen-Gumi in Old Japantown, Whitewater in Downtown, Scythe in South Night City — private security forces operating with district authority. Better equipped than NCPD, answering to whoever pays the contract. Corporate law with a badge.",
           styleProfile: {
-            businesswear: 0.35,
-            genericChic: 0.30,
+            genericChic: 0.40,
+            businesswear: 0.25,
             urbanFlash: 0.20,
             nomadLeathers: 0.15
           },
@@ -1005,7 +1013,7 @@ export const FACTIONS = {
           chromeProfile: "hidden_chrome",
           chromeWeight: 0.20,
           costExpectation: { floor: 500, sweet: 1800, ceiling: 4500 },
-          armorTolerance: 15
+          armorTolerance: 25
         },
 
         lawman_trauma: {
@@ -1013,10 +1021,10 @@ export const FACTIONS = {
           parent: "lawman",
           description: "The most elite emergency response in Night City. Armed medics in full tactical gear who extract paying clients from any situation — gunfight, building collapse, cyberpsycho incident. Medical chrome and military hardware, dressed to save lives by force.",
           styleProfile: {
-            genericChic: 0.35,
-            businesswear: 0.30,
-            urbanFlash: 0.20,
-            nomadLeathers: 0.15
+            urbanFlash: 0.35,
+            genericChic: 0.25,
+            nomadLeathers: 0.25,
+            businesswear: 0.15
           },
           antiStyles: {
             gangColors: -25,
@@ -1025,10 +1033,10 @@ export const FACTIONS = {
             highFashion: -10,
             asiaPop: -10
           },
-          chromeProfile: "bioware",
-          chromeWeight: 0.25,
+          chromeProfile: "combat_chrome",
+          chromeWeight: 0.3,
           costExpectation: { floor: 1000, sweet: 3000, ceiling: 6000 },
-          armorTolerance: 25
+          armorTolerance: 30
         },
 
 
@@ -1104,12 +1112,12 @@ export const FACTIONS = {
         medtech_trauma: {
           label: "Trauma Team Operative",
           parent: "medtech",
-          description: "Militarized paramedics. Trauma Team platinum response — armed AV extraction, combat triage under fire, and a corporate mandate that says 'keep the client alive, bill them later.' Tactical gear meets medical equipment, bioware for surgical precision in a firefight. They dress like soldiers because that's what the job requires.",
+          description: "Militarized paramedics. Trauma Team Executive response — armed AV extraction, combat triage under fire, and a corporate mandate that says 'keep the client alive, bill them later.' Tactical gear meets medical equipment, bioware for surgical precision in a firefight. They dress like soldiers because that's what the job requires.",
           styleProfile: {
-            urbanFlash: 0.30,
+            genericChic: 0.35,
             businesswear: 0.25,
-            genericChic: 0.25,
-            nomadLeathers: 0.20
+            urbanFlash: 0.25,
+            nomadLeathers: 0.15
           },
           antiStyles: {
             bagLadyChic: -25,
@@ -1118,7 +1126,7 @@ export const FACTIONS = {
             asiaPop: -10
           },
           chromeProfile: "bioware",
-          chromeWeight: 0.20,
+          chromeWeight: 0.3,
           costExpectation: { floor: 1500, sweet: 3000, ceiling: 6000 },
           armorTolerance: 15
         },
@@ -1398,9 +1406,9 @@ export const FACTIONS = {
           parent: "civilian",
           description: "Data entry clerks, receptionists, mail room runners. They wear businesswear because the dress code says so, not because they have power. The corpo machine needs cogs, and these are the ones who show up on time and pray their health insurance covers chrome maintenance.",
           styleProfile: {
-            businesswear: 0.35,
+            businesswear: 0.40,
             genericChic: 0.35,
-            leisurewear: 0.20,
+            leisurewear: 0.15,
             urbanFlash: 0.10
           },
           antiStyles: {
@@ -1413,6 +1421,241 @@ export const FACTIONS = {
           costExpectation: { floor: 200, sweet: 600, ceiling: 2000 },
           armorTolerance: -20
         },
+
+        civilian_service: {
+          label: "Bartender / Service Staff",
+          parent: "civilian",
+          description: "Bartenders, servers, hotel staff, the kid behind the noodle counter. Clean, practical, a little worn at the cuffs, and invisible in any venue: nobody looks twice at the person refilling their glass. The best cover in Night City is an apron.",
+          styleProfile: {
+            genericChic: 0.40,
+            leisurewear: 0.30,
+            urbanFlash: 0.20,
+            businesswear: 0.10
+          },
+          antiStyles: {
+            highFashion: -15,
+            gangColors: -15,
+            nomadLeathers: -10
+          },
+          chromeProfile: "hidden_chrome",
+          chromeWeight: 0.1,
+          costExpectation: { floor: 100, sweet: 300, ceiling: 1000 },
+          armorTolerance: -20
+        },
+
+        civilian_salaryman: {
+          label: "Salaryman / Commuter",
+          parent: "civilian",
+          description: "The grey crowd on the NCART at seven in the morning: the same suit, the same tie, the same tired face. Not power, not money, just the corporate uniform worn by thousands. Stand in a carriage of them and you disappear.",
+          styleProfile: {
+            businesswear: 0.60,
+            genericChic: 0.30,
+            leisurewear: 0.10
+          },
+          antiStyles: {
+            gangColors: -20,
+            bagLadyChic: -15,
+            urbanFlash: -15,
+            asiaPop: -10
+          },
+          chromeProfile: "hidden_chrome",
+          chromeWeight: 0.05,
+          costExpectation: { floor: 300, sweet: 900, ceiling: 2500 },
+          armorTolerance: -25
+        },
+
+        civilian_tourist: {
+          label: "Tourist / Out-of-Towner",
+          parent: "civilian",
+          description: "Comfortable shoes, a souvenir jacket, a camera out, and no idea which street not to walk down. Night City reads them in a second: an easy mark for every hustler, cabbie and boostergang between Playland and the Afterlife.",
+          styleProfile: {
+            leisurewear: 0.45,
+            genericChic: 0.30,
+            bohemian: 0.15,
+            asiaPop: 0.10
+          },
+          antiStyles: {
+            gangColors: -25,
+            nomadLeathers: -10,
+            bagLadyChic: -10
+          },
+          chromeProfile: "hidden_chrome",
+          chromeWeight: 0.05,
+          costExpectation: { floor: 300, sweet: 800, ceiling: 3000 },
+          armorTolerance: -30
+        },
+
+        // ── NEW ARCHETYPES (2026-11-12) ──
+        gang_party: {
+          label: "Party Gang",
+          parent: "gang",
+          description: "Rich kids and good-time crews who treat the city as their club: the Piranhas, the Eurotrashers, the Albino Alligators. Designer pieces worn carelessly, crew colours as an accent, a drink in one hand and a gun somewhere. Everybody's having fun until somebody isn't.",
+          styleProfile: {
+            highFashion: 0.25,
+            urbanFlash: 0.25,
+            gangColors: 0.20,
+            leisurewear: 0.15,
+            asiaPop: 0.15
+          },
+          antiStyles: {
+            bagLadyChic: -30,
+            businesswear: -20,
+            nomadLeathers: -15
+          },
+          chromeProfile: "fashionware",
+          chromeWeight: 0.2,
+          costExpectation: { floor: 600, sweet: 1800, ceiling: 5000 },
+          armorTolerance: 0
+        },
+
+        exec_richkid: {
+          label: "Rich Kid / Trust-Fund",
+          parent: "exec",
+          description: "Money without power, yet. The children of execs and old money: this week's labels, the newest fashionware, a bodyguard a few steps behind. They wear what the brands haven't released to anyone else and they want you to notice.",
+          styleProfile: {
+            highFashion: 0.50,
+            leisurewear: 0.25,
+            urbanFlash: 0.15,
+            asiaPop: 0.10
+          },
+          antiStyles: {
+            bagLadyChic: -35,
+            gangColors: -20,
+            nomadLeathers: -20,
+            genericChic: -15
+          },
+          chromeProfile: "fashionware",
+          chromeWeight: 0.25,
+          costExpectation: { floor: 4000, sweet: 10000, ceiling: null },
+          armorTolerance: -25
+        },
+
+        chromer_borg: {
+          label: "Full Borg / Conversion",
+          parent: "chromer",
+          description: "More machine than meat: a full-body conversion or close to it. Clothes are an afterthought hung on a chassis, and the street reads the body, not the outfit. Militech borgs, the Hellstriders' firefighting frames, the occasional corp exec who never wants to die.",
+          styleProfile: {
+            genericChic: 0.35,
+            nomadLeathers: 0.25,
+            urbanFlash: 0.25,
+            gangColors: 0.15
+          },
+          antiStyles: {
+            highFashion: -15,
+            bohemian: -10
+          },
+          chromeProfile: "borgware",
+          chromeWeight: 0.9,
+          costExpectation: { floor: 200, sweet: 800, ceiling: 4000 },
+          armorTolerance: 10
+        },
+
+        media_streamer: {
+          label: "Livestreamer / Influencer",
+          parent: "media",
+          description: "Always on, always filming. Camera eyes or a drone over the shoulder, an outfit chosen for the feed, and a running commentary for followers on the Garden. They're not reporting the story; they're making themselves the story.",
+          styleProfile: {
+            urbanFlash: 0.35,
+            asiaPop: 0.25,
+            highFashion: 0.20,
+            leisurewear: 0.20
+          },
+          antiStyles: {
+            bagLadyChic: -25,
+            nomadLeathers: -15,
+            businesswear: -10
+          },
+          chromeProfile: "display_chrome",
+          chromeWeight: 0.3,
+          costExpectation: { floor: 800, sweet: 2500, ceiling: 6000 },
+          armorTolerance: -25
+        },
+
+        lawman_detective: {
+          label: "NCPD Detective / Plainclothes",
+          parent: "lawman",
+          description: "A cop without the vest: a tired coat, a cheap suit, a badge on the belt and a gun under the arm. Nobody's fooled for long. The posture, the eyes and the shoes give them away to anyone who's been arrested before.",
+          styleProfile: {
+            genericChic: 0.40,
+            businesswear: 0.35,
+            nomadLeathers: 0.15,
+            leisurewear: 0.10
+          },
+          antiStyles: {
+            gangColors: -30,
+            highFashion: -15,
+            bohemian: -15,
+            asiaPop: -10
+          },
+          chromeProfile: "hidden_chrome",
+          chromeWeight: 0.25,
+          costExpectation: { floor: 400, sweet: 1200, ceiling: 3000 },
+          armorTolerance: -5
+        },
+
+        techie_mechanic: {
+          label: "Mechanic",
+          parent: "techie",
+          description: "Grease to the elbow and a tool hand where a hand used to be. Garage coveralls, work boots, a rag in the back pocket. The person who keeps Night City's cars, bikes and AVs running, and the first one anyone calls when something breaks.",
+          styleProfile: {
+            genericChic: 0.40,
+            nomadLeathers: 0.30,
+            leisurewear: 0.15,
+            urbanFlash: 0.15
+          },
+          antiStyles: {
+            highFashion: -25,
+            businesswear: -20,
+            asiaPop: -10
+          },
+          chromeProfile: "visible_chrome",
+          chromeWeight: 0.3,
+          costExpectation: { floor: 150, sweet: 500, ceiling: 1500 },
+          armorTolerance: -5
+        },
+
+        entertainer_joytoy: {
+          label: "Joytoy / Doll",
+          parent: "entertainer",
+          description: "Street-level companionship: bright, cheap, made to be noticed for exactly as long as it pays. Bodysculpted looks, flashy fashionware and clothes that come off easily. Some are chipped to be whatever the client wants; all of them are reading the room better than you.",
+          styleProfile: {
+            asiaPop: 0.35,
+            urbanFlash: 0.35,
+            highFashion: 0.15,
+            leisurewear: 0.15
+          },
+          antiStyles: {
+            businesswear: -20,
+            nomadLeathers: -20,
+            bagLadyChic: -15
+          },
+          chromeProfile: "fashionware",
+          chromeWeight: 0.35,
+          costExpectation: { floor: 200, sweet: 700, ceiling: 2000 },
+          armorTolerance: -30
+        },
+
+        civilian_fan: {
+          label: "Fan / Groupie",
+          parent: "civilian",
+          description: "Merch from head to toe: the idol's face on the shirt, the band's patch on the bag, this morning's copy of last night's stage outfit. Fans are everywhere a show is, loud, loyal and easy to read.",
+          styleProfile: {
+            asiaPop: 0.40,
+            leisurewear: 0.30,
+            urbanFlash: 0.20,
+            genericChic: 0.10
+          },
+          antiStyles: {
+            businesswear: -20,
+            nomadLeathers: -15,
+            highFashion: -10
+          },
+          chromeProfile: "fashionware",
+          chromeWeight: 0.1,
+          costExpectation: { floor: 100, sweet: 350, ceiling: 1000 },
+          armorTolerance: -25
+        },
+        // ── END NEW ARCHETYPES ──
 
 
         // ═══════════════════════════════════════
@@ -1469,10 +1712,11 @@ export const FACTIONS = {
           parent: "entertainer",
           description: "Night City's oldest profession, legitimized and licensed in most districts. High fashion meets urban flash meets whatever the client's paying for tonight. Fashionware-enhanced, biosculpted, and dressed to make an impression that costs by the hour.",
           styleProfile: {
-            highFashion: 0.30,
-            urbanFlash: 0.30,
-            asiaPop: 0.25,
-            leisurewear: 0.15
+            highFashion: 0.40,
+            leisurewear: 0.25,
+            businesswear: 0.15,
+            asiaPop: 0.10,
+            urbanFlash: 0.10
           },
           antiStyles: {
             bagLadyChic: -30,
@@ -1490,7 +1734,7 @@ export const FACTIONS = {
         // ATHLETE — 2 Sub-Archetypes
         // ═══════════════════════════════════════
         // Night City runs on blood sport. Pit fights in Kabuki, combat cab
-        // derbies in the Badlands, martial arts dojos in Japantown. The
+        // derbies in the Badlands, martial arts dojos in Old Japantown. The
         // athletes are the ones Leisurewear was actually designed for.
 
         athlete_competitor: {
@@ -1540,7 +1784,7 @@ export const FACTIONS = {
         // CLERGY — 2 Sub-Archetypes
         // ═══════════════════════════════════════
         // Night City has real spiritual communities. Church of the Resurrection,
-        // Zen temples in Japantown, storefront churches in South Night City.
+        // Zen temples in Old Japantown, storefront churches in South Night City.
         // Not to be confused with Gang Cults — these are community pillars.
 
         clergy_street: {
@@ -1569,19 +1813,20 @@ export const FACTIONS = {
           parent: "clergy",
           description: "Corpo-funded spiritual advisors, megachurch leaders, the kind of faith that comes with a marketing budget. Businesswear sharp enough for a board meeting, faith accessories that cost more than a street preacher's entire wardrobe. God works in mysterious ways — especially when there's a tax benefit.",
           styleProfile: {
-            businesswear: 0.40,
-            highFashion: 0.30,
-            genericChic: 0.20,
-            leisurewear: 0.10
+            businesswear: 0.45,
+            genericChic: 0.30,
+            bohemian: 0.15,
+            highFashion: 0.10
           },
           antiStyles: {
             bagLadyChic: -25,
             gangColors: -20,
-            nomadLeathers: -15
+            nomadLeathers: -15,
+            urbanFlash: -15
           },
           chromeProfile: "hidden_chrome",
           chromeWeight: 0.05,
-          costExpectation: { floor: 1500, sweet: 3000, ceiling: 8000 },
+          costExpectation: { floor: 800, sweet: 2000, ceiling: 5000 },
           armorTolerance: -25
         },
 
@@ -1668,10 +1913,10 @@ export const FACTIONS = {
           parent: "academic",
           description: "Biotechnica lab coats, Night Corp data analysts, Zhirafa think tank members. Corporate-funded intellect in business-casual packaging. They have clearance levels instead of street cred and their most dangerous weapon is a published paper.",
           styleProfile: {
-            businesswear: 0.35,
             genericChic: 0.35,
+            businesswear: 0.30,
             leisurewear: 0.20,
-            urbanFlash: 0.10
+            bohemian: 0.15
           },
           antiStyles: {
             gangColors: -20,
@@ -1679,7 +1924,7 @@ export const FACTIONS = {
             nomadLeathers: -10
           },
           chromeProfile: "bioware",
-          chromeWeight: 0.10,
+          chromeWeight: 0.2,
           costExpectation: { floor: 600, sweet: 1800, ceiling: 4000 },
           armorTolerance: -20
         }
@@ -1895,17 +2140,6 @@ export const FACTIONS = {
         disguiseDifficulty: 3,
         description: "Reunification zealots embedded inside the Estero Bay Military COG, working to bring NorCal back under the US flag. Nobody knows how deep they go or how many members they have. Their cover identities are flawless because they were never covers — these people live their roles."
       },
-      culper_ring: {
-        label: "Culper Ring",
-        archetype: "corpo_agent",
-        rivals: ["nccs", "arasaka"],
-        allies: ["militech", "sixth_street"],
-        chromeWeightMod: -0.10,
-        costOverride: { floor: 500, sweet: 2000 },
-        armorMod: +10,
-        disguiseDifficulty: 3,
-        description: "Reunification zealots embedded inside the Estero Bay Military COG, working to bring NorCal back under the US flag. Nobody knows how deep they go or how many members they have. Their cover identities are flawless because they were never covers — these people live their roles."
-      },
       ncu_security: {
         label: "NCU Campus Security",
         archetype: "lawman_deputy",
@@ -1976,7 +2210,7 @@ export const FACTIONS = {
         armorMod: +15,
         disguiseDifficulty: 2,
         palette: ["#1f3fae", "#b22222", "#f2f2f2"], // flag blue, red, white (§9.2)
-        description: "4th Corporate War veterans who took up arms to protect their Arroyo neighborhood when NCPD couldn't. Patriotic, militaristic, and suspicious of anyone who isn't from the block. Military surplus mixed with gang colors, American flags on everything, and enough firepower to make Militech nervous — or proud."
+        description: "4th Corporate War veterans who took up arms to protect their streets when NCPD couldn't, now working out of The Armory in North Heywood as a deputized security outfit, a kind of budget Militech. Patriotic, militaristic, and suspicious of anyone who isn't from the block. Military surplus with the gang's logo on military-style patches, and enough firepower to make Militech nervous — or proud."
       },
       rat_kings: {
         label: "Rat Kings",
@@ -2060,7 +2294,7 @@ export const FACTIONS = {
         label: "Skiv Family",
         archetype: "fixer_syndicate",
         rivals: ["deadwoods"],
-        allies: ["whitewater_security"],
+        allies: ["whitewater_security", "sk_security"],
         styleModifiers: { businesswear: +0.15, genericChic: +0.05, asiaPop: -0.15, gangColors: -0.05 },
         chromeWeightMod: -0.05,
         costOverride: { floor: 1000, sweet: 3500 },
@@ -2206,7 +2440,7 @@ export const FACTIONS = {
         label: "The Consortium",
         archetype: "fixer_syndicate",
         rivals: ["eastern_tigers"],
-        allies: ["thelas", "sovoil"],
+        allies: ["thelas", "sovoil", "vyriy"],
         styleModifiers: { businesswear: +0.12, genericChic: +0.08, asiaPop: -0.15, urbanFlash: -0.05 },
         chromeWeightMod: +0.05,
         costOverride: { floor: 800, sweet: 2800 },
@@ -2251,7 +2485,7 @@ export const FACTIONS = {
       // ── PARTY & CULTURAL GANGS ──
       albino_alligators: {
         label: "Albino Alligators",
-        archetype: "rocker_idol",
+        archetype: "gang_party",
         rivals: ["raffen_shiv"],
         allies: ["piranhas"],
         styleModifiers: { urbanFlash: +0.12, genericChic: +0.05, highFashion: -0.10, bohemian: -0.07 },
@@ -2274,7 +2508,7 @@ export const FACTIONS = {
       },
       eurotrashers: {
         label: "Eurotrashers",
-        archetype: "rocker_idol",
+        archetype: "gang_party",
         rivals: ["undertow"],
         allies: ["piranhas"],
         styleModifiers: { highFashion: +0.12, businesswear: +0.05, asiaPop: -0.10, bohemian: -0.07 },
@@ -2284,8 +2518,8 @@ export const FACTIONS = {
       },
       piranhas: {
         label: "Piranhas",
-        archetype: "rocker_idol",
-        rivals: ["the_andersons"],
+        archetype: "gang_party",
+        rivals: ["andersons"], // was "the_andersons" (undefined key; R0 2026-11-11)
         allies: ["voodoo_boys"],
         styleModifiers: { highFashion: +0.10, urbanFlash: +0.08, bohemian: -0.10, genericChic: -0.08 },
         costOverride: { floor: 1500, sweet: 5000 },
@@ -2411,7 +2645,7 @@ export const FACTIONS = {
       },
       tombstone_preservers: {
         label: "Tombstone Preservers",
-        archetype: "rocker_rebel",
+        archetype: "solo_bodyguard",
         rivals: ["reckoners", "scavvers"],
         allies: ["sinful_adams"],
         styleModifiers: { bohemian: +0.08, bagLadyChic: +0.05, urbanFlash: -0.08, highFashion: -0.05 },
@@ -2423,7 +2657,7 @@ export const FACTIONS = {
         label: "The Zoners",
         archetype: "rocker_rebel",
         rivals: ["kill_krashers", "reckoners"],
-        allies: ["undertow", "street_queens"],
+        allies: ["undertow", "street_queens", "jodes"],
         styleModifiers: { genericChic: +0.08, gangColors: +0.05, highFashion: -0.08, urbanFlash: -0.05 },
         chromeWeightMod: -0.05,
         costOverride: { floor: 100, sweet: 500 },
@@ -2542,6 +2776,27 @@ export const FACTIONS = {
       // ── Edgerunner ──
       afterlife_regulars: {
         label: "Afterlife Regulars",
+        signature: {
+          motifs: [
+            "afterlife",
+            "skull"
+          ],
+          pieces: [
+            {
+              garment: "jacket",
+              style: "urbanFlash",
+              note: "worn armoured jacket"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "combat_chrome"
+          ],
+          uniform: null,
+          notes: "Working gear that's seen use, and the calm of people who've been shot at. Nothing to wear on purpose; you're known by who you drink with.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "edgerunner_freelance",
         rivals: [],
         allies: ["data_runners", "edgerunners_local"],
@@ -2552,6 +2807,22 @@ export const FACTIONS = {
       },
       edgerunners_local: {
         label: "Local Gig Workers",
+        signature: {
+          motifs: [],
+          pieces: [
+            {
+              garment: "jacket",
+              style: "genericChic",
+              note: "practical layers"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "Neighbourhood freelancers. No look of their own: the street knows them by name, not by clothes.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "edgerunner_freelance",
         rivals: ["scavvers"],
         allies: ["afterlife_regulars", "data_runners"],
@@ -2564,6 +2835,29 @@ export const FACTIONS = {
       // ── Chromer ──
       chrome_scene: {
         label: "Chrome Scene",
+        signature: {
+          motifs: [
+            "chrome",
+            "custom",
+            "polished"
+          ],
+          pieces: [
+            {
+              garment: "vest",
+              style: "urbanFlash",
+              note: "cut to show the chrome"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "display_chrome",
+            "visible_chrome"
+          ],
+          uniform: null,
+          notes: "Clothes cut away to show the work: polished limbs, display chrome, the newest mods out in the open.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "chromer_junkie",
         rivals: ["inquisitors"],
         allies: ["maelstrom"],
@@ -2576,6 +2870,18 @@ export const FACTIONS = {
       // ── Operative ──
       grey_ops: {
         label: "Grey Operatives",
+        signature: {
+          motifs: [],
+          pieces: [],
+          brands: [],
+          chrome: [
+            "hidden_chrome"
+          ],
+          uniform: null,
+          notes: "Deliberately nothing to see. If you can spot them, they've failed.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "operative_sleeper",
         rivals: [],
         allies: [],
@@ -2602,10 +2908,36 @@ export const FACTIONS = {
         styleModifiers: { bohemian: +0.05, businesswear: +0.05, gangColors: -0.05, urbanFlash: -0.05 },
         costOverride: { floor: 400, sweet: 1500 },
         disguiseDifficulty: 1,
-        description: "The largest educational institution left standing in Night City. NCU survived the 4th War, the Hot Zone, and annual budget cuts. Faculty range from idealistic scholars to corporate-funded researchers. The campus in University City is half ivory tower, half fortified compound."
+        description: "The largest educational institution left standing in Night City. NCU survived the 4th War, the Hot Zone, and annual budget cuts. Faculty range from idealistic scholars to corporate-funded researchers. The campus in the University District is half ivory tower, half fortified compound."
       },
       church_resurrection: {
         label: "Church of the Resurrection",
+        palette: ["#f4f1e8","#c9a227"],
+        signature: {
+          motifs: [
+            "resurrection",
+            "rising sun",
+            "dove"
+          ],
+          pieces: [
+            {
+              garment: "tie",
+              style: "businesswear",
+              note: "white collar"
+            },
+            {
+              garment: "pin",
+              style: null,
+              note: "rising-sun pin"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "White collars and the rising-sun pin; storefront clergy in clean, plain clothes.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "clergy_street",
         rivals: ["inquisitors", "reckoners"],
         allies: [],
@@ -2616,6 +2948,25 @@ export const FACTIONS = {
       },
       night_market_guild: {
         label: "Night Market Guild",
+        signature: {
+          motifs: [
+            "night market",
+            "vendor"
+          ],
+          pieces: [
+            {
+              garment: "vest",
+              style: "genericChic",
+              note: "apron or money vest"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "Aprons, money vests and a stall to stand behind. Read by where they are as much as what they wear.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "civilian_vendor",
         rivals: ["scavvers"],
         allies: [],
@@ -2626,6 +2977,33 @@ export const FACTIONS = {
       },
       redline_arena: {
         label: "Redline Arena Circuit",
+        signature: {
+          motifs: [
+            "redline",
+            "arena",
+            "fight"
+          ],
+          pieces: [
+            {
+              garment: "shorts",
+              style: "leisurewear",
+              note: "fight shorts"
+            },
+            {
+              garment: "wristband",
+              style: null,
+              note: "taped wrists"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "combat_chrome"
+          ],
+          uniform: null,
+          notes: "Taped hands, fight shorts or a sponsor jacket, and the bruises to match.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "athlete_competitor",
         rivals: [],
         allies: ["wild_things"],
@@ -2636,6 +3014,32 @@ export const FACTIONS = {
       },
       data_runners: {
         label: "Data Runners",
+        palette: ["#e8ff00","#111111"],
+        signature: {
+          motifs: [
+            "courier",
+            "runner",
+            "chip"
+          ],
+          pieces: [
+            {
+              garment: "backpack",
+              style: "urbanFlash",
+              note: "messenger bag"
+            },
+            {
+              garment: "shoes",
+              style: "leisurewear",
+              note: "runners"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "Hi-vis and black, a messenger bag across the chest, always moving.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "courier_runner",
         rivals: ["scavvers", "maelstrom"],
         allies: ["edgerunners_inc", "shroomers"],
@@ -2649,17 +3053,57 @@ export const FACTIONS = {
 
       corpo_black_ops: {
         label: "Corporate Black Operations",
+        signature: {
+          motifs: [],
+          pieces: [
+            {
+              garment: "coat",
+              style: "businesswear",
+              note: "plain dark coat"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "hidden_chrome",
+            "combat_chrome"
+          ],
+          uniform: null,
+          notes: "Plain dark clothes over hardware they don't show. No insignia, by design.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "solo_corpo",
         rivals: ["afterlife_regulars", "edgerunners_local"],
-        allies: ["culper_ring", "arasaka_covert", "lazarus"],
+        allies: ["culper_ring", "arasaka", "lazarus"], // was "arasaka_covert": the arasaka entry IS "Arasaka (Covert Operations)" (fixed 2026-11-11)
         styleModifiers: { businesswear: +0.05, highFashion: +0.03, gangColors: -0.10, bagLadyChic: -0.10 },
         costOverride: { floor: 2500, sweet: 6000 },
         disguiseDifficulty: 4,
-        description: "The people corporations send when negotiation fails and deniability is required. Arasaka wet-work teams, Militech counter-terrorism units, Lazarus Group extraction specialists. They look like executives until the shooting starts — then they look like the reason you should have stayed home."
+        description: "The people corporations send when negotiation fails and deniability is required. Arasaka wet-work teams, Militech counter-terrorism units, Lazarus extraction specialists. They look like executives until the shooting starts — then they look like the reason you should have stayed home."
       },
 
       corpo_netops: {
         label: "Corporate Cyber-Operations",
+        signature: {
+          motifs: [
+            "badge",
+            "access"
+          ],
+          pieces: [
+            {
+              garment: "badge",
+              style: null,
+              note: "corporate access badge"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "hidden_chrome"
+          ],
+          uniform: null,
+          notes: "Office wear, an access badge and interface plugs; the corporate netrunner never leaves the building in costume.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "techie_corponet",
         rivals: ["chrome_scene", "shroomers"],
         allies: ["culper_ring", "grey_ops"],
@@ -2671,6 +3115,29 @@ export const FACTIONS = {
 
       corpo_hr: {
         label: "Corporate Asset Management",
+        signature: {
+          motifs: [
+            "badge"
+          ],
+          pieces: [
+            {
+              garment: "jacket",
+              style: "businesswear",
+              note: "good suit"
+            },
+            {
+              garment: "badge",
+              style: null,
+              note: "corporate badge"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "A good suit, a corporate badge, a tablet. The friendliest person in the room.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "fixer_corpo",
         rivals: [],
         allies: ["grey_ops", "culper_ring"],
@@ -2682,6 +3149,32 @@ export const FACTIONS = {
 
       corpo_fleet: {
         label: "Corporate Fleet Services",
+        palette: ["#ff7a00","#4a4f55"],
+        signature: {
+          motifs: [
+            "logo",
+            "fleet",
+            "convoy"
+          ],
+          pieces: [
+            {
+              garment: "bodysuit",
+              style: "nomadLeathers",
+              note: "company coveralls"
+            },
+            {
+              garment: "patch",
+              style: null,
+              note: "corporate logo patch"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "Company coveralls in safety orange and grey, a corporate patch where the clan patch used to be.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "nomad_corpo",
         rivals: ["raffen_shiv", "toecutters"],
         allies: ["petrochem", "militech"],
@@ -2693,6 +3186,33 @@ export const FACTIONS = {
 
       junkyard_collective: {
         label: "Junkyard Collective",
+        signature: {
+          motifs: [
+            "scrap",
+            "salvage",
+            "wrench"
+          ],
+          pieces: [
+            {
+              garment: "glasses",
+              style: null,
+              note: "welding goggles"
+            },
+            {
+              garment: "gloves",
+              style: null,
+              note: "work gloves"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "visible_chrome"
+          ],
+          uniform: null,
+          notes: "Welding goggles, burnt gloves, tool belts and homemade chrome.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "techie_scrapper",
         rivals: ["scavvers"],
         allies: ["dirty_hippies", "shroomers"],
@@ -2704,28 +3224,98 @@ export const FACTIONS = {
 
       net_underground: {
         label: "NET Underground",
+        signature: {
+          motifs: [
+            "skull",
+            "glitch",
+            "ice"
+          ],
+          pieces: [
+            {
+              garment: "overshirt",
+              style: "urbanFlash",
+              note: "hoodie"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "hidden_chrome"
+          ],
+          uniform: null,
+          notes: "Hoods up, cables coiled, a deck bag. Inside jokes printed on their tees.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "techie_hacker",
         rivals: ["corpo_netops", "ncpd"],
         allies: ["chrome_scene", "shroomers", "afterlife_regulars"],
         styleModifiers: { urbanFlash: +0.05, asiaPop: +0.05, businesswear: -0.10, highFashion: -0.05 },
         costOverride: { floor: 300, sweet: 1000 },
         disguiseDifficulty: 2,
-        description: "The illegal side of the NET. Intrusion specialists, data thieves, ICE crackers for hire. They meet in Japantown basement cafes and Kabuki back rooms, trading exploit code and war stories about corporate architecture. The digital equivalent of edgerunners — freelance, dangerous, and always one job away from a Black ICE flatline."
+        description: "The illegal side of the NET. Intrusion specialists, data thieves, ICE crackers for hire. They meet in Old Japantown basement cafes and Kabuki back rooms, trading exploit code and war stories about corporate architecture. The digital equivalent of edgerunners — freelance, dangerous, and always one job away from a Black ICE flatline."
       },
 
       syndicate_bosses: {
         label: "Syndicate Leadership",
+        signature: {
+          motifs: [
+            "gold"
+          ],
+          pieces: [
+            {
+              garment: "jacket",
+              style: "businesswear",
+              note: "tailored suit"
+            },
+            {
+              garment: "ring",
+              style: null,
+              note: "heavy gold ring"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "Tailored suits, heavy gold and a bodyguard; the gang colours worn as an accent, not a uniform.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "gang_boss",
         rivals: ["ncpd", "lazarus"],
         allies: ["tyger_claws", "gold_dragons", "kanzaki_family"],
         styleModifiers: { gangColors: +0.05, highFashion: +0.05, bagLadyChic: -0.10, bohemian: -0.10 },
         costOverride: { floor: 3000, sweet: 8000 },
         disguiseDifficulty: 3,
-        description: "The executive tier of Night City's criminal organizations. Tyger Claw oyabun, Valentino captains, the Maelstrom leadership who cleaned up enough to negotiate territory over expensive whiskey. They run the gangs like corporations because at this level, the difference is just branding."
+        description: "The executive tier of Night City's criminal organizations. Tyger Claw oyabun, El Norte lieutenants, the Maelstrom leadership who cleaned up enough to negotiate territory over expensive whiskey. They run the gangs like corporations because at this level, the difference is just branding."
       },
 
       protest_circuit: {
         label: "Protest Circuit",
+        signature: {
+          motifs: [
+            "protest",
+            "slogan",
+            "anti-corpo"
+          ],
+          pieces: [
+            {
+              garment: "patch",
+              style: null,
+              note: "slogan patches"
+            },
+            {
+              garment: "jacket",
+              style: "bohemian",
+              note: "painted jacket"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "Painted jackets and slogan patches; the message is the outfit.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "rocker_activist",
         rivals: ["ncpd", "grey_ops"],
         allies: ["zoners", "undertow"],
@@ -2737,6 +3327,27 @@ export const FACTIONS = {
 
       brand_circuit: {
         label: "Brand Circuit",
+        signature: {
+          motifs: [
+            "sponsor",
+            "logo"
+          ],
+          pieces: [
+            {
+              garment: "jacket",
+              style: "urbanFlash",
+              note: "sponsor jacket"
+            }
+          ],
+          brands: [],
+          chrome: [
+            "fashionware"
+          ],
+          uniform: null,
+          notes: "Head-to-toe sponsor logos and the season's drop before anyone else has it.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "rocker_corporate",
         rivals: ["protest_circuit", "undertow"],
         allies: ["network54", "continental_brands"],
@@ -2748,6 +3359,30 @@ export const FACTIONS = {
 
       street_hustlers: {
         label: "Street Hustlers",
+        signature: {
+          motifs: [
+            "knockoff",
+            "fake"
+          ],
+          pieces: [
+            {
+              garment: "chain",
+              style: null,
+              note: "fake gold chain"
+            },
+            {
+              garment: "glasses",
+              style: null,
+              note: "knockoff shades"
+            }
+          ],
+          brands: [],
+          chrome: [],
+          uniform: null,
+          notes: "Knockoff labels, fake gold and a little too much shine for the budget.",
+          guessed: [],
+          reviewed: false
+        },
         archetype: "streetrat_hustler",
         rivals: ["scavvers"],
         allies: ["edgerunners_local"],
@@ -2755,7 +3390,219 @@ export const FACTIONS = {
         costOverride: { floor: 50, sweet: 400 },
         disguiseDifficulty: 1,
         description: "The aspirational underclass. Knockoff flash on a scav's budget, running small cons and moving small product. Every one of them thinks they're one big score from the Afterlife. Most of them are one bad week from the gutter. Night City runs on their optimism and feeds on their failure."
-      }
+      },
+
+      // ── 2045 ADDITIONS (Night City 2045; pages = printed; descriptions are original summaries) ──
+      scythe_security: { // NC2045 pp.51, 137-138
+        label: "Scythe Security",
+        archetype: "lawman_deputy",
+        rivals: ["kill_krashers", "bozos"],
+        allies: [],
+        styleModifiers: { bagLadyChic: +0.08, genericChic: +0.05, businesswear: -0.08 },
+        costOverride: { floor: 100, sweet: 400 },
+        armorMod: +5,
+        disguiseDifficulty: 1,
+        description: "A tiny firm that landed South Night City's deputization deal this year on suspicious terms, with nowhere near the people or gear to cover the district. Its agents look shabby in patched salvage armor and cheap shotguns, and mostly guard whatever blocks the City Manager values."
+      },
+      sk_security: { // NC2045 pp.47, 51, 240
+        label: "SK Securities",
+        archetype: "lawman_deputy",
+        rivals: ["thelas"],
+        allies: ["skiv_family"],
+        styleModifiers: { businesswear: +0.05, genericChic: +0.05, urbanFlash: -0.05 },
+        costOverride: { floor: 300, sweet: 1000 },
+        armorMod: +5,
+        disguiseDifficulty: 2,
+        description: "The Skiv Family's own company, deputized to run and patrol the Heywood Docks. Guards wear spotless blue uniforms and fight like street brawlers, many are convicts on contract, and a bribe usually works."
+      },
+      los_perros_guardianes: { // NC2045 pp.49, 157-158
+        label: "Los Perros Guardianes",
+        archetype: "lawman_deputy",
+        rivals: ["scavvers", "kill_krashers"],
+        allies: ["dorado_clan"],
+        styleModifiers: { nomadLeathers: +0.15, highFashion: -0.10, businesswear: -0.08 },
+        costOverride: { floor: 100, sweet: 400 },
+        disguiseDifficulty: 3,
+        description: "The Reclamation Zone's community militia: every adult trains as a reserve while a small volunteer core patrols with cyber-enhanced dogs. They wear road leathers, carry clubs and pistols, and try to settle trouble before NCPD has an excuse to roll in."
+      },
+      netwatch: { // NC2045 pp.50, 120, 278 (Deck Three of the Ascension)
+        label: "Netwatch",
+        archetype: "techie_corponet",
+        rivals: ["net_underground", "mudang_gumi"],
+        allies: ["ncpd"],
+        styleModifiers: { businesswear: +0.05, genericChic: +0.05, urbanFlash: -0.05 },
+        costOverride: { floor: 1000, sweet: 3000 },
+        armorMod: +5,
+        disguiseDifficulty: 3,
+        description: "The worldwide NET police, licensed by NorCal to pursue Old Net, CitiNet and AI crimes with full arrest powers; the local office rents space aboard the Ascension in Pacifica. Agents are investigators more than shooters: light armor, sidearms, upgraded senses and often a deck."
+      },
+      julliard_guild: { // NC2045 pp.36, 86
+        label: "Julliard Guild",
+        archetype: "rocker_underground",
+        rivals: [],
+        allies: ["piranhas"],
+        styleModifiers: { bohemian: +0.10, urbanFlash: +0.05, businesswear: -0.05 },
+        costOverride: { floor: 150, sweet: 700 },
+        armorMod: +5,
+        disguiseDifficulty: 1,
+        description: "A buskers' guild turned union that licenses street performance across the city, taking a cut in return for armed backing and the best pitches. Members mark their instrument cases with guild stickers, perform armed, and own the Nightingale Theater in Downtown."
+      },
+      max_tac: { // NC2045 pp.49, 143
+        label: "MAX-TAC",
+        archetype: "corpo_security",
+        rivals: ["maelstrom", "the_enhanced"],
+        allies: ["ncpd"],
+        styleModifiers: { genericChic: +0.05, highFashion: -0.10, bohemian: -0.05 },
+        chromeOverride: "visible_chrome",
+        chromeWeightMod: +0.20,
+        costOverride: { floor: 2000, sweet: 5000 },
+        armorMod: +15,
+        disguiseDifficulty: 4,
+        description: "The old NCPD cyberpsycho unit, now a private security and bounty company that still answers rampages and then bills whoever it saved. Agents carry heavy chrome and anti-armor weapons, and treat anyone visibly loaded with chrome and acting violent as fair game."
+      },
+      ward_security: { // NC2045 pp.51, 229-230
+        label: "Ward Security",
+        archetype: "solo_bodyguard",
+        rivals: [],
+        allies: [],
+        styleModifiers: { businesswear: +0.10, highFashion: +0.08, gangColors: -0.10, urbanFlash: -0.05 },
+        costOverride: { floor: 1500, sweet: 4000 },
+        armorMod: -10,
+        disguiseDifficulty: 2,
+        description: "A Charter Hill agency renting personally trained bodyguards to the comfortably rich and modestly famous. The job is to keep clients safe and make them look good, so agents dress sharp and keep armor, guns and cyberweapons out of sight."
+      },
+      protective_lightning: { // NC2045 pp.50-51, 302
+        label: "Protective Lightning",
+        archetype: "corpo_security",
+        rivals: ["bozos"],
+        allies: ["piranhas", "militech"],
+        styleModifiers: { genericChic: +0.08, highFashion: -0.05 },
+        costOverride: { floor: 200, sweet: 700 },
+        armorMod: +5,
+        disguiseDifficulty: 1,
+        description: "Playland by the Sea's on-site security, which relies on armed drones far more than on staff. The few human agents are ordinary rent-a-cops with pistols and light armor."
+      },
+      mccain_security: { // NC2045 pp.49, 123
+        label: "McCain Security",
+        archetype: "corpo_security",
+        rivals: [],
+        allies: ["ncpd"],
+        styleModifiers: { businesswear: +0.05, genericChic: +0.05 },
+        costOverride: { floor: 500, sweet: 1500 },
+        armorMod: +5,
+        disguiseDifficulty: 2,
+        description: "Raven Microcybernetics' in-house guard company, protecting the corp's Night City offices in The Glen. Better trained than typical corporate guards but on standard-issue gear, with shotguns kept at the posts rather than carried."
+      },
+      norcal_marshals: { // NC2045 p.50
+        label: "NorCal Marshal Service",
+        archetype: "lawman_beat",
+        rivals: ["raffen_shiv", "toecutters"],
+        allies: ["ncpd"],
+        styleModifiers: { nomadLeathers: +0.05, genericChic: +0.05, highFashion: -0.10 },
+        costOverride: { floor: 800, sweet: 2500 },
+        armorMod: +15,
+        disguiseDifficulty: 3,
+        description: "NorCal's statewide law: Highway Patrol marshals on the roads, Rangers who track runaways across the state, and inspectors on cases no single town can hold. Backup is hours away, so they kit up heavy: real armor, big guns, and bikes that can keep up with any nomad's."
+      },
+      slo_county_sheriff: { // NC2045 pp.51, 294
+        label: "San Luis Obispo County Sheriff",
+        archetype: "lawman_beat",
+        rivals: ["raffen_shiv"],
+        allies: [],
+        styleModifiers: { nomadLeathers: +0.05, genericChic: +0.05, highFashion: -0.10 },
+        costOverride: { floor: 150, sweet: 600 },
+        armorMod: +5,
+        disguiseDifficulty: 2,
+        description: "The county lawmen covering the Outskirts beyond city limits: short on money and staff, long on badge-proud bullies. Pistols, shotguns and light armorjack are the norm, and locals trust their neighbors more."
+      },
+      tanson: { // NC2045 pp.20, 38, 278, 281
+        label: "Tanson Group",
+        archetype: "corpo_suit",
+        rivals: ["ncpd", "militech"],
+        allies: ["mudang_gumi"], // rumored sponsor only (p.38)
+        styleModifiers: { asiaPop: +0.10, businesswear: +0.05, bagLadyChic: -0.10 },
+        costOverride: { floor: 1500, sweet: 4000 },
+        disguiseDifficulty: 3,
+        description: "A Korean megacorp with an Advisory Seat that claims its Pacifica holdings as self-policed ground; staff live in the Dream Forest Development and the domed HQ fires on anything flying overhead. Its guards answer to no city force, and uninvited visitors sometimes vanish."
+      },
+      sanroo: { // NC2045 pp.48, 128, 133, 205
+        label: "Sanroo",
+        archetype: "corpo_suit",
+        rivals: [],
+        allies: ["nccs", "tyger_claws", "kimen_gumi", "danger_gal", "snake_nation"],
+        styleModifiers: { asiaPop: +0.15, highFashion: +0.05, bagLadyChic: -0.10, nomadLeathers: -0.05 },
+        costOverride: { floor: 1500, sweet: 4500 },
+        disguiseDifficulty: 2,
+        description: "A Japanese NCCS member that bought Old Japantown's government outright and painted its regional complex in pastels and pink; its showroom is in Kabuki. It makes the pink Hello Cutie gun line, is allied with the Tyger Claws, and its City Manager is a noted clotheshorse."
+      },
+      tyger_phoenix: { // NC2045 p.203
+        label: "Tyger Phoenix",
+        archetype: "gang_organized",
+        rivals: ["tyger_claws", "kimen_gumi"],
+        allies: ["kanzaki_family"], // rumored talks only
+        styleModifiers: { asiaPop: +0.12, urbanFlash: +0.05, genericChic: -0.08 },
+        costOverride: { floor: 600, sweet: 2500 },
+        disguiseDifficulty: 2,
+        description: "A Tyger Claws faction that lost the gang's succession fight and now runs Houou, a Kabuki club-casino whose upstairs sells new faces and fake SINs. Word is it's talking alliance with the Kanzaki Family."
+      },
+      hellstriders: { // NC2045 pp.218, 220 (a firefighting squad, not a gang)
+        label: "Hellstriders (NC Firestation #1)",
+        archetype: "chromer_borg",
+        rivals: [],
+        allies: [],
+        styleModifiers: { genericChic: +0.05, highFashion: -0.10 },
+        chromeOverride: "visible_chrome",
+        chromeWeightMod: +0.25,
+        armorMod: +10,
+        disguiseDifficulty: 4,
+        description: "Not a gang: the elite squad of Night City Firestation #1 in New Westbrook, full-body cyborgs in Brimstone and Sheol bodies sent into the worst fires, chemical spills and plant explosions. Their conversion bodies are the uniform."
+      },
+      snake_nation: { // NC2045 pp.17, 34, 133, 155, 243
+        label: "Snake Nation",
+        archetype: "nomad_clan",
+        rivals: [],
+        allies: ["deadwoods", "thelas", "sanroo", "dorado_clan"],
+        styleModifiers: { nomadLeathers: +0.12, genericChic: +0.05, highFashion: -0.10 },
+        disguiseDifficulty: 2,
+        description: "The rail nomads who run freight, plus a passenger car, through Night City and keep the Port and Heywood Docks railyards working. The DeadWoods guard their trains for free, and Sanroo pays them to haul its goods."
+      },
+      jodes: { // NC2045 pp.14, 20, 140, 279
+        label: "Jodes",
+        archetype: "nomad_clan",
+        rivals: [],
+        allies: ["zoners"],
+        styleModifiers: { nomadLeathers: +0.12, leisurewear: +0.05, highFashion: -0.10 },
+        disguiseDifficulty: 2,
+        description: "A nomad nation whose container-and-trailer camp in Pacifica polices itself and serves convoys heading south and east, with a market, a tent ripperdoc and a sumo school. It split into its own camp after a deadly 2041 convoy clash with the Aldecaldos."
+      },
+      vyriy: { // NC2045 pp.17, 20, 45, 150
+        label: "Vyriy",
+        archetype: "nomad_trader",
+        rivals: [],
+        allies: ["consortium"],
+        styleModifiers: { nomadLeathers: +0.10, genericChic: +0.05, asiaPop: -0.05 },
+        disguiseDifficulty: 3,
+        description: "Russian sea nomads who answer to none of the Seven Nations. Their boats find their own way over the Pacific, off the Thelas lanes, and their deal with the Consortium makes them one of the busiest smuggling lines into the Port."
+      },
+      pochinko_clan: { // NC2045 pp.193, 196
+        label: "Pochinko Clan",
+        archetype: "entertainer_performer",
+        rivals: ["bozos"],
+        allies: [],
+        styleModifiers: { bohemian: +0.10, urbanFlash: +0.08, businesswear: -0.10 },
+        costOverride: { floor: 200, sweet: 800 },
+        disguiseDifficulty: 2,
+        description: "A Blood Nation nomad clan with a travelling carnival parked in Watson. The star turn is a troupe of masked clowns schooled in the old stage traditions. They loathe the Bozos and will pay good eddies for a real Bozo nose."
+      },
+      dorado_clan: { // NC2045 pp.13, 158
+        label: "Dorado Clan",
+        archetype: "nomad_clan",
+        rivals: ["scavvers"],
+        allies: ["los_perros_guardianes", "snake_nation"],
+        styleModifiers: { nomadLeathers: +0.08, genericChic: +0.05, highFashion: -0.08 },
+        disguiseDifficulty: 2,
+        description: "Ex-Snake Nation nomads, many families rather than one bloodline, who took over and rebuilt the Reclamation Zone in 2039; their elder Santos Dorado is City Manager. About half are Muslim, and they staff Los Perros Guardianes."
+      },
     },
 
     // ═══════════════════════════════════════
@@ -2767,7 +3614,7 @@ export const FACTIONS = {
         icon: "fas fa-crosshairs",
         archetypeAffinity: {
           primary: ["solo", "edgerunner"],
-          secondary: ["lawman", "corpo", "fixer"],
+          secondary: ["lawman", "corpo", "fixer", "athlete", "chromer"],
           conflicting: ["civilian", "media", "medtech", "entertainer"]
         },
         styleExpectation: {
@@ -2838,7 +3685,7 @@ export const FACTIONS = {
         archetypeAffinity: {
           primary: ["exec", "corpo"],
           secondary: ["fixer", "operative"],
-          conflicting: ["gang", "nomad", "streetrat", "edgerunner"]
+          conflicting: ["gang", "nomad", "streetrat", "edgerunner", "chromer"]
         },
         styleExpectation: {
           businesswear: 0.40, highFashion: 0.35, genericChic: 0.15, leisurewear: 0.10
@@ -2910,7 +3757,7 @@ export const FACTIONS = {
         icon: "fas fa-handshake",
         archetypeAffinity: {
           primary: ["fixer"],
-          secondary: ["corpo", "exec", "civilian", "operative"],
+          secondary: ["corpo", "exec", "civilian", "operative", "courier"],
           conflicting: ["solo", "gang"]
         },
         styleExpectation: {
@@ -2980,7 +3827,7 @@ export const FACTIONS = {
         archetypeAffinity: {
           primary: ["lawman"],
           secondary: ["corpo", "solo", "operative"],
-          conflicting: ["gang", "streetrat", "edgerunner", "nomad"]
+          conflicting: ["gang", "streetrat", "edgerunner", "nomad", "chromer"]
         },
         styleExpectation: {
           genericChic: 0.35, businesswear: 0.25, urbanFlash: 0.25, nomadLeathers: 0.15
@@ -3050,7 +3897,7 @@ export const FACTIONS = {
         icon: "fas fa-broadcast-tower",
         archetypeAffinity: {
           primary: ["media", "entertainer"],
-          secondary: ["civilian", "exec", "rockerboy"],
+          secondary: ["civilian", "exec", "rockerboy", "clergy"],
           conflicting: ["solo", "gang", "streetrat"]
         },
         styleExpectation: {
@@ -3119,7 +3966,7 @@ export const FACTIONS = {
         icon: "fas fa-heartbeat",
         archetypeAffinity: {
           primary: ["medtech", "civilian"],
-          secondary: ["corpo", "fixer", "techie"],
+          secondary: ["corpo", "fixer", "techie", "academic", "clergy"],
           conflicting: ["solo", "gang", "edgerunner", "nomad"]
         },
         styleExpectation: {
@@ -3187,7 +4034,7 @@ export const FACTIONS = {
         icon: "fas fa-network-wired",
         archetypeAffinity: {
           primary: ["techie", "techie_netrunner"],
-          secondary: ["civilian", "fixer", "medtech", "edgerunner_freelance"],
+          secondary: ["civilian", "fixer", "medtech", "edgerunner_freelance", "academic"],
           conflicting: ["exec", "gang"]
         },
         styleExpectation: {
@@ -3259,7 +4106,7 @@ export const FACTIONS = {
         icon: "fas fa-truck-monster",
         archetypeAffinity: {
           primary: ["nomad"],
-          secondary: ["solo", "edgerunner"],
+          secondary: ["solo", "edgerunner", "courier"],
           conflicting: ["exec", "corpo", "entertainer"]
         },
         styleExpectation: {
@@ -3405,7 +4252,7 @@ export const FACTIONS = {
         icon: "fas fa-wrench",
         archetypeAffinity: {
           primary: ["techie", "techie_maker"],
-          secondary: ["civilian", "fixer", "medtech", "techie_corpo"],
+          secondary: ["civilian", "fixer", "medtech", "techie_corpo", "academic"],
           conflicting: ["exec", "gang"]
         },
         styleExpectation: {
@@ -3477,7 +4324,7 @@ export const FACTIONS = {
         icon: "fas fa-user",
         archetypeAffinity: {
           primary: ["civilian"],
-          secondary: ["entertainer", "medtech"],
+          secondary: ["entertainer", "medtech", "athlete", "clergy", "courier", "academic"],
           conflicting: ["solo", "exec", "gang", "edgerunner"]
         },
         styleExpectation: {

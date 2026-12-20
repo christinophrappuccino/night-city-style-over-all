@@ -7,63 +7,65 @@
 .ncsoa-cfg-body { display: flex; flex-direction: column; height: 100%; font-family: "Roboto", "Segoe UI", sans-serif; }
 
 .ncsoa-cfg-intro { font-size: 0.84em; color: var(--ncsoa-muted); line-height: 1.45; padding-bottom: 4px; }
-.ncsoa-cfg-badge { display: inline-block; margin-left: 6px; color: var(--ncsoa-yellow); border: 1px solid rgba(255, 193, 7, 0.4); border-radius: var(--ncsoa-r-pill); padding: 0 8px; font-size: 0.9em; }
+.ncsoa-cfg-badge { display: inline-block; margin-left: 6px; color: var(--ncsoa-yellow); border: 1px solid color-mix(in srgb, var(--ncsoa-yellow) 40%, transparent); border-radius: var(--ncsoa-r-pill); padding: 0 8px; font-size: 0.9em; }
 
 /* Tuning knobs */
-.ncsoa-cfg-knobs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
-.ncsoa-cfg-knob { display: grid; grid-template-columns: 1fr 84px; align-items: center; gap: 8px; padding: 3px 6px; border-radius: var(--ncsoa-r-btn); transition: background var(--ncsoa-fast); }
-.ncsoa-cfg-knob:hover { background: rgba(0, 217, 255, 0.05); }
-.ncsoa-cfg-knob.modified { background: rgba(255, 193, 7, 0.07); }
-.ncsoa-cfg-knob label { font-size: 0.84em; color: var(--ncsoa-text); }
-.ncsoa-cfg-knob.modified label { color: var(--ncsoa-yellow); }
-.ncsoa-cfg-knob input {
+.ncsoa .window-content .ncsoa-cfg-knobs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.ncsoa .window-content .ncsoa-cfg-knob { display: grid; grid-template-columns: 1fr 84px; align-items: center; gap: 8px; padding: 3px 6px; border-radius: var(--ncsoa-r-btn); transition: background var(--ncsoa-fast); }
+.ncsoa .window-content .ncsoa-cfg-knob:hover { background: color-mix(in srgb, var(--ncsoa-accent-fill) 5%, transparent); }
+.ncsoa .window-content .ncsoa-cfg-knob.modified { background: color-mix(in srgb, var(--ncsoa-yellow) 7%, transparent); }
+.ncsoa .window-content .ncsoa-cfg-knob label { font-size: 0.84em; color: var(--ncsoa-text); }
+.ncsoa .window-content .ncsoa-cfg-knob.modified label { color: var(--ncsoa-yellow); }
+.ncsoa .window-content .ncsoa-cfg-knob input {
   background: var(--ncsoa-panel); color: var(--ncsoa-text);
-  border: 1px solid var(--ncsoa-edge); border-radius: 4px; padding: 3px 6px; text-align: right; font-size: 0.88em;
+  border: 1px solid var(--ncsoa-control-edge); border-radius: 4px; padding: 3px 6px; text-align: right; font-size: 0.88em;
 }
 
 /* M9.4a — preset bar + the Common/Full view switch */
 .ncsoa-cfg-presetbar { display: flex; gap: 8px; align-items: center; }
 .ncsoa-cfg-presetbar select { flex: 1; max-width: 320px; }
+/* "Active" is disabled only to mark the current preset; it is a label, so it keeps full contrast. */
+:is(.ncsoa .window-content) .ncsoa-cfg-presetbar .soa-btn:disabled { opacity: 1; cursor: default; }
 .ncsoa-cfg-preset-blurb { font-size: 0.84em; color: var(--ncsoa-muted); font-style: italic; line-height: 1.45; }
-.ncsoa-cfg-viewbar { display: flex; gap: 6px; align-items: center; padding: 2px 0; }
-.ncsoa-cfg-view {
+.ncsoa .window-content .ncsoa-cfg-viewbar { display: flex; gap: 6px; align-items: center; padding: 2px 0; }
+.ncsoa .window-content .ncsoa-cfg-view {
   background: transparent; color: var(--ncsoa-muted);
-  border: 1px solid var(--ncsoa-edge); border-radius: 0;
+  border: 1px solid var(--ncsoa-control-edge); border-radius: 0;
   clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
   padding: 4px 12px; font-family: var(--ncsoa-font-display); font-size: 0.78em; letter-spacing: 1.5px; text-transform: uppercase;
 }
-.ncsoa-cfg-view.active { background: rgba(0, 217, 255, 0.14); color: var(--ncsoa-cyan); border-color: var(--ncsoa-cyan); }
-.ncsoa-cfg-viewbar input[type="search"] { flex: 1; max-width: 280px; margin-left: auto; }
+.ncsoa .window-content .ncsoa-cfg-view.active { background: color-mix(in srgb, var(--ncsoa-accent-fill) 14%, transparent); color: var(--ncsoa-cyan); border-color: var(--ncsoa-accent-fill); }
+.ncsoa .window-content .ncsoa-cfg-viewbar input[type="search"] { flex: 1; max-width: 280px; margin-left: auto; }
 /* full view: dot-paths read better in the terminal face */
-.ncsoa-cfg-knobs.full .ncsoa-cfg-knob label { font-family: var(--ncsoa-font-display); font-size: 0.78em; letter-spacing: 0; }
+.ncsoa .window-content .ncsoa-cfg-knobs.full .ncsoa-cfg-knob label { font-family: var(--ncsoa-font-display); font-size: 0.78em; letter-spacing: 0; }
 
 /* Footer */
-.ncsoa-cfg-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 0 4px; margin-top: auto; border-top: 1px solid var(--ncsoa-edge); }
-.ncsoa-cfg-footer button {
+.ncsoa .window-content .ncsoa-cfg-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 0 4px; margin-top: auto; border-top: 1px solid var(--ncsoa-edge); }
+.ncsoa .window-content .ncsoa-cfg-footer button {
   background: var(--ncsoa-panel); color: var(--ncsoa-text);
-  border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-btn); padding: 6px 14px; cursor: pointer; font-size: 0.88em;
+  border: 1px solid var(--ncsoa-control-edge); border-radius: var(--ncsoa-r-btn); padding: 6px 14px; cursor: pointer; font-size: 0.88em;
 }
-.ncsoa-cfg-footer button.primary { background: rgba(0, 217, 255, 0.14); color: var(--ncsoa-cyan); border-color: var(--ncsoa-cyan); }
-.ncsoa-cfg-footer button:hover { box-shadow: 0 0 6px var(--ncsoa-edge); }
+.ncsoa .window-content .ncsoa-cfg-footer button.primary { background: color-mix(in srgb, var(--ncsoa-accent-fill) 14%, transparent); color: var(--ncsoa-cyan); border-color: var(--ncsoa-accent-fill); }
+.ncsoa .window-content .ncsoa-cfg-footer button:hover { box-shadow: 0 0 6px var(--ncsoa-edge); }
 
 /* Config data list */
-.ncsoa-cfg-configs { display: flex; flex-direction: column; gap: 5px; }
-.ncsoa-cfg-config { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; background: var(--ncsoa-panel); border: 1px solid rgba(0, 217, 255, 0.12); border-radius: var(--ncsoa-r-card); padding: 6px 10px; }
-.ncsoa-cfg-config .cfg-name { color: var(--ncsoa-text); font-size: 0.9em; }
-.ncsoa-cfg-config .cfg-schema { color: var(--ncsoa-muted); font-size: 0.78em; }
-.ncsoa-cfg-config .cfg-actions { display: flex; gap: 4px; }
-.ncsoa-cfg-config .cfg-actions button {
+.ncsoa .window-content .ncsoa-cfg-configs { display: flex; flex-direction: column; gap: 5px; }
+.ncsoa .window-content .ncsoa-cfg-config { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; background: var(--ncsoa-panel); border: 1px solid color-mix(in srgb, var(--ncsoa-accent-fill) 12%, transparent); border-radius: var(--ncsoa-r-card); padding: 6px 10px; }
+.ncsoa .window-content .ncsoa-cfg-config .cfg-name { color: var(--ncsoa-text); font-size: 0.9em; }
+.ncsoa .window-content .ncsoa-cfg-config .cfg-schema { color: var(--ncsoa-muted); font-size: 0.78em; }
+.ncsoa .window-content .ncsoa-cfg-config .cfg-actions { display: flex; gap: 4px; }
+.ncsoa .window-content .ncsoa-cfg-config .cfg-actions button {
   width: 28px; height: 28px;
   background: transparent; color: var(--ncsoa-dim);
-  border: 1px solid var(--ncsoa-edge); border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--ncsoa-control-edge); border-radius: 4px; cursor: pointer;
 }
-.ncsoa-cfg-config .cfg-actions button:hover { color: var(--ncsoa-cyan); background: rgba(0, 217, 255, 0.1); }
+.ncsoa .window-content .ncsoa-cfg-config .cfg-actions button:hover { color: var(--ncsoa-cyan); background: color-mix(in srgb, var(--ncsoa-accent-fill) 10%, transparent); }
 
 /* Migration tab (M5) */
 .ncsoa-cfg-scope { grid-template-columns: auto 1fr; }
-.ncsoa-cfg-knob select {
+.ncsoa .window-content .ncsoa-cfg-knob select {
   background: var(--ncsoa-panel); color: var(--ncsoa-text);
-  border: 1px solid var(--ncsoa-edge); border-radius: 4px; padding: 3px 6px; font-size: 0.88em;
+  border: 1px solid var(--ncsoa-control-edge); border-radius: 4px; padding: 3px 6px; font-size: 0.88em;
 }
 .ncsoa-cfg-migrate-group { margin: 8px 0; font-size: 0.85em; }
 .ncsoa-cfg-migrate-group strong { color: var(--ncsoa-cyan); }
@@ -73,15 +75,15 @@
 .ncsoa-cfg-migrate-group em { color: var(--ncsoa-muted); font-style: normal; font-size: 0.9em; }
 
 /* M9.3e — the §14.7 faction rivalry editor */
-.ncsoa-cfg-pairs { display: flex; flex-wrap: wrap; gap: 5px; }
-.ncsoa-cfg-pair {
+.ncsoa .window-content .ncsoa-cfg-pairs { display: flex; flex-wrap: wrap; gap: 5px; }
+.ncsoa .window-content .ncsoa-cfg-pair {
   display: inline-flex; align-items: center; gap: 5px;
   font-size: 0.8em; padding: 2px 4px 2px 9px; border-radius: var(--ncsoa-r-pill);
-  background: var(--ncsoa-panel); border: 1px solid rgba(220, 53, 69, 0.35);
+  background: var(--ncsoa-panel); border: 1px solid color-mix(in srgb, var(--ncsoa-red) 35%, transparent);
 }
-.ncsoa-cfg-pair i.fa-bolt { color: var(--ncsoa-red); font-size: 0.85em; }
-.ncsoa-cfg-pair button { padding: 0 5px; border: none; background: none; color: var(--ncsoa-muted); }
-.ncsoa-cfg-pair button:hover { color: var(--ncsoa-red); box-shadow: none; }
+.ncsoa .window-content .ncsoa-cfg-pair i.fa-bolt { color: var(--ncsoa-red); font-size: 0.85em; }
+.ncsoa .window-content .ncsoa-cfg-pair button { padding: 0 5px; border: none; background: none; color: var(--ncsoa-muted); }
+.ncsoa .window-content .ncsoa-cfg-pair button:hover { color: var(--ncsoa-red); box-shadow: none; }
 .ncsoa-cfg-matrix-controls { display: flex; gap: 8px; }
 .ncsoa-cfg-matrix-controls select { flex: 1; }
 .ncsoa-cfg-matrix-controls input { flex: 1; }
@@ -94,6 +96,167 @@
   padding: 3px 6px; border-radius: var(--ncsoa-r-btn); cursor: pointer; color: var(--ncsoa-muted);
   transition: background var(--ncsoa-fast), color var(--ncsoa-fast);
 }
-.ncsoa-cfg-rival:hover { background: rgba(0, 217, 255, 0.06); }
-.ncsoa-cfg-rival.on { color: var(--ncsoa-text); background: rgba(220, 53, 69, 0.10); }
+.ncsoa-cfg-rival:hover { background: color-mix(in srgb, var(--ncsoa-accent-fill) 6%, transparent); }
+.ncsoa-cfg-rival.on { color: var(--ncsoa-text); background: color-mix(in srgb, var(--ncsoa-red) 10%, transparent); }
 .ncsoa-cfg-rival input { margin: 0; }
+
+/* Schema 3 — Your factions (homebrew + changed built-ins) */
+.ncsoa-cfg-fxbar { display: flex; gap: 8px; align-items: center; padding: 4px 0 6px; }
+.ncsoa-cfg-fxbar button { flex: 0 0 auto; }
+.ncsoa-cfg-fxbar select { flex: 1; max-width: 320px; }
+.ncsoa-cfg-fxlist { display: flex; flex-direction: column; gap: 4px; }
+.ncsoa-cfg-fxrow {
+  display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 8px;
+  padding: 4px 6px; border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-btn);
+}
+.ncsoa-cfg-fxrow.hidden { opacity: 0.6; }
+.ncsoa-cfg-fxtag { font-size: 0.74em; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ncsoa-muted); }
+.ncsoa-cfg-fxtag.homebrew { color: var(--ncsoa-cyan); }
+.ncsoa-cfg-fxtag.edited { color: var(--ncsoa-yellow); }
+.ncsoa-cfg-fxname { font-size: 0.9em; color: var(--ncsoa-text); display: flex; flex-direction: column; }
+.ncsoa-cfg-fxmeta { font-size: 0.78em; color: var(--ncsoa-muted); }
+.ncsoa-cfg-fxbtns { display: flex; gap: 4px; }
+.ncsoa-cfg-fxbtns button { width: 28px; padding: 2px 0; }
+.ncsoa-cfg-fold > summary { cursor: pointer; padding: 6px 2px; font-family: var(--ncsoa-font-display); letter-spacing: 1.5px; text-transform: uppercase; font-size: 0.8em; color: var(--ncsoa-cyan); }
+
+/* Faction editor dialog */
+.ncsoa-fx-dialog .ncsoa-fx { display: flex; flex-direction: column; gap: 6px; }
+.ncsoa-fx-note { font-size: 0.82em; color: var(--ncsoa-muted); margin: 0 0 4px; line-height: 1.4; }
+.ncsoa-fx-row { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 8px; }
+.ncsoa-fx-row.ncsoa-fx-top { align-items: start; }
+.ncsoa-fx-row label { font-size: 0.86em; }
+.ncsoa-fx-hint { display: block; font-size: 0.76em; color: var(--ncsoa-muted); }
+.ncsoa-fx-fold { border: 1px solid var(--ncsoa-edge); border-radius: var(--ncsoa-r-btn); padding: 4px 8px; }
+.ncsoa-fx-fold > summary { cursor: pointer; font-size: 0.88em; padding: 2px 0; }
+.ncsoa-fx-fold[open] > summary { margin-bottom: 6px; }
+.ncsoa-fx-count { font-size: 0.8em; color: var(--ncsoa-muted); margin-left: 6px; }
+.ncsoa-fx-search { width: 100%; margin-bottom: 4px; }
+.ncsoa-fx-rel { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; }
+.ncsoa-fx-relrow { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 2px 4px; font-size: 0.86em; }
+.ncsoa-fx-relrow:nth-child(odd) { background: color-mix(in srgb, var(--ncsoa-text) 3%, transparent); }
+.ncsoa-fx-relrow label { display: flex; align-items: center; gap: 3px; font-size: 0.92em; color: var(--ncsoa-muted); }
+.ncsoa-fx-relrow label.rival:has(input:checked) { color: var(--ncsoa-red); }
+.ncsoa-fx-relrow label.ally:has(input:checked) { color: var(--ncsoa-cyan); }
+.ncsoa-fx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin-bottom: 6px; }
+.ncsoa-fx-grid label { display: grid; grid-template-columns: 1fr 70px; align-items: center; gap: 6px; font-size: 0.84em; }
+.ncsoa .window-content .ncsoa-fx-colors { display: flex; align-items: center; gap: 4px; }
+.ncsoa .window-content .ncsoa-fx-colors input[type="color"] { width: 36px; height: 24px; padding: 0; border: none; background: none; }
+
+/* R4 — content packs */
+.ncsoa-cfg-keep { display: flex; align-items: center; gap: 4px; font-size: 0.84em; color: var(--ncsoa-muted); }
+.ncsoa-cfg-fxbar [data-action='pack-export'] { margin-left: auto; }
+
+/* Design pass 1: Foundry core sets `button { width: 100% }`; toolbar buttons keep their natural width. */
+.ncsoa .window-content .ncsoa-cfg-fxbar > button { width: auto; flex: 0 0 auto; white-space: nowrap; }
+.ncsoa .window-content .ncsoa-cfg-fxbar > select { flex: 1 1 auto; }
+.ncsoa .window-content .ncsoa-cfg-keep { white-space: nowrap; }
+
+/* ── Design pass 2: GM Config in the shared language (soa-design.css) ─────────── */
+.ncsoa .soa-cfg .soa-pad { padding: 10px 12px; }
+.ncsoa .soa-cfg .soa-dialgroup { margin-top: 10px; }
+.ncsoa .soa-cfg .soa-dials.full .soa-dial b { font-family: var(--ncsoa-font-display); font-size: 12px; }
+.ncsoa .soa-tile.slim { padding-top: 5px; padding-bottom: 5px; }
+.ncsoa .soa-tile.slim .soa-av { width: 34px; height: 34px; font-size: 14px; }
+.ncsoa .soa-cfg .soa-tile { grid-template-columns: 44px minmax(0, 1fr) auto; }
+.ncsoa .soa-cfg .soa-tile.slim { grid-template-columns: 34px minmax(0, 1fr) auto; }
+.ncsoa .soa-cfg .soa-av { font-size: 18px; }
+.ncsoa .soa-cfg .soa-av > i { color: var(--ncsoa-dim); font-size: 16px; }
+.ncsoa .soa-cfg .ncsoa-cfg-intro { font-family: var(--ncsoa-font-body); font-size: 13.5px; }
+.ncsoa .soa-cfg .soa-dial small { font: 12.5px/1.3 var(--ncsoa-font-body); letter-spacing: 0; }
+/* the older section heads, brought into the shared language */
+.ncsoa .soa-cfg .ncsoa-wb-section { border: 0; background: none; padding: 0; margin: 12px 0 6px; }
+.ncsoa .soa-cfg .ncsoa-wb-section-title {
+  display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; padding: 0 0 5px; border-bottom: 1px solid var(--ncsoa-line);
+  font: 700 18px/1 var(--ncsoa-font-num); letter-spacing: .4px; text-transform: none; color: var(--ncsoa-text); text-shadow: none;
+}
+.ncsoa .soa-cfg .ncsoa-wb-section-title::before, .ncsoa .soa-cfg .ncsoa-wb-section-title::after { content: none; }
+.ncsoa .soa-cfg .ncsoa-wb-section-meta { font: 12.5px var(--ncsoa-font-body); }
+.ncsoa .soa-cfg .ncsoa-cfg-intro { color: var(--ncsoa-muted); line-height: 1.45; max-width: 80ch; }
+
+/* A2: the faction editor's signature pieces */
+.ncsoa .ncsoa-fx-pieces { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.ncsoa .ncsoa-fx-piece { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 4px; }
+.ncsoa .ncsoa-fx-piece .soa-pick { min-width: 0; }
+.ncsoa .soa-sigcheck { color: var(--ncsoa-amber); font-weight: 600; white-space: nowrap; }
+
+/* Factions: search, filters, sort (2026-11-12) */
+.ncsoa .soa-fx-tools { gap: 8px; align-items: center; }
+.ncsoa .window-content .soa-fx-tools input[type="search"] { flex: 1; min-width: 220px; height: 32px; }
+.ncsoa .soa-fx-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.ncsoa .window-content .soa-fx-chips .soa-chip[aria-pressed="true"] { --soa-edge: var(--ncsoa-text); --soa-fill: var(--ncsoa-text); color: var(--ncsoa-panel); }
+.ncsoa .soa-fx-list > [hidden] { display: none !important; }
+
+/* Words on the cards (2026-11-12) */
+.ncsoa .soa-words { display: flex; flex-direction: column; gap: 8px; }
+.ncsoa .soa-words-grid { display: grid; grid-template-columns: 110px 1fr 48px; gap: 4px 8px; align-items: center; }
+.ncsoa .soa-words-grid .h { font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: var(--ncsoa-muted); }
+.ncsoa .soa-words-row { display: contents; }
+.ncsoa .soa-words-row em { font-style: normal; color: var(--ncsoa-muted); }
+.ncsoa .soa-words-row.changed input { border-color: var(--ncsoa-amber, #f3c13a); }
+.ncsoa .window-content .soa-words .soa-dial input[type="text"] { width: 100%; min-width: 0; box-sizing: border-box; font: 500 14px var(--ncsoa-font-body); text-align: left; letter-spacing: 0; }
+.ncsoa .soa-words .soa-dials { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+/* Words on the cards (2026-11-13, GM: "the dropdowns go beyond the border"): the word box gets its own column that
+   shrinks with the window instead of a fixed 190px inside a 92px column. */
+.ncsoa .soa-words .soa-dial { grid-template-columns: minmax(0, 1fr) minmax(120px, 42%); }
+.ncsoa .soa-words .soa-dial > span:last-child { min-width: 0; }
+.ncsoa .soa-words .soa-dials { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+
+/* ── The editable lists (2026-11-13: Clothing, Places, Types, Uniforms, tone tables) ───────────────────────── */
+.ncsoa .soa-subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 12px; }
+.ncsoa .window-content .soa-subtabs .soa-chip { font-size: 13px; padding: 5px 12px; }
+.ncsoa .window-content .soa-subtabs .soa-chip i { margin-right: 4px; }
+.ncsoa .window-content .soa-subtabs .soa-chip[aria-pressed="true"] { --soa-edge: var(--ncsoa-text); --soa-fill: var(--ncsoa-text); color: var(--ncsoa-panel); }
+.ncsoa .window-content .soa-lib .soa-fx-chips .soa-chip[aria-pressed="true"] { --soa-edge: var(--ncsoa-text); --soa-fill: var(--ncsoa-text); color: var(--ncsoa-panel); }
+.ncsoa .soa-lib-tools { flex-wrap: wrap; }
+.ncsoa .soa-lib-tools input[type="search"] { flex: 1 1 200px; min-width: 0; }
+.ncsoa .soa-lib-list { display: flex; flex-direction: column; gap: 6px; }
+.ncsoa .soa-lib-row { grid-template-columns: 44px minmax(0, 1fr) auto; }
+.ncsoa .soa-lib-row:has(.soa-lib-pick) { grid-template-columns: 22px 44px minmax(0, 1fr) auto; }
+.ncsoa .soa-lib-row .soa-av img { width: 100%; height: 100%; object-fit: contain; border: 0; }
+.ncsoa .soa-lib-row .soa-who { min-width: 0; }
+.ncsoa .soa-lib-row .soa-who small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ncsoa .soa-lib-row .soa-right { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.ncsoa .soa-lib-pick { display: flex; align-items: center; justify-content: center; margin: 0; }
+.ncsoa .soa-lib-pick input { margin: 0; width: 16px; height: 16px; }
+.ncsoa .soa-lib-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.ncsoa .soa-lib-chip { font: 600 11.5px/1 var(--ncsoa-font-ui); font-style: normal; padding: 3px 7px; color: #ffffff; background: #4b5563; }
+.ncsoa .soa-lib-chip.yes { background: #17803d; }
+.ncsoa .soa-lib-chip.no { background: #c81e3a; }
+.ncsoa .soa-lib-chip.amb { background: #a16207; }   /* white text 4.9:1 (was #c27c0e, 3.4:1) */
+.ncsoa .soa-lib-chip.tone { background: #7c3aed; }
+/* A guessed tone: the same purple, outlined and tinted, so it reads on light and dark backgrounds alike. */
+.ncsoa .soa-lib-chip.tone.guessed { background: color-mix(in srgb, #7c3aed 22%, transparent); color: var(--ncsoa-text); box-shadow: inset 0 0 0 1.5px #7c3aed; }
+.ncsoa .soa-lib-bulk[hidden] { display: none; }
+.ncsoa .soa-lib-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; padding: 8px 10px; background: color-mix(in srgb, var(--ncsoa-cyan, #1d4ed8) 10%, transparent); }
+.ncsoa .soa-lib-bulk [data-lib-picked] { font-weight: 700; margin-right: auto; }
+.ncsoa .soa-wearers { display: flex; flex-direction: column; gap: 8px; }
+.ncsoa .soa-wearer { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 8px; align-items: start; }
+.ncsoa .soa-wearer > span { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.ncsoa .soa-wearer a { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-size: 13px; }
+.ncsoa .soa-wearer a img { width: 20px; height: 20px; border: 0; object-fit: contain; }
+.ncsoa .soa-lib .soa-fold-tools, .ncsoa .fb > .soa-fold-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+
+/* The editor dialog (components/record-editor.mjs). */
+.ncsoa-rec-dialog .window-content { padding: 10px 12px; }
+.ncsoa-rec { display: flex; flex-direction: column; gap: 8px; }
+.ncsoa-rec .rec-intro { margin: 0 0 4px; color: var(--ncsoa-muted); }
+.ncsoa-rec .rec-sec .fb, .ncsoa-rec .rec-sec.plain { display: flex; flex-direction: column; gap: 6px; }
+.ncsoa-rec .rec-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 10px; align-items: center; }
+.ncsoa-rec .rec-row.wide { grid-template-columns: 1fr; gap: 4px; }
+.ncsoa-rec .rec-row > label { font-weight: 600; font-size: 13px; line-height: 1.2; }
+.ncsoa-rec .rec-row > label small { display: block; font-weight: 400; color: var(--ncsoa-muted); font-size: 11.5px; }
+.ncsoa-rec .rec-ctl { min-width: 0; }
+.ncsoa-rec .rec-ctl > input[type="text"], .ncsoa-rec .rec-ctl > input[type="number"], .ncsoa-rec .rec-ctl > select, .ncsoa-rec textarea { width: 100%; box-sizing: border-box; }
+.ncsoa-rec textarea { min-height: 3.2em; font: 13px/1.4 var(--ncsoa-font-body); resize: vertical; }
+.ncsoa-rec textarea.rec-json { font: 12px/1.4 ui-monospace, Consolas, monospace; min-height: 12em; }
+.ncsoa-rec .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 8px; }
+.ncsoa-rec .rec-cell { display: grid; grid-template-columns: minmax(0, 1fr) 52px; align-items: center; gap: 4px; }
+.ncsoa-rec .rec-cell i { font-style: normal; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ncsoa-rec .rec-cell input { width: 100%; box-sizing: border-box; }
+.ncsoa-rec .rec-kvs { display: flex; flex-direction: column; gap: 4px; }
+.ncsoa-rec .rec-kv { display: grid; grid-template-columns: minmax(0, 1fr) 80px; gap: 6px; }
+.ncsoa-rec .rec-colors { display: flex; flex-wrap: wrap; gap: 10px; }
+.ncsoa-rec .rec-color { display: inline-flex; align-items: center; gap: 4px; }
+.ncsoa-rec .rec-color input[type="color"] { width: 40px; height: 26px; padding: 0; border: 0; }
+.ncsoa-rec-dialog .window-content { max-height: 82vh; overflow-y: auto; }

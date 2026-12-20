@@ -1,0 +1,2 @@
+{{!-- ist-add.hbs — "+ Faction" style add picker for one tag row of the item Style tab. --}}
+<select class="ncsoa-ist-addsel" data-path="{{path}}" data-d="{{defaultStrength}}" data-search="Add a {{label}}…" data-icon="fa-plus"><option value="">{{label}}</option>{{#each addOptions}}<option value="{{this.value}}">{{this.label}}</option>{{/each}}</select>

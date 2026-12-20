@@ -1,5 +1,17 @@
 # AppV2 Migration Path (M9.4d, guide D2)
 
+> **R5 update (2026-11-11).** The v13 breakages that don't need the class swap are handled in `scripts/compat.mjs`:
+> namespaced `renderTemplate` / `loadTemplates` / `FilePicker` / `TextEditor` / `saveDataToFile`; chat cards on
+> `renderChatMessage` *and* `renderChatMessageHTML` (bound once); scene controls as v12 arrays or v13 objects
+> (`onChange`, `order`); a `<button>` Token HUD control on v13; actor-sheet buttons via
+> `getHeaderControlsActorSheetV2` as well as the V1 header hook; `renderItemSheetV2` for the Style tab (best effort);
+> live refresh walks `foundry.applications.instances` as well as `ui.windows` and keys its debounce on `id` when
+> there's no `appId` (the gap this doc used to miss). V1 `Application` / `Dialog` still run on v13 (deprecated), so
+> the class swap below stays deliberately sequenced: after the GM's in-world test of R0–R4, one window per session.
+> Order now: **Wardrobe → GM Dashboard → GM Config → dialogs** (the Style Checker and Shop are parked behind settings
+> and go last). The Wardrobe needs `bindFolds` and `_applyRecoloredIcons` in `_onRender`, and `scrollY` becomes a
+> manual save/restore.
+
 **Status: DOCUMENTED, deliberately not yet executed.** The guide's D2 escape
 hatch applies: *"Where AppV2 migration is low-risk, do it; otherwise document
 the path."* As of M9.4, the M9.2→M9.4 surfaces (charts, headline/lens,
@@ -19,7 +31,7 @@ are V1. The engine/UI split (the Engine Rule) means this migration touches
 
 | App | Class | Lines | Special features the port must preserve |
 |---|---|---|---|
-| `shop-app.mjs` | `Application` | 378 | view toggle (shops/brands §13), wealth ledger buys, trends strip |
+| ~~`shop-app.mjs`~~ | removed 2026-12-13 | — | shops are Cyberpunk RED's own containers now |
 | `gm-dashboard-app.mjs` | `Application` | 316 | 5 tabs, scene polling, overrides editor (§14.3), socket pushes |
 | `style-checker-app.mjs` | `Application` | 378 | 5 tabs, lens bar + observer select (§24), `this._results` + `bindInfoAffordances` (§19.4), `openForActor` |
 | `gm-config-app.mjs` | `FormApplication` | 396 | **`registerMenu` target**, manual save flow (no submit pipeline), DOM-filter searches that must keep input focus, preset bar (M9.4a) |
@@ -94,7 +106,8 @@ class WardrobeAppV2 extends HandlebarsApplicationMixin(ApplicationV2) {
 
 ### Recommended order (simplest → hairiest, verify in-world after each)
 
-1. **ShopApp** — no tabs, no form, proves the pattern + the V2 window-skin CSS.
+1. ~~**ShopApp**~~ — removed 2026-12-13 (shops are Cyberpunk RED's own containers now). Start with the smallest
+   remaining window to prove the pattern + the V2 window-skin CSS.
 2. **StyleCheckerApp** — tabs + info affordances (the shared-shim work lands here).
 3. **GMDashboardApp** — reuses the tab pattern; overrides editor is change-listener-heavy.
 4. **WardrobeApp** — biggest; staging must stay byte-identical (preview ≡ commit gate covers the logic, but the listener wiring is dense).

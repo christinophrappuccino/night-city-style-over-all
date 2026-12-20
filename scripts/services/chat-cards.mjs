@@ -15,7 +15,7 @@
  * Spec: SC-Module-Architecture-Guide.md §6 M7, §16.
  */
 
-import { MODULE_ID } from "../constants.mjs";
+import { MODULE_ID, VERDICTS } from "../constants.mjs";
 import * as cpr from "../data/cpr-adapter.mjs";
 import { CLOTHING_SLOTS } from "../engine/collect.mjs";
 import { composeHeadline } from "../engine/headline.mjs";
@@ -26,8 +26,26 @@ import { computeActorReads } from "./style-reads.mjs";
 import { getEngineConfig } from "./engine-config.mjs";
 import { fireApiHook, API_HOOKS } from "../api-hooks.mjs";
 import { iconFor } from "./icon-color.mjs";
+import { redD10, redD10Distribution } from "../engine/perception.mjs";
+import { renderTpl } from "../compat.mjs";
 
 const TPL = (name) => `modules/${MODULE_ID}/templates/chat/${name}.hbs`;
+
+const DOOR_STAMP = { green: VERDICTS.letIn, yellow: VERDICTS.flagged, red: VERDICTS.turnedAway };
+/** How deep a read went, as a stamp plus one plain line. */
+const READ_STAMP = {
+  full: { word: "READ FULLY", kind: "ok", line: "You see all of it." },
+  partial: { word: "PARTLY", kind: "amber", line: "You catch most of it." },
+  minimal: { word: "A GLIMPSE", kind: "even", line: "Only the surface reads." },
+  none: { word: "NOTHING", kind: "hot", line: "Just another face in the crowd." },
+};
+
+/** Chance an observer with `base` + RED d10 fails to beat `dv` (a tie holds), as a whole percent. */
+function holdsAgainst(dv, base) {
+  let p = 0;
+  for (const [t, pr] of redD10Distribution()) if (base + t <= dv) p += pr;
+  return Math.round(p * 100);
+}
 
 /** Whisper targets: the actor's owners + every GM. */
 function ownersAndGM(actor) {
@@ -39,7 +57,7 @@ function ownersAndGM(actor) {
 }
 
 async function postCard(template, data, { actor, whisper, flavor } = {}) {
-  const content = await renderTemplate(template, data);
+  const content = await renderTpl(template, data);
   return ChatMessage.create({
     content,
     speaker: actor ? ChatMessage.getSpeaker({ actor }) : ChatMessage.getSpeaker(),
@@ -56,9 +74,41 @@ async function postCard(template, data, { actor, whisper, flavor } = {}) {
  * @param {string} [p.gateNotes] dress-code notes shown under the verdict
  * @param {{status:string, issues:{msg:string, severity:string}[]}} p.verdict evaluateGate() output
  */
+export { postDisguiseRoll };
+
+/**
+ * R3: passing as someone, rolled with RED's d10 (a 10 explodes, a 1 fumbles). The total is the DV an observer
+ * must beat with Human Perception or Perception. Whispered to the owner and the GM.
+ * @param {object} p
+ * @param {object} p.actor
+ * @param {object} p.roll  computeDisguiseRoll output (services/red-context.mjs)
+ */
+async function postDisguiseRoll({ actor, roll }) {
+  const first = await new Roll("1d10").evaluate();
+  const second = first.total === 10 || first.total === 1 ? await new Roll("1d10").evaluate() : null;
+  const die = redD10(first.total, second?.total ?? null);
+  const dieText = second ? `1d10 (${first.total}${die.crit === "success" ? "+" : "−"}${second.total})` : `1d10 (${first.total})`;
+  const total = roll.total + die.total;
+  const obs = roll.observer;
+  const costumeDV = total + (roll.lookMod || 0);
+  const holds = obs ? Math.min(holdsAgainst(total, Number(obs.identity) || 0), holdsAgainst(costumeDV, Number(obs.costume) || 0)) : null;
+  return postCard(TPL("disguise-roll"), {
+    actorName: actor.name, actorImg: actor.img,
+    as: roll.asLabel ?? "someone", base: roll.actingBase, complement: roll.complement,
+    dieText, total, crit: die.crit === "success" ? "Critical success: the 10 exploded." : die.crit === "failure" ? "Critical failure: the 1 cost you." : null,
+    critKind: die.crit ?? null,
+    observer: obs, holdPct: holds,
+    costumeDV: roll.lookMod ? costumeDV : null, look: roll.look ? `${roll.look.word} (${roll.look.mod > 0 ? "+" : ""}${roll.look.mod})` : null,
+  }, { actor });
+}
+
 export function postGateVerdict({ actor, gateName, gateNotes, verdict }) {
   const status = verdict.status;
-  const label = status === "green" ? "CLEARED" : status === "yellow" ? "FLAGGED" : "TURNED AWAY";
+  const label = (DOOR_STAMP[status] ?? VERDICTS.flagged).word;
+  const issues = (verdict.issues ?? []).filter((i) => i.severity !== "green"); // drop the engine's "all clear" line
+  const MARK = { red: { icon: "fa-xmark", cls: "no" }, yellow: { icon: "fa-triangle-exclamation", cls: "amb" }, green: { icon: "fa-check", cls: "yes" } };
+  const checks = (verdict.checks ?? []).map((c) => ({ ...c, ...MARK[c.severity] }));
+  const reds = issues.filter((i) => i.severity === "red").length;
   fireApiHook(API_HOOKS.GATE_VERDICT, { actor, gateName, verdict });
   return postCard(TPL("gate-verdict"), {
     actorName: actor.name,
@@ -67,8 +117,12 @@ export function postGateVerdict({ actor, gateName, gateNotes, verdict }) {
     gateNotes,
     status,
     label,
-    issues: verdict.issues ?? [],
-    hasIssues: (verdict.issues ?? []).length > 0,
+    stamp: { ...(DOOR_STAMP[status] ?? VERDICTS.flagged), sm: true },
+    issues,
+    checks,
+    hasChecks: checks.length > 0,
+    hasIssues: issues.length > 0,
+    issueLine: reds ? `Turned away: ${reds} thing${reds === 1 ? "" : "s"} the door won't take` : `Gets in, but the door notices ${issues.length} thing${issues.length === 1 ? "" : "s"}`,
   }, { actor });
 }
 
@@ -117,11 +171,14 @@ export async function postLookbook(actor, { config = getEngineConfig() } = {}) {
     actorId: actor.id,
     actorName: actor.name,
     actorImg: actor.img,
+    grade: reads.styleRating.tier?.grade ?? null,
+    tierName: reads.styleRating.tier?.name ?? null,
     headline: headline.text,
     vibe: reads.vibes.descriptor || null,
     tier: `${reads.styleRating.tier?.name ?? ""} ${reads.styleRating.tier?.grade ?? ""}`.trim(),
     drip: reads.dripRating.rating,
-    cohesion: reads.cohesion.label,
+    cohesion: reads.cohesion.word ?? reads.cohesion.label,
+    worth: Number(reads.collected?.totalCost ?? 0).toLocaleString(),
     slots,
     hasSlots: slots.length > 0,
   }, { actor, whisper: [] }); // [] = public — the whole table sees the fit
@@ -133,7 +190,9 @@ export function postStyleRead({ scanner, target, tier, roll, read, whisper }) {
     targetName: target.name,
     targetImg: target.img,
     tier,
-    tierLabel: tier.toUpperCase(),
+    tierLabel: (READ_STAMP[tier] ?? READ_STAMP.minimal).word,
+    tierLine: (READ_STAMP[tier] ?? READ_STAMP.minimal).line,
+    stamp: { word: (READ_STAMP[tier] ?? READ_STAMP.minimal).word, kind: (READ_STAMP[tier] ?? READ_STAMP.minimal).kind, sm: true },
     roll,
     read,
     isNone: tier === "none",

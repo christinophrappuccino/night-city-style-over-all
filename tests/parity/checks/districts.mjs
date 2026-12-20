@@ -4,8 +4,8 @@
  * is golden and skips until fixtures carry outputs.districtDanger (the re-run).
  */
 
-import DISTRICTS from "../../../scripts/config/districts.mjs";
-import FACTIONS from "../../../scripts/config/factions.mjs";
+import DISTRICTS from "../../fixtures/legacy-seeds/districts.mjs";
+import FACTIONS from "../../fixtures/legacy-seeds/factions.mjs";
 import { threatTolerance, districtFactionDanger } from "../../../scripts/engine/districts.mjs";
 
 export default function districtChecks(fix) {

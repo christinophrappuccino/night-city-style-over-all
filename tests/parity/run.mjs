@@ -13,6 +13,18 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { loadFixtures, matchesSubset, Reporter } from "./harness.mjs";
 import ratingsChecks from "./checks/ratings.mjs";
+import csvChecks from "./checks/csv.mjs";
+import archetypeSeparationChecks from "./checks/archetype-separation.mjs";
+import signatureChecks from "./checks/signature.mjs";
+import affiliationChecks from "./checks/affiliation.mjs";
+import cardWordsDoorChecks from "./checks/card-words-door.mjs";
+import garmentTextureChecks from "./checks/garment-texture.mjs";
+import autoToneChecks from "./checks/auto-tone.mjs";
+import bundledPackChecks from "./checks/bundled-pack.mjs";
+import dropChecks from "./checks/drops.mjs";
+import packRegistryChecks from "./checks/pack-registry.mjs";
+import printChecks from "./checks/prints.mjs";
+import macroChecks from "./checks/macros.mjs";
 import profileChecks from "./checks/profile.mjs";
 import heatChecks from "./checks/heat.mjs";
 import dangerChecks from "./checks/danger.mjs";
@@ -46,6 +58,16 @@ import quickReadChecks from "./checks/quick-read.mjs";
 import factionMatrixChecks from "./checks/faction-matrix.mjs";
 import presetChecks from "./checks/presets.mjs";
 import iconColorChecks from "./checks/icon-color.mjs";
+import sceneActorChecks from "./checks/scene-actors.mjs";
+import configIntegrityChecks from "./checks/config-integrity.mjs";
+import refreshFilterChecks from "./checks/refresh-filter.mjs";
+import registryOverlayChecks from "./checks/registry-overlay.mjs";
+import redReadsChecks, { coveringChecks, redDieChecks } from "./checks/red-reads.mjs";
+import summaryChecks from "./checks/summary.mjs";
+import slotDefaultChecks from "./checks/slot-defaults.mjs";
+import garmentColorChecks from "./checks/garment-color.mjs";
+import contentPackChecks from "./checks/content-pack.mjs";
+import hardeningChecks from "./checks/hardening.mjs";
 
 // Per-actor modules: invoked once per fixture.
 const CHECK_MODULES = [
@@ -88,6 +110,30 @@ const AGGREGATE_MODULES = [
   factionMatrixChecks,
   presetChecks,
   iconColorChecks,
+  sceneActorChecks,
+  configIntegrityChecks,
+  refreshFilterChecks,
+  registryOverlayChecks,
+  redReadsChecks,
+  coveringChecks,
+  redDieChecks,
+  summaryChecks,
+  slotDefaultChecks,
+  garmentColorChecks,
+  contentPackChecks,
+  hardeningChecks,
+  csvChecks,
+  archetypeSeparationChecks,
+  signatureChecks,
+  affiliationChecks,
+  cardWordsDoorChecks,
+  garmentTextureChecks,
+  autoToneChecks,
+  bundledPackChecks,
+  dropChecks,
+  packRegistryChecks,
+  printChecks,
+  macroChecks,
 ];
 
 // ── Syntax gate ──────────────────────────────────────────────────────────────

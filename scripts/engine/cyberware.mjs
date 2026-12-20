@@ -19,6 +19,33 @@
  */
 
 import * as cpr from "../data/cpr-adapter.mjs";
+import { getTunables } from "../config/tunables.mjs";
+
+/**
+ * R1 (2026-11-11): cyberlimb coverings. An installed RealSkinn covering makes one cyberlimb of its type read as
+ * flesh (hidden chrome); an installed SuperChrome covering makes one read flashier (+chrome weight). Counted per
+ * limb type (cyberArm, cyberLeg), so two arms with one RealSkinn still show one chrome arm.
+ */
+const COVERING_PATTERNS = { hide: /real\s*skinn/i, shine: /super\s*chrome/i }; // item names (content, not dials)
+
+function coveringPlan(itemList) {
+  const plan = {};
+  for (const item of itemList) {
+    if (item.type !== cpr.ITEM_TYPE.CYBERWARE || !cpr.isCyberwareInstalled(item)) continue;
+    const name = item.name || "";
+    const kind = COVERING_PATTERNS.hide.test(name) ? "hide" : COVERING_PATTERNS.shine.test(name) ? "shine" : null;
+    if (!kind) continue;
+    const type = cpr.getSystemType(item) || "";
+    plan[type] ??= { hide: 0, shine: 0 };
+    plan[type][kind]++;
+  }
+  return plan;
+}
+
+/** Is this a cyberlimb a covering applies to (the foundational limb itself, not an option or a covering)? */
+const isCoverableLimb = (item) =>
+  cpr.isCyberwareFoundational(item) &&
+  !COVERING_PATTERNS.hide.test(item.name || "") && !COVERING_PATTERNS.shine.test(item.name || "");
 
 // sc.chrome.<cat> → {visibility, threat}. Verbatim from the reference engine.
 const SC_CHROME_VIS_MAP = {
@@ -141,21 +168,40 @@ export function analyzeCyberware(actor, cyberwareConfig, { items } = {}) {
   result.baseHumanity = baseHumanity;
 
   const drugKeywords = humanityConfig.drugKeywords || [];
+  const covers = coveringPlan(itemList);
+  const shineBonus = getTunables().red?.coverings?.superChromeWeight ?? 1;
 
   // --- scan items: cyberware, drugs ---
   for (const item of itemList) {
     if (item.type === cpr.ITEM_TYPE.CYBERWARE) {
       if (isExcludedItem(item, cyberwareConfig)) continue;
 
-      const classification = classifyVisibility(item, cyberwareConfig);
+      let classification = classifyVisibility(item, cyberwareConfig);
+      let category = categorizeItem(item, cyberwareConfig, categories);
+      // R1 coverings: re-read a visible chrome limb under RealSkinn (flesh) or SuperChrome (flashier).
+      const plan = covers[cpr.getSystemType(item) || ""];
+      let covering = null;
+      if (plan && cpr.isCyberwareInstalled(item) && isCoverableLimb(item) && classification.visibility === "visible") {
+        if (plan.hide > 0) {
+          plan.hide--;
+          classification = { ...classification, visibility: "hidden", chromeWeight: 0 };
+          category = "hidden_chrome";
+          covering = "RealSkinn";
+        } else if (plan.shine > 0) {
+          plan.shine--;
+          classification = { ...classification, chromeWeight: (classification.chromeWeight ?? 1) + shineBonus };
+          covering = "SuperChrome";
+        }
+      }
       const hlParts = cpr.getHumanityLossParts(item);
       const cyberItem = {
         id: item.id, name: item.name, img: item.img || null,
-        category: categorizeItem(item, cyberwareConfig, categories),
+        category,
+        ...(covering ? { covering } : {}),
         installed: cpr.isCyberwareInstalled(item),
         isFoundational: cpr.isCyberwareFoundational(item),
         _coreSlot: false,
-        humanityCost: hlParts.total || hlParts.base || humanityConfig.humanityPerCyberware,
+        humanityCost: hlParts.static ?? (hlParts.total || hlParts.base || humanityConfig.humanityPerCyberware),
         visibility: classification.visibility,
         threat: classification.threat,
         chromeWeight: classification.chromeWeight,
@@ -209,7 +255,7 @@ export function analyzeCyberware(actor, cyberwareConfig, { items } = {}) {
       const borgItem = {
         id: item.id, name: item.name, img: item.img || null,
         category: "borgware", installed: true, isFoundational: false, _coreSlot: false,
-        humanityCost: hlParts.total || hlParts.base || humanityConfig.humanityPerCyberware,
+        humanityCost: hlParts.static ?? (hlParts.total || hlParts.base || humanityConfig.humanityPerCyberware),
         isBorgGear: true, visibility: "visible", threat: "threatening", chromeWeight: 3,
       };
       result.all.push(borgItem);

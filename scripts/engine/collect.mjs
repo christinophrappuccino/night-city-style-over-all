@@ -88,6 +88,12 @@ export function effectiveStats(actor, items = cpr.getItems(actor)) {
     wardrobeAndStyle: cpr.getSkillLevel(actor, "Wardrobe & Style"),
     perception: cpr.getSkillLevel(actor, "Perception") || cpr.getConcentrationPerception(actor),
   };
+  // R1 (RED-rules readouts): the skills the disguise roll and concealment use. Base levels only (no AE mods).
+  const extraSkills = {
+    acting: cpr.getSkillLevel(actor, "Acting"),
+    humanPerception: cpr.getSkillLevel(actor, "Human Perception"),
+    concealReveal: cpr.getSkillLevel(actor, "Conceal/Reveal Object"),
+  };
 
   const mods = { cool: 0, int: 0, emp: 0, reputation: 0, personalGrooming: 0, wardrobeAndStyle: 0, perception: 0 };
   const sources = [];
@@ -153,6 +159,7 @@ export function effectiveStats(actor, items = cpr.getItems(actor)) {
     personalGrooming: base.personalGrooming + mods.personalGrooming,
     wardrobeAndStyle: base.wardrobeAndStyle + mods.wardrobeAndStyle,
     perception: base.perception + mods.perception,
+    ...extraSkills,
     _base: base,
     _mods: mods,
     _sources: sources,
@@ -170,11 +177,13 @@ export function isBodyWeapon(item) {
   return false;
 }
 
+// CPR equip states: "equipped" = in use, "carried" = on your person, "owned" = yours but NOT on you (stashed at home).
+// Owned gear can't be seen or hidden on the body, so it never counts toward visible or concealed weapons/armor.
 export function isWeaponVisible(item) {
   if (isBodyWeapon(item)) return false;
   const eq = cpr.getEquipState(item);
   if (eq === cpr.EQUIP.EQUIPPED) return true;
-  if (eq === cpr.EQUIP.CARRIED || eq === cpr.EQUIP.OWNED) {
+  if (eq === cpr.EQUIP.CARRIED) {
     if (!cpr.isConcealable(item)) return true;
     return !cpr.isConcealed(item);
   }
@@ -183,8 +192,7 @@ export function isWeaponVisible(item) {
 
 export function isWeaponConcealed(item) {
   if (isBodyWeapon(item)) return false;
-  const eq = cpr.getEquipState(item);
-  return (eq === cpr.EQUIP.CARRIED || eq === cpr.EQUIP.OWNED) && cpr.isConcealable(item) && cpr.isConcealed(item);
+  return cpr.getEquipState(item) === cpr.EQUIP.CARRIED && cpr.isConcealable(item) && cpr.isConcealed(item);
 }
 
 export function isArmorVisible(item) {
@@ -194,8 +202,7 @@ export function isArmorVisible(item) {
 }
 
 export function isArmorConcealed(item) {
-  const eq = cpr.getEquipState(item);
-  return (eq === cpr.EQUIP.CARRIED || eq === cpr.EQUIP.OWNED) && cpr.isConcealable(item) && cpr.isConcealed(item);
+  return cpr.getEquipState(item) === cpr.EQUIP.CARRIED && cpr.isConcealable(item) && cpr.isConcealed(item);
 }
 
 export const isThreatAmmo = (item) =>

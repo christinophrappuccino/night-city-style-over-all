@@ -3,7 +3,7 @@
  *
  * Pure core: which trends are live and what multiplier they put on a style.
  * Active trends MULTIPLY (kabuki-glam hot ×1.25 during a silk shortage ×1.1 →
- * ×1.375); styles no trend mentions stay at ×1. The shop browser applies this
+ * ×1.375); styles no trend mentions stay at ×1. Stocking a shop applies this
  * per item (services/shops.mjs); toggling a trend ON announces it in-world as a
  * fashion post (chat card — the social-feed surface until The Garden lands).
  *
@@ -64,12 +64,11 @@ export async function announceTrend(trend, { off = false } = {}) {
       `${cold.length ? `${cold.join(", ")} is looking tired. ` : ""}` +
       `${trend.note ? `<em>${trend.note}</em>` : ""}`;
   const content =
-    `<div class="ncsoa-chat-card ncsoa-trend-card">` +
-    `<header class="ncsoa-cc-head"><div class="ncsoa-cc-title">` +
-    `<span class="ncsoa-cc-name"><i class="fas fa-arrow-trend-up"></i> ${trend.name}</span>` +
-    `<span class="ncsoa-cc-sub">Night City fashion wire</span></div>` +
-    `<span class="ncsoa-cc-verdict ${off ? "red" : "green"}">${off ? "OVER" : "TRENDING"}</span></header>` +
-    `<div class="ncsoa-cc-notes">${line}</div></div>`;
+    `<div class="ncsoa-chat-card soa-cc">` +
+    `<div class="soa-cc-strip"><i class="fas fa-arrow-trend-up"></i><b>The fashion wire</b></div>` +
+    `<div class="soa-cc-who nomark"><div class="soa-cc-name"><b>${trend.name}</b></div>` +
+    `<span class="soa-cut soa-stamp sm ${off ? "even" : "cy"}">${off ? "OVER" : "TRENDING"}</span></div>` +
+    `<p class="soa-cc-text">${line}</p></div>`;
   return ChatMessage.create({ content, speaker: { alias: "The Wire" } });
 }
 

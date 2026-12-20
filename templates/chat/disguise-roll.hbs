@@ -1,0 +1,18 @@
+{{!-- disguise-roll.hbs — passing as someone, as a RED roll (R3; design pass 2). Whispered to the owner and the GM. --}}
+<div class="ncsoa-chat-card soa-cc">
+  <div class="soa-cc-strip"><i class="fas fa-user-secret"></i><b>Passing as {{as}}</b></div>
+  <div class="soa-cc-who">
+    <div class="soa-cut soa-av"><img src="{{actorImg}}" alt="" /></div>
+    <div class="soa-cc-name"><b>{{actorName}}</b><small>Acting {{base}}{{#if complement}} + {{complement}} full set{{/if}} + {{dieText}}</small></div>
+    <div class="soa-cc-num {{#if (eq critKind "success")}}ok{{/if}}{{#if (eq critKind "failure")}}hot{{/if}}"><b>{{total}}</b><span>DV to beat</span></div>
+  </div>
+  {{#if crit}}<p class="soa-cc-crit {{critKind}}">{{crit}}</p>{{/if}}
+  {{#if observer}}
+    <div class="soa-cc-odds">
+      <div class="bar"><i style="width:{{holdPct}}%"></i></div>
+      <span>Against the street ({{observer.identity}} / {{observer.costume}} + 1d10) it holds <b>{{holdPct}}%</b> of the time.</span>
+    </div>
+  {{/if}}
+  {{#if costumeDV}}<p class="soa-cc-note">The look is {{look}}, so the costume's DV is <b>{{costumeDV}}</b>.</p>{{/if}}
+  <p class="soa-cc-note">To see through it, someone rolls <b>Human Perception</b> (who you really are) and has to beat {{total}}, or <b>Perception</b> (the costume) and has to beat {{#if costumeDV}}{{costumeDV}}{{else}}{{total}}{{/if}}. A tie holds.</p>
+</div>

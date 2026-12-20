@@ -1,10 +1,8 @@
-<div class="ncsoa-cfg-body">
+<div class="ncsoa-cfg-body soa-cfg">
 
-  <nav class="ncsoa-sc-tabs">
+  <nav class="soa-tabs">
     {{#each tabs}}
-      <button type="button" class="ncsoa-sc-tab {{#if this.active}}active{{/if}}" data-tab="{{this.id}}">
-        <i class="fas {{this.icon}}"></i><span>{{this.label}}</span>
-      </button>
+      <button type="button" class="soa-tab {{#if this.active}}on{{/if}}" data-tab="{{this.id}}"><i class="fas {{this.icon}}"></i>{{this.label}}</button>
     {{/each}}
   </nav>
 
@@ -18,66 +16,186 @@
     </div>
 
     {{!-- M9.4a — scoring presets (§18.4 D6=B): named philosophies as overlays --}}
-    <section class="ncsoa-wb-section">
-      <div class="ncsoa-wb-section-title">SCORING PRESET
-        <span class="ncsoa-wb-section-meta">{{#if tuning.isCustom}}custom philosophy — forked{{else}}editing any dial forks it{{/if}}</span>
+    <section class="soa-cut soa-venue">
+      <div class="soa-strip"><b>Scoring preset</b>
+        <span class="meta">{{#if tuning.isCustom}}your own mix{{else}}changing any dial makes it your own{{/if}}</span>
       </div>
-      <div class="ncsoa-cfg-presetbar">
+      <div class="ncsoa-cfg-presetbar soa-pad">
         <select data-control="preset-pick">
           {{#each tuning.presets}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}{{#if this.active}} — active{{/if}}</option>{{/each}}
         </select>
         {{#each tuning.presets}}{{#if this.selected}}
-          <button type="button" class="primary" data-action="apply-preset" data-preset="{{this.key}}" {{#if ../tuning.pickIsActive}}disabled{{/if}}>
+          <button type="button" class="soa-cut soa-btn primary" data-action="apply-preset" data-preset="{{this.key}}" {{#if ../tuning.pickIsActive}}disabled{{/if}}>
             <i class="fas fa-wand-magic-sparkles"></i> {{#if ../tuning.pickIsActive}}Active{{else}}Apply{{/if}}
           </button>
         {{/if}}{{/each}}
       </div>
-      <div class="ncsoa-cfg-preset-blurb">{{tuning.pickBlurb}}</div>
+      <p class="soa-note soa-pad" style="padding-top:0">{{tuning.pickBlurb}}</p>
     </section>
 
     {{!-- view switch: the curated everyday dials, or every numeric dial in the engine --}}
     <div class="ncsoa-cfg-viewbar">
-      <button type="button" class="ncsoa-cfg-view {{#unless tuning.viewFull}}active{{/unless}}" data-action="tuning-view" data-view="common">Common dials</button>
-      <button type="button" class="ncsoa-cfg-view {{#if tuning.viewFull}}active{{/if}}" data-action="tuning-view" data-view="full">All dials</button>
+      <button type="button" class="soa-cut soa-chip {{#unless tuning.viewFull}}on{{/unless}}" data-action="tuning-view" data-view="common">Common dials</button>
+      <button type="button" class="soa-cut soa-chip {{#if tuning.viewFull}}on{{/if}}" data-action="tuning-view" data-view="full">All dials</button>
       {{#if tuning.viewFull}}
         <input type="search" data-control="knob-search" placeholder="filter paths — heat.weapon, disguise…" value="{{tuning.search}}" />
       {{/if}}
     </div>
 
     {{#each groups}}
-      <section class="ncsoa-wb-section" {{#if this.full}}data-knob-group{{/if}}>
-        <div class="ncsoa-wb-section-title">{{this.group}}</div>
-        <div class="ncsoa-cfg-knobs {{#if this.full}}full{{/if}}">
+      <section class="soa-dialgroup" {{#if this.full}}data-knob-group{{/if}}>
+        <p class="soa-sub">{{this.group}}</p>
+        <div class="soa-dials {{#if this.full}}full{{/if}}">
           {{#each this.knobs}}
-            <div class="ncsoa-cfg-knob {{#if this.modified}}modified{{/if}}" {{#if ../full}}data-knob-path="{{this.labelLower}}"{{/if}}>
-              <label title="{{this.path}} (default {{this.def}})">{{this.label}}</label>
-              <input type="number" step="{{this.step}}" data-knob="{{this.path}}" value="{{this.value}}" />
+            <div class="soa-cut soa-dial {{#if this.modified}}changed{{/if}}" {{#if ../full}}data-knob-path="{{this.labelLower}}"{{/if}} title="{{this.path}}">
+              <span><b>{{this.label}}</b>{{#if this.hint}}<small>{{this.hint}}</small>{{/if}}</span>
+              <span><input type="number" step="{{this.step}}" data-knob="{{this.path}}" value="{{this.value}}" /><span class="def">default {{this.def}}</span></span>
             </div>
           {{/each}}
         </div>
       </section>
     {{/each}}
 
+    {{!-- Words on the cards (2026-11-12): what the Share look card and the reads call things. --}}
+    <details class="soa-cut soa-fold" data-fold="words">
+      <summary><i class="fas fa-quote-left"></i>Words on the cards <span class="meta">price bands and style-mix words</span></summary>
+      <div class="fb soa-words">
+        <p class="soa-note">The <b>Worth</b> tag names what everything worn adds up to. Each band starts at its eurobucks; the cheapest catches the rest.</p>
+        <div class="soa-words-grid">
+          <span class="h">From (eb)</span><span class="h">Name</span><span class="h">Grade</span>
+          {{#each words.bands}}
+            <span data-band="{{this.i}}" class="soa-words-row {{#if this.changed}}changed{{/if}}">
+              <input type="number" min="0" step="50" data-band-min value="{{this.minCost}}" aria-label="Band starts at" />
+              <input type="text" data-band-name value="{{this.rating}}" aria-label="Band name" />
+              <em>{{this.grade}}</em>
+            </span>
+          {{/each}}
+        </div>
+        <p class="soa-note">The <b>Style mix</b> tag says how much the outfit sticks to one style.</p>
+        <div class="soa-dials">
+          {{#each words.cohesion}}
+            <div class="soa-cut soa-dial"><span><b>{{this.label}}</b><small>default: {{this.def}}</small></span><span><input type="text" data-coh="{{this.key}}" value="{{this.word}}" /></span></div>
+          {{/each}}
+        </div>
+        <div class="soa-fold-tools">
+          <button type="button" class="soa-cut soa-btn ghost" data-action="reset-words"><i class="fas fa-rotate-left"></i> Default words</button>
+          <button type="button" class="soa-cut soa-btn primary" data-action="save-words"><i class="fas fa-floppy-disk"></i> Save words</button>
+        </div>
+      </div>
+    </details>
+
     <footer class="ncsoa-cfg-footer">
-      <button type="button" data-action="reset-tuning"><i class="fas fa-rotate-left"></i> Reset all to defaults</button>
-      <button type="button" class="primary" data-action="save-tuning"><i class="fas fa-floppy-disk"></i> Save tuning</button>
+      <button type="button" class="soa-cut soa-btn ghost danger" data-action="reset-tuning"><i class="fas fa-rotate-left"></i> Reset all to defaults</button>
+      <button type="button" class="soa-cut soa-btn primary" data-action="save-tuning"><i class="fas fa-floppy-disk"></i> Save tuning</button>
     </footer>
+
+    {{!-- 2026-11-13: what the module guesses tone and register from, and how kinds of district dress. --}}
+    <details class="soa-cut soa-fold" data-fold="tone-sources">
+      <summary><i class="fas fa-masks-theater"></i>Tone guesses <span class="meta">what styles, materials, patterns, garments and condition lean toward</span></summary>
+      <div class="fb">{{> ncsoa-library libTone}}
+        <div class="soa-fold-tools">
+          <button type="button" class="soa-cut soa-btn ghost" data-action="tone-export"><i class="fas fa-download"></i> Download tone tables</button>
+          <button type="button" class="soa-cut soa-btn ghost" data-action="tone-import"><i class="fas fa-upload"></i> Load tone tables</button>
+          <input type="file" accept=".json,application/json" data-control="tone-file" hidden />
+        </div>
+      </div>
+    </details>
+    <details class="soa-cut soa-fold" data-fold="district-kinds">
+      <summary><i class="fas fa-city"></i>Kinds of district <span class="meta">usual register and taste; a district's own settings win</span></summary>
+      <div class="fb">{{> ncsoa-library libKinds}}</div>
+    </details>
   {{/if}}
 
   {{!-- ───── CONFIG DATA ───── --}}
   {{#if isData}}
     <div class="ncsoa-cfg-intro">
-      The style configs live in world settings (journals are backups). Export a blob to share/edit it, or reset one to the bundled default. Full in-app form editors arrive in a later milestone.
+      Your settings live in this world (journal entries keep backups). Download one to share or edit it, or reset it to the bundled default.
     </div>
-    <div class="ncsoa-cfg-configs">
+    <section class="soa-cut soa-venue">
+      <div class="soa-strip"><b><i class="fas fa-shirt"></i> Garment icons</b><span class="meta">{{iconLook}} look · change it in Module Settings</span></div>
+      <div class="soa-pad">
+        <p class="soa-note">Clothing with CPR's generic icon gets its garment icon, in its own colours, as its real image: inventories, shops and chat show it. Art you chose is never replaced, and the original can go back.</p>
+        <div class="soa-fold-tools">
+          <button type="button" class="soa-cut soa-btn" data-action="icons-check"><i class="fas fa-magnifying-glass"></i> Check</button>
+          <button type="button" class="soa-cut soa-btn primary" data-action="icons-bake"><i class="fas fa-paintbrush"></i> Put icons on every clothing item</button>
+          <button type="button" class="soa-cut soa-btn ghost danger" data-action="icons-unbake"><i class="fas fa-rotate-left"></i> Put the originals back</button>
+        </div>
+        <div class="soa-fx-chips" role="group" aria-label="Corner badges"><span class="soa-note">Corner badges:</span>
+          {{#each badges}}<button type="button" class="soa-cut soa-chip" data-badge="{{this.key}}" aria-pressed="{{#if this.on}}true{{else}}false{{/if}}" title="Click to turn {{#if this.on}}off{{else}}on{{/if}}">{{#if this.on}}<i class="fas fa-check"></i>{{else}}<i class="fas fa-xmark"></i>{{/if}} {{this.label}}</button>{{/each}}
+        </div>
+        {{#if iconCheck}}<p class="soa-note" role="status">{{iconCheck}}</p>{{/if}}
+        <div class="soa-fold-tools">
+          <button type="button" class="soa-cut soa-btn" data-action="garment-check" title="Pieces whose saved garment their name disagrees with"><i class="fas fa-shirt"></i> Garment check</button>
+          {{#if garmentCheck.length}}<button type="button" class="soa-cut soa-btn primary" data-action="garment-fix"><i class="fas fa-check-double"></i> Use the name's garment for all {{garmentCheck.length}}</button>{{/if}}
+        </div>
+        {{#if garmentCheck}}
+          {{#if garmentCheck.length}}
+            <div class="soa-list">{{#each garmentCheck}}
+              <div class="soa-cut soa-tile"><div class="soa-cut soa-av"><i class="fas fa-shirt"></i></div><div class="soa-who"><b>{{this.name}}</b><small>{{this.owner}} · saved as {{this.from}}; the name says {{this.toLabel}}</small></div>
+                <div class="soa-right"><button type="button" class="soa-cut soa-btn" data-action="garment-fix" data-uuid="{{this.uuid}}">Use {{this.toLabel}}</button></div></div>
+            {{/each}}</div>
+          {{else}}<p class="soa-note">Every saved garment agrees with its name.</p>{{/if}}
+        {{/if}}
+      </div>
+    </section>
+    <section class="ncsoa-wb-section">
+      <div class="ncsoa-wb-section-title">Content packs <span class="ncsoa-wb-section-meta">factions, districts, venues, brands, shops, trends, uniforms and clothing in one file</span></div>
+      <div class="ncsoa-cfg-fxbar">
+        <button type="button" class="soa-cut soa-btn primary" data-action="pack-import"><i class="fas fa-file-import"></i> Import a pack…</button>
+        <input type="file" accept=".json,application/json" data-control="pack-file" hidden />
+        <label class="ncsoa-cfg-keep"><input type="checkbox" data-control="pack-keep" {{#if keepMine}}checked{{/if}} /> Keep my own changes</label>
+        <button type="button" class="soa-cut soa-btn" data-action="pack-export" title="Download your own factions, districts, venues, brands, shops, trends and uniforms as a pack"><i class="fas fa-file-export"></i> Export my homebrew</button>
+      </div>
+      <p class="soa-sub">Imported</p>
+      {{#if packs.length}}
+        <div class="soa-list">
+          {{#each packs}}
+            <div class="soa-cut soa-tile">
+              <div class="soa-cut soa-av"><i class="fas fa-box-open"></i></div>
+              <div class="soa-who"><b>{{this.name}}</b><small>{{this.summary}}</small></div>
+              <div class="soa-right"><button type="button" class="soa-cut soa-btn ghost danger" data-action="pack-remove" data-pack="{{this.id}}"><i class="fas fa-trash"></i> Remove</button></div>
+            </div>
+          {{/each}}
+        </div>
+      {{else}}
+        <div class="ncsoa-wb-empty">No packs imported.</div>
+      {{/if}}
+      {{#if bundledPacks.length}}
+        <p class="soa-sub">Ready to import</p>
+        <div class="soa-list">
+          {{#each bundledPacks}}
+            <div class="soa-cut soa-tile">
+              <div class="soa-cut soa-av"><i class="fas {{this.icon}}"></i></div>
+              <div class="soa-who"><b>{{this.name}}{{#if this.release}} <small>{{this.release}}</small>{{/if}}</b><small>{{#if this.from}}From {{this.from}}. {{/if}}{{#if this.update}}Newer than the {{#if this.importedRelease}}{{this.importedRelease}} {{/if}}copy in this world. {{/if}}{{this.note}}</small></div>
+              <div class="soa-right"><button type="button" class="soa-cut soa-btn {{#if this.update}}primary{{else if this.imported}}ghost{{else}}primary{{/if}}" data-action="pack-bundled" data-pack="{{this.id}}"><i class="fas {{#if this.update}}fa-arrows-rotate{{else}}fa-file-import{{/if}}"></i> {{#if this.update}}Update{{else if this.imported}}Import again{{else}}Import{{/if}}</button></div>
+            </div>
+          {{/each}}
+        </div>
+      {{/if}}
+    </section>
+    <section class="ncsoa-wb-section">
+      <div class="ncsoa-wb-section-title">Spreadsheets <span class="ncsoa-wb-section-meta">edit a whole list in Excel or Google Sheets, then bring it back</span></div>
+      <div class="ncsoa-cfg-fxbar">
+        <select data-control="csv-set" data-search="Which list?" data-icon="fa-table" data-search-width="220px">
+          {{#each csvSets}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}} ({{this.count}})</option>{{/each}}
+        </select>
+        <button type="button" class="soa-cut soa-btn" data-action="csv-export" title="Download the whole list as a CSV file: one row each, one column per field"><i class="fas fa-file-csv"></i> Export CSV</button>
+        <button type="button" class="soa-cut soa-btn primary" data-action="csv-import" title="Bring a CSV back: changed rows are saved as yours, new rows are added, unchanged rows are left alone"><i class="fas fa-file-import"></i> Import CSV…</button>
+        <input type="file" accept=".csv,text/csv" data-control="csv-file" hidden />
+      </div>
+      <p class="soa-note">One row per entry. Lists sit in one cell split by semicolons (columns ending in []); the _status column is for reading only. Blank cells clear a field; a column you delete is left as it is.</p>
+    </section>
+    <p class="soa-sub">Saved settings</p>
+    <div class="soa-list">
       {{#each configs}}
-        <div class="ncsoa-cfg-config">
-          <span class="cfg-name">{{this.name}}</span>
-          <span class="cfg-schema">schema v{{this.schema}}</span>
-          <span class="cfg-actions">
-            <button type="button" data-action="export-config" data-key="{{this.key}}" title="Download JSON"><i class="fas fa-download"></i></button>
-            <button type="button" data-action="reset-config" data-key="{{this.key}}" title="Reset to bundled default"><i class="fas fa-rotate-left"></i></button>
-          </span>
+        <div class="soa-cut soa-tile slim">
+          <div class="soa-cut soa-av"><i class="fas fa-database"></i></div>
+          <div class="soa-who"><b>{{this.name}}</b><small>schema v{{this.schema}}</small></div>
+          <div class="soa-right">
+            <button type="button" class="soa-cut soa-btn ghost" data-action="json-edit" data-key="{{this.key}}" title="See and change it as JSON"><i class="fas fa-code"></i> Edit</button>
+            <button type="button" class="soa-cut soa-btn ghost" data-action="export-config" data-key="{{this.key}}" title="Download this as JSON"><i class="fas fa-download"></i> Download</button>
+            <button type="button" class="soa-cut soa-btn ghost danger" data-action="reset-config" data-key="{{this.key}}" title="Reset to the bundled default"><i class="fas fa-rotate-left"></i> Reset</button>
+          </div>
         </div>
       {{/each}}
     </div>
@@ -85,13 +203,80 @@
 
   {{!-- ───── FACTIONS — the §14.7 who-hates-whom editor (M9.3e) ───── --}}
   {{#if isFactions}}
+    <nav class="soa-subtabs" aria-label="Factions">
+      {{#each sub.tabs}}<button type="button" class="soa-cut soa-chip" data-sub="{{this.id}}" aria-pressed="{{#if this.on}}true{{else}}false{{/if}}"><i class="fas {{this.icon}}"></i> {{this.label}}</button>{{/each}}
+    </nav>
+    {{#if lib}}
+    {{> ncsoa-library lib}}
+    {{else}}
+    <section class="ncsoa-wb-section">
+      <div class="ncsoa-wb-section-title">Factions <span class="ncsoa-wb-section-meta">{{yours.count}} in all · {{yours.changedCount}} changed or yours · {{yours.homebrewCount}} homebrew{{#if yours.reviewCount}} · {{yours.reviewCount}} to review{{/if}}</span></div>
+      <div class="ncsoa-cfg-intro">
+        Make your own factions, or change a built-in one. Your changes are kept apart from the built-ins, so module updates never overwrite them.
+      </div>
+      <div class="ncsoa-cfg-fxbar">
+        <button type="button" class="soa-cut soa-btn primary" data-action="faction-new"><i class="fas fa-plus"></i> New faction</button>
+        <select data-control="faction-builtin" data-search="Find a faction to change…" data-icon="fa-pen" data-search-width="280px" title="Change a built-in faction">
+          <option value="">Change a built-in faction…</option>
+          {{#each yours.editable}}<option value="{{this.key}}">{{this.label}}</option>{{/each}}
+        </select>
+      </div>
+      <div class="ncsoa-cfg-fxbar soa-fx-tools">
+        <input type="search" data-control="fx-q" value="{{yours.q}}" placeholder="Search factions: name, type, street look…" aria-label="Search factions" />
+        <select data-control="fx-sort" data-search="Sort by" data-icon="fa-arrow-down-a-z" data-search-width="200px" aria-label="Sort factions">
+          <option value="name" {{#if (eq yours.sort "name")}}selected{{/if}}>Name</option>
+          <option value="type" {{#if (eq yours.sort "type")}}selected{{/if}}>Reads as (type)</option>
+          <option value="family" {{#if (eq yours.sort "family")}}selected{{/if}}>Family</option>
+          <option value="kind" {{#if (eq yours.sort "kind")}}selected{{/if}}>Built-in, changed, yours, pack</option>
+          <option value="review" {{#if (eq yours.sort "review")}}selected{{/if}}>Needs review first</option>
+        </select>
+        <span class="soa-note" data-fx-count></span>
+      </div>
+      <div class="soa-fx-chips" role="group" aria-label="Show">
+        <button type="button" class="soa-cut soa-chip" data-fx-filter="all">All</button>
+        <button type="button" class="soa-cut soa-chip" data-fx-filter="changed">Changed</button>
+        <button type="button" class="soa-cut soa-chip" data-fx-filter="yours">Yours</button>
+        <button type="button" class="soa-cut soa-chip" data-fx-filter="pack">From a pack</button>
+        <button type="button" class="soa-cut soa-chip" data-fx-filter="review">Needs review</button>
+        <button type="button" class="soa-cut soa-chip" data-fx-filter="builtin">Built-in</button>
+        <button type="button" class="soa-cut soa-chip" data-fx-filter="hidden">Hidden</button>
+      </div>
+      {{#if yours.rows.length}}
+        <div class="soa-list soa-fx-list">
+          {{#each yours.rows}}
+            <div class="soa-cut soa-tile {{#if this.isHidden}}dim{{/if}}" data-fx-key="{{this.key}}" data-fx-name="{{this.label}}" data-fx-arch="{{this.archetype}}" data-fx-family="{{this.family}}" data-fx-kind="{{this.kind}}" data-fx-review="{{#if this.sigCheck}}1{{else}}0{{/if}}" data-fx-search="{{this.search}}">
+              <div class="soa-cut soa-av" {{#if this.avColor}}style="--soa-av:{{this.avColor}}"{{/if}}>{{this.initials}}</div>
+              <div class="soa-who"><b>{{this.label}}</b>
+                <small>{{#if this.archetype}}Reads as <em>{{this.archetype}}</em>{{/if}}{{#if this.identifiers}} · {{this.identifiers}}{{/if}}{{#if this.changed}} · changed: {{this.changed}}{{/if}}{{#if this.pack}} · from <em>{{this.pack}}</em>{{/if}}{{#if this.sigCheck}} · <span class="soa-sigcheck" title="Its signature was drafted from the books with guesses; open it and tick Reviewed"><i class="fas fa-triangle-exclamation"></i> check signature</span>{{/if}}</small>
+              </div>
+              <div class="soa-right">
+                {{#if this.palette.length}}<span class="soa-swatches">{{#each this.palette}}<i style="background:{{this}}"></i>{{/each}}</span>{{/if}}
+                {{> ncsoa-stamp this.stamp}}
+                {{#unless this.isHidden}}<button type="button" class="soa-cut soa-btn icon ghost" data-action="faction-edit" data-key="{{this.key}}" title="Edit"><i class="fas fa-pen-to-square"></i></button>{{/unless}}
+                {{#if (or this.isEdited this.isBuiltIn)}}<button type="button" class="soa-cut soa-btn icon ghost" data-action="faction-hide" data-key="{{this.key}}" title="Hide in this world"><i class="fas fa-eye-slash"></i></button>{{/if}}
+                {{#unless this.isBuiltIn}}<button type="button" class="soa-cut soa-btn icon ghost {{#if this.isHomebrew}}danger{{/if}}" data-action="faction-revert" data-key="{{this.key}}"
+                  title="{{#if this.isHomebrew}}Delete{{else}}{{#if this.isHidden}}Bring back{{else}}Undo my changes{{/if}}{{/if}}">
+                  <i class="fas {{#if this.isHomebrew}}fa-trash{{else}}{{#if this.isHidden}}fa-eye{{else}}fa-rotate-left{{/if}}{{/if}}"></i>
+                </button>{{/unless}}
+              </div>
+            </div>
+          {{/each}}
+        </div>
+      {{else}}
+        <div class="ncsoa-wb-empty">No homebrew or changed factions yet. Everything is as the module ships it.</div>
+      {{/if}}
+    </section>
+
+    <details class="soa-cut soa-fold" data-fold="rivalries">
+      <summary><i class="fas fa-bolt"></i>Rivalries <span class="meta">{{matrix.pairCount}} pair(s)</span></summary>
+      <div class="fb">
     <div class="ncsoa-cfg-intro">
       Rivalries feed the <strong>Faction Tensions</strong> scanner: two characters reading as rival factions light it up.
-      Toggles write <em>both</em> sides of the pair; the engine treats either side naming the other as a live rivalry.
+      Toggles write <em>both</em> sides of the pair.
     </div>
 
     <section class="ncsoa-wb-section">
-      <div class="ncsoa-wb-section-title">ACTIVE RIVALRIES <span class="ncsoa-wb-section-meta">{{matrix.pairCount}} pair(s)</span></div>
+      <div class="ncsoa-wb-section-title">Active rivalries <span class="ncsoa-wb-section-meta">{{matrix.pairCount}} pair(s)</span></div>
       {{#if matrix.pairs.length}}
         <div class="ncsoa-cfg-pairs">
           {{#each matrix.pairs}}
@@ -106,9 +291,9 @@
     </section>
 
     <section class="ncsoa-wb-section">
-      <div class="ncsoa-wb-section-title">EDIT RIVALS OF</div>
+      <div class="ncsoa-wb-section-title">Edit the rivals of/div>
       <div class="ncsoa-cfg-matrix-controls">
-        <select data-control="matrix-faction">
+        <select data-control="matrix-faction" data-search="Whose rivals?" data-icon="fa-bolt" data-search-width="260px">
           {{#each matrix.options}}<option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
         </select>
         <input type="text" data-control="matrix-search" placeholder="Filter factions…" value="{{matrix.search}}" />
@@ -122,90 +307,41 @@
         {{/each}}
       </div>
     </section>
+      </div>
+    </details>
+    {{/if}}
   {{/if}}
 
   {{!-- ───── HELP (§19.2 glossary, M9.3e) ───── --}}
   {{#if isHelp}}
-    <div class="ncsoa-wb-section-title">EVERY METRIC, IN PLAIN WORDS <span class="ncsoa-wb-section-meta">thresholds read live from your dials</span></div>
+    <div class="ncsoa-wb-section-title">Every metric, in plain words <span class="ncsoa-wb-section-meta">thresholds read live from your dials</span></div>
     {{> ncsoa-glossary glossary}}
   {{/if}}
 
-  {{!-- ───── MIGRATION (M5) ───── --}}
-  {{#if isMigration}}
-    <div class="ncsoa-cfg-intro">
-      Convert legacy <code>sc.*</code> Active-Effect items to <strong>Style Data</strong> flags (Migration 002).
-      Non-destructive: the effects stay on the item but are ignored once the flag exists — and computed reads do not change.
-      Dry-run first to see what would happen.
-    </div>
-
-    <section class="ncsoa-wb-section">
-      <div class="ncsoa-wb-section-title">Scope</div>
-      <div class="ncsoa-cfg-knobs">
-        <div class="ncsoa-cfg-knob ncsoa-cfg-scope">
-          <label>Convert items in</label>
-          <select data-control="migration-scope">
-            {{#each migration.scopes}}
-              <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>
-            {{/each}}
-          </select>
+  {{!-- ───── CLOTHING (2026-11-13) ───── --}}
+  {{#if isClothing}}
+    <nav class="soa-subtabs" aria-label="Clothing">
+      {{#each sub.tabs}}<button type="button" class="soa-cut soa-chip" data-sub="{{this.id}}" aria-pressed="{{#if this.on}}true{{else}}false{{/if}}"><i class="fas {{this.icon}}"></i> {{this.label}}</button>{{/each}}
+    </nav>
+    {{#if wearers}}
+      <details class="soa-cut soa-fold" data-fold="wearers">
+        <summary><i class="fas fa-people-group"></i>Who wears what <span class="meta">{{wearers.length}} people dressed</span></summary>
+        <div class="fb soa-wearers">
+          {{#each wearers}}
+            <div class="soa-wearer"><b>{{this.name}}</b><span>{{#each this.pieces}}<a data-action="lib-sheet" data-key="{{this.uuid}}" title="Open {{this.name}}"><img src="{{this.img}}" alt="" />{{this.name}}</a>{{/each}}</span></div>
+          {{/each}}
         </div>
-      </div>
-      <footer class="ncsoa-cfg-footer">
-        <button type="button" data-action="migrate-dry"><i class="fas fa-flask"></i> Dry run (report only)</button>
-        <button type="button" class="primary" data-action="migrate-run"><i class="fas fa-wand-magic-sparkles"></i> Convert to flags</button>
-      </footer>
-    </section>
+      </details>
+    {{/if}}
+    {{> ncsoa-library lib}}
+  {{/if}}
 
-    {{#with migration.report}}
-      <section class="ncsoa-wb-section">
-        <div class="ncsoa-wb-section-title">{{#if this.wasDryRun}}Dry-run report{{else}}Migration report{{/if}}</div>
-        <div class="ncsoa-cfg-intro">{{this.summary}}</div>
-
-        {{#if this.hasConverted}}
-          <div class="ncsoa-cfg-migrate-group">
-            <strong>{{#if this.wasDryRun}}Would convert{{else}}Converted{{/if}}</strong>
-            <ul>
-              {{#each this.converted}}
-                <li>{{this.name}} <em>({{this.type}}{{#if this.owner}} · {{this.owner}}{{/if}})</em></li>
-              {{/each}}
-            </ul>
-          </div>
-        {{/if}}
-
-        {{#if this.hasConflicts}}
-          <div class="ncsoa-cfg-migrate-group conflict">
-            <strong><i class="fas fa-triangle-exclamation"></i> Conflicts (left untouched — flag wins)</strong>
-            <ul>
-              {{#each this.conflicts}}
-                <li>{{this.name}} <em>({{this.type}}{{#if this.owner}} · {{this.owner}}{{/if}})</em> — {{this.detail}}</li>
-              {{/each}}
-            </ul>
-          </div>
-        {{/if}}
-
-        {{#if this.hasEmpty}}
-          <div class="ncsoa-cfg-migrate-group">
-            <strong>Inert (sc.* keys present but contribute nothing)</strong>
-            <ul>
-              {{#each this.empty}}
-                <li>{{this.name}} <em>({{this.type}}{{#if this.owner}} · {{this.owner}}{{/if}})</em></li>
-              {{/each}}
-            </ul>
-          </div>
-        {{/if}}
-
-        {{#if this.hasErrors}}
-          <div class="ncsoa-cfg-migrate-group conflict">
-            <strong><i class="fas fa-bug"></i> Errors</strong>
-            <ul>
-              {{#each this.errors}}
-                <li>{{this.name}} — {{this.detail}}</li>
-              {{/each}}
-            </ul>
-          </div>
-        {{/if}}
-      </section>
-    {{/with}}
+  {{!-- ───── PLACES (2026-11-13) ───── --}}
+  {{#if isPlaces}}
+    <nav class="soa-subtabs" aria-label="Places">
+      {{#each sub.tabs}}<button type="button" class="soa-cut soa-chip" data-sub="{{this.id}}" aria-pressed="{{#if this.on}}true{{else}}false{{/if}}"><i class="fas {{this.icon}}"></i> {{this.label}}</button>{{/each}}
+    </nav>
+    {{> ncsoa-library lib}}
   {{/if}}
 
   </div>

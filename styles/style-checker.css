@@ -14,10 +14,12 @@
 @import "components.css";
 @import "charts.css";
 @import "wardrobe.css";
+@import "wardrobe-v22.css";
+@import "soa-design.css";
 @import "style-checker-app.css";
 @import "gm-dashboard.css";
 @import "gm-config.css";
 @import "item-style-tab.css";
-@import "shops.css";
 @import "chat-cards.css";
+@import "cpr-look.css"; /* design pass 3: the Cyberpunk RED look (switched by body.ncsoa-cpr-look) */
 @import "garden.css";

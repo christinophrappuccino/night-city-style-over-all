@@ -36,15 +36,30 @@ export const SETTINGS = {
   CONFIG_TRENDS:        "trends",       // rotating fashion meta (§14.4, M7)
   CONFIG_GARDEN:        "garden",       // Garden ads + event templates (§21.4, M7)
   CONFIG_BRANDS:        "brands",       // brand registry (§13.1, M9.1)
+  CUSTOM_CONTENT:       "customContent", // schema 3: the GM's homebrew + edits over the built-in factions,
+                                         // districts, venues and brands (services/registry-overlay.mjs)
   GARDEN_FEED:          "gardenFeed",   // hidden: rolling event-post store (§21.4)
   TUNABLES:             "tunables",   // GM overrides shadowing tunables defaults (§18)
   ICON_RECOLOR_ENABLED: "iconRecolorEnabled",
   LIVE_REFRESH:         "liveRefresh",
   CONDITION_DYNAMICS:   "conditionDynamics", // combat dirties gear (M7.8)
+  STANDS_OUT_MODE:      "standsOutMode",
+  READ_MODEL:           "readModel",         // A3: "affiliation" (type + whose) | "classic" (one read)     // R1: how "stands out" applies (gm | penalty | dvStep)
+  TAILOR_APPROVAL:      "tailorApproval",    // design pass 2: players' Tailor work goes to the GM as a request
+  PLAYERS_EDIT_STYLE:   "playersEditStyle",  // design pass 2: players see a read-only Style tab unless this is on
+  ITEM_TAB_LOOK:        "itemTabLook",       // design pass 3: the whole module's look — CPR's light/dark theme (cpr) or Night City (key kept from pass 2)
+  CLASSIC_STYLE_CHECKER: "classicStyleChecker", // R3: the old 6-tab Style Checker (Garden, Crew) — parked, off
+  TENSION_ENABLED:      "tensionEnabled",    // R3: faction tension on the GM Dashboard — on
+  GARMENT_ICON_STYLE:   "garmentIconStyle",
+  GARMENT_ICONS_ON_ITEMS: "garmentIconsOnItems",
+  GARMENT_BADGES: "garmentBadges",       // 2026-11-12: which corner badges show (condition, tailored, brand, faction, armour) // 2026-11-12: the icon becomes the item's own image (GM's client saves it)  // 2026-11-12: "detailed" (default) or "flat" garment icons
+  GARMENT_ICONS:        "garmentIcons",
+  CARE_IN_DOWNTIME:     "careInDowntime",    // 2026-11-25: washing, the tailor and Over / Under only while the care window is open (downtime)
+  CARE_WINDOW:          "careWindow",        // 2026-11-25: the care window (a skin or the GM opens it when downtime starts)      // R3 / plan §13: coloured garment icons for generic CPR clothing — on
 };
 
-// Bump on every migration (see §5.4). Schema 2 is the current target.
-export const CURRENT_SCHEMA = 2;
+// Bump on every migration (see §5.4). Schema 3 is the current target.
+export const CURRENT_SCHEMA = 3;
 
 // Canonical CPR `system.style` values (cyberpunk-red-core clothing styles).
 // Pulled from the reference engine; the adapter is the only place that should
@@ -87,6 +102,9 @@ export const CHROME_READ_KEYS = [
 export const VIBE_TAGS = [
   "cool", "cute", "sexy", "sleazy", "menacing",
   "flashy", "elegant", "rugged", "scrappy",
+  // 2026-11-12: "sharp" (professional, corporate), "eerie" (netrunners, heavy chrome, the uncanny) and "rebel"
+  // (punk, Rockerboys, anti-corp: studs, slogans, torn sleeves; defiant rather than dangerous or poor).
+  "sharp", "eerie", "rebel",
 ];
 
 /** Body regions for the slot model (§27.1). */
@@ -98,16 +116,40 @@ export const REGIONS = [
 /** Suggested `scSlot` vocabulary (§27.6) — open list; GMs add their own.
  *  Specific styles (beret, fedora) are item NAMES with scSlot: hat, not slots. */
 export const SC_SLOTS = [
-  "hat", "hood", "veil", "glasses", "mirrorshades", "contacts", "mask", "respirator",
+  "hat", "hood", "veil", "glasses", "mirrorshades", "contacts", "eyepatch", "mask", "respirator", "piercing",
   "makeup", "necklace", "choker", "scarf", "tie", "undershirt", "shirt", "overshirt",
-  "vest", "jacket", "coat", "cloak", "cape", "harness", "gloves", "wristband", "watch",
+  "vest", "jacket", "coat", "cloak", "cape", "harness", "suspenders", "apron", "bra", "underwear", "armwarmers", "pauldron", "gloves", "wristband", "watch",
   "ring", "nails", "belt", "sash", "chain", "holster", "pants", "skirt", "kilt",
-  "shorts", "leggings", "bodysuit", "socks", "shoes", "boots", "bag", "backpack",
+  "shorts", "leggings", "legwarmers", "hakama", "bodysuit", "dress", "robe", "sari", "socks", "shoes", "boots", "bag", "backpack",
   "pin", "badge", "patch", "charm", "implantCover",
 ];
 
 /** How much a garment hides (modulated by wearMode); §27.6. */
 export const COVERAGE = ["none", "partial", "major", "full"];
+
+/**
+ * Design pass 2: the verdict stamp vocabulary — one word per answer, the same on every screen.
+ * kind = the stamp's colour class (ok · hot · amber · cy · even).
+ */
+export const VERDICTS = Object.freeze({
+  fits: { word: "FITS", kind: "ok" },
+  even: { word: "EVEN", kind: "even" },
+  out: { word: "STANDS OUT", kind: "hot" },
+  holds: { word: "HOLDS", kind: "ok" },
+  seenThrough: { word: "SEEN THROUGH", kind: "hot" },
+  letIn: { word: "GETS IN", kind: "ok" },
+  flagged: { word: "IN, BUT NOTICED", kind: "amber" },
+  turnedAway: { word: "TURNED AWAY", kind: "hot" },
+  shows: { word: "SHOWS", kind: "ok" },
+  partly: { word: "PARTLY", kind: "amber" },
+  covered: { word: "COVERED", kind: "even" },
+});
+
+/** Player-facing names of CPR's clothing slots (system.type), for summaries and lists. */
+export const SLOT_LABELS = Object.freeze({
+  top: "Top", bottoms: "Bottoms", jacket: "Jacket", footwear: "Footwear", hats: "Hat",
+  glasses: "Glasses", mirrorshades: "Mirrorshades", contactLenses: "Contacts", jewelry: "Jewelry",
+});
 
 /** Garment wear state — partly a live toggle (§27.6). Open vocab. */
 export const WEAR_MODES = ["open", "closed", "raised", "lowered", "on", "off", "slung", "tucked"];
@@ -130,9 +172,17 @@ export const SIDES = ["left", "right", "pair"];
 
 /** Condition / wear — style penalty until cleaned/repaired (§5.2). */
 export const CONDITIONS = ["pristine", "worn", "damaged", "bloodied"];
+/** Patterns and materials a piece can show on its icon (engine/garment-texture.mjs draws them; 2026-11-12). */
+export const GARMENT_PATTERNS = ["tiedye", "holo", "chameleon", "opticamo", "glitch", "camo", "animal", "hazard", "plaid", "stripes", "floral", "polka", "graphic", "circuit", "distressed"];
+/** Chest prints a piece can show on its icon (engine/garment-prints.mjs draws them; 2026-12-13). Never rename a key. */
+export const GARMENT_PRINTS = ["skull", "crossbones", "heart", "brokenHeart", "bolt", "star", "starburst", "flame", "eye", "smiley", "deadSmiley", "crosshair", "anarchy", "peace", "fist", "wings", "dagger", "crown", "logoBox", "barcode", "glyph", "soundwave", "flatline", "cassette", "vinyl", "guitar", "mic", "speaker", "cat", "paw", "snake", "alien", "ghost", "fangs", "dragon", "rose", "lotus", "moon", "sun", "wave", "mushroomCloud", "skyline", "roadSign", "tv", "lantern", "hazardSign", "radiation", "arrow"];
+export const GARMENT_MATERIALS = ["smart", "latex", "chrome", "sequins", "reflective", "carbon", "mesh", "lace", "fur", "leather", "denim", "ripstop", "knit", "tweed", "silk"];
+/** Corner badges the GM can turn on or off (setting garmentBadges). */
+export const GARMENT_BADGES = ["condition", "tailored", "brand", "faction", "armor"];
 
 /** Garment fit (§15) — read quality + conceal potential. */
-export const FITS = ["tailored", "offTheRack", "oversized"];
+export const FITS = ["skinTight", "slim", "tailored", "offTheRack", "loose", "oversized"]; // tight → baggy (design pass 2); a label only for now
+export const FIT_LABELS = { skinTight: "Skin-tight", slim: "Slim", tailored: "Tailored", offTheRack: "Off the rack", loose: "Loose", oversized: "Oversized" };
 
 /** Garment modifications (§15.1) — the tailor's "modify clothing" layer.
  *  Mechanical wiring lives in tunables.tailor.modifications. */

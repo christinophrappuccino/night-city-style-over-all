@@ -1,0 +1,204 @@
+/*
+ * cpr-look.css — design pass 3 (2026-11-11): every Style Over All surface in Cyberpunk RED's own look.
+ *
+ * The setting "Look" (key itemTabLook, per user) puts `ncsoa-cpr-look` on <body>. Then every module window, dialog,
+ * the item Style tab and every chat card (old ones too) takes its colours from CPR's variables, so it follows CPR's
+ * light theme (off-white, red, near-black header bars) or its dark mode (charcoal, brighter red) by itself.
+ * The layout and pieces are the same as the Night City look (soa-design.css); only tokens and a few accents change.
+ *
+ * Loaded after every other sheet. Specificity: `body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card)` (0,2,1) beats the
+ * base `.ncsoa` token block (0,1,0).
+ */
+
+body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) {
+  color-scheme: light;
+  /* base.css remaps these CPR values inside every .ncsoa panel (design pass 1, for the Night City look). Here we want
+     CPR's real ones, and the tokens below read them, so take them from around the element (or the two would loop). */
+  --cpr-text-foundry-input: inherit; --cpr-background-foundry-input: inherit; --cpr-background-foundry-button: inherit;
+  --cpr-background-foundry-hover: inherit; --cpr-text-foundry-hover: inherit; --cpr-text-foundry-hint: inherit;
+  --cpr-text-normal: inherit; --cpr-background-window: inherit;
+
+  --ncsoa-void: var(--cpr-background-window, #eaeaea);
+  --ncsoa-bg: var(--cpr-background-window, #eaeaea);
+  --ncsoa-panel: color-mix(in srgb, var(--cpr-background-box, #eaeaea) 88%, var(--cpr-text-normal, #0d0b0c));
+  --ncsoa-panel2: var(--cpr-background-foundry-input, #eaeaea);
+  --ncsoa-text: var(--cpr-text-normal, #0d0b0c);
+  /* contrast pass (2026-11-12): secondary text near-black, rules you can see */
+  --ncsoa-muted: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 82%, transparent);
+  --ncsoa-line: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 32%, transparent);
+  --ncsoa-line2: color-mix(in srgb, var(--cpr-text-normal, #0d0b0c) 58%, transparent);
+  --ncsoa-edge: var(--ncsoa-line);
+  /* contrast pass (2026-12-13): CPR's red as TEXT is 4.4:1 on the grey panel and lower on a tinted one; a deeper cut
+     of the same red reads 5.8:1 (4.8:1 on a 10% tint). Solid red fills (primary buttons, header lines) keep CPR's own. */
+  --ncsoa-cyan: color-mix(in srgb, var(--cpr-text-icon-highlight, #b90202) 82%, #000000);
+  --ncsoa-dim: color-mix(in srgb, var(--cpr-text-icon-highlight, #b90202) 88%, #000000);
+  --ncsoa-on-accent: #ffffff;
+  --ncsoa-accent-fill: var(--cpr-text-icon-highlight, #b90202);
+  --ncsoa-on-accent-fill: #ffffff;
+  --ncsoa-hot: var(--ncsoa-cyan);
+  --ncsoa-red: var(--ncsoa-hot);
+  --ncsoa-ok: #0f5c33;
+  --ncsoa-green: var(--ncsoa-ok);
+  --ncsoa-worn: var(--ncsoa-ok);
+  --ncsoa-amber: #774600;
+  --ncsoa-yellow: var(--ncsoa-amber);
+  --ncsoa-bracket: var(--ncsoa-amber);
+  --ncsoa-orange: #8f3f00;
+  --ncsoa-template: #6e1b85;
+  --ncsoa-brand: #6e1b85;
+  --ncsoa-heat-cold: #155577;
+  --ncsoa-heat-hot: #8f3f00;
+  --ncsoa-trend-cold: #155577;
+  --ncsoa-grade-s: #6a5700;
+  --ncsoa-glow-cyan: none;
+  --ncsoa-glow-soft: none;
+  --ncsoa-font-body: var(--cpr-font-primary, "Jost"), "Barlow", sans-serif;
+  --ncsoa-font-ui: var(--cpr-font-primary, "Jost"), "Chakra Petch", sans-serif;
+  --ncsoa-font-display: var(--cpr-font-primary, "Jost"), sans-serif;
+  /* numbers keep the condensed face: CPR's Rubik is too wide for the readout boxes */
+  --ncsoa-font-num: "Saira Extra Condensed", var(--cpr-font-hero, "Rubik"), sans-serif;
+}
+/* CPR 0.92 (Foundry 12) marks its dark mode "darkmode"; CPR 0.93 (Foundry 13) marks it "dark". Match both, or v13 dark
+   keeps the light-theme reds, greens and ambers on charcoal (as low as 1.1:1). */
+html:is([data-cpr-theme="darkmode"], [data-cpr-theme="dark"]) body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card),
+html body.ncsoa-cpr-look.dmg-skin #chat-log .ncsoa-chat-card {
+  color-scheme: dark;
+  /* panel lifted 6% (was 10%): accent text on it, and on its tinted states, clears 4.5:1 */
+  --ncsoa-panel: color-mix(in srgb, var(--cpr-background-box) 94%, #ffffff);
+  --ncsoa-muted: color-mix(in srgb, var(--cpr-text-normal) 90%, transparent);
+  --ncsoa-line: color-mix(in srgb, var(--cpr-text-normal) 34%, transparent);
+  --ncsoa-line2: color-mix(in srgb, var(--cpr-text-normal) 60%, transparent);
+  /* Fills, edges, bars and underlines keep CPR's system red (--ncsoa-accent-fill, from the light block above: white
+     text on it is 5.6:1). As TEXT that red is 2.1–2.6:1 on charcoal, so red text is lifted to #ff7777 (4.7:1 on the
+     panel); the GM picked this split over one red for both (2026-12-13). */
+  --ncsoa-cyan: #ff7777;
+  --ncsoa-hot: #ff7777;
+  --ncsoa-red: #ff7777;
+  --ncsoa-dim: #ff7777;   /* icons: the text red, not a paler pink */
+  --ncsoa-on-accent: #1b0606;
+  /* button and pill fill: CPR's input grey (#454b50) put the red and amber text near 3.4:1; a step darker than the panel */
+  --ncsoa-panel2: color-mix(in srgb, var(--cpr-background-box) 96%, #ffffff);
+  --ncsoa-ok: #6fd39b;
+  --ncsoa-amber: #f2b134;
+  --ncsoa-orange: #ff9a4d;
+  --ncsoa-template: #ea9af4;
+  --ncsoa-brand: #ea9af4;
+  --ncsoa-heat-cold: #7cc7e8;
+  --ncsoa-heat-hot: #ff9a4d;
+  --ncsoa-trend-cold: #7cc7e8;
+  --ncsoa-grade-s: #e8c547;
+}
+
+/* A skin module that restyles chat (body.dmg-skin) redraws every Style Over All chat card as its own dark panel (#1c1415, its fill hidden),
+   in CPR's light theme too: the light-theme near-black text then sat on it at 1.1:1 (v12 test world, 2026-12-13). Under
+   the skin the cards take the dark tokens above plus these, which CPR's light variables would otherwise supply. */
+html body.ncsoa-cpr-look.dmg-skin #chat-log .ncsoa-chat-card {
+  --ncsoa-text: #eaeaea;
+  --ncsoa-muted: color-mix(in srgb, #eaeaea 78%, transparent);
+  --ncsoa-bg: #1c1415; --ncsoa-void: #140e0f;
+  --ncsoa-panel: #241b1c; --ncsoa-panel2: #241b1c;
+  --ncsoa-line: color-mix(in srgb, #eaeaea 34%, transparent);
+  --ncsoa-line2: color-mix(in srgb, #eaeaea 60%, transparent);
+}
+
+/* ── window frame: CPR's near-black title bar, no neon ─────────────────────────────── */
+body.ncsoa-cpr-look .ncsoa.window-app { border: 1px solid var(--cpr-background-header, #0d0b0c); box-shadow: 0 0 14px rgba(0, 0, 0, 0.45); }
+body.ncsoa-cpr-look .ncsoa .window-header {
+  background: var(--cpr-background-header, #0d0b0c); color: var(--cpr-text-header, #eaeaea);
+  border-bottom: 2px solid var(--cpr-text-header-line, #b90202);
+}
+body.ncsoa-cpr-look .ncsoa .window-header .window-title {
+  color: var(--cpr-text-header, #eaeaea); font: 600 14px var(--ncsoa-font-ui); text-transform: none; letter-spacing: .2px; text-shadow: none;
+}
+body.ncsoa-cpr-look .ncsoa .window-header a { color: color-mix(in srgb, var(--cpr-text-header, #eaeaea) 80%, transparent); }
+body.ncsoa-cpr-look .ncsoa .window-header a:hover { color: var(--cpr-text-header, #eaeaea); text-shadow: none; }
+
+/* ── section strips become CPR's header bars (windows, item tab and chat cards) ───────── */
+body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) :is(.soa-strip, .soa-cc-strip) {
+  background: var(--cpr-background-header, #0d0b0c); border-bottom: 2px solid var(--cpr-text-header-line, #b90202);
+}
+body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) :is(.soa-strip, .soa-cc-strip) > b { color: var(--cpr-text-header, #eaeaea); font: 600 15px/1.05 var(--ncsoa-font-ui); letter-spacing: .2px; }
+/* (`:is(> span)` never matched — a relative selector is not allowed inside :is() — so chat-card strip notes stayed
+   near-black on the black bar, 1:1 in the light theme. Spelled out, 2026-12-13.) */
+body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) :is(.soa-strip .meta, .soa-strip > span, .soa-cc-strip .meta, .soa-cc-strip > span) { color: color-mix(in srgb, var(--cpr-text-header, #eaeaea) 78%, transparent); }
+body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) :is(.soa-strip, .soa-cc-strip) > i { color: var(--cpr-text-header-line, #b90202); }
+body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) .soa-strip :is(.soa-stamp) { --soa-fill: var(--cpr-background-header, #0d0b0c); color: var(--cpr-text-header, #eaeaea); }
+
+/* ── stamps, menus, accent fills ───────────────────────────────────────────────────── */
+body.ncsoa-cpr-look :is(.ncsoa, .ncsoa-chat-card) .soa-stamp { --soa-fill: color-mix(in srgb, currentColor 10%, var(--ncsoa-void)); }
+body.ncsoa-cpr-look .ncsoa .soa-menu { --soa-fill: var(--cpr-background-window, #eaeaea); }
+/* The picker is filled with the input colour (--ncsoa-panel2), so its text takes the input text colour too. A skin that
+   darkens dialog inputs otherwise left near-black names on a near-black picker (v12 pass, 2026-12-19). */
+body.ncsoa-cpr-look :is(.ncsoa .window-content, .window-content .ncsoa) .soa-pick > button { color: var(--cpr-text-foundry-input, var(--ncsoa-text)); }
+body.ncsoa-cpr-look .ncsoa .soa-pick > button .k { color: color-mix(in srgb, var(--cpr-text-foundry-input, #0d0b0c) 78%, transparent); }
+body.ncsoa-cpr-look .ncsoa .soa-av .tag { color: var(--ncsoa-on-accent-fill); }
+/* the NPC tag sits on amber, not the red fill: white on the dark-mode amber was 1.9:1 */
+body.ncsoa-cpr-look .ncsoa .soa-av .tag.npc { color: var(--ncsoa-on-accent); }
+body.ncsoa-cpr-look :is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone.main { color: var(--ncsoa-on-accent-fill); }
+
+/* primary buttons: CPR's solid red with white text, everywhere */
+body.ncsoa-cpr-look :is(.ncsoa .window-content, .window-content .ncsoa, .ncsoa-chat-card) .soa-btn.primary {
+  --soa-edge: var(--cpr-text-icon-highlight, #b90202); --soa-fill: var(--cpr-text-icon-highlight, #b90202); color: #fff;
+}
+body.ncsoa-cpr-look :is(.ncsoa .window-content, .window-content .ncsoa, .ncsoa-chat-card) .soa-btn.primary:hover { color: #fff; filter: brightness(1.12); }
+/* In the chat log CPR 0.92 paints buttons with an id selector (`#chat-popout button, …` → --cpr-text-foundry-input on
+   --cpr-background-foundry-input) that outranks the rules above: the lookbook's red button got black text (3.1:1).
+   Point CPR's variables at ours on the card's own buttons, so its rule paints our colours (as base.css does in windows). */
+body.ncsoa-cpr-look .ncsoa-chat-card .soa-btn { --cpr-text-foundry-input: var(--ncsoa-text); --cpr-background-foundry-input: transparent; --cpr-text-foundry-hover: var(--ncsoa-cyan); --cpr-background-foundry-hover: transparent; }
+body.ncsoa-cpr-look .ncsoa-chat-card .soa-btn.primary { --cpr-text-foundry-input: #ffffff; --cpr-text-foundry-hover: #ffffff; }
+body.ncsoa-cpr-look .window-app.dialog.ncsoa .dialog-buttons button.default { --soa-fill: var(--ncsoa-accent-fill); color: #fff; }
+body.ncsoa-cpr-look .window-app.dialog.ncsoa .dialog-buttons button.default:hover { color: #fff; filter: brightness(1.12); }
+body.ncsoa-cpr-look .window-app.dialog.ncsoa .window-content { background: var(--cpr-background-window, #eaeaea); color: var(--ncsoa-text); }
+
+/* ── the item Style tab ────────────────────────────────────────────────────────────── */
+body.ncsoa-cpr-look .ncsoa .ist-read { --soa-edge: var(--cpr-text-header-line, #b90202); --soa-fill: color-mix(in srgb, var(--cpr-background-box, #eaeaea) 94%, #ffffff); }
+body.ncsoa-cpr-look .ncsoa .ist-read .ist-ic { --soa-fill: var(--cpr-background-header, #0d0b0c); --soa-edge: var(--cpr-background-header, #0d0b0c); }
+body.ncsoa-cpr-look .ncsoa .ncsoa-ist-readthrough { --soa-fill: color-mix(in srgb, var(--ncsoa-amber) 10%, var(--ncsoa-void)); }
+
+/* ── chat cards: a light card inside CPR's message, header bar on top ─────────────── */
+body.ncsoa-cpr-look .ncsoa-chat-card.soa-cc { --soa-fill: color-mix(in srgb, var(--cpr-background-box, #eaeaea) 94%, #ffffff); }
+body.ncsoa-cpr-look .ncsoa-chat-card.soa-cc.red { --soa-edge: var(--ncsoa-hot); }
+body.ncsoa-cpr-look .ncsoa-chat-card.soa-cc.yellow { --soa-edge: var(--ncsoa-amber); }
+body.ncsoa-cpr-look .ncsoa-chat-card.soa-cc.green { --soa-edge: var(--ncsoa-ok); }
+body.ncsoa-cpr-look .ncsoa-chat-card .soa-cc-strip { margin: 1px 1px 0; }
+body.ncsoa-cpr-look .ncsoa-chat-card.soa-cc.red .soa-cc-strip,
+body.ncsoa-cpr-look .ncsoa-chat-card.soa-cc.yellow .soa-cc-strip { background: var(--cpr-background-header, #0d0b0c); }
+body.ncsoa-cpr-look .ncsoa-chat-card .soa-cc-chips span { color: var(--ncsoa-cyan); border-color: color-mix(in srgb, var(--ncsoa-accent-fill) 45%, transparent); }
+body.ncsoa-cpr-look .ncsoa-chat-card:not(.soa-cc) { background: color-mix(in srgb, var(--cpr-background-box, #eaeaea) 94%, #ffffff); }
+
+/* ── Wardrobe: black structure (2026-11-12, GM: "still needs more black in some areas, a bit hard to decipher") ──
+   CPR's own light theme separates things with near-black header bars; the Wardrobe now does the same. Header colours
+   come from CPR (light and dark), so dark mode keeps its own header tone. */
+body.ncsoa-cpr-look .ncsoa-wardrobe { --wd-bar: var(--cpr-background-header, #0d0b0c); --wd-bar-text: var(--cpr-text-header, #eaeaea); --wd-bar-line: var(--cpr-text-header-line, #b90202); }
+/* boxes: firm edges */
+body.ncsoa-cpr-look .ncsoa-wardrobe .soa-cut { --soa-edge: color-mix(in srgb, var(--ncsoa-text) 62%, transparent); }
+body.ncsoa-cpr-look .ncsoa-wardrobe .soa-cut.soa-btn.ghost { --soa-edge: transparent; }
+/* section headers: black bars */
+body.ncsoa-cpr-look .ncsoa-wardrobe details.soa-fold > summary {
+  background: var(--wd-bar); color: var(--wd-bar-text); border-left: 3px solid var(--wd-bar-line); margin: var(--soa-bw, 1px);
+}
+body.ncsoa-cpr-look .ncsoa-wardrobe details.soa-fold > summary > i:first-child,
+body.ncsoa-cpr-look .ncsoa-wardrobe details.soa-fold > summary::after { color: var(--wd-bar-text); }
+body.ncsoa-cpr-look .ncsoa-wardrobe details.soa-fold > summary .meta { color: color-mix(in srgb, var(--wd-bar-text) 78%, transparent); }
+/* readouts: black label tags, full-colour explanations */
+body.ncsoa-cpr-look .ncsoa-wardrobe .soa-ro .l {
+  align-self: flex-start; background: var(--wd-bar); color: var(--wd-bar-text); padding: 1px 7px; font-weight: 600; letter-spacing: .3px;
+}
+body.ncsoa-cpr-look .ncsoa-wardrobe .soa-ro .why { color: var(--ncsoa-text); }
+/* the body-zone rail: black text, the chosen zone a black bar */
+body.ncsoa-cpr-look .ncsoa-wardrobe .window-content .ncsoa-wd-zone { --soa-edge: color-mix(in srgb, var(--ncsoa-text) 45%, transparent); }
+body.ncsoa-cpr-look .ncsoa-wardrobe .window-content .ncsoa-wd-zone b { color: var(--ncsoa-text); }
+body.ncsoa-cpr-look .ncsoa-wardrobe .window-content .ncsoa-wd-zone.on { --soa-edge: var(--wd-bar); --soa-fill: var(--wd-bar); background: var(--wd-bar); color: var(--wd-bar-text); }
+body.ncsoa-cpr-look .ncsoa-wardrobe .window-content .ncsoa-wd-zone.on :is(b, small, em, i) { color: var(--wd-bar-text); opacity: 1; }
+/* the pane heading and its layer rows */
+body.ncsoa-cpr-look .ncsoa-wardrobe .ncsoa-wd-pane-h { border-bottom: 2px solid var(--wd-bar); padding-bottom: 4px; }
+body.ncsoa-cpr-look .ncsoa-wardrobe .ncsoa-wd-layer .t small { color: var(--ncsoa-text); opacity: .85; }
+
+/* tabs and full-read headers take CPR's header colours */
+body.ncsoa-cpr-look .ncsoa-wardrobe .soa-wtabs { border-bottom-color: var(--wd-bar); }
+body.ncsoa-cpr-look .ncsoa-wardrobe .window-content .soa-wtabs button.on { background: var(--wd-bar); color: var(--wd-bar-text); box-shadow: inset 0 -3px 0 var(--wd-bar-line); }
+body.ncsoa-cpr-look .ncsoa-wardrobe .soa-fr-h { background: var(--wd-bar); color: var(--wd-bar-text); border-left: 3px solid var(--wd-bar-line); }
+
+/* contrast pass (2026-12-13): the Full read summary and outfit read tint their cells in the hot colour, which in this look
+   is the red TEXT colour; tint with the system red (the surface accent) so the red labels on them clear 4.5:1. */
+body.ncsoa-cpr-look .ncsoa :is(.soa-fr-sum > div, .soa-of-read span) { background: color-mix(in srgb, var(--ncsoa-accent-fill) 10%, transparent); }

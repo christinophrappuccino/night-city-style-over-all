@@ -2,8 +2,9 @@
   "id": "night-city-style-over-all",
   "title": "Night City: Style Over All",
   "description": "Archetype detection, heat index, disguises, district fit, a living brand economy, wardrobe management, and a full GM dashboard. Reads your equipped gear and tells you who Night City thinks you are.",
-  "version": "0.1.0",
-  "compatibility": { "minimum": "12", "verified": "12" },
+  "version": "0.2.0",
+  "license": "LICENSE",
+  "compatibility": { "minimum": "12", "verified": "13" },
   "relationships": {
     "systems": [{ "id": "cyberpunk-red-core", "type": "system", "compatibility": {} }]
   },
@@ -18,7 +19,17 @@
       "type": "Item",
       "system": "cyberpunk-red-core",
       "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "ncsoa-macros",
+      "label": "Style Over All Macros",
+      "path": "packs/ncsoa-macros",
+      "type": "Macro",
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
     }
+  ],
+  "packFolders": [
+    { "name": "Night City: Style Over All", "sorting": "a", "packs": ["ncsoa-catalog", "ncsoa-macros"] }
   ],
   "socket": true,
   "authors": [{ "name": "Christian" }],

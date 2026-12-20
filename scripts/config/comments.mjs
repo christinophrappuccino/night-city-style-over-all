@@ -363,7 +363,7 @@ export const COMMENTS = {
                 { text: "Black hat energy. That person has already compromised three networks since they sat down.", platform: "fixernet", usernamePool: "fixers" },
                 { text: "Data cables braided into the jacket. That's not fashion — that's infrastructure.", platform: "streetview", usernamePool: "gonks" },
                 { text: "⚠️ POSSIBLE INTRUSION SPECIALIST. Monitor local network activity. Do not engage digitally.", platform: "ncpd_scanner", usernamePool: "corpos" },
-                { text: "Japantown hacker aesthetic. Flashy enough to get noticed, skilled enough that it doesn't matter.", platform: "screamsheet", usernamePool: "media" }
+                { text: "Old Japantown hacker aesthetic. Flashy enough to get noticed, skilled enough that it doesn't matter.", platform: "screamsheet", usernamePool: "media" }
             ],
 
             // –– Techie Corponet: corporate ICE architects, cyberwarfare ––
@@ -590,7 +590,7 @@ export const COMMENTS = {
 
             // ── Lawman Trauma: Trauma Team medics ──
             lawman_trauma: [
-                { text: "Trauma Team. AV response, combat medicine, and a bill that'll flatline your credit. Platinum card holders only.", platform: "fixernet", usernamePool: "fixers" },
+                { text: "Trauma Team. AV response, combat medicine, and a bill that'll flatline your credit. Executive plan holders only.", platform: "fixernet", usernamePool: "fixers" },
                 { text: "⚠️ TRAUMA TEAM ACTIVE. Authorized use of lethal force in patient defense. Do NOT interfere.", platform: "ncpd_scanner", usernamePool: "corpos" },
                 { text: "Bioware-heavy, armored up, and they'll shoot you to save their client. The most expensive ambulance in the world.", platform: "streetview", usernamePool: "gonks" },
                 { text: "TT responder. Best medics money can buy — emphasis on the money part.", platform: "datakrash", usernamePool: "netrunners" }
@@ -631,7 +631,7 @@ export const COMMENTS = {
             // — Medtech Trauma: Trauma Team operatives —
             medtech_trauma: [
                 { text: "Trauma Team operative. They'll save your life, bill your estate, and shoot anyone who gets in the way — in that order.", platform: "fixernet", usernamePool: "fixers" },
-                { text: "⚠️ TRAUMA TEAM OPERATIVE. Platinum-tier response unit. Authorized lethal force in client defense.", platform: "ncpd_scanner", usernamePool: "corpos" },
+                { text: "⚠️ TRAUMA TEAM OPERATIVE. Executive-plan response unit. Authorized lethal force in client defense.", platform: "ncpd_scanner", usernamePool: "corpos" },
                 { text: "TT medic off-duty. The tactical posture never really goes away — neither does the bioware.", platform: "streetview", usernamePool: "gonks" },
                 { text: "Militarized medicine. The most expensive ambulance ride in the world, and they're dressed for both halves of the job.", platform: "screamsheet", usernamePool: "media" },
                 { text: "Combat triage specialist. They've kept people alive under AV fire and they dress like it's always a possibility.", platform: "datakrash", usernamePool: "netrunners" }
@@ -824,7 +824,7 @@ export const COMMENTS = {
             // — Courier Runner: bike messengers, package runners —
             courier_runner: [
                 { text: "Street runner. Legs like pistons, leisurewear for speed, and a delivery schedule that doesn't account for gang territory.", platform: "streetview", usernamePool: "gonks" },
-                { text: "Bike courier energy. They know every shortcut between here and Japantown and they'll make the window or die trying.", platform: "datakrash", usernamePool: "netrunners" },
+                { text: "Bike courier energy. They know every shortcut between here and Old Japantown and they'll make the window or die trying.", platform: "datakrash", usernamePool: "netrunners" },
                 { text: "Package runner. Whatever they're carrying is time-sensitive and so are they. Don't slow them down.", platform: "fixernet", usernamePool: "fixers" },
                 { text: "Data moves on foot now. These runners are the reason your chip delivery arrives same-day.", platform: "screamsheet", usernamePool: "media" }
             ],

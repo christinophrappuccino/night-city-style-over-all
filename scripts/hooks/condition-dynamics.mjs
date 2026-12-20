@@ -49,16 +49,18 @@ export function registerConditionDynamics() {
 
     try {
       for (const { item, styleData, to } of plan) {
-        await updateStyleData(item, { ...styleData, condition: to });
+        // Remember what it was before the blood, so washing it puts it back (2026-11-12).
+        const before = to === "bloodied" && styleData?.condition !== "bloodied" ? { conditionBeforeBlood: styleData?.condition || "pristine" } : {};
+        await updateStyleData(item, { ...styleData, condition: to, ...before });
       }
       const worst = plan.some((p) => p.to === "bloodied") ? "bloodied" : "worn";
       const names = plan.map((p) => p.item.name).join(", ");
       ChatMessage.create({
         content:
-          `<div class="ncsoa-chat-card ${worst === "bloodied" ? "red" : "yellow"}">` +
-          `<div class="ncsoa-cc-notes"><i class="fas fa-droplet"></i> ` +
-          `${actor.name}'s gear takes the hit — ${names} now read${plan.length === 1 ? "s" : ""} <strong>${worst}</strong>. ` +
-          `A tailor can clean that up.</div></div>`,
+          `<div class="ncsoa-chat-card soa-cc">` +
+          `<div class="soa-cc-strip"><i class="fas fa-droplet"></i><b>${actor.name}'s gear takes the hit</b></div>` +
+          `<div class="soa-cc-who nomark"><div class="soa-cc-name"><b>${names}</b><small>A tailor can clean that up.</small></div>` +
+          `<span class="soa-cut soa-stamp sm ${worst === "bloodied" ? "hot" : "amber"}">${worst.toUpperCase()}</span></div></div>`,
         speaker: ChatMessage.getSpeaker({ actor }),
         whisper: game.users.contents.filter((u) => u.isGM || actor.testUserPermission?.(u, "OWNER")).map((u) => u.id),
       });

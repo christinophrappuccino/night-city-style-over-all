@@ -37,6 +37,10 @@ export const ITEM_TYPE = Object.freeze({
   CRITICAL_INJURY: "criticalInjury",
 });
 
+/** Actor types that wear clothes and get read (CPR Actor.types: character, mook, blackIce, container, demon). */
+export const PERSON_ACTOR_TYPES = Object.freeze(["character", "mook"]);
+export const isPersonActor = (actor) => PERSON_ACTOR_TYPES.includes(actor?.type);
+
 // ---- generic item ----------------------------------------------------------
 
 export const getType = (item) => item?.type ?? null;
@@ -58,12 +62,90 @@ export const getSystemData = (item) =>
 
 // ---- clothing --------------------------------------------------------------
 
+/** CPR's own brand text on an item (system.brand), or null. */
+export const getBrandName = (item) => {
+  const b = item?.system?.brand;
+  return typeof b === "string" && b.trim() ? b.trim() : null;
+};
+
 /** CPR clothing style key (system.style; one of STYLE_KEYS). */
 export const getClothingStyle = (item) => item?.system?.style ?? null;
 /** CPR clothing slot ("jacket", "hat", "glasses", …) from system.type. */
 export const getClothingSlot = (item) => item?.system?.type ?? null;
 /** Market price in eurobucks (system.price.market). */
 export const getPrice = (item) => item?.system?.price?.market ?? 0;
+
+/** CPR clothing types (system.type on a clothing item). */
+export const CLOTHING_TYPES = Object.freeze(["top", "jacket", "bottoms", "footwear", "hats", "glasses", "mirrorshades", "contactLenses", "jewelry"]);
+
+/**
+ * The CPR clothing type a piece files under when its author didn't name one (clothing drops, 2026-12-13). CPR has
+ * nine types; anything without its own (gloves, belts, bags, scarves…) is an accessory, which CPR calls jewelry.
+ */
+export const SLOT_CPR_TYPE = Object.freeze({
+  hat: "hats", hood: "hats", veil: "hats", mask: "hats", respirator: "hats",
+  glasses: "glasses", eyepatch: "glasses", mirrorshades: "mirrorshades", contacts: "contactLenses",
+  undershirt: "top", shirt: "top", overshirt: "top", bra: "top", bodysuit: "top", dress: "top", robe: "top", sari: "top",
+  vest: "jacket", jacket: "jacket", coat: "jacket", cloak: "jacket", cape: "jacket",
+  pants: "bottoms", skirt: "bottoms", kilt: "bottoms", shorts: "bottoms", leggings: "bottoms", legwarmers: "bottoms",
+  hakama: "bottoms", underwear: "bottoms",
+  socks: "footwear", shoes: "footwear", boots: "footwear",
+});
+export const cprTypeForSlot = (scSlot) => SLOT_CPR_TYPE[scSlot] ?? "jewelry";
+
+/**
+ * A new CPR clothing item's document data (clothing drops, 2026-12-13). Only the fields this module sets; CPR's data
+ * model fills in the rest when the item loads.
+ */
+export const clothingItemData = ({ name, img, cprType, style, price, brand = null, description = "" }) => ({
+  name,
+  type: ITEM_TYPE.CLOTHING,
+  img,
+  system: {
+    description: { value: description },
+    type: cprType,
+    style,
+    ...(brand ? { brand } : {}),
+    price: { market: price },
+    equipped: EQUIP.OWNED,
+  },
+});
+
+// ---- shops (2026-12-13: shops are CPR's own container actors) ----------------
+
+/** CPR's container actor type, and the container-type flag its sheet sets ("shop" | "loot" | "stash" | "custom"). */
+export const CONTAINER_TYPE = "container";
+const CONTAINER_KIND_FLAG = "container-type";
+
+/** Is this actor a CPR container set up as a shop? */
+export const isCprShop = (actor) =>
+  actor?.type === CONTAINER_TYPE && (actor.getFlag?.(game.system.id, CONTAINER_KIND_FLAG) ?? actor.flags?.[game.system.id]?.[CONTAINER_KIND_FLAG]) === "shop";
+
+/** The world's CPR shops. */
+export const cprShops = () => (game.actors?.contents ?? []).filter(isCprShop);
+
+/**
+ * Make a new CPR shop: a container actor set up through CPR's own setContainerType("shop"), so CPR's shop rules
+ * (players buy and sell, its ownership and token defaults) stay CPR's. CPR's container create() doesn't return the
+ * actor, so it is made with a known id and looked up.
+ */
+export async function createCprShop(name, { img = null, folder = null } = {}) {
+  const id = foundry.utils.randomID();
+  const ActorClass = getDocumentClass("Actor");
+  await ActorClass.create({ _id: id, name, type: CONTAINER_TYPE, ...(img ? { img } : {}), ...(folder ? { folder } : {}) }, { keepId: true });
+  const actor = game.actors.get(id);
+  if (actor && !isCprShop(actor)) await actor.setContainerType?.("shop");
+  return actor ?? null;
+}
+
+/** An item's document data for a shop shelf: a copy, owned not equipped, at the given price. */
+export function shelfItemData(item, price) {
+  const data = item.toObject();
+  delete data._id;
+  data.system = { ...data.system, equipped: EQUIP.OWNED, price: { ...(data.system?.price ?? {}), market: price } };
+  if (item.pack) data._stats = { ...(data._stats ?? {}), compendiumSource: item.uuid }; // "where it came from"
+  return data;
+}
 
 // ---- cyberware -------------------------------------------------------------
 
@@ -72,12 +154,14 @@ export const isCyberwareInstalled = (item) => item?.system?.isInstalled !== fals
 export const isCyberwareFoundational = (item) => item?.system?.isFoundational === true;
 /** Core/excluded-slot flag (e.g. neural link backbone). */
 export const isCyberwareCore = (item) => item?.system?.core === true;
-/** Humanity loss for an item: prefer total, fall back to base, else 0. */
+/** Humanity loss for an item. CPR (v0.92) stores `humanityLoss: {static, roll}`; `static` is the
+ *  listed loss (0 is real: fashionware). Older data used total/base. Else 0. */
 export const getHumanityLoss = (item) =>
-  item?.system?.humanityLoss?.total ?? item?.system?.humanityLoss?.base ?? 0;
-/** Raw humanityLoss parts {total, base} (undefined preserved) — lets the caller
- *  apply the exact `total || base || fallback` chain the reference engine uses. */
+  item?.system?.humanityLoss?.static ?? item?.system?.humanityLoss?.total ?? item?.system?.humanityLoss?.base ?? 0;
+/** Raw humanityLoss parts (undefined preserved). `static` is CPR's real field; when present (even 0)
+ *  callers use it as-is. Otherwise they apply the reference engine's `total || base || fallback` chain. */
 export const getHumanityLossParts = (item) => ({
+  static: item?.system?.humanityLoss?.static,
   total: item?.system?.humanityLoss?.total,
   base: item?.system?.humanityLoss?.base,
 });

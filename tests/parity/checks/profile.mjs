@@ -3,7 +3,7 @@
  */
 
 import RATINGS from "../../../scripts/config/ratings.mjs";
-import FACTIONS from "../../../scripts/config/factions.mjs";
+import FACTIONS from "../../fixtures/legacy-seeds/factions.mjs";
 import { fullRating, cohesion } from "../../../scripts/engine/profile.mjs";
 
 /**

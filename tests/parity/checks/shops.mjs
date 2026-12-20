@@ -1,14 +1,15 @@
 /**
- * checks/shops.mjs — M6.6 shop stock + economy core (aggregate; fixture-independent).
+ * checks/shops.mjs — shop recipe core (stocking CPR shops, 2026-12-13) (aggregate; fixture-independent).
  *
  * Verifies services/shops.mjs (the pure parts):
  *  1. matchesQuery — type / style / price-band / name filters, each independently;
  *  2. queryStock + mergeStock — manual wins dedup, query fills the rest;
  *  3. computedPrice — base × shop modifier × trend (rounded, floored at 0);
- *  4. planPurchase — affordability + shortfall math.
+ *  4. brand / garment filters (style data);
+ *  5. pickStock — a seeded random handful.
  */
 
-import { matchesQuery, queryStock, mergeStock, computedPrice, planPurchase } from "../../../scripts/services/shops.mjs";
+import { matchesQuery, queryStock, mergeStock, computedPrice, pickStock } from "../../../scripts/services/shops.mjs";
 
 const item = (id, { type = "clothing", style = "asiaPop", price = 100, name = `Item ${id}` } = {}) => ({
   id, name, type, uuid: `World.Item.${id}`,
@@ -73,19 +74,36 @@ export default function shopChecks() {
     expected: { list: 100, marked: 750, trended: 180, rounded: 106, floored: 0, defaulted: 100 },
   });
 
-  // 4 — purchase planning.
+  // 4 — brand and garment filters read the item's style data (clothing drops, 2026-12-13).
+  const branded = (id, brand, scSlot) => ({ ...item(id), flags: { "night-city-style-over-all": { styleData: { brand, scSlot } } } });
+  const saintHood = branded("hood", "hollow_saint", "hoodie");
+  const saintBoots = branded("boots", "hollow_saint", "boots");
+  const otherHood = branded("other", "rustwerk", "hoodie");
+  const bpool = [saintHood, saintBoots, otherHood, kimono];
   checks.push({
-    name: "shops.planPurchase — affordability math",
+    name: "shops.matchesQuery — brands and garments",
     actual: {
-      ok: planPurchase({ wealth: 1000, price: 750 }),
-      broke: planPurchase({ wealth: 100, price: 750 }),
-      exact: planPurchase({ wealth: 750, price: 750 }),
+      byBrand: queryStock(bpool, { brands: ["hollow_saint"] }).map((i) => i.id),
+      bySlot: queryStock(bpool, { slots: ["hoodie"] }).map((i) => i.id),
+      both: queryStock(bpool, { brands: ["hollow_saint"], slots: ["hoodie"] }).map((i) => i.id),
+      unbrandedNeverMatches: matchesQuery(kimono, { brands: ["hollow_saint"] }),
     },
-    expected: {
-      ok: { ok: true, shortfall: 0, newWealth: 250 },
-      broke: { ok: false, shortfall: 650, newWealth: 100 },
-      exact: { ok: true, shortfall: 0, newWealth: 0 },
+    expected: { byBrand: ["hood", "boots"], bySlot: ["hood", "other"], both: ["hood"], unbrandedNeverMatches: false },
+  });
+
+  // 5 — a random handful: no repeats, original order, seeded.
+  const seq = [0.9, 0.1, 0.5, 0.3];
+  const seeded = () => { let k = 0; return () => seq[k++ % seq.length]; };
+  const ten = Array.from({ length: 10 }, (_, i) => i);
+  const three = pickStock(ten, 3, seeded());
+  checks.push({
+    name: "shops.pickStock — sample without repeats",
+    actual: {
+      all: pickStock(ten, null).length, zero: pickStock(ten, 0).length, more: pickStock(ten, 50).length,
+      three: three.length, distinct: new Set(three).size, ordered: three.every((v, i) => i === 0 || three[i - 1] < v),
+      repeatable: JSON.stringify(pickStock(ten, 3, seeded())) === JSON.stringify(three),
     },
+    expected: { all: 10, zero: 10, more: 10, three: 3, distinct: 3, ordered: true, repeatable: true },
   });
 
   return checks;
