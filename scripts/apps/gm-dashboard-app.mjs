@@ -335,7 +335,9 @@ export class GMDashboardApp extends Application {
       const uniformMatch = targetUniform?.soft
         ? matchSoftUniform({ collected: t.collected, cyberwareData: t.cyberwareData, scMods: t.scMods, signature: targetUniform.soft })
         : null;
-      const uni = registerForFaction(applyUniformToDisguise({ confidence: inj.confidence, label: inj.label, uniformMatch }), t.formality, target, archetypes);
+      // Keep the uniform's own result: registerForFaction overwrites `applied` with the dress-register flag.
+      const uniRes = applyUniformToDisguise({ confidence: inj.confidence, label: inj.label, uniformMatch });
+      const uni = registerForFaction(uniRes, t.formality, target, archetypes);
       const familiar = target?.archetype === t.topArch.key;
       const det = disguiseDetection({ dcTarget: inj.dcTarget, viewerPerception: perception, isFamiliarFaction: familiar });
       // §14.3 GM pin: the verdict is the GM's call regardless of the math.
@@ -359,7 +361,7 @@ export class GMDashboardApp extends Application {
         dc: inj.dcTarget, detected: forced ? forced === "blown" : det.detected,
         margin: forced ? null : det.margin, familiar,
         gearDisguise: inj.applied,
-        uniform: uni.applied ? { grade: uni.grade, bonus: uni.uniformBonus, name: targetUniform.name } : null,
+        uniform: uniRes.applied && targetUniform ? { grade: uniRes.grade, bonus: uniRes.uniformBonus, name: targetUniform.name } : null,
       };
     });
     return {
