@@ -98,9 +98,17 @@ function styleSheetButtons(actor) {
 }
 
 // v13 (and any AppV2 actor sheet): header controls, for when Cyberpunk RED moves its sheets to ApplicationV2.
+// The click is wired two ways: Foundry's own menu calls `onClick`, while modules that redraw the header
+// buttons (pulling them out of the ⋮ menu, restyling them) usually dispatch through the sheet's
+// `options.actions` by data-action and never call `onClick`. A per-event mark stops a double open when both fire.
 Hooks.on("getHeaderControlsActorSheetV2", (sheet, controls) => {
   for (const b of styleSheetButtons(sheet?.actor ?? sheet?.document)) {
-    controls.push({ icon: b.icon, label: b.label, action: b.cls, onClick: b.onClick, visible: true });
+    const actions = sheet?.options?.actions;
+    if (actions && !Object.isFrozen(actions) && !(b.cls in actions)) {
+      actions[b.cls] = (event) => { if (!event?.ncsoaHandled) b.onClick(); };
+    }
+    const onClick = (event) => { if (event) event.ncsoaHandled = true; b.onClick(); };
+    controls.push({ icon: b.icon, label: b.label, action: b.cls, onClick, visible: true });
   }
 });
 
