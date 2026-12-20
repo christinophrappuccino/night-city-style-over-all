@@ -1,5 +1,9 @@
 # Changelog — Night City: Style Over All
 
+## 0.2.1 — 2026-12-19
+
+- GM Dashboard: it failed to open when someone's dress was wrong for a faction that has no uniform. Fixed.
+
 ## 0.2.0 — 2026-12-19 (the rework, R0–R5)
 
 ### Macros for the hotbar (GM 2026-12-13: "build a macro so players can easily open up their clothing inventory")
