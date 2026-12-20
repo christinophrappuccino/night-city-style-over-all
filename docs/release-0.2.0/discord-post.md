@@ -1,4 +1,5 @@
 # Night City: Style Over All 0.2.1
+The spiritual successor to my **Style Checker** macro, rebuilt as a full module. Clothes you already tagged for the macro still work as they are.
 A Foundry VTT module for **Cyberpunk RED**, on Foundry v12 and v13. Pick who's looking, and it tells you what they take you for, whether your look fits where you are, how easy you are to spot, and whether you look like trouble, in RED's own numbers.
 
 **What's in it**
@@ -8,6 +9,15 @@ A Foundry VTT module for **Cyberpunk RED**, on Foundry v12 and v13. Pick who's l
 - **Your own factions, districts, venues and brands**, plus content packs to share them.
 - **Shops**: save a recipe and stock a real Cyberpunk RED shop with it, or make a roll table.
 - **48 prints** for graphic tees and hoodies, picked on any garment's Style tab.
+
+**For module makers and macro writers**
+A versioned public API at `game.modules.get("night-city-style-over-all").api`, documented in the README:
+- `computeActorReads(actor)`: everything the module reads off a character, with the reasons. Pass `{ items }` to try an outfit on without touching the sheet.
+- `getStyleSummary(actor, { observer })`: a small, cached summary for a HUD, a sheet or a skin to show.
+- Open any window, change how something's worn (`setWear`), post a Lookbook or run a style scan.
+- `registerContentPack`: ship your own factions, brands and clothes as an add-on, the way Clothing Drops does.
+- `setTheme` to restyle the windows, and `setCareWindow` for downtime modules.
+- Hooks: `styleCheckerScanComplete`, `styleCheckerGateVerdict`, `styleCheckerOutfitApplied`, `styleCheckerLookbookShared`.
 
 **Clothing Drops** (a second module, also free)
 - **Night City Basics**: 135 everyday pieces, three house labels, seven shop recipes.
