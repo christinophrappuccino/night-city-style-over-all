@@ -1,4 +1,4 @@
-# Night City: Style Over All 0.2.0
+# Night City: Style Over All 0.2.1
 A Foundry VTT module for **Cyberpunk RED**, on Foundry v12 and v13. Pick who's looking, and it tells you what they take you for, whether your look fits where you are, how easy you are to spot, and whether you look like trouble, in RED's own numbers.
 
 **What's in it**
