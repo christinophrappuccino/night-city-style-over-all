@@ -1,5 +1,9 @@
 # Changelog — Night City: Style Over All
 
+## 0.2.2 — 2026-12-20
+
+- Character sheets on Foundry 13: the Wardrobe button did nothing when another module redrew the sheet's header buttons. Fixed.
+
 ## 0.2.1 — 2026-12-19
 
 - GM Dashboard: it failed to open when someone's dress was wrong for a faction that has no uniform. Fixed.
