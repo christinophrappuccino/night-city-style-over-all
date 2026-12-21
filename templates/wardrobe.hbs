@@ -97,7 +97,7 @@
   <div class="ncsoa-wd-main">
     <nav class="ncsoa-wd-rail" aria-label="Body zones">
       {{#each v22.rail}}
-        <button type="button" class="ncsoa-wd-zone {{#if this.on}}on{{/if}}" data-action="zone" data-zone="{{this.key}}">
+        <button type="button" class="ncsoa-wd-zone {{#if this.on}}on{{/if}}" data-action="zone" data-zone="{{this.key}}" title="{{this.label}}: see what's worn here and put things on">
           {{{this.svg}}}
           <span><b>{{this.label}}</b><small>{{this.top}}</small></span>
           <em>{{#if this.count}}{{this.count}}{{else}}–{{/if}}</em>
@@ -108,6 +108,9 @@
     <section class="ncsoa-wd-pane" data-drop="wear">
       <div class="soa-pane-h"><b>{{v22.zone.label}}</b><small>{{v22.zone.count}} worn{{#if v22.stack.length}}, outer first{{/if}}</small></div>
       <p class="soa-how">{{v22.zone.how}}</p>
+      {{#if v22.noClothes}}
+        <p class="soa-note">No clothing yet. Drag some onto the character sheet (the <b>Night City Catalog</b> compendium has a few to start) and it shows up in the closet below. The body zones on the left each show what's worn there.</p>
+      {{/if}}
 
       {{#if v22.stack.length}}
         <div class="soa-list">

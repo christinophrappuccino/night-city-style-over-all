@@ -134,7 +134,7 @@ body.ncsoa-cpr-look .ncsoa .soa-pick > button .k { color: color-mix(in srgb, var
 body.ncsoa-cpr-look .ncsoa .soa-av .tag { color: var(--ncsoa-on-accent-fill); }
 /* the NPC tag sits on amber, not the red fill: white on the dark-mode amber was 1.9:1 */
 body.ncsoa-cpr-look .ncsoa .soa-av .tag.npc { color: var(--ncsoa-on-accent); }
-body.ncsoa-cpr-look :is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone.main { color: var(--ncsoa-on-accent-fill); }
+body.ncsoa-cpr-look :is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-zone.main { color: var(--ncsoa-on-accent-fill); }
 
 /* primary buttons: CPR's solid red with white text, everywhere */
 body.ncsoa-cpr-look :is(.ncsoa .window-content, .window-content .ncsoa, .ncsoa-chat-card) .soa-btn.primary {

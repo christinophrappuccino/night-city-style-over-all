@@ -118,7 +118,7 @@ export function modificationChoices(tunables = getTunables()) {
   return GARMENT_MODIFICATIONS.map((key) => {
     const spec = MODS[key] ?? { label: key, effects: {} };
     const fx = [];
-    if (spec.effects?.armor) fx.push(`+${spec.effects.armor} armor read`);
+    if (spec.effects?.armor) fx.push(`looks more armoured, no SP`);
     for (const [cat, v] of Object.entries(spec.effects?.chrome ?? {})) fx.push(`+${v} ${cat} read`);
     if (spec.effects?.condition) fx.push(`condition → ${spec.effects.condition}`);
     return { key, label: spec.label, mechanics: fx.join(", ") || "flavor (hooks land later)" };

@@ -533,6 +533,9 @@ export class WardrobeApp extends Application {
       head: "Hats and hoods frame the read. Helmets read as armour.",
       arms: "Gloves hide cyberhands; bare arms show your chrome.",
       waist: "A belt or holster here shows unless something covers it.",
+      neck: "Chains, chokers and scarves. A high collar can cover them.",
+      legs: "Trousers and skirts. A long coat can cover them.",
+      feet: "Boots and shoes. Nothing covers them, so people notice.",
     };
 
     // Pass as: factions grouped by family, for the select.
@@ -580,6 +583,7 @@ export class WardrobeApp extends Application {
       was,
       rail,
       care: { open: careOpen(), why: careClosedReason() },
+      noClothes: !realItems.some((i) => i.type === cpr.ITEM_TYPE.CLOTHING), // a bare character: say where clothes come from
       zone: { key: this.zone, label: BODY_ZONES.find((z) => z.key === this.zone)?.label, count: stack.length, how: ZONE_HOW[this.zone] ?? "What you wear here, and what it says." },
       stack,
       conceal: ["torso", "waist"].includes(this.zone) && concealed?.items?.length

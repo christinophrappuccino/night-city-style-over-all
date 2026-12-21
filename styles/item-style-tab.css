@@ -4,9 +4,10 @@
  * says → make and condition → fine-tuning). Mockup: 05 - Dev/Style Over All - Design/item-tab-redesign-mockup.html.
  *
  * Specificity: the tab is .ncsoa but sits INSIDE CPR's .window-content, so interactive pieces use
- * :is(.window-app .ncsoa, .ncsoa .window-content) (0,2,0) + their own class to outrank CPR's
- * `.window-app .window-content button` (0,2,1). The Tailor dialog is .ncsoa at the window root, so the same prefix
- * reaches it through `.ncsoa .window-content`.
+ * :is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) (0,2,0) + their own class to outrank CPR's
+ * `.window-app .window-content button` (0,2,1). `.application` is the Foundry 13 sheet window (CPR 0.93 sheets are
+ * ApplicationV2, no .window-app): without it none of these reached the tab there, so a picked zone looked unpicked.
+ * The Tailor dialog is .ncsoa at the window root, so the same prefix reaches it through `.ncsoa .window-content`.
  */
 
 /* Self-sufficient show/hide so we don't depend on CPR's .tab.active rules. */
@@ -51,43 +52,43 @@
 .ncsoa .ncsoa-ist-source { margin: 10px 2px 0; font: 11.5px var(--ncsoa-font-body); color: var(--ncsoa-muted); text-align: right; }
 
 /* inputs */
-:is(.window-app .ncsoa, .ncsoa .window-content) :is(.ist-sb, .tl-job) :is(input[type="number"], input[type="text"], select) {
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) :is(.ist-sb, .tl-job) :is(input[type="number"], input[type="text"], select) {
   height: 28px; border: 1px solid var(--ncsoa-line2); border-radius: 0; background: var(--ncsoa-panel2);
   color: var(--ncsoa-text); font: 13px var(--ncsoa-font-body); padding: 2px 8px; width: auto; max-width: 100%;
 }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-sb input[type="number"] { width: 84px; font: 600 15px var(--ncsoa-font-num); text-align: center; }
-:is(.window-app .ncsoa, .ncsoa .window-content) :is(.ist-sb, .tl-job) input[type="color"] { width: 34px; height: 28px; padding: 0; border: 1px solid var(--ncsoa-line2); border-radius: 0; background: none; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-sb input[type="number"] { width: 84px; font: 600 15px var(--ncsoa-font-num); text-align: center; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) :is(.ist-sb, .tl-job) input[type="color"] { width: 34px; height: 28px; padding: 0; border: 1px solid var(--ncsoa-line2); border-radius: 0; background: none; }
 .ncsoa .ist-check { display: inline-flex; gap: 6px; align-items: center; font: 13px var(--ncsoa-font-body); color: var(--ncsoa-text); }
 .ncsoa .ist-sb .soa-pick { min-width: 240px; }
 .ncsoa .ist-tags .soa-pick { min-width: 0; }
 
 /* segmented buttons */
 .ncsoa .ist-seg { display: inline-flex; flex-wrap: wrap; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-seg > button {
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-seg > button {
   width: auto; height: auto; margin: 0 0 0 -1px; padding: 3px 11px 2px; line-height: 1.4;
   font: 500 12.5px var(--ncsoa-font-ui); color: var(--ncsoa-text);
   background: var(--ncsoa-panel2); border: 1px solid var(--ncsoa-line2); border-radius: 0; box-shadow: none;
 }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-seg > button:first-child { margin-left: 0; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-seg > button:hover:not(:disabled) { color: var(--ncsoa-cyan); border-color: var(--ncsoa-accent-fill); position: relative; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-seg > button.on { background: var(--ncsoa-text); color: var(--ncsoa-void); border-color: var(--ncsoa-text); font-weight: 600; position: relative; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-seg > button.auto { border-style: dashed; border-color: var(--ncsoa-text); position: relative; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-seg > button:disabled { cursor: default; opacity: 1; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-seg > button:disabled:not(.on):not(.auto) { color: var(--ncsoa-muted); }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-seg > button:first-child { margin-left: 0; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-seg > button:hover:not(:disabled) { color: var(--ncsoa-cyan); border-color: var(--ncsoa-accent-fill); position: relative; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-seg > button.on { background: var(--ncsoa-text); color: var(--ncsoa-void); border-color: var(--ncsoa-text); font-weight: 600; position: relative; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-seg > button.auto { border-style: dashed; border-color: var(--ncsoa-text); position: relative; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-seg > button:disabled { cursor: default; opacity: 1; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-seg > button:disabled:not(.on):not(.auto) { color: var(--ncsoa-muted); }
 
 /* body zones */
 .ncsoa .ist-zones { display: flex; flex-wrap: wrap; gap: 4px; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone {
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-zone {
   --soa-c: 6px; --soa-edge: var(--ncsoa-line2); --soa-fill: var(--ncsoa-panel2);
   width: auto; height: auto; margin: 0; padding: 3px 9px 2px; line-height: 1.4; font: 500 12.5px var(--ncsoa-font-ui);
   color: var(--ncsoa-text); background: none; border: 0; box-shadow: none;
 }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone:hover:not(:disabled) { --soa-edge: var(--ncsoa-accent-fill); }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone.main { --soa-edge: var(--ncsoa-accent-fill); --soa-fill: var(--ncsoa-accent-fill); color: var(--ncsoa-void); font-weight: 600; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone.also { --soa-edge: var(--ncsoa-accent-fill); color: var(--ncsoa-cyan); font-weight: 600; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone.auto { --soa-edge: color-mix(in srgb, var(--ncsoa-accent-fill) 55%, transparent); --soa-fill: color-mix(in srgb, var(--ncsoa-accent-fill) 12%, var(--ncsoa-panel2)); }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone:disabled { cursor: default; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-zone:disabled:not(.main):not(.also):not(.auto) { color: var(--ncsoa-muted); opacity: .6; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-zone:hover:not(:disabled) { --soa-edge: var(--ncsoa-accent-fill); }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-zone.main { --soa-edge: var(--ncsoa-accent-fill); --soa-fill: var(--ncsoa-accent-fill); color: var(--ncsoa-void); font-weight: 600; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-zone.also { --soa-edge: var(--ncsoa-accent-fill); color: var(--ncsoa-cyan); font-weight: 600; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-zone.auto { --soa-edge: color-mix(in srgb, var(--ncsoa-accent-fill) 55%, transparent); --soa-fill: color-mix(in srgb, var(--ncsoa-accent-fill) 12%, var(--ncsoa-panel2)); }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-zone:disabled { cursor: default; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-zone:disabled:not(.main):not(.also):not(.auto) { color: var(--ncsoa-muted); opacity: .6; }
 
 /* tags with strength */
 .ncsoa .ist-tags { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
@@ -98,31 +99,31 @@
 .ncsoa .ist-pips i.on { background: var(--ncsoa-accent-fill); }
 .ncsoa .ist-pips i[data-pip] { cursor: pointer; }
 .ncsoa .ist-pips i[data-pip]:hover { outline: 1px solid var(--ncsoa-cyan); }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-x { width: auto; height: auto; margin: 0; padding: 0 3px; line-height: 1; font-size: 11px; color: var(--ncsoa-muted); background: none; border: 0; box-shadow: none; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-x:hover { color: var(--ncsoa-hot); }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-tags .soa-pick > button { --soa-c: 6px; --soa-edge: var(--ncsoa-line2); --soa-fill: var(--ncsoa-void); padding: 3px 9px 2px; font: 600 12.5px var(--ncsoa-font-ui); color: var(--ncsoa-cyan); gap: 6px; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-tags .soa-pick > button .fa-chevron-down { display: none; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-tags .soa-pick > button > i { color: var(--ncsoa-cyan); font-size: 10px; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-x { width: auto; height: auto; margin: 0; padding: 0 3px; line-height: 1; font-size: 11px; color: var(--ncsoa-muted); background: none; border: 0; box-shadow: none; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-x:hover { color: var(--ncsoa-hot); }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-tags .soa-pick > button { --soa-c: 6px; --soa-edge: var(--ncsoa-line2); --soa-fill: var(--ncsoa-void); padding: 3px 9px 2px; font: 600 12.5px var(--ncsoa-font-ui); color: var(--ncsoa-cyan); gap: 6px; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-tags .soa-pick > button .fa-chevron-down { display: none; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-tags .soa-pick > button > i { color: var(--ncsoa-cyan); font-size: 10px; }
 
 /* modification chips */
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-chip {
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-chip {
   --soa-c: 6px; --soa-edge: var(--ncsoa-line2); --soa-fill: var(--ncsoa-panel2);
   width: auto; height: auto; margin: 0; padding: 3px 9px 2px; line-height: 1.4; font: 500 12.5px var(--ncsoa-font-ui);
   color: var(--ncsoa-text); background: none; border: 0; box-shadow: none;
 }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-chip small { color: var(--ncsoa-muted); margin-left: 4px; font-weight: 400; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-chip:hover:not(:disabled) { --soa-edge: var(--ncsoa-accent-fill); }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-chip.on { --soa-edge: var(--ncsoa-accent-fill); color: var(--ncsoa-cyan); font-weight: 600; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-chip.have { opacity: .55; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-chip:disabled { cursor: default; }
-:is(.window-app .ncsoa, .ncsoa .window-content) .ist-chip:disabled:not(.on) { color: var(--ncsoa-muted); }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-chip small { color: var(--ncsoa-muted); margin-left: 4px; font-weight: 400; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-chip:hover:not(:disabled) { --soa-edge: var(--ncsoa-accent-fill); }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-chip.on { --soa-edge: var(--ncsoa-accent-fill); color: var(--ncsoa-cyan); font-weight: 600; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-chip.have { opacity: .55; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-chip:disabled { cursor: default; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .ist-chip:disabled:not(.on) { color: var(--ncsoa-muted); }
 
 /* fine-tuning numbers */
 .ncsoa .ist-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
 .ncsoa .ist-num { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 8px; align-items: center; }
 
 /* buttons inside the sheet */
-:is(.window-app .ncsoa, .ncsoa .window-content) .soa-btn.ist-tailor { padding: 4px 11px 3px; font-size: 13px; }
+:is(.window-app .ncsoa, .application .ncsoa, .ncsoa .window-content) .soa-btn.ist-tailor { padding: 4px 11px 3px; font-size: 13px; }
 
 /* read-only (players) */
 .ncsoa .is-readonly select:disabled, .ncsoa .is-readonly input:disabled { opacity: 1; cursor: default; }

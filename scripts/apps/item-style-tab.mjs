@@ -170,7 +170,7 @@ function buildContext(state) {
   const facts = [];
   if (sc.heat) facts.push({ k: "Heat", v: `${sc.heat > 0 ? "+" : ""}${sc.heat}` });
   if (sc.cost) facts.push({ k: "Looks like", v: `${Number(sc.cost).toLocaleString()} eb` });
-  if (sc.armor) facts.push({ k: "Armour", v: `${sc.armor > 0 ? "+" : ""}${sc.armor}` });
+  if (sc.armor) facts.push({ k: "Looks armoured", v: `${sc.armor > 0 ? "+" : ""}${sc.armor}` });
   if (sc.disguiseDC) facts.push({ k: "Disguise DC", v: `${sc.disguiseDC > 0 ? "+" : ""}${sc.disguiseDC}` });
   if (working.formality != null) facts.push({ k: "", v: `${FORMALITY_LABELS[working.formality] ?? ""} dress` });
   const layerWord = LAYERS.find(([, v]) => v === eff.layer)?.[0];
@@ -279,7 +279,7 @@ function buildContext(state) {
     },
     tune: {
       nums: [
-        num("cost", "Cost (eb)"), num("heat", "Heat", "− cools, + raises"), num("armor", "Armour"),
+        num("cost", "Cost (eb)"), num("heat", "Heat", "− cools, + raises"), num("armor", "Looks armoured", "how it reads, no SP"),
         num("disguiseDc", "Disguise DC"), num("antiStyleSuppress", "Softens anti-style", "0 to 1"),
       ],
       exact,
@@ -503,7 +503,7 @@ class ItemStyleTabController {
       this._commit();
     });
 
-    // Modification chips: the same effects as the Tailor (armoured lining +1 armour …), and taken back off again.
+    // Modification chips: the same effects as the Tailor (armoured lining looks more armoured …), and taken back off again.
     root.find("[data-mod]").on("click", (ev) => {
       const k = ev.currentTarget.dataset.mod;
       const has = (this.working.modifications ?? []).includes(k);

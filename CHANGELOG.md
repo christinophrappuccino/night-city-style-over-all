@@ -1,5 +1,14 @@
 # Changelog — Night City: Style Over All
 
+## 0.2.3 — 2026-12-20
+
+- Item Style tab on Foundry 13: the body zone, layer and wear buttons saved your pick but never showed it, so every
+  button looked unpicked. Fixed.
+- Tailor and the Style tab: "armor +1" now reads "looks more armoured, no SP". It changes how armoured the outfit
+  looks to people, not its SP.
+- Wardrobe: a character with no clothing gets a note on where clothes come from, and the Neck, Legs and Feet
+  zones now say what goes there, like the others.
+
 ## 0.2.2 — 2026-12-20
 
 - Character sheets on Foundry 13: the Wardrobe button did nothing when another module redrew the sheet's header buttons. Fixed.
